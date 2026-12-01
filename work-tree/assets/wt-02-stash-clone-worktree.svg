@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-label="git stash、別フォルダ clone、git worktree の3つの切り替え・並行手法の比較">
+  <defs>
+    <linearGradient id="wtBg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="360" rx="18" fill="url(#wtBg2)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="480" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">「ブランチを掛け持ちしたい」ときの 3 つの方法の違い</text>
+  <text x="480" y="58" text-anchor="middle" font-size="12" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">従来の stash 切替、シンプルな別 clone、軽量共有の worktree を比べて理解する</text>
+
+  <!-- Card 1: git stash -->
+  <rect x="28" y="84" width="286" height="250" rx="14" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+  <rect x="28" y="84" width="286" height="36" rx="14" fill="#475569"/>
+  <rect x="28" y="106" width="286" height="14" fill="#475569"/>
+  <text x="171" y="107" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">① git stash ＋ ブランチ切替</text>
+  <text x="171" y="144" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155" font-family="BIZ UDPGothic, sans-serif">机 1 つで書類を出し入れ</text>
+  <text x="48" y="176" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・作業机：1 つ（同時実行は不可）</text>
+  <text x="48" y="198" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・ディスク：最小</text>
+  <text x="48" y="220" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・AI 並列：✕（同じ机で衝突）</text>
+  <rect x="44" y="246" width="254" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="171" y="268" text-anchor="middle" font-size="10.5" font-weight="800" fill="#475569" font-family="BIZ UDPGothic, sans-serif">向く場面</text>
+  <text x="171" y="288" text-anchor="middle" font-size="10" fill="#475569" font-family="BIZ UDPGothic, sans-serif">人間が 1 タスクずつ直列で</text>
+  <text x="171" y="305" text-anchor="middle" font-size="10" fill="#475569" font-family="BIZ UDPGothic, sans-serif">開発するときの定番</text>
+
+  <!-- Card 2: git worktree -->
+  <rect x="337" y="84" width="286" height="250" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="2.4"/>
+  <rect x="337" y="84" width="286" height="36" rx="14" fill="#0f766e"/>
+  <rect x="337" y="106" width="286" height="14" fill="#0f766e"/>
+  <text x="480" y="107" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">② git worktree（履歴共有）</text>
+  <text x="480" y="144" text-anchor="middle" font-size="11.5" font-weight="800" fill="#115e59" font-family="BIZ UDPGothic, sans-serif">倉庫 1 つ＋作業机を瞬間増設</text>
+  <text x="357" y="176" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・作業机：複数（作成が一瞬）</text>
+  <text x="357" y="198" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・ディスク：.git 共有で軽量</text>
+  <text x="357" y="220" font-size="10.5" fill="#0f766e" font-weight="700" font-family="BIZ UDPGothic, sans-serif">・AI 並列：◎（ツール自動管理の基盤）</text>
+  <rect x="353" y="246" width="254" height="70" rx="8" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="480" y="268" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e" font-family="BIZ UDPGothic, sans-serif">注意点</text>
+  <text x="480" y="288" text-anchor="middle" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">同じブランチの重複開け禁止＆</text>
+  <text x="480" y="305" text-anchor="middle" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">必ず専用コマンドで削除する</text>
+
+  <!-- Card 3: 別 clone -->
+  <rect x="646" y="84" width="286" height="250" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="646" y="84" width="286" height="36" rx="14" fill="#1d4ed8"/>
+  <rect x="646" y="106" width="286" height="14" fill="#1d4ed8"/>
+  <text x="789" y="107" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">③ 別フォルダへ git clone</text>
+  <text x="789" y="144" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a" font-family="BIZ UDPGothic, sans-serif">倉庫ごと丸ごと別コピー</text>
+  <text x="666" y="176" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・作業机：複数（完全独立）</text>
+  <text x="666" y="198" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・ディスク：.git も複製で大きめ</text>
+  <text x="666" y="220" font-size="10.5" fill="#1d4ed8" font-weight="700" font-family="BIZ UDPGothic, sans-serif">・AI 並列：○（シンプルで事故ゼロ）</text>
+  <rect x="662" y="246" width="254" height="70" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="789" y="268" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">向く場面</text>
+  <text x="789" y="288" text-anchor="middle" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">管理の複雑さを避けて</text>
+  <text x="789" y="305" text-anchor="middle" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">フォルダ削除だけで片付けたい</text>
+</svg>

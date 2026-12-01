@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-label="Git Worktreeの安全なライフサイクル5ステップ図">
+  <defs>
+    <linearGradient id="wtBg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#ecfdf5"/>
+    </linearGradient>
+    <marker id="wtArr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="360" rx="18" fill="url(#wtBg4)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="480" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">ごちゃごちゃにしない「Worktree の正しい一生（4 ステップ）」</text>
+  <text x="480" y="58" text-anchor="middle" font-size="12" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">「兄弟フォルダに作る → PR で統合 → remove で消す → branch -d で片付ける」の型を守るだけ</text>
+
+  <!-- Step 1 -->
+  <rect x="24" y="90" width="208" height="190" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  <rect x="24" y="90" width="208" height="34" rx="14" fill="#0f766e"/>
+  <rect x="24" y="110" width="208" height="14" fill="#0f766e"/>
+  <text x="128" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">① 兄弟フォルダに作る</text>
+  <rect x="36" y="138" width="184" height="44" rx="8" fill="#0f172a"/>
+  <text x="46" y="156" font-size="9.5" fill="#5eead4" font-family="Consolas, monospace">git worktree add -b feat/a</text>
+  <text x="46" y="172" font-size="9.5" fill="#e2e8f0" font-family="Consolas, monospace">../my-app-feat-a main</text>
+  <text x="128" y="210" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">親フォルダの「外（隣）」に</text>
+  <text x="128" y="228" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">新ブランチと同時作成</text>
+  <text x="128" y="260" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e" font-family="BIZ UDPGothic, sans-serif">★ 入れ子配置を防ぐ</text>
+
+  <line x1="232" y1="185" x2="258" y2="185" stroke="#0f766e" stroke-width="2.4" marker-end="url(#wtArr4)"/>
+
+  <!-- Step 2 -->
+  <rect x="262" y="90" width="208" height="190" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="262" y="90" width="208" height="34" rx="14" fill="#1d4ed8"/>
+  <rect x="262" y="110" width="208" height="14" fill="#1d4ed8"/>
+  <text x="366" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">② 作業 ＆ PR でマージ</text>
+  <rect x="274" y="138" width="184" height="44" rx="8" fill="#0f172a"/>
+  <text x="284" y="156" font-size="9.5" fill="#93c5fd" font-family="Consolas, monospace">git commit &amp;&amp; git push</text>
+  <text x="284" y="172" font-size="9.5" fill="#e2e8f0" font-family="Consolas, monospace">gh pr create</text>
+  <text x="366" y="210" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">隔離フォルダ内で編集・テスト</text>
+  <text x="366" y="228" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">通常どおり PR で main 統合</text>
+  <text x="366" y="260" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">★ ローカル直マージより安全</text>
+
+  <line x1="470" y1="185" x2="496" y2="185" stroke="#0f766e" stroke-width="2.4" marker-end="url(#wtArr4)"/>
+
+  <!-- Step 3 -->
+  <rect x="500" y="90" width="208" height="190" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="500" y="90" width="208" height="34" rx="14" fill="#7c3aed"/>
+  <rect x="500" y="110" width="208" height="14" fill="#7c3aed"/>
+  <text x="604" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">③ コマンドで机を撤去</text>
+  <rect x="512" y="138" width="184" height="44" rx="8" fill="#0f172a"/>
+  <text x="522" y="156" font-size="9.5" fill="#c4b5fd" font-family="Consolas, monospace">git worktree remove</text>
+  <text x="522" y="172" font-size="9.5" fill="#e2e8f0" font-family="Consolas, monospace">../my-app-feat-a</text>
+  <text x="604" y="210" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">フォルダと .git 管理台帳を</text>
+  <text x="604" y="228" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">同時にきれいに削除</text>
+  <text x="604" y="260" text-anchor="middle" font-size="10" font-weight="800" fill="#6d28d9" font-family="BIZ UDPGothic, sans-serif">★ 手動削除は絶対にしない</text>
+
+  <line x1="708" y1="185" x2="734" y2="185" stroke="#0f766e" stroke-width="2.4" marker-end="url(#wtArr4)"/>
+
+  <!-- Step 4 -->
+  <rect x="738" y="90" width="198" height="190" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <rect x="738" y="90" width="198" height="34" rx="14" fill="#059669"/>
+  <rect x="738" y="110" width="198" height="14" fill="#059669"/>
+  <text x="837" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">④ ブランチ片付け＆確認</text>
+  <rect x="750" y="138" width="174" height="44" rx="8" fill="#0f172a"/>
+  <text x="760" y="156" font-size="9.5" fill="#6ee7b7" font-family="Consolas, monospace">git branch -d feat/a</text>
+  <text x="760" y="172" font-size="9.5" fill="#e2e8f0" font-family="Consolas, monospace">git worktree list</text>
+  <text x="837" y="210" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">不要ブランチも同時に整理</text>
+  <text x="837" y="228" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">list で一覧を見て完了確認</text>
+  <text x="837" y="260" text-anchor="middle" font-size="10" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">★ 残骸ゼロでスッキリ</text>
+
+  <!-- 下部まとめ -->
+  <rect x="24" y="302" width="912" height="36" rx="10" fill="#0f172a"/>
+  <text x="480" y="324" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">🔍 いつでも迷ったら「git worktree list」を実行すれば、今ある全フォルダとブランチが一発で見える</text>
+</svg>

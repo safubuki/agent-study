@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="GitHub Copilot Coding Agentによるクラウド並列開発の実行フロー">
+  <defs>
+    <linearGradient id="pdBg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2ff"/>
+    </linearGradient>
+    <marker id="pdArrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="pdArrE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="400" rx="18" fill="url(#pdBg3)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="480" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">GitHub Copilot Coding Agent（クラウド）での 3 機能並列フロー</text>
+  <text x="480" y="58" text-anchor="middle" font-size="12" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">タスクごとに独立した GitHub Actions 環境が立ち上がり、テスト済みのドラフト PR が同時に届く</text>
+
+  <!-- 左: Issue 3件 -->
+  <rect x="28" y="96" width="150" height="62" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="103" y="121" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">Issue #101 機能A</text>
+  <text x="103" y="142" text-anchor="middle" font-size="10" fill="#475569" font-family="BIZ UDPGothic, sans-serif">担当: copilot</text>
+
+  <rect x="28" y="176" width="150" height="62" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="103" y="201" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e" font-family="BIZ UDPGothic, sans-serif">Issue #102 機能B</text>
+  <text x="103" y="222" text-anchor="middle" font-size="10" fill="#475569" font-family="BIZ UDPGothic, sans-serif">担当: copilot</text>
+
+  <rect x="28" y="256" width="150" height="62" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="103" y="281" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9" font-family="BIZ UDPGothic, sans-serif">Issue #103 機能C</text>
+  <text x="103" y="302" text-anchor="middle" font-size="10" fill="#475569" font-family="BIZ UDPGothic, sans-serif">担当: copilot</text>
+
+  <line x1="178" y1="127" x2="218" y2="127" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#pdArrB)"/>
+  <line x1="178" y1="207" x2="218" y2="207" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#pdArrB)"/>
+  <line x1="178" y1="287" x2="218" y2="287" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#pdArrB)"/>
+
+  <!-- 中央: クラウド独立環境 -->
+  <rect x="222" y="80" width="332" height="254" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="388" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af" font-family="BIZ UDPGothic, sans-serif">☁ クラウド上の独立環境（GitHub Actions × 3 並列）</text>
+
+  <rect x="240" y="114" width="296" height="50" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="388" y="135" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">一時環境 A（copilot/feat-a）</text>
+  <text x="388" y="153" text-anchor="middle" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">setup-steps → 実装 → テスト実行</text>
+
+  <rect x="240" y="176" width="296" height="50" rx="9" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="388" y="197" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e" font-family="BIZ UDPGothic, sans-serif">一時環境 B（copilot/feat-b）</text>
+  <text x="388" y="215" text-anchor="middle" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">setup-steps → 実装 → テスト実行</text>
+
+  <rect x="240" y="238" width="296" height="50" rx="9" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="388" y="259" text-anchor="middle" font-size="11" font-weight="800" fill="#6d28d9" font-family="BIZ UDPGothic, sans-serif">一時環境 C（copilot/feat-c）</text>
+  <text x="388" y="277" text-anchor="middle" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">setup-steps → 実装 → テスト実行</text>
+
+  <text x="388" y="318" text-anchor="middle" font-size="10" font-weight="700" fill="#475569" font-family="BIZ UDPGothic, sans-serif">🔒 ファイアウォール保護＋互いに一切干渉しない</text>
+
+  <line x1="554" y1="139" x2="594" y2="139" stroke="#059669" stroke-width="2.2" marker-end="url(#pdArrE)"/>
+  <line x1="554" y1="201" x2="594" y2="201" stroke="#059669" stroke-width="2.2" marker-end="url(#pdArrE)"/>
+  <line x1="554" y1="263" x2="594" y2="263" stroke="#059669" stroke-width="2.2" marker-end="url(#pdArrE)"/>
+
+  <!-- PR 3本 -->
+  <rect x="598" y="114" width="128" height="50" rx="9" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+  <text x="662" y="136" text-anchor="middle" font-size="11" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">Draft PR #A</text>
+  <text x="662" y="153" text-anchor="middle" font-size="9.5" fill="#475569" font-family="BIZ UDPGothic, sans-serif">Closes #101</text>
+
+  <rect x="598" y="176" width="128" height="50" rx="9" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+  <text x="662" y="198" text-anchor="middle" font-size="11" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">Draft PR #B</text>
+  <text x="662" y="215" text-anchor="middle" font-size="9.5" fill="#475569" font-family="BIZ UDPGothic, sans-serif">Closes #102</text>
+
+  <rect x="598" y="238" width="128" height="50" rx="9" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+  <text x="662" y="260" text-anchor="middle" font-size="11" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">Draft PR #C</text>
+  <text x="662" y="277" text-anchor="middle" font-size="9.5" fill="#475569" font-family="BIZ UDPGothic, sans-serif">Closes #103</text>
+
+  <line x1="726" y1="139" x2="770" y2="194" stroke="#059669" stroke-width="2" marker-end="url(#pdArrE)"/>
+  <line x1="726" y1="201" x2="770" y2="201" stroke="#059669" stroke-width="2" marker-end="url(#pdArrE)"/>
+  <line x1="726" y1="263" x2="770" y2="208" stroke="#059669" stroke-width="2" marker-end="url(#pdArrE)"/>
+
+  <!-- 右: 人間レビュー＆順次マージ -->
+  <rect x="774" y="116" width="158" height="170" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
+  <text x="853" y="148" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46" font-family="BIZ UDPGothic, sans-serif">👤 人のレビュー</text>
+  <text x="853" y="176" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">修正は @copilot</text>
+  <text x="853" y="194" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">コメントで反復</text>
+  <rect x="790" y="216" width="126" height="52" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="853" y="238" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">1 本ずつマージ</text>
+  <text x="853" y="256" text-anchor="middle" font-size="9.5" fill="#475569" font-family="BIZ UDPGothic, sans-serif">→ Issue 自動 Done</text>
+
+  <!-- 下部まとめ -->
+  <rect x="28" y="348" width="904" height="34" rx="10" fill="#0f172a"/>
+  <text x="480" y="369" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">⚡ ポイント：copilot-setup-steps.yml を置いておくと、クラウド環境で自動テストまで通した高精度な PR が届く</text>
+</svg>

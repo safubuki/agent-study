@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-label="コンフリクトを防ぐ土台先行パターンと、競合発生時のAI解消フロー">
+  <defs>
+    <linearGradient id="pdBg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#fffbeb"/>
+    </linearGradient>
+    <marker id="pdArr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="pdArrAmb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="390" rx="18" fill="url(#pdBg4)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="480" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">コンフリクトを起こさない分割 ＆ 起きても AI で安全に統合する流れ</text>
+  <text x="480" y="58" text-anchor="middle" font-size="12" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">「共通土台は先に 1 本」「個別機能はファイル分離で並列」「マージは 1 本ずつ」が鉄則</text>
+
+  <!-- Step 1: 土台PR（直列） -->
+  <rect x="28" y="96" width="176" height="156" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  <rect x="28" y="96" width="176" height="32" rx="14" fill="#0f766e"/>
+  <rect x="28" y="114" width="176" height="14" fill="#0f766e"/>
+  <text x="116" y="117" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">① 共通土台を先に</text>
+  <text x="116" y="152" text-anchor="middle" font-size="11" font-weight="800" fill="#115e59" font-family="BIZ UDPGothic, sans-serif">PR #0（直列 1 本）</text>
+  <text x="116" y="176" text-anchor="middle" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・共通の型定義</text>
+  <text x="116" y="194" text-anchor="middle" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・ルーティング登録枠</text>
+  <text x="116" y="212" text-anchor="middle" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・設定/package.json</text>
+  <text x="116" y="236" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e" font-family="BIZ UDPGothic, sans-serif">先に main へ統合</text>
+
+  <line x1="204" y1="174" x2="244" y2="124" stroke="#475569" stroke-width="2" marker-end="url(#pdArr4)"/>
+  <line x1="204" y1="174" x2="244" y2="174" stroke="#475569" stroke-width="2" marker-end="url(#pdArr4)"/>
+  <line x1="204" y1="174" x2="244" y2="224" stroke="#475569" stroke-width="2" marker-end="url(#pdArr4)"/>
+
+  <!-- Step 2: 並列実装（所有ファイル分離） -->
+  <rect x="248" y="96" width="212" height="48" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="354" y="117" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">② 機能 A（AI-1）</text>
+  <text x="354" y="134" text-anchor="middle" font-size="9.5" fill="#334155" font-family="Consolas, monospace">src/features/a/*</text>
+
+  <rect x="248" y="150" width="212" height="48" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="354" y="171" text-anchor="middle" font-size="11" font-weight="800" fill="#6d28d9" font-family="BIZ UDPGothic, sans-serif">② 機能 B（AI-2）</text>
+  <text x="354" y="188" text-anchor="middle" font-size="9.5" fill="#334155" font-family="Consolas, monospace">src/features/b/*</text>
+
+  <rect x="248" y="204" width="212" height="48" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text x="354" y="225" text-anchor="middle" font-size="11" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">② 機能 C（AI-3）</text>
+  <text x="354" y="242" text-anchor="middle" font-size="9.5" fill="#334155" font-family="Consolas, monospace">src/features/c/*</text>
+
+  <line x1="460" y1="120" x2="504" y2="148" stroke="#475569" stroke-width="2" marker-end="url(#pdArr4)"/>
+  <line x1="460" y1="174" x2="504" y2="174" stroke="#475569" stroke-width="2" marker-end="url(#pdArr4)"/>
+  <line x1="460" y1="228" x2="504" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#pdArr4)"/>
+
+  <!-- Step 3: 順次マージ -->
+  <rect x="508" y="96" width="184" height="156" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="508" y="96" width="184" height="32" rx="14" fill="#1d4ed8"/>
+  <rect x="508" y="114" width="184" height="14" fill="#1d4ed8"/>
+  <text x="600" y="117" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">③ 1 本ずつマージ</text>
+  <text x="600" y="152" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a" font-family="BIZ UDPGothic, sans-serif">PR #A → マージ完了</text>
+  <text x="600" y="176" text-anchor="middle" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">PR #B に最新 main 反映</text>
+  <text x="600" y="198" text-anchor="middle" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">テスト通過 → マージ</text>
+  <text x="600" y="220" text-anchor="middle" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">PR #C に最新 main 反映</text>
+  <text x="600" y="240" text-anchor="middle" font-size="10" font-weight="800" fill="#059669" font-family="BIZ UDPGothic, sans-serif">✔ 競合ゼロで完了！</text>
+
+  <!-- 競合時ルート -->
+  <line x1="692" y1="174" x2="728" y2="174" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#pdArrAmb)"/>
+
+  <rect x="732" y="96" width="200" height="156" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <rect x="732" y="96" width="200" height="32" rx="14" fill="#d97706"/>
+  <rect x="732" y="114" width="200" height="14" fill="#d97706"/>
+  <text x="832" y="117" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">⚠ 競合したら AI 解消</text>
+  <text x="832" y="152" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e" font-family="BIZ UDPGothic, sans-serif">1. 両 Issue の目的を提示</text>
+  <text x="832" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e" font-family="BIZ UDPGothic, sans-serif">2. AI が統合＆テスト</text>
+  <text x="832" y="200" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e" font-family="BIZ UDPGothic, sans-serif">3. 人が差分を最終承認</text>
+  <rect x="748" y="216" width="168" height="24" rx="6" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="832" y="232" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309" font-family="BIZ UDPGothic, sans-serif">意図を伝えればミスが激減</text>
+
+  <!-- 下部まとめ -->
+  <rect x="28" y="278" width="904" height="88" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="48" y="304" font-size="12" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, sans-serif">📌 並列数の現実的な目安：まずは「同時に 2〜3 本」から始める</text>
+  <text x="48" y="328" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・AI が 10 本同時に PR を作っても、人間のレビューが追いつかず「古いブランチ同士の競合」が雪だるま式に増える</text>
+  <text x="48" y="348" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・GitHub Projects の WIP 上限（In progress 3 件・In review 5 件）と合わせると、最も速く安定して回る</text>
+</svg>

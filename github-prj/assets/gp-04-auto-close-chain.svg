@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-label="PRマージからIssue自動クローズ・Projects自動Done移動までの連動チェーン">
+  <defs>
+    <linearGradient id="gpBg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f5f3ff"/>
+    </linearGradient>
+    <marker id="gpArrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d28d9"/>
+    </marker>
+    <marker id="gpArrE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="360" rx="18" fill="url(#gpBg4)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="480" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">「PR をマージした瞬間」にすべてが自動更新される仕組み</text>
+  <text x="480" y="58" text-anchor="middle" font-size="12" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">手作業のステータス更新をなくす鍵は「リンク用キーワード」と「組み込みワークフロー」</text>
+
+  <!-- Node 1: PR -->
+  <rect x="28" y="92" width="212" height="178" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2"/>
+  <rect x="28" y="92" width="212" height="34" rx="14" fill="#7c3aed"/>
+  <rect x="28" y="112" width="212" height="14" fill="#7c3aed"/>
+  <text x="134" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">① PR を作成・マージ</text>
+  <rect x="44" y="142" width="180" height="54" rx="8" fill="#0f172a"/>
+  <text x="56" y="164" font-size="11" font-weight="700" fill="#a78bfa" font-family="Consolas, monospace">Closes #225</text>
+  <text x="56" y="184" font-size="10" fill="#cbd5e1" font-family="Consolas, monospace">（Fixes / Resolves も可）</text>
+  <text x="134" y="220" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">PR 本文に 1 行書くだけ</text>
+  <text x="134" y="242" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6d28d9" font-family="BIZ UDPGothic, sans-serif">デフォルトブランチへマージ</text>
+
+  <line x1="240" y1="181" x2="274" y2="181" stroke="#6d28d9" stroke-width="2.6" marker-end="url(#gpArrV)"/>
+
+  <!-- Node 2: Issue 自動クローズ -->
+  <rect x="278" y="92" width="206" height="178" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <rect x="278" y="92" width="206" height="34" rx="14" fill="#059669"/>
+  <rect x="278" y="112" width="206" height="14" fill="#059669"/>
+  <text x="381" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">② Issue が自動クローズ</text>
+  <rect x="304" y="148" width="154" height="34" rx="17" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="381" y="170" text-anchor="middle" font-size="12" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">✔ Closed (Completed)</text>
+  <text x="381" y="210" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">関連する PR の履歴も</text>
+  <text x="381" y="228" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">Development 欄に自動記録</text>
+  <text x="381" y="250" text-anchor="middle" font-size="10" font-weight="700" fill="#059669" font-family="BIZ UDPGothic, sans-serif">閉じ忘れゼロ</text>
+
+  <line x1="484" y1="181" x2="518" y2="181" stroke="#059669" stroke-width="2.6" marker-end="url(#gpArrE)"/>
+
+  <!-- Node 3: Projects 自動移動 -->
+  <rect x="522" y="92" width="206" height="178" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="522" y="92" width="206" height="34" rx="14" fill="#1d4ed8"/>
+  <rect x="522" y="112" width="206" height="14" fill="#1d4ed8"/>
+  <text x="625" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">③ カンバン自動で Done</text>
+  <rect x="542" y="148" width="166" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="625" y="170" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">In review → Done</text>
+  <text x="625" y="210" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">組み込みワークフローの</text>
+  <text x="625" y="228" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">「Item closed」が即発火</text>
+  <text x="625" y="250" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">ボードの手動移動も不要</text>
+
+  <line x1="728" y1="181" x2="758" y2="181" stroke="#059669" stroke-width="2.6" marker-end="url(#gpArrE)"/>
+
+  <!-- Node 4: Insights 反映 -->
+  <rect x="762" y="92" width="170" height="178" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  <rect x="762" y="92" width="170" height="34" rx="14" fill="#0f766e"/>
+  <rect x="762" y="112" width="170" height="14" fill="#0f766e"/>
+  <text x="847" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">④ 進捗グラフ更新</text>
+  <rect x="780" y="146" width="134" height="44" rx="8" fill="#f0fdfa" stroke="#5eead4"/>
+  <polyline points="794,180 820,174 848,166 878,158 902,152" fill="none" stroke="#0f766e" stroke-width="2.6"/>
+  <text x="847" y="214" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">バーンアップの</text>
+  <text x="847" y="232" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">完了ラインが上昇</text>
+  <text x="847" y="252" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e" font-family="BIZ UDPGothic, sans-serif">報告書作成が不要に</text>
+
+  <!-- 下部まとめ -->
+  <rect x="28" y="298" width="904" height="40" rx="10" fill="#0f172a"/>
+  <text x="480" y="322" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">⚡ AI が PR 本文に「Closes #番号」を自動で入れるルールにすれば、開発と管理のズレはゼロになる</text>
+</svg>

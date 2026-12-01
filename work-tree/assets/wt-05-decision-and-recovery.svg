@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="今どきのWorktreeとの付き合い方判断チャートと救急復旧3ステップ">
+  <defs>
+    <linearGradient id="wtBg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="400" rx="18" fill="url(#wtBg5)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="480" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">結論：今どき Worktree は使うべき？ ＆ 壊れた時の救急復旧</text>
+  <text x="480" y="58" text-anchor="middle" font-size="12" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">2026 年の標準解は「手動で頑張らず、ツール（AI・IDE）に自動管理させるかクラウドを使う」</text>
+
+  <!-- 左側: 今どきの選び方 3 階層 -->
+  <rect x="28" y="82" width="464" height="290" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  <rect x="28" y="82" width="464" height="34" rx="14" fill="#0f766e"/>
+  <rect x="28" y="102" width="464" height="14" fill="#0f766e"/>
+  <text x="260" y="104" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">🧭 今どきの Worktree との賢い付き合い方（優先順）</text>
+
+  <rect x="46" y="130" width="428" height="66" rx="10" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="62" y="152" font-size="11.5" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">第 1 選択：まずクラウド隔離（Copilot Coding Agent）</text>
+  <text x="62" y="172" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">そもそも手元に Worktree を増やさず、終われば自動破棄される</text>
+
+  <rect x="46" y="206" width="428" height="66" rx="10" fill="#f0fdfa" stroke="#0f766e"/>
+  <text x="62" y="228" font-size="11.5" font-weight="800" fill="#0f766e" font-family="BIZ UDPGothic, sans-serif">第 2 選択：IDE / AI の自動 Worktree 機能に任せる</text>
+  <text x="62" y="248" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">VS Code Worktree Isolation / Claude Code --worktree が自動で作成・掃除</text>
+
+  <rect x="46" y="282" width="428" height="74" rx="10" fill="#f8fafc" stroke="#64748b"/>
+  <text x="62" y="304" font-size="11.5" font-weight="800" fill="#334155" font-family="BIZ UDPGothic, sans-serif">第 3 選択：手動 Worktree（5 コマンド厳守）or 別 Clone</text>
+  <text x="62" y="324" font-size="10.5" fill="#475569" font-family="BIZ UDPGothic, sans-serif">手動管理が煩わしければ、別フォルダへ git clone でも全く問題なし</text>
+  <text x="62" y="342" font-size="10" font-weight="700" fill="#0f766e" font-family="BIZ UDPGothic, sans-serif">（手動で困ったら AI に git worktree list の整理を頼める！）</text>
+
+  <!-- 右側: 救急復旧 3 ステップ -->
+  <rect x="512" y="82" width="420" height="290" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <rect x="512" y="82" width="420" height="34" rx="14" fill="#d97706"/>
+  <rect x="512" y="102" width="420" height="14" fill="#d97706"/>
+  <text x="722" y="104" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">🚑 ごちゃごちゃになった時の救急復旧 3 ステップ</text>
+
+  <rect x="530" y="130" width="384" height="68" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="546" y="152" font-size="11.5" font-weight="800" fill="#92400e" font-family="BIZ UDPGothic, sans-serif">STEP 1：現状を丸裸にする</text>
+  <text x="546" y="174" font-size="10.5" fill="#0f172a" font-family="Consolas, monospace">git worktree list -v</text>
+  <text x="546" y="190" font-size="9.5" fill="#78350f" font-family="BIZ UDPGothic, sans-serif">（prunable ＝フォルダ消失の幽霊、locked ＝保護中）</text>
+
+  <rect x="530" y="208" width="384" height="68" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="546" y="230" font-size="11.5" font-weight="800" fill="#92400e" font-family="BIZ UDPGothic, sans-serif">STEP 2：幽霊台帳を安全に掃除する</text>
+  <text x="546" y="252" font-size="10.5" fill="#0f172a" font-family="Consolas, monospace">git worktree prune -n  →  git worktree prune</text>
+  <text x="546" y="268" font-size="9.5" fill="#78350f" font-family="BIZ UDPGothic, sans-serif">（-n で事前確認してから実行。移動しただけなら repair）</text>
+
+  <rect x="530" y="286" width="384" height="70" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="546" y="308" font-size="11.5" font-weight="800" fill="#065f46" font-family="BIZ UDPGothic, sans-serif">STEP 3：残った不要机＆ブランチを正規削除</text>
+  <text x="546" y="330" font-size="10.5" fill="#0f172a" font-family="Consolas, monospace">git worktree remove &lt;path&gt; &amp;&amp; git branch -d &lt;br&gt;</text>
+  <text x="546" y="346" font-size="9.5" fill="#047857" font-family="BIZ UDPGothic, sans-serif">（未コミット変更が必要なら先に commit / push して退避）</text>
+</svg>

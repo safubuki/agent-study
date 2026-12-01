@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="GitHub Copilot Coding Agentによるクラウド並列開発の実行フロー">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="GitHub Copilot cloud agentによるクラウド並列開発の実行フロー">
   <defs>
     <linearGradient id="pdBg3" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#f8fafc"/>
@@ -14,8 +14,8 @@
 
   <rect width="960" height="400" rx="18" fill="url(#pdBg3)" stroke="#cbd5e1" stroke-width="1.5"/>
 
-  <text x="480" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">GitHub Copilot Coding Agent（クラウド）での 3 機能並列フロー</text>
-  <text x="480" y="58" text-anchor="middle" font-size="12" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">タスクごとに独立した GitHub Actions 環境が立ち上がり、テスト済みのドラフト PR が同時に届く</text>
+  <text x="480" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">GitHub Copilot cloud agent（クラウド）での 3 機能並列フロー</text>
+  <text x="480" y="58" text-anchor="middle" font-size="12" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">タスクごとに独立したクラウド環境が立ち上がり、ドラフト PR が並行して届く（図は GitHub Actions 環境の例）</text>
 
   <!-- 左: Issue 3件 -->
   <rect x="28" y="96" width="150" height="62" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>

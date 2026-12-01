@@ -12,7 +12,7 @@ GitHub に課題・コード・ボードを集約した真価は、**AI と直�
 
 | ルート | 仕組み | 向いている場面 | メリット・注意点 |
 |---|---|---|---|
-| **① Copilot Coding Agent**<br/>（クラウド非同期） | Issue の Assignee（担当者）に `copilot` を割り当てるだけで、クラウド環境で実装・テスト・ドラフト PR 作成まで自律実行 | 定型的なバグ修正、UI 微調整、テスト追加、複数 Issue の同時並行処理 | PC を占有しない。PR コメントで `@copilot` に修正依頼して反復できる。利用には対応プラン・組織での有効化が必要 |
+| **① Copilot cloud agent**<br/>（クラウド非同期。旧称 Copilot coding agent） | Issue の Assignee（担当者）に `copilot` を割り当てるだけで、クラウド環境で実装・テスト・ドラフト PR 作成まで自律実行 | 定型的なバグ修正、UI 微調整、テスト追加、複数 Issue の同時並行処理 | PC を占有しない。PR コメントで `@copilot` に修正依頼して反復できる。利用には対応プラン・組織での有効化が必要 |
 | **② GitHub MCP Server**<br/>（IDE からの直接操作） | **MCP（Model Context Protocol：AI と外部ツールをつなぐ共通規格）** 経由で、VS Code 等の AI チャットから Issue・PR・リポジトリを直接読み書き | 手元で対話しながら Issue を整理・子課題分解し、そのまま実装→PR 作成まで行いたいとき | ブラウザを行き来せず IDE 内で完結。読み取り・書き込みの権限範囲（スコープ）を最小限に絞って使う |
 | **③ GitHub CLI（`gh`）＋ ルール** | AI がターミナルから `gh issue` / `gh pr` / `gh project item-edit` を実行。`.github/copilot-instructions.md` に手順を明記 | 細かいプロジェクト項目（カスタム Status や Priority）まで自動で確実に更新したいとき | 既存環境で最も導入しやすい。Projects 操作には `gh auth refresh -s project` 権限が必要 |
 
@@ -158,6 +158,8 @@ Issue の種別（`Bug` / `Feature` / `Task`）は **Issue Types** に任せ、�
 - [ ] **組み込みワークフローをオン**：`Auto-add`、`Item added → Backlog`、`Item closed → Done`、`Pull request merged → Done`
 - [ ] **Insights チャートを 2 枚作成**：デフォルトのバーンアップチャート ＋「担当者別 × Status」現在グラフ
 - [ ] **Project README に列の定義を 5 行で書く**（「完了条件が書かれたものだけ `Ready` に入れる」など）
+- [ ] **プロジェクトをリポジトリにリンク**：リポジトリの `Projects` タブからボードを開けるようにする（組織ならチームにもリンク）
+- [ ] **（組織の場合）よく使う構成を Project template として保存**：ビュー・フィールド・ワークフロー・インサイト込みで、次の案件を同じ型から始められるようにする
 
 ---
 

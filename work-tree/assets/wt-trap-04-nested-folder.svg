@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 370" role="img" aria-label="罠4：親リポジトリの中にWorktreeを入れ子配置するとgit statusや検索が混乱する構造と、兄弟フォルダ配置による解決図">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 370" role="img" aria-label="罠4：親リポジトリの中に除外設定なしでWorktreeを置くとgit statusや検索が混乱する構造と、兄弟フォルダ配置または.gitignore除外による解決図">
   <defs>
     <linearGradient id="t4Bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#f8fafc"/>
@@ -11,14 +11,14 @@
 
   <rect width="960" height="370" rx="18" fill="url(#t4Bg)" stroke="#cbd5e1" stroke-width="1.5"/>
 
-  <text x="480" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">罠④：親リポジトリの「中」に作ってしまい、フォルダ構造が二重に混乱</text>
-  <text x="480" y="55" text-anchor="middle" font-size="11.5" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">フォルダツリーで見ると一目瞭然。「中（入れ子）」ではなく「隣（兄弟）」に並べるのが鉄則</text>
+  <text x="480" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">罠④：親リポジトリの「中」に除外設定なしで作り、フォルダ構造が混乱</text>
+  <text x="480" y="55" text-anchor="middle" font-size="11.5" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">Git は入れ子を禁止していないが、除外しないと混乱のもと。手動なら「隣（兄弟）」が一番シンプル</text>
 
   <!-- 左：NG（入れ子フォルダ構造） -->
   <rect x="24" y="74" width="446" height="272" rx="14" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
   <rect x="24" y="74" width="446" height="32" rx="14" fill="#dc2626"/>
   <rect x="24" y="92" width="446" height="14" fill="#dc2626"/>
-  <text x="247" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">✕ NG：親フォルダの中に Worktree を入れる（入れ子）</text>
+  <text x="247" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">✕ 要注意：親フォルダの中に除外設定なしで入れる</text>
 
   <!-- 入れ子ツリー -->
   <rect x="44" y="120" width="406" height="184" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
@@ -32,16 +32,16 @@
   <!-- 子箱 wt-feat-a が中に入り込んでいる -->
   <rect x="104" y="214" width="312" height="62" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3"/>
   <text x="118" y="236" font-size="10.5" font-weight="800" fill="#b91c1c" font-family="Consolas, BIZ UDPGothic, sans-serif">└─ 📁 wt-feat-a\  [feat/a]  ← 中に混入!</text>
-  <text x="132" y="256" font-size="9.5" fill="#7f1d1d" font-family="BIZ UDPGothic, sans-serif">・親の git status に未追跡ファイルとして大量表示</text>
+  <text x="132" y="256" font-size="9.5" fill="#7f1d1d" font-family="BIZ UDPGothic, sans-serif">・git status に出続け、git add -A で誤って追加される</text>
   <text x="132" y="270" font-size="9.5" fill="#7f1d1d" font-family="BIZ UDPGothic, sans-serif">・VS Code 全体検索で同じコードが 2 重にヒット</text>
 
-  <text x="247" y="330" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c" font-family="BIZ UDPGothic, sans-serif">どれが本物の編集ファイルかわからなくなり大混乱</text>
+  <text x="247" y="330" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e" font-family="BIZ UDPGothic, sans-serif">中に置くなら .gitignore で除外（Claude Code はこの方式）</text>
 
   <!-- 右：OK（兄弟フォルダ構造） -->
   <rect x="490" y="74" width="446" height="272" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2"/>
   <rect x="490" y="74" width="446" height="32" rx="14" fill="#059669"/>
   <rect x="490" y="92" width="446" height="14" fill="#059669"/>
-  <text x="713" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">✔ OK：1 階層上の「隣（兄弟フォルダ）」に並べる</text>
+  <text x="713" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">✔ おすすめ：1 階層上の「隣（兄弟フォルダ）」に並べる</text>
 
   <!-- 兄弟ツリー -->
   <rect x="510" y="120" width="406" height="168" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>

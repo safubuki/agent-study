@@ -367,7 +367,7 @@
               <span class="sel-sub">消したのに枝が残る</span>
             </button>
             <button type="button" class="sel-btn" data-t="3">
-              <span class="sel-title">罠④ 入れ子配置</span>
+              <span class="sel-title">罠④ 除外なしの入れ子</span>
               <span class="sel-sub">親の status が混乱</span>
             </button>
             <button type="button" class="sel-btn" data-t="4">
@@ -534,10 +534,10 @@
         },
         {
           img: "assets/wt-trap-04-nested-folder.svg",
-          alt: "罠4：親リポジトリの中にWorktreeを入れ子配置するとgit statusや検索が混乱する構造と兄弟配置の解決図",
-          title: "罠④：親リポジトリの「中」に作ってしまい、フォルダ構造が二重に混乱",
-          why: "my-app/wt-feat-a のように親フォルダの中へ作ると、親側の git status やエディタ検索が子フォルダの中身まで巻き込み、どれが本物か分からなくなります。",
-          fix: "・手動で作る場合は必ず 1 階層上の「隣（兄弟フォルダ：../my-app-feat-a）」に並べる<br>・VS Code / Claude Code の自動管理なら適切な隔離場所へ自動配置される"
+          alt: "罠4：親リポジトリの中に除外設定なしでWorktreeを置くとgit statusや検索が混乱する構造と、兄弟フォルダ配置または.gitignore除外による解決図",
+          title: "罠④：親リポジトリの「中」に除外設定なしで作り、フォルダ構造が混乱",
+          why: "Git 自体は入れ子を禁止していません。ただし my-app/wt-feat-a のように親フォルダの中へ作って除外設定をしないと、親側の git status に未追跡フォルダとして出続け、git add -A で誤って「埋め込みリポジトリ」として追加されたり、エディタ検索で同じコードが 2 重にヒットしたりします。",
+          fix: "・手動で作るなら 1 階層上の「隣（兄弟フォルダ：../my-app-feat-a）」に並べるのが一番シンプル<br>・中に置くなら置き場所を .gitignore で除外する（Claude Code は .claude/worktrees/ に作り、この除外を推奨）<br>・VS Code の自動 Worktree など、ツールの自動管理に任せるのも安全"
         },
         {
           img: "assets/wt-trap-05-deps-and-port.svg",
@@ -665,7 +665,7 @@
           prompt: `このリポジトリの構成・サイズ・依存関係・ローカル起動手順を確認してください。
 複数機能を AI で並列開発する場合、次のどれが一番トラブルが少なく現実的か、理由と最初の一手を提案してください。
 
-- GitHub Copilot Coding Agent（クラウド並列）
+- GitHub Copilot cloud agent（クラウド並列）
 - VS Code の Worktree Isolation（自動 Worktree 管理）
 - 別フォルダへの 2 スロット git clone`,
           behind: "<strong>⚙ 裏側で AI が確認していること：</strong>リポジトリの容量・依存パッケージ（<code>package.json</code> 等）・ローカル DB や固定ポートの有無・自動テストの整備状況を読み取り、Worktree の罠⑤を踏みにくい最適解を提案します。"

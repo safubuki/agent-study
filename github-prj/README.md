@@ -14,7 +14,7 @@ GitHub 標準の **Issues（課題）**・**Issue Types（課題の種類）**�
 > 1. **分類は「3 軸」で役割を分ける**：`Issue Type` に「何の仕事か（Bug / Feature / Task）」、ラベルに「誰からの声か（顧客／社内）と領域」、Projects の項目に「優先度・状態・日程」を分担すると、優先度判断がブレなくなる。
 > 2. **1 つのデータに複数の「窓（View）」を作る**：カンバン（WIP 上限つき）・優先度ボード・ロードマップ・テーブル・自分の担当一覧を切り替えれば、開発者も上長も転記なしで同じ最新状況を見られる。
 > 3. **PR マージで Issue とボードを自動完了にする**：PR 本文に `Closes #番号` と書くだけで、デフォルトブランチへのマージと同時に Issue が閉じ、Projects の組み込み自動化でカードも `Done` へ移る。
-> 4. **AI に「分解・実装・PR・更新」を任せ、人は「判断と承認」に集中する**：Issue に背景と完了条件を書いておけば、Copilot Coding Agent・GitHub MCP・`gh` CLI からそのまま着工でき、進捗は Insights（バーンアップ等）に自動で積み上がる。
+> 4. **AI に「分解・実装・PR・更新」を任せ、人は「判断と承認」に集中する**：Issue に背景と完了条件を書いておけば、Copilot cloud agent（旧称 Copilot coding agent）・GitHub MCP・`gh` CLI からそのまま着工でき、進捗は Insights（バーンアップ等）に自動で積み上がる。
 
 ---
 
@@ -35,7 +35,7 @@ GitHub 標準の **Issues（課題）**・**Issue Types（課題の種類）**�
 | **なぜ Jira 等の別ツールなしで GitHub だけで回るのか知りたい** | [00. 全体像：GitHub 完結型プロジェクト管理](00_why-github-projects.md) | 唯一の情報源（Single Source of Truth）、別ツール併用との比較、GitHub だけで十分な境界線 |
 | **Issue Type・ラベル（「誰の声か」）・子課題の設計を知りたい** | [01. Issue 設計：3 軸分類と階層管理](01_issue-design-and-taxonomy.md) | Issue Types、声ラベル設計、Sub-issues・依存関係（`blocked by`）、Issue Form の書き方 |
 | **カンバン・WIP 制限・ロードマップ・自動化・Insights を知りたい** | [02. Projects の可視化・自動化・インサイト](02_views-workflows-and-insights.md) | 5 ビュー構成、Column limits（WIP 上限）、`Closes #XX` 連動、Insights のグラフと注意点、Status Update |
-| **AI と組み合わせて超高速に回す方法と雛形がほしい** | [03. AI 連携ループ＆コピペ雛形集](03_ai-driven-project-loop.md) | Copilot Coding Agent / MCP / `gh` CLI の使い分け、Issue Form・ラベル表・AI ルール雛形 |
+| **AI と組み合わせて超高速に回す方法と雛形がほしい** | [03. AI 連携ループ＆コピペ雛形集](03_ai-driven-project-loop.md) | Copilot cloud agent / MCP / `gh` CLI の使い分け、Issue Form・ラベル表・AI ルール雛形 |
 | **公式ドキュメントの出典を確認したい** | [sources.md](sources.md) | GitHub Docs・GitHub CLI 公式マニュアルの確認済み一覧と、本ガイド独自の運用目安の区別 |
 
 ---
@@ -52,7 +52,7 @@ GitHub 標準の **Issues（課題）**・**Issue Types（課題の種類）**�
 | [gp-03](assets/gp-03-views-and-wip.svg) | **ビュー設計＆WIP 上限**：1 つのデータを切り替えるカンバン・優先度ボード・ロードマップ・テーブル | 02 |
 | [gp-04](assets/gp-04-auto-close-chain.svg) | **自動クローズ連鎖**：`Closes #番号` の PR マージ → Issue 自動閉鎖 → Projects 自動 Done → グラフ反映 | 02 |
 | [gp-05](assets/gp-05-insights-and-status.svg) | **Insights ＆ Status Update**：バーンアップ・担当者負荷グラフ・定期報告・アーカイブ注意点 | 02 |
-| [gp-06](assets/gp-06-ai-workflow.svg) | **AI 連携ワークフロー**：人間の役割と AI 連携 3 ルート（Coding Agent / MCP / `gh` CLI） | 03 |
+| [gp-06](assets/gp-06-ai-workflow.svg) | **AI 連携ワークフロー**：人間の役割と AI 連携 3 ルート（cloud agent / MCP / `gh` CLI） | 03 |
 | [gp-10](assets/gp-10-gh-auth-and-scopes.svg) | **`gh` CLI 認証と `project` 権限**：OAuth ブラウザ承認で何を許可したか・保存先・取り消し方法 | 03 / HTML |
 
 ---

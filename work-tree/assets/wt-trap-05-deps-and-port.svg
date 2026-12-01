@@ -68,7 +68,7 @@
 
   <rect x="512" y="226" width="402" height="58" rx="10" fill="#f0fdfa" stroke="#0f766e"/>
   <text x="713" y="249" text-anchor="middle" font-size="11" font-weight="800" fill="#115e59" font-family="BIZ UDPGothic, sans-serif">☁ もっとラクな選択肢：環境ごとクラウドへ分離</text>
-  <text x="713" y="270" text-anchor="middle" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">Copilot Coding Agent / Codespaces ならポートも依存も完全独立</text>
+  <text x="713" y="270" text-anchor="middle" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">Copilot cloud agent / Codespaces ならポートも依存も完全独立</text>
 
   <rect x="512" y="302" width="402" height="46" rx="9" fill="#0f172a"/>
   <text x="713" y="322" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">💡 Worktree は「フォルダの隔離」まで。</text>

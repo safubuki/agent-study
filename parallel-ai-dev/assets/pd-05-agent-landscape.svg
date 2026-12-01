@@ -17,7 +17,7 @@
   <rect x="24" y="106" width="218" height="14" fill="#1d4ed8"/>
   <text x="133" y="107" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">GitHub Copilot（本命）</text>
   <text x="40" y="144" font-size="11" font-weight="800" fill="#1e3a8a" font-family="BIZ UDPGothic, sans-serif">☁ クラウド：</text>
-  <text x="48" y="162" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">Coding Agent（Actions環境）</text>
+  <text x="48" y="162" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">cloud agent（クラウド環境）</text>
   <text x="48" y="178" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">＋ Codespaces 複数起動</text>
   <text x="40" y="206" font-size="11" font-weight="800" fill="#1e3a8a" font-family="BIZ UDPGothic, sans-serif">💻 ローカル：</text>
   <text x="48" y="224" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">VS Code Worktree Isolation</text>
@@ -31,13 +31,13 @@
   <rect x="256" y="106" width="218" height="14" fill="#0f766e"/>
   <text x="365" y="107" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">Google Antigravity</text>
   <text x="272" y="144" font-size="11" font-weight="800" fill="#115e59" font-family="BIZ UDPGothic, sans-serif">🧭 並列統括：</text>
-  <text x="280" y="162" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">Manager View / /swarm</text>
+  <text x="280" y="162" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">/swarm（プレビュー機能）</text>
   <text x="280" y="178" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">複数ワーカーの協調実行</text>
-  <text x="272" y="206" font-size="11" font-weight="800" fill="#115e59" font-family="BIZ UDPGothic, sans-serif">📁 作業空間隔離：</text>
-  <text x="280" y="224" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">share / branch モード自動分離</text>
+  <text x="272" y="206" font-size="11" font-weight="800" fill="#115e59" font-family="BIZ UDPGothic, sans-serif">📁 作業空間：</text>
+  <text x="280" y="224" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">既定は共有、同時編集時は個別コピー</text>
   <rect x="270" y="246" width="190" height="58" rx="8" fill="#f0fdfa" stroke="#5eead4"/>
   <text x="365" y="267" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e" font-family="BIZ UDPGothic, sans-serif">最大の強み</text>
-  <text x="365" y="286" text-anchor="middle" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">エージェント間の並列統括 UI</text>
+  <text x="365" y="286" text-anchor="middle" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">共有ボードでのチーム協調</text>
 
   <!-- Claude Code -->
   <rect x="488" y="84" width="218" height="236" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2"/>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="人間とAIが連携してGitHub Projectsと開発を回す3つの連携ルート">
+  <defs>
+    <linearGradient id="gpBg6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2ff"/>
+    </linearGradient>
+    <marker id="gpArr6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="400" rx="18" fill="url(#gpBg6)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="480" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">AI 連携で超高速に回す：人間と AI の役割分担 ＆ 3 つのつなぎ方</text>
+  <text x="480" y="58" text-anchor="middle" font-size="12" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">「決める・承認する」は人間、「分解・実装・PR 作成・状態更新」は AI に任せる</text>
+
+  <!-- 左: 人間の役割 -->
+  <rect x="28" y="84" width="234" height="236" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  <rect x="28" y="84" width="234" height="34" rx="14" fill="#0f766e"/>
+  <rect x="28" y="104" width="234" height="14" fill="#0f766e"/>
+  <text x="145" y="106" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">👤 人間が担うこと</text>
+  <text x="48" y="148" font-size="11.5" font-weight="800" fill="#115e59" font-family="BIZ UDPGothic, sans-serif">1. 優先度とゴールの決定</text>
+  <text x="58" y="168" font-size="10.5" fill="#475569" font-family="BIZ UDPGothic, sans-serif">誰の声を先に直すか判断</text>
+  <text x="48" y="198" font-size="11.5" font-weight="800" fill="#115e59" font-family="BIZ UDPGothic, sans-serif">2. 完了条件を明確に書く</text>
+  <text x="58" y="218" font-size="10.5" fill="#475569" font-family="BIZ UDPGothic, sans-serif">AI が迷わないゴール設定</text>
+  <text x="48" y="248" font-size="11.5" font-weight="800" fill="#115e59" font-family="BIZ UDPGothic, sans-serif">3. PR レビュー＆マージ</text>
+  <text x="58" y="268" font-size="10.5" fill="#475569" font-family="BIZ UDPGothic, sans-serif">品質と責任の最終ゲート</text>
+  <rect x="44" y="282" width="202" height="24" rx="6" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="145" y="298" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e" font-family="BIZ UDPGothic, sans-serif">判断・承認に集中できる</text>
+
+  <line x1="262" y1="202" x2="296" y2="202" stroke="#4f46e5" stroke-width="2.6" marker-end="url(#gpArr6)"/>
+
+  <!-- 中央: 3つのAI連携ルート -->
+  <rect x="300" y="84" width="388" height="236" rx="14" fill="#ffffff" stroke="#4f46e5" stroke-width="2.2"/>
+  <rect x="300" y="84" width="388" height="34" rx="14" fill="#4f46e5"/>
+  <rect x="300" y="104" width="388" height="14" fill="#4f46e5"/>
+  <text x="494" y="106" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">🤖 AI と GitHub をつなぐ 3 つのルート</text>
+
+  <!-- ルート1 -->
+  <rect x="316" y="130" width="356" height="54" rx="10" fill="#eef2ff" stroke="#818cf8"/>
+  <text x="330" y="151" font-size="11.5" font-weight="800" fill="#3730a3" font-family="BIZ UDPGothic, sans-serif">① Copilot Coding Agent（クラウド非同期）</text>
+  <text x="330" y="171" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">Issue に copilot を割当 → 実装・テスト・ドラフト PR を自動作成</text>
+
+  <!-- ルート2 -->
+  <rect x="316" y="192" width="356" height="54" rx="10" fill="#f5f3ff" stroke="#a78bfa"/>
+  <text x="330" y="213" font-size="11.5" font-weight="800" fill="#5b21b6" font-family="BIZ UDPGothic, sans-serif">② GitHub MCP Server（IDE からの直接連携）</text>
+  <text x="330" y="233" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">VS Code のチャットから Issue 読込・起票・PR 作成を直接実行</text>
+
+  <!-- ルート3 -->
+  <rect x="316" y="254" width="356" height="54" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="330" y="275" font-size="11.5" font-weight="800" fill="#1e40af" font-family="BIZ UDPGothic, sans-serif">③ GitHub CLI（gh）＋ ルール定義</text>
+  <text x="330" y="295" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">gh pr create / gh project item-edit で完了と状態更新を一気通貫</text>
+
+  <line x1="688" y1="202" x2="722" y2="202" stroke="#4f46e5" stroke-width="2.6" marker-end="url(#gpArr6)"/>
+
+  <!-- 右: GitHub 側の自動反映 -->
+  <rect x="726" y="84" width="206" height="236" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <rect x="726" y="84" width="206" height="34" rx="14" fill="#059669"/>
+  <rect x="726" y="104" width="206" height="14" fill="#059669"/>
+  <text x="829" y="106" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">⚙ GitHub 側の自動反映</text>
+  <text x="744" y="148" font-size="11" font-weight="700" fill="#065f46" font-family="BIZ UDPGothic, sans-serif">✔ ドラフト PR 作成</text>
+  <text x="744" y="176" font-size="11" font-weight="700" fill="#065f46" font-family="BIZ UDPGothic, sans-serif">✔ 状態 → In review</text>
+  <text x="744" y="204" font-size="11" font-weight="700" fill="#065f46" font-family="BIZ UDPGothic, sans-serif">✔ マージ → Issue 閉鎖</text>
+  <text x="744" y="232" font-size="11" font-weight="700" fill="#065f46" font-family="BIZ UDPGothic, sans-serif">✔ カンバン → Done</text>
+  <text x="744" y="260" font-size="11" font-weight="700" fill="#065f46" font-family="BIZ UDPGothic, sans-serif">✔ Insights に自動反映</text>
+  <rect x="742" y="280" width="174" height="26" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="829" y="297" text-anchor="middle" font-size="10" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">転記作業がゼロになる</text>
+
+  <!-- 下部まとめ -->
+  <rect x="28" y="344" width="904" height="36" rx="10" fill="#0f172a"/>
+  <text x="480" y="366" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">💡 重要：Issue に「背景・対象範囲・完了条件」を書く習慣が、そのまま AI への最高品質な指示書になる</text>
+</svg>

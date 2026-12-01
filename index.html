@@ -266,13 +266,16 @@
         <a href="ui-guide/interactive-guide.html">7. AI・UI設計</a>
         <a href="real-lite-mock/interactive-guide.html">8. リアルライトモック</a>
         <a href="knowledge-share/interactive-guide.html">9. ナレッジシェア</a>
+        <a href="github-prj/interactive-guide.html">10. GitHub管理</a>
+        <a href="parallel-ai-dev/interactive-guide.html">11. パラレルAI開発</a>
+        <a href="work-tree/interactive-guide.html">12. Worktree解説</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <span class="hero-badge">ブラウザで開くだけ・外部通信ゼロで学べる 9 つの体験ガイド</span>
+      <span class="hero-badge">ブラウザで開くだけ・外部通信ゼロで学べる 12 の体験ガイド</span>
       <h1>絵と動きでわかる、AI エージェント＆UI 設計の学び場</h1>
       <p class="lead">
         難しい専門用語やプログラムをいきなり読む必要はありません。
@@ -280,23 +283,23 @@
       </p>
 
       <div class="hero-map-wrap">
-        <img src="assets/portal/hero-map.svg" alt="9つの学びのつながり：AIを賢く動かす、守る・つなぐ・育てる、人に伝わる設計・試作へ" />
+        <img src="assets/portal/hero-map.svg" alt="学びのつながり：AIを賢く動かす、守る・つなぐ・育てる、人に伝わる設計・試作へ" />
       </div>
 
       <div class="filter-box">
         <span class="filter-label">🔎 いま知りたいテーマで絞り込む（どの順番から読んでも大丈夫です）</span>
         <div class="filter-row" id="filterRow">
-          <button type="button" class="filter-btn active" data-cat="all">🌈 すべて見る（9つ）</button>
-          <button type="button" class="filter-btn" data-cat="run">🤖 ① AI を賢く動かす（2つ）</button>
-          <button type="button" class="filter-btn" data-cat="ops">🛡️ ② 守る・つなぐ・育てる（4つ）</button>
+          <button type="button" class="filter-btn active" data-cat="all">🌈 すべて見る（12こ）</button>
+          <button type="button" class="filter-btn" data-cat="run">🤖 ① AI を賢く動かす（4つ）</button>
+          <button type="button" class="filter-btn" data-cat="ops">🛡️ ② 守る・つなぐ・育てる（5つ）</button>
           <button type="button" class="filter-btn" data-cat="design">🎨 ③ 人に伝わる設計・試作（3つ）</button>
         </div>
       </div>
     </section>
 
     <div class="section-head">
-      <h2>📚 9 つのインタラクティブ学習ガイド</h2>
-      <span class="section-count" id="shownCount">全 9 ガイドを表示中</span>
+      <h2>📚 12 のインタラクティブ学習ガイド</h2>
+      <span class="section-count" id="shownCount">全 12 ガイドを表示中</span>
     </div>
 
     <section class="card-grid" id="cardGrid" aria-label="学習ガイド一覧">
@@ -523,6 +526,81 @@
           </div>
         </div>
       </article>
+
+      <article class="guide-card" data-cat="ops" style="--card-color:#1d4ed8;">
+        <a class="card-illus" href="github-prj/interactive-guide.html">
+          <img src="github-prj/assets/gp-01-overview-loop.svg" alt="GitHub完結型プロジェクト管理とAI開発の全体ループ" />
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-no">ガイド 10</span>
+            <span class="card-cat">守る・つなぐ・育てる</span>
+          </div>
+          <h3 class="card-title">GitHub プロジェクト管理（Issues × Projects × AI）</h3>
+          <p class="card-desc">
+            Jira 等の別ツールなしで、<strong>Issue Type ×「誰の声か」ラベル × 多面ビュー・WIP 制限 × 自動クローズ × Insights</strong> で開発と進捗管理を超高速に回す方法を学びます。
+          </p>
+          <ul class="learn-list">
+            <li>3 軸分類シミュレーターと Sub-issues・依存関係の設計</li>
+            <li>カンバン（WIP 上限アラート）・優先度ボード・ロードマップ・Insights 切替体験</li>
+            <li>PR マージ（Closes #番号）自動クローズ連動と AI 連携 3 ルート</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn-primary" href="github-prj/interactive-guide.html">▶ 動かして学ぶ</a>
+            <a class="btn-secondary" href="github-prj/README.md">📖 Markdown 資料</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="guide-card" data-cat="run" style="--card-color:#6d28d9;">
+        <a class="card-illus" href="parallel-ai-dev/interactive-guide.html">
+          <img src="parallel-ai-dev/assets/pd-01-serial-vs-parallel.svg" alt="1フォルダでの衝突と、隔離環境によるパラレルAI開発の対比図" />
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-no">ガイド 11</span>
+            <span class="card-cat">AI を賢く動かす</span>
+          </div>
+          <h3 class="card-title">パラレル AI 開発（GitHub Copilot 主体の並列開発）</h3>
+          <p class="card-desc">
+            1 フォルダ直列の壁を突破し、<strong>Copilot クラウド実行・VS Code 自動隔離・Codespaces</strong> で機能 A・B・C を衝突なく同時開発し、安全にマージする手法を学びます。
+          </p>
+          <ul class="learn-list">
+            <li>4 つの隔離方式比較と「あなたの現場に合う方式」かんたん診断</li>
+            <li>機能 A・B・C の並列実装＆コンフリクト AI 解消シミュレーター</li>
+            <li>Antigravity / Claude Code / Codex 比較と copilot-setup-steps.yml 雛形</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn-primary" href="parallel-ai-dev/interactive-guide.html">▶ 動かして学ぶ</a>
+            <a class="btn-secondary" href="parallel-ai-dev/README.md">📖 Markdown 資料</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="guide-card" data-cat="run" style="--card-color:#0f766e;">
+        <a class="card-illus" href="work-tree/interactive-guide.html">
+          <img src="work-tree/assets/wt-01-internal-architecture.svg" alt="1つの.git倉庫を共有し複数の作業フォルダを持つGit Worktreeの内部構造図" />
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-no">ガイド 12</span>
+            <span class="card-cat">AI を賢く動かす</span>
+          </div>
+          <h3 class="card-title">Git Worktree 徹底解説（仕組み・5 大原因・救急復旧）</h3>
+          <p class="card-desc">
+            「以前使ったらごちゃごちゃになった…」原因を 5 つに分解。<strong>正しい仕組み・AI 時代の現在地・安全 5 コマンド・幽霊台帳の救急復旧</strong>までスッキリ整理します。
+          </p>
+          <ul class="learn-list">
+            <li>stash / worktree / 別フォルダ clone の違いと AI 時代の賢い選び方</li>
+            <li>「なぜごちゃごちゃしたのか？」5 大トラブル診断カード</li>
+            <li>Worktree 作成・手動削除による幽霊（prunable）発生 → prune 復旧体験</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn-primary" href="work-tree/interactive-guide.html">▶ 動かして学ぶ</a>
+            <a class="btn-secondary" href="work-tree/README.md">📖 Markdown 資料</a>
+          </div>
+        </div>
+      </article>
     </section>
 
     <div class="section-head" style="margin-top:52px;">
@@ -604,7 +682,7 @@
             if (match) count++;
           });
           shownCount.textContent = cat === "all"
-            ? "全 9 ガイドを表示中"
+            ? "全 12 ガイドを表示中"
             : count + " 件のおすすめガイドを表示中";
         });
       });

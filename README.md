@@ -5,11 +5,11 @@ AI コーディングエージェント（Claude Code や GitHub Copilot）を�
 ![3つの仕組みの全体像](assets/three-pillars-overview.svg)
 
 > [!TIP]
-> **まずはここから！絵でわかる学習ポータル（全 9 ガイドへ簡単ジャンプ）**
+> **まずはここから！絵でわかる学習ポータル（全 12 ガイドへ簡単ジャンプ）**
 > - **[🏠 学習ポータル（index.html）](index.html)**（ブラウザで開くだけ・外部依存なし。各テーマで何が学べるかを優しいベクターイラストで紹介し、動的ガイド・Markdown資料へ 1 クリックで移動できます）
 >
-> **動かしてすぐ分かる！ブラウザで開く動的インタラクティブガイド（全9本・HTML単一ファイル・外部依存なし）**
-> - [1. エージェント](agent-guide/interactive-guide.html) ／ [2. Copilot Fusion](copilot-fusion/interactive-guide.html) ／ [3. フック](hook-guide/interactive-guide.html) ／ [4. MCP](mcp-guide/interactive-guide.html) ／ [5. UML・要求図](uml-guide/interactive-guide.html) ／ [6. エージェントスキル](agent-skill/interactive-guide.html) ／ [7. AI・UI設計](ui-guide/interactive-guide.html) ／ [8. リアルライトモック](real-lite-mock/interactive-guide.html) ／ [9. ナレッジシェア](knowledge-share/interactive-guide.html)
+> **動かしてすぐ分かる！ブラウザで開く動的インタラクティブガイド（全 12 本・HTML 単一ファイル・外部依存なし）**
+> - [1. エージェント](agent-guide/interactive-guide.html) ／ [2. Copilot Fusion](copilot-fusion/interactive-guide.html) ／ [3. フック](hook-guide/interactive-guide.html) ／ [4. MCP](mcp-guide/interactive-guide.html) ／ [5. UML・要求図](uml-guide/interactive-guide.html) ／ [6. エージェントスキル](agent-skill/interactive-guide.html) ／ [7. AI・UI設計](ui-guide/interactive-guide.html) ／ [8. リアルライトモック](real-lite-mock/interactive-guide.html) ／ [9. ナレッジシェア](knowledge-share/interactive-guide.html) ／ [10. GitHub プロジェクト管理](github-prj/interactive-guide.html) ／ [11. パラレル AI 開発](parallel-ai-dev/interactive-guide.html) ／ [12. Git Worktree 解説](work-tree/interactive-guide.html)
 >
 > **AI の契約や外部パッケージなしでも、今すぐ手元で試せます（Node.js のみ・約1秒）**
 > - **フックの動きを試す**：`node hook-guide/scripts/test-hooks-locally.js`（模擬入力で各イベントのブロック／自動整形／差し戻しを一括検証）
@@ -30,6 +30,9 @@ AI コーディングエージェント（Claude Code や GitHub Copilot）を�
 | **⑦ AI アプリの UI と見やすい画面設計を学ぶ** | [ui-guide/](ui-guide/README.md) ／ [動的版（4パターン体験）](ui-guide/interactive-guide.html) | AI 活用アプリの 4 大 UI 型（チャット／並列／AI裏方／ハイブリッド）、UD フォント・WCAG 配色・親切なエラー表示のセオリーと操作サンプル |
 | **⑧ 超高速な「動くモック」から本番化する手法を学ぶ** | [real-lite-mock/](real-lite-mock/README.md) ／ [動的版（3案比較＆自動デモ体験）](real-lite-mock/interactive-guide.html) | 単一 HTML＋AI CLI＋MCP で 3〜4 日で 3 パターン並行試作し、自動再生デモを経て「動く仕様書」として本番構成へ変換する手法 |
 | **⑨ AI の実行記録を貯めてスキルを育てる** | [knowledge-share/](knowledge-share/README.md) ／ [動的版（共有の動き・1/2 リポ診断・DB/クラウドへの発展）](knowledge-share/interactive-guide.html) | 共有ボタン 1 つで結果と途中ログを GitHub に溜め、どこで・何回・なぜ失敗したかを数えてスキルを直す仕組みと、DB・クラウドへの育て方 |
+| **⑩ GitHub だけでプロジェクト管理と AI 開発を完結させる** | [github-prj/](github-prj/README.md) ／ [動的版（3 軸分類・WIP 上限ボード・自動クローズ連動）](github-prj/interactive-guide.html) | Issue Type ×「誰の声か」ラベル × Projects 5 ビュー・WIP 制限・`Closes #番号` 自動連動・Insights（バーンアップ）・AI 連携 |
+| **⑪ AI で複数機能を同時並行開発する** | [parallel-ai-dev/](parallel-ai-dev/README.md) ／ [動的版（4 方式比較・現場診断・並列＆競合解消デモ）](parallel-ai-dev/interactive-guide.html) | GitHub Copilot 主体（クラウド Coding Agent ＋ VS Code 自動隔離 ＋ Codespaces）で機能 A・B・C を安全に並列開発＆コンフリクト解消する手法 |
+| **⑫ Git Worktree をスッキリ理解・復旧する** | [work-tree/](work-tree/README.md) ／ [動的版（5 大トラブル診断・幽霊台帳復旧デモ）](work-tree/interactive-guide.html) | Worktree の内部構造・AI 時代の現在地・以前ごちゃごちゃになった 5 つの原因・安全運用 5 コマンドと救急復旧 3 ステップ |
 
 > [!NOTE]
 > **このリポジトリの設計方針**
@@ -52,6 +55,9 @@ AI コーディングエージェント（Claude Code や GitHub Copilot）を�
 | **[ui-guide/](ui-guide/README.md)** | **AI アプリと普遍的な UI 設計**<br/>（4大AI UI型・UD文字・配色・エラー表示） | [00 AI UI セオリー](ui-guide/00_ai-ui-patterns.md) ／ [01 普遍 UI 基礎](ui-guide/01_universal-ui-basics.md) | — | [02 チェックリスト](ui-guide/02_design-checklist.md) | [4パターン操作体験](ui-guide/interactive-guide.html) | [README](ui-guide/README.md) |
 | **[real-lite-mock/](real-lite-mock/README.md)** | **リアルライトモック開発手法**<br/>（単一HTML×3案・AI CLI＋MCP・自動デモ・本番資産化） | [00 全体像](real-lite-mock/00_concept-and-overview.md) ／ [01 ワークフロー](real-lite-mock/01_workflow-and-architecture.md) ／ [02 有効性と類似手法](real-lite-mock/02_validity-and-prior-art.md) | — | [03 プレイブック＆プロンプト](real-lite-mock/03_playbook-checklist.md) | [3案＆自動デモ体験](real-lite-mock/interactive-guide.html) | [README](real-lite-mock/README.md) |
 | **[knowledge-share/](knowledge-share/README.md)** | **ナレッジシェア**<br/>（実行記録の自動蓄積・分析・スキル還元・DB/クラウドへの発展） | [00 全体像](knowledge-share/00_concept-and-landscape.md) ／ [01 蓄積方法 5 選](knowledge-share/01_lightweight-options.md) ／ [02 GitHub 実践構成](knowledge-share/02_github-architecture.md) ／ [04 この先の発展](knowledge-share/04_evolution-db-cloud.md) | — | [03 分析と雛形](knowledge-share/03_analyze-to-skills.md) | [共有の動き＆発展の切り替え](knowledge-share/interactive-guide.html) | [README](knowledge-share/README.md) |
+| **[github-prj/](github-prj/README.md)** | **GitHub プロジェクト管理**<br/>（Issue Type・声ラベル・多面ビュー・WIP 制限・Insights・AI 連携） | [00 全体像](github-prj/00_why-github-projects.md) ／ [01 Issue 設計](github-prj/01_issue-design-and-taxonomy.md) ／ [02 可視化・自動化・Insights](github-prj/02_views-workflows-and-insights.md) | — | [03 AI 連携と雛形](github-prj/03_ai-driven-project-loop.md) | [ボード・WIP＆自動クローズ体験](github-prj/interactive-guide.html) | [README](github-prj/README.md) |
+| **[parallel-ai-dev/](parallel-ai-dev/README.md)** | **パラレル AI 開発**<br/>（Copilot クラウド・VS Code 隔離・競合ゼロ分割・AI 解消・他ツール比較） | [00 隔離 4 方式](parallel-ai-dev/00_why-serial-fails-and-isolation.md) ／ [02 分割＆競合解消](parallel-ai-dev/02_conflict-free-split-and-merge.md) | [01 Copilot 実践](parallel-ai-dev/01_github-copilot-parallel-playbook.md) | [03 他ツール比較＆雛形](parallel-ai-dev/03_cross-tool-comparison-and-templates.md) | [現場診断＆並列マージ体験](parallel-ai-dev/interactive-guide.html) | [README](parallel-ai-dev/README.md) |
+| **[work-tree/](work-tree/README.md)** | **Git Worktree 徹底解説**<br/>（仕組み・AI 時代の現在地・5 大ハマり原因・安全 5 コマンド・救急復旧） | [00 仕組みと現在地](work-tree/00_what-is-worktree-and-status.md) ／ [01 5 大ハマり原因](work-tree/01_why-it-gets-messy-five-traps.md) | — | [02 安全運用＆復旧](work-tree/02_safe-lifecycle-and-recovery.md) | [トラブル診断＆幽霊復旧体験](work-tree/interactive-guide.html) | [README](work-tree/README.md) |
 
 ---
 
@@ -113,6 +119,21 @@ agent-study/
 │   ├─ 00〜04 *.md                    … 全体像・蓄積方法・GitHub 実践構成・分析と雛形・DB/クラウドへの発展
 │   ├─ assets/                        … SVG ベクター図解（13 枚）
 │   └─ interactive-guide.html         … 5 案比較・共有の動き・1/2 リポ診断・雛形コピー・発展の切り替え
+│
+├─ github-prj/               ← ⑩ GitHub プロジェクト管理（Issues × Projects × Insights × AI＋動的版）
+│   ├─ 00〜03 *.md / sources.md       … 全体像・3 軸分類・多面ビュー＆WIP制限・自動クローズ・AI 連携雛形
+│   ├─ assets/                        … SVG ベクター図解（6 枚）
+│   └─ interactive-guide.html         … 3 軸分類・WIP 上限体験ボード・PR 自動クローズ連動デモ
+│
+├─ parallel-ai-dev/          ← ⑪ パラレル AI 開発（GitHub Copilot 主体の並列機能開発＋動的版）
+│   ├─ 00〜03 *.md / sources.md       … 隔離 4 方式・Copilot クラウド＆VS Code・競合ゼロ分割＆AI 解消・他ツール比較
+│   ├─ assets/                        … SVG ベクター図解（5 枚）
+│   └─ interactive-guide.html         … 4 方式比較・現場診断・機能 A/B/C 並列＆競合解消デモ
+│
+├─ work-tree/                ← ⑫ Git Worktree 徹底解説（仕組み・5 大ハマり原因・救急復旧＋動的版）
+│   ├─ 00〜02 *.md / sources.md       … 内部構造と現在地・以前ごちゃごちゃした 5 原因・安全 5 コマンド＆復旧
+│   ├─ assets/                        … SVG ベクター図解（5 枚）
+│   └─ interactive-guide.html         … 5 大トラブル診断・Worktree ライフサイクル＆幽霊復旧デモ
 │
 └─ scripts/                  ← 一括検証（npm test）と SVG 図の共通描画キット
 ```

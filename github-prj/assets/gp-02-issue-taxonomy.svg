@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="Issue Type・ラベル・Projectsフィールドの3軸分類設計と親子・依存関係">
+  <defs>
+    <linearGradient id="gpBg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f0fdfa"/>
+    </linearGradient>
+    <marker id="gpArr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="440" rx="18" fill="url(#gpBg2)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="480" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">迷わない Issue 設計：役割を分ける「3 つの軸」＋ 階層管理</text>
+  <text x="480" y="58" text-anchor="middle" font-size="12" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">すべてをラベルに詰め込まず、Type・ラベル・Projects フィールドで役割をきれいに分担する</text>
+
+  <!-- 軸 1: Issue Type -->
+  <rect x="28" y="82" width="286" height="194" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="28" y="82" width="286" height="34" rx="14" fill="#1d4ed8"/>
+  <rect x="28" y="102" width="286" height="14" fill="#1d4ed8"/>
+  <text x="171" y="104" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">軸① Issue Type（何の仕事か）</text>
+  <text x="171" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a" font-family="BIZ UDPGothic, sans-serif">1 Issue に 1 つだけ（組織横断で統一）</text>
+
+  <rect x="46" y="154" width="76" height="28" rx="14" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="84" y="172" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c" font-family="BIZ UDPGothic, sans-serif">Bug</text>
+  <rect x="132" y="154" width="84" height="28" rx="14" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="174" y="172" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">Feature</text>
+  <rect x="226" y="154" width="72" height="28" rx="14" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="262" y="172" text-anchor="middle" font-size="11" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">Task</text>
+
+  <rect x="46" y="194" width="252" height="26" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+  <text x="172" y="211" text-anchor="middle" font-size="10.5" fill="#475569" font-family="BIZ UDPGothic, sans-serif">拡張例：Idea / Chore（最大 25 種まで）</text>
+  <text x="171" y="252" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">バグか機能要望か作業かを一目で判別</text>
+
+  <!-- 軸 2: Labels -->
+  <rect x="337" y="82" width="286" height="194" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  <rect x="337" y="82" width="286" height="34" rx="14" fill="#0f766e"/>
+  <rect x="337" y="102" width="286" height="14" fill="#0f766e"/>
+  <text x="480" y="104" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">軸② ラベル（誰の声か・領域）</text>
+  <text x="480" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#115e59" font-family="BIZ UDPGothic, sans-serif">複数付与 OK（出所と担当範囲）</text>
+
+  <rect x="355" y="154" width="120" height="28" rx="14" fill="#fef3c7" stroke="#d97706"/>
+  <text x="415" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e" font-family="BIZ UDPGothic, sans-serif">voice:customer</text>
+  <rect x="485" y="154" width="120" height="28" rx="14" fill="#f0fdfa" stroke="#0d9488"/>
+  <text x="545" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="#115e59" font-family="BIZ UDPGothic, sans-serif">voice:internal</text>
+
+  <rect x="355" y="192" width="120" height="28" rx="14" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="415" y="210" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155" font-family="BIZ UDPGothic, sans-serif">area:ui / api</text>
+  <rect x="485" y="192" width="120" height="28" rx="14" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text x="545" y="210" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6" font-family="BIZ UDPGothic, sans-serif">future-backlog</text>
+
+  <text x="480" y="252" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">「お客様の声」を優先度判断の根拠にする</text>
+
+  <!-- 軸 3: Projects フィールド -->
+  <rect x="646" y="82" width="286" height="194" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="646" y="82" width="286" height="34" rx="14" fill="#7c3aed"/>
+  <rect x="646" y="102" width="286" height="14" fill="#7c3aed"/>
+  <text x="789" y="104" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">軸③ Projects 項目（進行・計画）</text>
+  <text x="789" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6" font-family="BIZ UDPGothic, sans-serif">ボード・ロードマップ・集計の軸</text>
+
+  <rect x="664" y="152" width="250" height="30" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="789" y="171" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6" font-family="BIZ UDPGothic, sans-serif">Priority：P0（最優先） / P1 / P2</text>
+
+  <rect x="664" y="190" width="250" height="30" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="789" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">Status / Iteration / Start・Target Date</text>
+
+  <text x="789" y="252" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">「今やるか・いつ終えるか」を柔軟に変更</text>
+
+  <!-- 下段: 階層と依存関係 -->
+  <rect x="28" y="298" width="904" height="118" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="50" y="324" font-size="13" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, sans-serif">🌳 大きい課題は Sub-issues（子課題）と Dependencies（依存関係）で分解する</text>
+
+  <!-- 親 Issue -->
+  <rect x="50" y="340" width="210" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="155" y="362" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">親 Issue（Feature）</text>
+  <text x="155" y="382" text-anchor="middle" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">進捗バー自動集計：2 / 3 完了</text>
+
+  <line x1="260" y1="369" x2="310" y2="369" stroke="#475569" stroke-width="2" marker-end="url(#gpArr2)"/>
+
+  <!-- 子 Issue 1 -->
+  <rect x="314" y="340" width="168" height="58" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+  <text x="398" y="362" text-anchor="middle" font-size="11" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">子 Task A（完了）</text>
+  <text x="398" y="382" text-anchor="middle" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">API 仕様と型定義</text>
+
+  <!-- 依存矢印 -->
+  <line x1="482" y1="369" x2="546" y2="369" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#gpArr2)"/>
+  <text x="514" y="359" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b91c1c" font-family="BIZ UDPGothic, sans-serif">blocking</text>
+
+  <!-- 子 Issue 2 -->
+  <rect x="550" y="340" width="168" height="58" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <text x="634" y="362" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309" font-family="BIZ UDPGothic, sans-serif">子 Task B（進行中）</text>
+  <text x="634" y="382" text-anchor="middle" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">画面 UI 実装（AI担当）</text>
+
+  <!-- 子 Issue 3 -->
+  <rect x="738" y="340" width="174" height="58" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+  <text x="825" y="362" text-anchor="middle" font-size="11" font-weight="800" fill="#334155" font-family="BIZ UDPGothic, sans-serif">子 Task C（待機）</text>
+  <text x="825" y="382" text-anchor="middle" font-size="10" fill="#475569" font-family="BIZ UDPGothic, sans-serif">結合テスト＆ドキュメント</text>
+</svg>

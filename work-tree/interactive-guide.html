@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Worktree わかる動的ガイド — work-tree</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-sub: #334155;
+      --ink-muted: #475569;
+
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #f0fdfa;
+      --accent-border: #5eead4;
+
+      --blue: #1d4ed8;    --blue-soft: #eff6ff;
+      --emerald: #047857; --emerald-soft: #ecfdf5;
+      --violet: #6d28d9;  --violet-soft: #f5f3ff;
+      --amber: #b45309;   --amber-soft: #fffbeb;
+      --rose: #be123c;    --rose-soft: #fff1f2;
+
+      --card-shadow: 0 4px 24px -8px rgba(15, 23, 42, 0.08);
+      --btn-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+      --font-mono: "Cascadia Code", "Fira Code", Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --ink: #f8fafc;
+      --ink-sub: #cbd5e1;
+      --ink-muted: #94a3b8;
+
+      --accent: #2dd4bf;
+      --accent-hover: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.16);
+      --accent-border: rgba(45, 212, 191, 0.38);
+
+      --blue: #60a5fa;    --blue-soft: rgba(59, 130, 246, 0.16);
+      --emerald: #34d399; --emerald-soft: rgba(16, 185, 129, 0.16);
+      --violet: #a78bfa;  --violet-soft: rgba(139, 92, 246, 0.16);
+      --amber: #fbbf24;   --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #fb7185;    --rose-soft: rgba(244, 63, 94, 0.16);
+
+      --card-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.5);
+      --btn-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: var(--font-sans); font-size: 16px; line-height: 1.85;
+      background: var(--bg); color: var(--ink);
+      transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+    }
+    :not(pre) > code {
+      font-family: var(--font-mono); font-size: 0.86em; padding: 1px 6px; border-radius: 6px;
+      background: var(--surface-soft); border: 1px solid var(--border); color: var(--ink);
+    }
+    .progress-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--accent); z-index: 200; }
+
+    header.topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-row1 {
+      max-width: 1040px; margin: 0 auto; padding: 10px 20px 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; color: var(--ink); text-decoration: none; white-space: nowrap; }
+    .brand-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #0f766e); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem;
+    }
+    .page-chip { border-radius: 99px; font-weight: 800; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); white-space: nowrap; }
+    .util-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .util-btn {
+      border-radius: 8px; border: 1.5px solid var(--border-strong); background: var(--surface);
+      color: var(--ink-sub); font-family: inherit; font-weight: 700; cursor: pointer;
+      box-shadow: var(--btn-shadow); text-decoration: none; white-space: nowrap;
+    }
+    .util-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .topbar-row2 { border-top: 1px solid var(--border); background: color-mix(in srgb, var(--surface-soft) 72%, transparent); }
+    .guide-nav { max-width: 1040px; margin: 0 auto; padding: 6px 20px; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: thin; }
+    .guide-nav a { border-radius: 8px; color: var(--ink-muted); text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: background 0.15s, color 0.15s; }
+    .guide-nav a:hover { color: var(--ink); background: var(--surface); }
+    .guide-nav a.current { color: #fff; background: var(--accent); }
+    [data-theme="dark"] .guide-nav a.current { color: #0b1120; }
+    header.topbar, header.topbar * { font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif !important; letter-spacing: 0 !important; }
+    header.topbar .topbar-row1 { min-height: 48px; }
+    header.topbar .brand { font-size: 15px !important; line-height: 1.3 !important; }
+    header.topbar .page-chip { font-size: 12px !important; line-height: 1.4 !important; padding: 3px 10px !important; }
+    header.topbar .util-btn { font-size: 12.5px !important; line-height: 1.3 !important; padding: 6px 11px !important; }
+    header.topbar .guide-nav { gap: 4px !important; min-height: 42px; }
+    header.topbar .guide-nav a { font-size: 13px !important; line-height: 1.4 !important; padding: 5px 11px !important; font-weight: 700 !important; }
+
+    main { max-width: 980px; margin: 0 auto; padding: 34px 20px 96px; }
+    .hero {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 34px 32px; margin-bottom: 52px; box-shadow: var(--card-shadow);
+    }
+    .eyebrow { display: inline-block; font-size: 0.82rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+    .hero h1 { margin: 0 0 14px; font-size: clamp(1.55rem, 3vw, 2.08rem); line-height: 1.38; }
+    .hero p.lead { margin: 0 0 20px; color: var(--ink-sub); max-width: 780px; }
+
+    .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
+    .pillar-chip { padding: 12px 14px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.5; }
+    .pillar-chip strong { display: block; color: var(--ink); font-size: 0.88rem; margin-bottom: 2px; }
+
+    .figure-frame { margin: 22px 0; padding: 14px; border-radius: 16px; background: #ffffff; border: 1px solid var(--border); box-shadow: var(--card-shadow); }
+    .figure-frame img { width: 100%; height: auto; display: block; border-radius: 8px; }
+
+    .toc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 18px; }
+    .toc-item {
+      display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+      border-radius: 11px; border: 1px solid var(--border); background: var(--surface-soft);
+      color: var(--ink); text-decoration: none; font-size: 0.8rem; font-weight: 700; line-height: 1.4;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .toc-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .toc-no {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+      background: var(--accent); color: #fff; font-size: 0.74rem; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    [data-theme="dark"] .toc-no { color: #0b1120; }
+
+    section.lesson { margin-bottom: 58px; scroll-margin-top: 104px; }
+    .lesson-kicker { display: block; font-size: 0.78rem; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; margin-bottom: 4px; }
+    section.lesson h2 { margin: 0 0 14px; font-size: 1.42rem; line-height: 1.4; }
+    .story-box {
+      padding: 16px 20px; border-radius: 14px; background: var(--surface);
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      margin-bottom: 18px; color: var(--ink-sub); font-size: 0.94rem;
+    }
+    .story-box strong { color: var(--ink); }
+
+    .exp-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--card-shadow); }
+    .step-bar { padding: 16px 22px; background: var(--surface-soft); border-bottom: 1px solid var(--border); }
+    .step-label { display: block; font-size: 0.82rem; font-weight: 800; color: var(--ink-muted); margin-bottom: 10px; }
+    .stage { padding: 22px; }
+    .takeaway { padding: 15px 22px; background: var(--accent-soft); border-top: 1px solid var(--accent-border); font-size: 0.9rem; color: var(--ink-sub); }
+    .takeaway-head { display: block; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+
+    .select-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .select-grid.five { grid-template-columns: repeat(5, 1fr); }
+    .sel-btn {
+      padding: 10px 11px; border-radius: 11px; border: 1.5px solid var(--border-strong);
+      background: var(--surface); color: var(--ink-sub); font-family: inherit;
+      cursor: pointer; text-align: left; transition: all 0.16s var(--ease);
+    }
+    .sel-btn:hover { border-color: var(--accent); }
+    .sel-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    [data-theme="dark"] .sel-btn.active { color: #0b1120; }
+    .sel-title { display: block; font-size: 0.83rem; font-weight: 800; }
+    .sel-sub { display: block; font-size: 0.72rem; opacity: 0.86; margin-top: 2px; }
+
+    .opt-box { padding: 18px; border-radius: 14px; background: var(--surface-soft); border: 1.5px solid var(--border); }
+    .opt-box h4 { margin: 0 0 8px; font-size: 1.02rem; }
+    .opt-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .opt-col { padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); font-size: 0.86rem; }
+
+    /* STEP 3: リアルタイム Worktree シミュレーター */
+    .wt-sim-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; }
+    .wt-cards { display: flex; flex-direction: column; gap: 10px; }
+    .wt-node {
+      padding: 12px 14px; border-radius: 12px; background: var(--surface-soft); border: 1.5px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .wt-node.main { border-color: var(--blue); background: var(--blue-soft); }
+    .wt-node.ghost { border-color: #dc2626; background: color-mix(in srgb, #fee2e2 40%, var(--surface-soft)); border-style: dashed; }
+    .wt-term {
+      background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 14px 16px;
+      font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.65; white-space: pre-wrap;
+    }
+    .btn-sm {
+      padding: 6px 10px; border-radius: 8px; border: 1.5px solid var(--border-strong);
+      background: var(--surface); color: var(--ink); font-family: inherit;
+      font-size: 0.76rem; font-weight: 800; cursor: pointer;
+    }
+    .btn-sm:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm.danger { border-color: #fca5a5; color: #b91c1c; background: #fef2f2; }
+    .action-btn {
+      padding: 9px 14px; border-radius: 10px; border: none; font-family: inherit;
+      font-size: 0.84rem; font-weight: 800; cursor: pointer; background: var(--accent); color: #fff;
+      box-shadow: var(--btn-shadow);
+    }
+    .action-btn:hover { background: var(--accent-hover); }
+    .action-btn.warn { background: #d97706; }
+    .action-btn.sec { background: var(--surface); color: var(--ink); border: 1.5px solid var(--border-strong); }
+
+    .code-wrap { position: relative; }
+    .code-pre {
+      margin: 0; padding: 16px; border-radius: 12px; background: #0f172a; color: #e2e8f0;
+      font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.65; overflow-x: auto; white-space: pre;
+    }
+    .copy-btn {
+      position: absolute; top: 10px; right: 10px; padding: 6px 12px; border-radius: 8px;
+      border: 1px solid #475569; background: #1e293b; color: #f8fafc;
+      font-family: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer;
+    }
+    .copy-btn:hover { background: #334155; }
+
+    @media (max-width: 820px) {
+      .pillars, .toc-grid, .select-grid, .select-grid.five, .opt-cols, .wt-sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="topbar">
+    <div class="topbar-row1">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+        <a href="../index.html" class="brand">
+          <span class="brand-icon">🧭</span>
+          <span>agent-study</span>
+        </a>
+        <span class="page-chip">🌿 Git Worktree 解説</span>
+      </div>
+      <div class="util-btns">
+        <a href="README.md" class="util-btn">📖 README</a>
+        <a href="sources.md" class="util-btn">🔎 出典一覧</a>
+        <button type="button" class="util-btn" id="themeToggle">🌙 ダーク</button>
+      </div>
+    </div>
+    <div class="topbar-row2">
+      <nav class="guide-nav" aria-label="学習ガイド一覧">
+        <a href="../index.html">🏠 トップ</a>
+        <a href="../agent-guide/interactive-guide.html">1. エージェント</a>
+        <a href="../copilot-fusion/interactive-guide.html">2. Fusion</a>
+        <a href="../hook-guide/interactive-guide.html">3. フック</a>
+        <a href="../mcp-guide/interactive-guide.html">4. MCP</a>
+        <a href="../uml-guide/interactive-guide.html">5. UML・要求図</a>
+        <a href="../agent-skill/interactive-guide.html">6. スキル</a>
+        <a href="../ui-guide/interactive-guide.html">7. AI・UI設計</a>
+        <a href="../real-lite-mock/interactive-guide.html">8. リアルライトモック</a>
+        <a href="../knowledge-share/interactive-guide.html">9. ナレッジシェア</a>
+        <a href="../github-prj/interactive-guide.html">10. GitHub管理</a>
+        <a href="../parallel-ai-dev/interactive-guide.html">11. パラレルAI開発</a>
+        <a href="interactive-guide.html" class="current">12. Worktree解説</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <span class="eyebrow">2015 年の標準機能が AI 時代に大復権！ごちゃごちゃしない仕組みと安全な付き合い方</span>
+      <h1>Git Worktree（ワークツリー）わかる動的ガイド</h1>
+      <p class="lead">
+        「1 つの <code>.git</code> 倉庫を共有し、作業机（フォルダ）だけを横に増やす」仕組みと、<strong>以前ごちゃごちゃになってしまった 5 つの原因</strong>、そして<strong>幽霊台帳の発生から復旧まで</strong>を手で動かしながらスッキリ理解できます。
+      </p>
+
+      <div class="pillars">
+        <div class="pillar-chip">
+          <strong>① 倉庫 1 つ＋机複数</strong>
+          <span>.git を共有し一瞬で別作業机</span>
+        </div>
+        <div class="pillar-chip">
+          <strong>② AI 時代に再評価</strong>
+          <span>IDE / AI 自動隔離の裏方基盤</span>
+        </div>
+        <div class="pillar-chip">
+          <strong>③ 5 つの罠を知る</strong>
+          <span>手動削除・重複禁止を回避</span>
+        </div>
+        <div class="pillar-chip">
+          <strong>④ いつでも復旧 OK</strong>
+          <span>list / prune / AI 整理で安心</span>
+        </div>
+      </div>
+
+      <div class="figure-frame">
+        <img src="assets/wt-01-internal-architecture.svg" alt="1つの.git倉庫を共有し複数の作業フォルダを持つGit Worktreeの内部構造図" />
+      </div>
+
+      <div class="toc-grid">
+        <a class="toc-item" href="#step1"><span class="toc-no">1</span>3 方式の違い比較</a>
+        <a class="toc-item" href="#step2"><span class="toc-no">2</span>5 大トラブル診断</a>
+        <a class="toc-item" href="#step3"><span class="toc-no">3</span>作成・幽霊・復旧デモ</a>
+        <a class="toc-item" href="#step4"><span class="toc-no">4</span>今どきの判断基準</a>
+        <a class="toc-item" href="#step5"><span class="toc-no">5</span>安全コマンド＆AI 掃除</a>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="lesson" id="step1">
+      <span class="lesson-kicker">STEP 1 — 立ち位置をスッキリ整理</span>
+      <h2>stash / worktree / 別フォルダ clone の違い</h2>
+      <div class="figure-frame">
+        <img src="assets/wt-02-stash-clone-worktree.svg" alt="git stash、別フォルダ clone、git worktree の3つの切り替え・並行手法の比較" />
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="lesson" id="step2">
+      <span class="lesson-kicker">STEP 2 — 過去のモヤモヤの原因を特定</span>
+      <h2>「なぜ以前ごちゃごちゃしたのか？」5 大トラブル診断</h2>
+      <div class="story-box">
+        <strong>手動 Worktree には誰でも踏む 5 つの罠がある：</strong>
+        下の 5 つの症状から「そうそう、これで困った！」というものをクリックすると、裏側で起きていた原因と一発の解決策がわかります。
+      </div>
+
+      <div class="exp-card">
+        <div class="step-bar">
+          <span class="step-label">👇 経験した症状・気になる罠をクリックしてください</span>
+          <div class="select-grid five" id="trapTabs">
+            <button type="button" class="sel-btn active" data-t="0">
+              <span class="sel-title">罠① 幽霊残骸</span>
+              <span class="sel-sub">手動削除で謎エラー</span>
+            </button>
+            <button type="button" class="sel-btn" data-t="1">
+              <span class="sel-title">罠② 重複禁止</span>
+              <span class="sel-sub">main 切替を拒否</span>
+            </button>
+            <button type="button" class="sel-btn" data-t="2">
+              <span class="sel-title">罠③ ブランチ残存</span>
+              <span class="sel-sub">消したのに枝が残る</span>
+            </button>
+            <button type="button" class="sel-btn" data-t="3">
+              <span class="sel-title">罠④ 入れ子配置</span>
+              <span class="sel-sub">親の status が混乱</span>
+            </button>
+            <button type="button" class="sel-btn" data-t="4">
+              <span class="sel-title">罠⑤ 依存＆ポート</span>
+              <span class="sel-sub">動かず／3000 衝突</span>
+            </button>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="opt-box" id="trapDetail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="lesson" id="step3">
+      <span class="lesson-kicker">STEP 3 — 手で動かして仕組みを体得</span>
+      <h2>Worktree 作成・正規削除・幽霊発生＆prune 復旧シミュレーター</h2>
+      <div class="story-box">
+        <strong>「手動フォルダ削除」で何が起きるかを見てみよう：</strong>
+        まず <strong>「➕ Worktree を追加」</strong> で兄弟フォルダを増やし、あえて <strong>「💥 手動削除（NG）」</strong> を押してみてください。<code>git worktree list -v</code> に <code>prunable</code>（幽霊台帳）が残る様子と、<strong>「🧹 git worktree prune」</strong> で一発掃除できる流れを安全に体験できます。
+      </div>
+
+      <div class="exp-card">
+        <div class="step-bar">
+          <span class="step-label">👇 操作ボタンを押して、左のフォルダ状態と右の git worktree list -v 出力の変化を見る</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="action-btn" id="btnAddWt">➕ Worktree を追加（git worktree add）</button>
+            <button type="button" class="action-btn warn" id="btnPruneWt">🧹 幽霊台帳を掃除（git worktree prune）</button>
+            <button type="button" class="action-btn sec" id="btnResetWt">↺ 初期状態に戻す</button>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="wt-sim-grid">
+            <div>
+              <div style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);margin-bottom:8px;">📁 PC 上のフォルダと .git 管理台帳の状態</div>
+              <div class="wt-cards" id="wtCards"></div>
+            </div>
+            <div>
+              <div style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);margin-bottom:8px;">💻 ターミナル：`git worktree list -v` の出力</div>
+              <div class="wt-term" id="wtTerm"></div>
+              <div id="wtHint" style="margin-top:10px;font-size:0.82rem;color:var(--ink-sub);padding:10px 12px;border-radius:10px;background:var(--surface-soft);"></div>
+            </div>
+          </div>
+        </div>
+        <div class="takeaway">
+          <span class="takeaway-head">💡 STEP 3 の要点</span>
+          フォルダを正規に <code>git worktree remove</code> すれば台帳も同時に消えます。うっかり手で消して <code>prunable</code>（幽霊）になっても壊れたわけではなく、<code>git worktree prune</code> 1 発できれいに直せます。
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="lesson" id="step4">
+      <span class="lesson-kicker">STEP 4 — AI 時代の結論</span>
+      <h2>今どき Worktree は使うべき？ 判断チャート＆救急復旧</h2>
+      <div class="figure-frame">
+        <img src="assets/wt-05-decision-and-recovery.svg" alt="今どきのWorktreeとの付き合い方判断チャートと救急復旧3ステップ" />
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="lesson" id="step5">
+      <span class="lesson-kicker">STEP 5 — 困ったときの辞書</span>
+      <h2>安全運用 5 コマンド ＆ AI 診断プロンプト（コピー可）</h2>
+      <div class="exp-card">
+        <div class="step-bar">
+          <span class="step-label">👇 使いたいコマンド集を選んでコピーしてください</span>
+          <div class="select-grid" id="cmdTabs">
+            <button type="button" class="sel-btn active" data-c="0">
+              <span class="sel-title">① 安全な 1 サイクル</span>
+              <span class="sel-sub">add → PR → remove → branch -d</span>
+            </button>
+            <button type="button" class="sel-btn" data-c="1">
+              <span class="sel-title">② 救急復旧 3 ステップ</span>
+              <span class="sel-sub">list → prune / repair → remove</span>
+            </button>
+            <button type="button" class="sel-btn" data-c="2">
+              <span class="sel-title">③ AI へ現状診断を頼む</span>
+              <span class="sel-sub">安全に片付け手順を出させる</span>
+            </button>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="code-wrap">
+            <button type="button" class="copy-btn" id="copyCmdBtn">📋 コピー</button>
+            <pre class="code-pre" id="cmdCode"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      window.addEventListener("scroll", () => {
+        const h = document.documentElement;
+        document.getElementById("progressBar").style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100 + "%";
+      });
+      const themeBtn = document.getElementById("themeToggle");
+      themeBtn.addEventListener("click", () => {
+        const dark = document.documentElement.getAttribute("data-theme") === "dark";
+        document.documentElement.setAttribute("data-theme", dark ? "" : "dark");
+        themeBtn.textContent = dark ? "🌙 ダーク" : "☀️ ライト";
+      });
+
+      // STEP 2: 5大トラブル診断
+      const TRAPS = [
+        {
+          title: "罠①：エクスプローラーや rm -rf でフォルダだけ消してしまった（幽霊残骸）",
+          why: "フォルダを直接消しても、元の .git/worktrees/ 内に管理台帳だけが残ります。Git は「まだ別フォルダでそのブランチを使用中だ」と思い込み、切替や削除でエラーを出します。",
+          fix: "・次からは必ず <code>git worktree remove &lt;パス&gt;</code> で消す<br>・すでに手で消してしまったら <code>git worktree prune -v</code> で幽霊台帳を一発掃除！"
+        },
+        {
+          title: "罠②：同じブランチを 2 か所で開こうとして拒否された（重複チェックアウト禁止）",
+          why: "Git は破壊を防ぐため、メインフォルダで main を開いた状態で別の Worktree から git checkout main を実行することを禁止しています（already checked out エラー）。",
+          fix: "・一番ラクな解：追加 Worktree からは <code>git push</code> → GitHub 上で PR マージする<br>・ローカル統合したい場合は、main を開いているメインフォルダ側で <code>git merge</code> する"
+        },
+        {
+          title: "罠③：Worktree を消したのに昔のブランチが大量に残っている",
+          why: "git worktree remove が消すのは「作業フォルダと台帳」だけです。作ったブランチ自体は共有の .git 倉庫に残るため、使わない枝が溜まっていきます。",
+          fix: "・片付けは <code>git worktree remove &lt;パス&gt;</code> と <code>git branch -d &lt;ブランチ名&gt;</code> を必ず 2 行セットで行う"
+        },
+        {
+          title: "罠④：親リポジトリの「中」に Worktree を作ってしまい検索や status が混乱",
+          why: "my-app/worktree-a のように入れ子配置にすると、親側の git status やエディタ検索が子フォルダの中身まで巻き込み、どれが本物か分からなくなります。",
+          fix: "・手動で作る場合は必ず親の「外（兄弟フォルダ）」に置く（例：<code>../my-app-feat-a</code>）"
+        },
+        {
+          title: "罠⑤：node_modules / .env が無くて動かない・ローカルポートが衝突する",
+          why: "Worktree が共有するのは Git 履歴だけです。未追跡の依存パッケージや .env は空になり、PC の localhost:3000 や共有 DB も 2 つのフォルダで取り合いになります。",
+          fix: "・新しい Worktree で依存導入（npm ci 等）と .env コピーを行い、ポートをずらす<br>・環境ごと分離したいなら Copilot Coding Agent（クラウド）か Codespaces が最適"
+        }
+      ];
+      function renderTrap(i) {
+        const t = TRAPS[i];
+        document.getElementById("trapDetail").innerHTML =
+          '<h4>' + t.title + '</h4>' +
+          '<div class="opt-cols">' +
+            '<div class="opt-col"><strong>🔍 裏側で起きていた原因</strong><br>' + t.why + '</div>' +
+            '<div class="opt-col"><strong>✅ 一発対策・解決策</strong><br>' + t.fix + '</div>' +
+          '</div>';
+      }
+      document.querySelectorAll("#trapTabs .sel-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#trapTabs .sel-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderTrap(Number(btn.dataset.t));
+        });
+      });
+      renderTrap(0);
+
+      // STEP 3: リアルタイム Worktree シミュレーター
+      let nextIdx = 0;
+      const NAMES = ["feat-a", "feat-b", "feat-c"];
+      let worktrees = [
+        { id: "main", path: "C:/git_home/my-app", branch: "main", hash: "a1b2c3d", main: true, ghost: false }
+      ];
+      let lastHint = "最初はメインフォルダ 1 つだけです。「➕ Worktree を追加」を押して兄弟フォルダを増やしてみましょう。";
+
+      function renderWtSim() {
+        const cards = document.getElementById("wtCards");
+        cards.innerHTML = worktrees.map(w => {
+          const cls = w.main ? "main" : (w.ghost ? "ghost" : "");
+          const status = w.main
+            ? "🏛 .git 倉庫本体を持つメインフォルダ"
+            : w.ghost
+              ? "👻 フォルダ本体は消失！.git 台帳だけ残存（prunable）"
+              : "🌿 独立作業机（.git は本体へのリンクファイル）";
+          const actions = w.main
+            ? '<span style="font-size:0.74rem;font-weight:800;color:var(--blue);">削除不可（本体）</span>'
+            : w.ghost
+              ? '<span style="font-size:0.74rem;font-weight:800;color:#b91c1c;">prune で掃除待ち</span>'
+              : '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                  '<button type="button" class="btn-sm" data-act="remove" data-id="' + w.id + '">✔ 正規 remove</button>' +
+                  '<button type="button" class="btn-sm danger" data-act="manual" data-id="' + w.id + '">💥 手動削除(NG)</button>' +
+                '</div>';
+          return '<div class="wt-node ' + cls + '">' +
+            '<div><div style="font-weight:800;font-size:0.86rem;"><code>' + w.path + '</code></div>' +
+            '<div style="font-size:0.76rem;color:var(--ink-sub);">branch: <code>' + w.branch + '</code> · ' + status + '</div></div>' +
+            actions + '</div>';
+        }).join("");
+
+        cards.querySelectorAll("button[data-act]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            if (btn.dataset.act === "remove") {
+              worktrees = worktrees.filter(w => w.id !== id);
+              lastHint = "✅ 正規の `git worktree remove` を実行！フォルダも .git 管理台帳もきれいに消えました（仕上げに `git branch -d` でブランチも整理します）。";
+            } else {
+              const target = worktrees.find(w => w.id === id);
+              if (target) {
+                target.ghost = true;
+                lastHint = "⚠ フォルダだけ手動削除しました！右の `git worktree list -v` に `prunable`（幽霊台帳）が残ったのがわかりますか？「🧹 git worktree prune」で掃除しましょう！";
+              }
+            }
+            renderWtSim();
+          });
+        });
+
+        const termLines = ["$ git worktree list -v"];
+        worktrees.forEach(w => {
+          const pad = " ".repeat(Math.max(2, 30 - w.path.length));
+          let line = w.path + pad + w.hash + " [" + w.branch + "]";
+          if (w.ghost) line += "\n\tprunable gitdir file points to non-existent location";
+          termLines.push(line);
+        });
+        document.getElementById("wtTerm").textContent = termLines.join("\n");
+        document.getElementById("wtHint").textContent = lastHint;
+      }
+
+      document.getElementById("btnAddWt").addEventListener("click", () => {
+        const name = NAMES[nextIdx % NAMES.length] + (nextIdx >= 3 ? "-" + (nextIdx + 1) : "");
+        nextIdx++;
+        if (worktrees.length >= 4) {
+          lastHint = "📌 同時 3〜4 個までにしておくのが管理しやすい目安です。どれかを remove または手動削除してみてください。";
+          renderWtSim();
+          return;
+        }
+        worktrees.push({
+          id: "wt-" + nextIdx,
+          path: "C:/git_home/my-app-" + name,
+          branch: "feat/" + name,
+          hash: "a1b2c3d",
+          main: false,
+          ghost: false
+        });
+        lastHint = "🌿 兄弟フォルダ `../my-app-" + name + "` に専用ブランチ `feat/" + name + "` を作成しました！正規 remove と 手動削除(NG) の違いを試してみてください。";
+        renderWtSim();
+      });
+
+      document.getElementById("btnPruneWt").addEventListener("click", () => {
+        const ghosts = worktrees.filter(w => w.ghost).length;
+        worktrees = worktrees.filter(w => !w.ghost);
+        lastHint = ghosts > 0
+          ? "✨ `git worktree prune` で " + ghosts + " 件の幽霊台帳（prunable）を一発掃除しました！これで元のクリーンな状態に完全復旧です。"
+          : "👍 現在 prunable な幽霊台帳はありません（すでにクリーンな状態です）。";
+        renderWtSim();
+      });
+
+      document.getElementById("btnResetWt").addEventListener("click", () => {
+        nextIdx = 0;
+        worktrees = [{ id: "main", path: "C:/git_home/my-app", branch: "main", hash: "a1b2c3d", main: true, ghost: false }];
+        lastHint = "初期状態に戻しました。もう一度試してみてください。";
+        renderWtSim();
+      });
+      renderWtSim();
+
+      // STEP 5: コマンド集
+      const CMDS = [
+`# ① 兄弟フォルダに新 Worktree を作成（入れ子にしない！）
+git worktree add -b feat/export ../my-app-export main
+
+# ② 新フォルダで作業 → push → GitHub で PR をマージ
+cd ../my-app-export
+git push -u origin feat/export
+gh pr create --fill
+
+# ③ メインに戻り、机（remove）とブランチ（branch -d）をセットで片付け
+cd ../my-app
+git pull origin main
+git worktree remove ../my-app-export
+git branch -d feat/export
+git worktree list -v`,
+`# STEP 1：現状を丸裸にする（見るだけで安全）
+git worktree list -v
+
+# STEP 2：幽霊台帳（prunable）を事前確認(-n)してから掃除
+git worktree prune -n -v
+git worktree prune -v
+
+# （※フォルダを別パスへ手動移動しただけなら repair）
+# git worktree repair <移動先のパス>
+
+# STEP 3：残った不要フォルダとブランチを正規削除
+git worktree remove <不要なパス>
+git branch -d <マージ済みブランチ>`,
+`このリポジトリで \`git worktree list -v\` と \`git branch -vv\` を実行して現状を診断してください。
+まだ削除コマンドは実行せず、以下を日本語の表でわかりやすくまとめてください。
+
+1. 生きている Worktree と対応ブランチ、未コミット変更の有無
+2. prunable（幽霊台帳）や不要な残骸の有無
+3. 安全にクリーンアップするための推奨コマンド手順`
+      ];
+      let curCmd = 0;
+      const cmdPre = document.getElementById("cmdCode");
+      function renderCmd(i) { curCmd = i; cmdPre.textContent = CMDS[i]; }
+      document.querySelectorAll("#cmdTabs .sel-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#cmdTabs .sel-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderCmd(Number(btn.dataset.c));
+        });
+      });
+      document.getElementById("copyCmdBtn").addEventListener("click", () => {
+        navigator.clipboard.writeText(CMDS[curCmd]).then(() => {
+          const b = document.getElementById("copyCmdBtn");
+          b.textContent = "✅ コピーしました";
+          setTimeout(() => b.textContent = "📋 コピー", 1600);
+        });
+      });
+      renderCmd(0);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-label="GitHub Projects Insightsのバーンアップチャート・現在グラフとStatus Updateの活用図">
+  <defs>
+    <linearGradient id="gpBg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#ecfdf5"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="430" rx="18" fill="url(#gpBg5)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="480" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">Insights（インサイト）と Status Update で「今と推移」を見える化</text>
+  <text x="480" y="58" text-anchor="middle" font-size="12" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">Excel 集計なしで、完了ペース・残タスク・担当者負荷・プロジェクト健康度を一目で把握</text>
+
+  <!-- 左パネル: Historical chart (Burn up) -->
+  <rect x="28" y="80" width="442" height="248" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text x="48" y="108" font-size="13.5" font-weight="800" fill="#065f46" font-family="BIZ UDPGothic, sans-serif">📈 履歴グラフ（Historical）：バーンアップ</text>
+  <text x="48" y="128" font-size="10.5" fill="#475569" font-family="BIZ UDPGothic, sans-serif">時間経過とともに「総量（Open）」と「完了（Completed）」を追跡</text>
+
+  <!-- グラフ枠 -->
+  <rect x="48" y="142" width="402" height="142" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <!-- 軸 -->
+  <line x1="76" y1="262" x2="430" y2="262" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="76" y1="158" x2="76" y2="262" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- Open エリア -->
+  <polygon points="76,204 164,196 252,188 340,180 424,174 424,262 76,262" fill="#dbeafe" opacity="0.7"/>
+  <polyline points="76,204 164,196 252,188 340,180 424,174" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+  <!-- Completed エリア -->
+  <polygon points="76,256 164,242 252,226 340,206 424,186 424,262 76,262" fill="#a7f3d0" opacity="0.85"/>
+  <polyline points="76,256 164,242 252,226 340,206 424,186" fill="none" stroke="#059669" stroke-width="2.8"/>
+  <!-- ラベル -->
+  <text x="366" y="168" font-size="10" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">総タスク</text>
+  <text x="366" y="218" font-size="10" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">完了 (Done)</text>
+  <text x="90" y="278" font-size="9.5" fill="#64748b" font-family="BIZ UDPGothic, sans-serif">Week 1</text>
+  <text x="235" y="278" font-size="9.5" fill="#64748b" font-family="BIZ UDPGothic, sans-serif">Week 2</text>
+  <text x="380" y="278" font-size="9.5" fill="#64748b" font-family="BIZ UDPGothic, sans-serif">Week 4</text>
+
+  <text x="48" y="312" font-size="10.5" font-weight="700" fill="#047857" font-family="BIZ UDPGothic, sans-serif">✔ 2 本の線が近づく＝順調 ／ 広がり続ける＝スコープ膨張のサイン</text>
+
+  <!-- 右上パネル: Current charts -->
+  <rect x="490" y="80" width="442" height="140" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="510" y="106" font-size="13.5" font-weight="800" fill="#1e3a8a" font-family="BIZ UDPGothic, sans-serif">📊 現在のグラフ（Current）：負荷・内訳</text>
+  <text x="510" y="124" font-size="10.5" fill="#475569" font-family="BIZ UDPGothic, sans-serif">担当者別・ステータス別・ラベル別に「今」の偏りを確認</text>
+
+  <!-- 横棒グラフ -->
+  <text x="510" y="152" font-size="10.5" font-weight="700" fill="#334155" font-family="BIZ UDPGothic, sans-serif">担当A</text>
+  <rect x="562" y="140" width="180" height="16" rx="4" fill="#2563eb"/>
+  <text x="750" y="152" font-size="10" font-weight="700" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">5 件</text>
+
+  <text x="510" y="176" font-size="10.5" font-weight="700" fill="#334155" font-family="BIZ UDPGothic, sans-serif">担当B</text>
+  <rect x="562" y="164" width="108" height="16" rx="4" fill="#0d9488"/>
+  <text x="678" y="176" font-size="10" font-weight="700" fill="#0f766e" font-family="BIZ UDPGothic, sans-serif">3 件</text>
+
+  <text x="510" y="200" font-size="10.5" font-weight="700" fill="#334155" font-family="BIZ UDPGothic, sans-serif">AI担当</text>
+  <rect x="562" y="188" width="216" height="16" rx="4" fill="#7c3aed"/>
+  <text x="786" y="200" font-size="10" font-weight="700" fill="#6d28d9" font-family="BIZ UDPGothic, sans-serif">6 件（並列）</text>
+
+  <!-- 右下パネル: Status Updates -->
+  <rect x="490" y="232" width="442" height="96" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <text x="510" y="258" font-size="13.5" font-weight="800" fill="#92400e" font-family="BIZ UDPGothic, sans-serif">📣 Status Update（定期の健康診断）</text>
+  <rect x="510" y="270" width="90" height="24" rx="12" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="555" y="286" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d" font-family="BIZ UDPGothic, sans-serif">● On track</text>
+  <rect x="610" y="270" width="84" height="24" rx="12" fill="#fef3c7" stroke="#d97706"/>
+  <text x="652" y="286" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309" font-family="BIZ UDPGothic, sans-serif">▲ At risk</text>
+  <rect x="704" y="270" width="92" height="24" rx="12" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="750" y="286" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b91c1c" font-family="BIZ UDPGothic, sans-serif">■ Off track</text>
+  <text x="510" y="314" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">進捗の要約と懸念点を週 1 で記録し、関係者に一目で共有</text>
+
+  <!-- 下部注意帯 -->
+  <rect x="28" y="352" width="904" height="54" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="48" y="376" font-size="11.5" font-weight="800" fill="#92400e" font-family="BIZ UDPGothic, sans-serif">⚠ 公式仕様の注意点（知っておくとハマらない 2 つ）</text>
+  <text x="48" y="396" font-size="10.5" fill="#78350f" font-family="BIZ UDPGothic, sans-serif">① アーカイブ・削除したアイテムは Insights の集計対象から外れる（振り返り前に自動アーカイブしすぎない）　② プロジェクト項目は最大 50 個まで</text>
+</svg>

@@ -39,12 +39,12 @@
   <rect x="530" y="130" width="384" height="68" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
   <text x="546" y="152" font-size="11.5" font-weight="800" fill="#92400e" font-family="BIZ UDPGothic, sans-serif">STEP 1：現状を丸裸にする</text>
   <text x="546" y="174" font-size="10.5" fill="#0f172a" font-family="Consolas, monospace">git worktree list -v</text>
-  <text x="546" y="190" font-size="9.5" fill="#78350f" font-family="BIZ UDPGothic, sans-serif">（prunable ＝フォルダ消失の幽霊、locked ＝保護中）</text>
+  <text x="546" y="190" font-size="9.5" fill="#78350f" font-family="BIZ UDPGothic, sans-serif">（prunable ＝フォルダ消失後の管理記録残骸、locked ＝保護中）</text>
 
   <rect x="530" y="208" width="384" height="68" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
-  <text x="546" y="230" font-size="11.5" font-weight="800" fill="#92400e" font-family="BIZ UDPGothic, sans-serif">STEP 2：幽霊台帳を安全に掃除する</text>
+  <text x="546" y="230" font-size="11.5" font-weight="800" fill="#92400e" font-family="BIZ UDPGothic, sans-serif">STEP 2：残った管理記録を安全に掃除する</text>
   <text x="546" y="252" font-size="10.5" fill="#0f172a" font-family="Consolas, monospace">git worktree prune -n  →  git worktree prune</text>
-  <text x="546" y="268" font-size="9.5" fill="#78350f" font-family="BIZ UDPGothic, sans-serif">（-n で事前確認してから実行。移動しただけなら repair）</text>
+  <text x="546" y="268" font-size="9.5" fill="#78350f" font-family="BIZ UDPGothic, sans-serif">（-n で事前確認してから実行。別場所へ移動しただけなら repair）</text>
 
   <rect x="530" y="286" width="384" height="70" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
   <text x="546" y="308" font-size="11.5" font-weight="800" fill="#065f46" font-family="BIZ UDPGothic, sans-serif">STEP 3：残った不要机＆ブランチを正規削除</text>

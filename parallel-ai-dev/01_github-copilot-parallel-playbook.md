@@ -1,6 +1,9 @@
 # 01. GitHub Copilot 主体のパラレル開発実践ガイド（クラウド＋VS Code）
 
-会社で GitHub Copilot を導入している環境であれば、新しい外部ツールを増やさなくても、**GitHub 公式の仕組みだけで安全なパラレル AI 開発** を組み立てられます。ここでは 3 つの具体手順を詳しく解説します。
+会社で GitHub Copilot を導入している環境であれば、新しい外部ツールを増やさなくても、**GitHub 公式の仕組みだけで安全なパラレル AI 開発** を組み立てられます。  
+「方式は分かったけれど、具体的に何を押して始めればいいの？」を解消するため、まずは **4 方式それぞれの最初の行動 4 ステップ** を全体図で押さえましょう。
+
+![選んだ隔離方式ごとの今日から動かす具体的な行動4ステップ図解（2列×2行）](assets/pd-06-how-to-start-steps.svg)
 
 ---
 
@@ -12,11 +15,11 @@
 
 ### ステップバイステップの手順
 
-1. **準備（初回のみ）：`.github/workflows/copilot-setup-steps.yml` を置く**
-   - クラウド環境はまっさらな状態で起動します。毎回 AI がゼロから環境構築に手間取らないよう、依存インストール（`npm ci` や `pip install` 等）を事前実行する専用ワークフローを置いておきます（[sources.md](sources.md) G2）。
-   - **公式の必須ルール**：ファイルパスは `.github/workflows/copilot-setup-steps.yml`、ジョブ名は必ず `copilot-setup-steps` にします。
+1. **初回準備（自分で YAML を書かない！AI に作らせる）**
+   - クラウド環境はまっさらな状態で起動します。AI がテストやビルドを確実に通せるよう、依存インストール（`npm ci` や `pip install` 等）を事前実行する `.github/workflows/copilot-setup-steps.yml` をリポジトリに置いておくと精度が上がります（ジョブ名は `copilot-setup-steps` 固定。[sources.md](sources.md) G2）。
+   - **重要**：この YAML を人間がゼロから手書きする必要はありません。手元の VS Code の Copilot Chat に **[03 章のプロンプト①（並列準備の丸投げ指示）](03_cross-tool-comparison-and-templates.md)** を貼れば、リポジトリの構成（Node / Python / .NET 等）を自動判定して数秒で作ってくれます。
 2. **並列投入：独立した Issue A・B・C の担当者に `copilot` を割り当てる**
-   - GitHub の Issue 画面（または VS Code の Copilot エージェントパネル）から、複数タスクを続けて投入します。
+   - GitHub の Issue 画面（右サイドバーの `Assignees`）または VS Code の Copilot エージェントパネルから、複数タスクに `copilot` を割り当てます。
    - タスクごとに `copilot/*` の専用ブランチと独立ランナーが自動確保されるため、**機能 A・B・C の作業が互いに干渉することは一切ありません**。
 3. **進捗確認と修正反復（`@copilot` コメント）**
    - 作業が完了すると、各タスクの **Draft Pull Request（ドラフト PR）** が届きます。

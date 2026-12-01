@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="gh CLIからGitHub Projectsを操作するときのOAuth認証フローとproject権限の安全管理図">
+  <defs>
+    <linearGradient id="gpBg10" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2ff"/>
+    </linearGradient>
+    <marker id="gpArr10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="gpArrEm10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="440" rx="18" fill="url(#gpBg10)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">gh CLI（AI）で GitHub Projects を操作する認証の仕組みと承認した内容</text>
+  <text x="480" y="56" text-anchor="middle" font-size="12" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">「gh auth login -s project」で何が起き、何を許可し、どこに安全に保存されているか</text>
+
+  <!-- Step 1: 端末（PC） -->
+  <rect x="24" y="80" width="268" height="224" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="24" y="80" width="268" height="34" rx="14" fill="#1d4ed8"/>
+  <rect x="24" y="100" width="268" height="14" fill="#1d4ed8"/>
+  <text x="158" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">① 手元の PC（gh CLI ＋ AI）</text>
+
+  <rect x="40" y="128" width="236" height="46" rx="8" fill="#0f172a"/>
+  <text x="52" y="147" font-size="9.5" fill="#93c5fd" font-family="Consolas, monospace">gh auth login -h github.com</text>
+  <text x="52" y="164" font-size="9.5" fill="#e2e8f0" font-family="Consolas, monospace">  -p https -w -s project</text>
+
+  <rect x="40" y="186" width="236" height="102" rx="9" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="158" y="207" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46" font-family="BIZ UDPGothic, sans-serif">🔒 安全な保存場所（Keyring）</text>
+  <text x="54" y="228" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・Windows 資格情報マネージャーに</text>
+  <text x="54" y="244" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">　OAuth トークン（gho_...）保存</text>
+  <text x="54" y="264" font-size="10" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">✔ リポジトリや Git 履歴には</text>
+  <text x="54" y="280" font-size="10" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">　一切書き込まれない</text>
+
+  <!-- 矢印 1->2 -->
+  <line x1="292" y1="168" x2="334" y2="168" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#gpArr10)"/>
+  <text x="313" y="158" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">8桁コード</text>
+  <line x1="334" y1="216" x2="292" y2="216" stroke="#059669" stroke-width="2.4" marker-end="url(#gpArrEm10)"/>
+  <text x="313" y="232" text-anchor="middle" font-size="9" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">gho_発行</text>
+
+  <!-- Step 2: ブラウザ承認 -->
+  <rect x="338" y="80" width="276" height="224" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2"/>
+  <rect x="338" y="80" width="276" height="34" rx="14" fill="#7c3aed"/>
+  <rect x="338" y="100" width="276" height="14" fill="#7c3aed"/>
+  <text x="476" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">② ブラウザで本人が承認したこと</text>
+
+  <text x="476" y="136" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6" font-family="BIZ UDPGothic, sans-serif">公式アプリ「GitHub CLI」に以下を許可</text>
+
+  <rect x="356" y="148" width="240" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="370" y="169" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">repo / workflow / read:org（従来分）</text>
+
+  <rect x="356" y="190" width="240" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="370" y="210" font-size="11" font-weight="800" fill="#5b21b6" font-family="BIZ UDPGothic, sans-serif">★ project（今回追加した権限！）</text>
+  <text x="370" y="226" font-size="9.5" fill="#4c1d95" font-family="BIZ UDPGothic, sans-serif">Projects v2 の作成・ビュー・項目編集</text>
+
+  <rect x="356" y="244" width="240" height="44" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="370" y="263" font-size="9.5" font-weight="800" fill="#92400e" font-family="BIZ UDPGothic, sans-serif">なぜ refresh できなかったの？</text>
+  <text x="370" y="279" font-size="9.5" fill="#78350f" font-family="BIZ UDPGothic, sans-serif">旧トークンが手動 PAT（ghp_）だったため</text>
+
+  <!-- 矢印 2->3 -->
+  <line x1="614" y1="192" x2="652" y2="192" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#gpArr10)"/>
+
+  <!-- Step 3: GitHub API でできるようになったこと -->
+  <rect x="656" y="80" width="280" height="224" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <rect x="656" y="80" width="280" height="34" rx="14" fill="#059669"/>
+  <rect x="656" y="100" width="280" height="14" fill="#059669"/>
+  <text x="796" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">③ 操作できるようになった範囲</text>
+
+  <text x="674" y="142" font-size="11" font-weight="800" fill="#065f46" font-family="BIZ UDPGothic, sans-serif">✔ 従来の repo 権限でできたこと</text>
+  <text x="684" y="162" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・コード push / PR 作成・マージ</text>
+  <text x="684" y="180" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・Issue / ラベル / Milestone 管理</text>
+
+  <text x="674" y="212" font-size="11" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">★ 今回の project 権限で追加</text>
+  <text x="684" y="232" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・Projects の新規作成・公開設定</text>
+  <text x="684" y="250" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・カンバン/表/Roadmap ビュー作成</text>
+  <text x="684" y="268" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・Status / Priority / 日程の一括更新</text>
+  <text x="684" y="286" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・週次 Status Update の投稿</text>
+
+  <!-- 下部：いつでも確認・取り消しできる安心ガイド -->
+  <rect x="24" y="324" width="912" height="94" rx="12" fill="#0f172a"/>
+  <text x="44" y="350" font-size="12" font-weight="800" fill="#6ee7b7" font-family="BIZ UDPGothic, sans-serif">🛡️ セキュリティ確認 ＆ いつでも取り消せる場所</text>
+  <text x="44" y="374" font-size="10.5" fill="#e2e8f0" font-family="BIZ UDPGothic, sans-serif">① 端末で確認：  gh auth status（付与されているスコープ一覧をいつでも確認可能）</text>
+  <text x="44" y="394" font-size="10.5" fill="#e2e8f0" font-family="BIZ UDPGothic, sans-serif">② Web で確認・取消：  GitHub 右上アイコン → Settings → Applications → Authorized OAuth Apps →「GitHub CLI」からいつでも失効（Revoke）可能</text>
+</svg>

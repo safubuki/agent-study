@@ -10,15 +10,23 @@ GitHub Projects の最大の強みは、**裏側の Issue データは 1 つだ�
 
 ![1つのGitHub Projectsデータを複数のビューとWIP制限で可視化する設計図](assets/gp-03-views-and-wip.svg)
 
-### おすすめの 5 ビュー構成
+### おすすめの 5 ビュー構成と具体的な設定値
 
-| タブ名（例） | レイアウト | グルーピング／絞り込み | いつ・誰が見るか |
-|---|---|---|---|
-| **① Backlog（メイン看板）** | **Board（カンバン）** | 列：`Status`（`Backlog` / `Ready` / `In progress` / `In review` / `Done`） | 毎日の開発・朝会。進行状況と詰まりを一目で確認 |
-| **② Priority board** | **Board（カンバン）** | 列：`Priority`（`P0 最優先` / `P1 高` / `P2 中` / `将来`） | 週次の優先度決定。「誰の声か」を見ながら順番を並べ替え |
-| **③ Team items** | **Table（表形式）** | 絞り込み：`is:open` | バックログの棚卸し、見積もり（Estimate）や担当の一括入力 |
-| **④ Roadmap** | **Roadmap（タイムライン）** | 期間：`Start date` 〜 `Target date`（または `Iteration`） | 上長・関係者へのリリース計画共有、予定の重なり確認 |
-| **⑤ My items** | **Table / Board** | 絞り込み：`assignee:@me` | 各メンバーが「今日自分がやる仕事」だけに集中するため |
+| タブ名（例） | レイアウト | `⚙ View` で設定する軸 | フィルタ例 | いつ・誰が見るか |
+|---|---|---|---|---|
+| **① カンバン（開発フロー）** | **Board** | `Column by`：`Status`<br/>WIP 上限：`In progress 3` / `In review 5` | （なし、または `-label:future-backlog`） | 毎日の開発・朝会。進行状況と詰まりを一目で確認 |
+| **② Priority board** | **Board** | `Column by`：**`Priority`** | `is:open is:issue` | 週次の優先度決定。完了済みを除き `P0〜P3` で並べ替え |
+| **③ Milestones 一覧** | **Table** | `Group by`：**`Milestone`** | `is:issue` | リリース単位（`v0.1` / `v0.2` 等）の棚卸し（※進捗バーはリポジトリの `Milestones` タブも併用） |
+| **④ Roadmap** | **Roadmap** | `Date fields`：**`Start date` 〜 `Target date`** | （なし） | 上長・関係者へのリリース計画共有、予定の重なり確認 |
+| **⑤ 全アイテム（Table）** | **Table** | `Fields`：全項目を表示 | （なし、または個人用に `assignee:@me`） | 見積もり・担当者・親子進捗の一括入力・棚卸し |
+
+> [!IMPORTANT]
+> **AI・`gh` CLI でプロジェクトを自動構築した後の「ブラウザ 15 秒仕上げ」**  
+> GitHub 公式の GraphQL API（`createProjectV2View` / `updateProjectV2View`）では、ビューの「レイアウト種別」「表示項目」「フィルタ」まで自動作成できます。一方、次の **4 つだけは GitHub UI（画面右上の `⚙ View` 等）から選んで `Save` を押す** 必要があります：
+> 1. **`Priority board`**：`⚙ View` → **`Column by` → `Priority`** → `Save`（これを行わないと初期値の `Status` 列のままカンバンと同じ見た目になります）
+> 2. **`Milestones 一覧`**：`⚙ View` → **`Group by` → `Milestone`** → `Save`（これを行わないとただの全 Issue 一覧になります）
+> 3. **`カンバン` の WIP 上限**：各列の `...` → **`Set column limit`**（例：`In progress: 3`、`In review: 5`）→ `Save`
+> 4. **`Roadmap` の期間項目**：`⚙ View` → **`Date fields` → `Start date` と `Target date`** → `Save`
 
 > [!TIP]
 > **レイアウトの選び方のコツ**  

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 370" role="img" aria-label="罠2：同じブランチを2つのフォルダで同時に開けずマージ拒否される構造と、PRマージによる解決図">
+  <defs>
+    <linearGradient id="t2Bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#fffbeb"/>
+    </linearGradient>
+    <marker id="t2ArrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="t2ArrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="t2ArrEm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="370" rx="18" fill="url(#t2Bg)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="480" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">罠②：同じブランチ（main）を 2 つの机で同時に開けずマージ拒否</text>
+  <text x="480" y="55" text-anchor="middle" font-size="11.5" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">Git は安全装置として「1 つのブランチは同時に 1 フォルダのみ」と制限している</text>
+
+  <!-- 左：NG 状態 -->
+  <rect x="24" y="74" width="446" height="272" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <rect x="24" y="74" width="446" height="32" rx="14" fill="#d97706"/>
+  <rect x="24" y="92" width="446" height="14" fill="#d97706"/>
+  <text x="247" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">✕ 追加机で main に切り替えてマージしようとする</text>
+
+  <!-- 上：.git 倉庫と [main] 札1枚 -->
+  <rect x="116" y="120" width="262" height="58" rx="10" fill="#0f766e"/>
+  <text x="247" y="142" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">🏛 共有の .git 倉庫</text>
+  <rect x="192" y="150" width="110" height="22" rx="11" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="247" y="165" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8" font-family="Consolas, sans-serif">main（1 枠だけ）</text>
+
+  <!-- 左机が main を掴んでいる -->
+  <line x1="210" y1="178" x2="132" y2="222" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#t2ArrBlue)"/>
+  <!-- 右机も main を掴もうとして拒否 -->
+  <line x1="362" y1="224" x2="286" y2="182" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#t2ArrRed)"/>
+  <rect x="306" y="188" width="126" height="22" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="369" y="203" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b91c1c" font-family="BIZ UDPGothic, sans-serif">✕ 使用中のため拒否</text>
+
+  <rect x="44" y="226" width="176" height="72" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="132" y="250" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">📁 メイン机</text>
+  <text x="132" y="270" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af" font-family="Consolas, sans-serif">[main] を専有中</text>
+  <text x="132" y="287" text-anchor="middle" font-size="9.5" fill="#475569" font-family="BIZ UDPGothic, sans-serif">ずっと main を開いたまま</text>
+
+  <rect x="274" y="226" width="178" height="72" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="363" y="250" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e" font-family="BIZ UDPGothic, sans-serif">📁 追加机（feat/a）</text>
+  <text x="363" y="270" text-anchor="middle" font-size="9.5" fill="#b45309" font-family="Consolas, sans-serif">git checkout main</text>
+  <text x="363" y="287" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626" font-family="BIZ UDPGothic, sans-serif">→ already checked out!</text>
+
+  <text x="247" y="328" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309" font-family="BIZ UDPGothic, sans-serif">同じブランチを 2 か所で触れないための Git の安全装置</text>
+
+  <!-- 右：OK 解決状態 -->
+  <rect x="490" y="74" width="446" height="272" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <rect x="490" y="74" width="446" height="32" rx="14" fill="#059669"/>
+  <rect x="490" y="92" width="446" height="14" fill="#059669"/>
+  <text x="713" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">✔ 解決：追加机はそのまま push → GitHub で PR マージ</text>
+
+  <!-- 上：GitHub PR -->
+  <rect x="574" y="120" width="278" height="58" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="713" y="144" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46" font-family="BIZ UDPGothic, sans-serif">☁ GitHub（PR → main へ統合）</text>
+  <text x="713" y="165" text-anchor="middle" font-size="10" fill="#047857" font-family="BIZ UDPGothic, sans-serif">ローカル切替なしで安全に main へ合流！</text>
+
+  <!-- 矢印 -->
+  <line x1="824" y1="226" x2="770" y2="182" stroke="#059669" stroke-width="2.4" marker-end="url(#t2ArrEm)"/>
+  <text x="846" y="206" font-size="9.5" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">git push</text>
+  <line x1="654" y1="178" x2="600" y2="222" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#t2ArrBlue)"/>
+  <text x="580" y="206" font-size="9.5" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">git pull</text>
+
+  <rect x="510" y="226" width="176" height="64" rx="10" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="598" y="250" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">📁 メイン机 [main]</text>
+  <text x="598" y="271" text-anchor="middle" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">最新 main を pull するだけ</text>
+
+  <rect x="740" y="226" width="176" height="64" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="828" y="250" text-anchor="middle" font-size="11" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">📁 追加机 [feat/a]</text>
+  <text x="828" y="271" text-anchor="middle" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">切替せず push → PR 作成</text>
+
+  <rect x="514" y="302" width="398" height="30" rx="8" fill="#0f172a"/>
+  <text x="713" y="321" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">※ローカル直マージしたい場合は、main を開いているメイン机側で merge</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 370" role="img" aria-label="罠3：Worktreeのフォルダを消しても.git倉庫の中に古いブランチが残り続ける構造と解決図">
+  <defs>
+    <linearGradient id="t3Bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f5f3ff"/>
+    </linearGradient>
+    <marker id="t3ArrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="370" rx="18" fill="url(#t3Bg)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="480" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">罠③：作業フォルダを消したのに、古いブランチだけが倉庫に残る</text>
+  <text x="480" y="55" text-anchor="middle" font-size="11.5" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">git worktree remove が消すのは「下の作業机」だけ。上の .git 倉庫にあるブランチ自体は自動で消えない</text>
+
+  <!-- 左：NG 状態 -->
+  <rect x="24" y="74" width="446" height="272" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="24" y="74" width="446" height="32" rx="14" fill="#7c3aed"/>
+  <rect x="24" y="92" width="446" height="14" fill="#7c3aed"/>
+  <text x="247" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">✕ remove だけで終わらせた状態（枝が山積み）</text>
+
+  <!-- 上：.git 倉庫にブランチが山積み -->
+  <rect x="52" y="118" width="390" height="92" rx="12" fill="#0f766e"/>
+  <text x="247" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">🏛 共有の .git 倉庫（古いブランチが溜まり続ける！）</text>
+  <rect x="70" y="152" width="76" height="24" rx="12" fill="#dbeafe"/>
+  <text x="108" y="168" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8" font-family="Consolas, sans-serif">main</text>
+  <rect x="154" y="152" width="84" height="24" rx="12" fill="#fef3c7"/>
+  <text x="196" y="168" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e" font-family="Consolas, sans-serif">feat/a</text>
+  <rect x="246" y="152" width="84" height="24" rx="12" fill="#fef3c7"/>
+  <text x="288" y="168" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e" font-family="Consolas, sans-serif">feat/b</text>
+  <rect x="338" y="152" width="88" height="24" rx="12" fill="#fef3c7"/>
+  <text x="382" y="168" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e" font-family="Consolas, sans-serif">old-fix…</text>
+  <text x="247" y="198" text-anchor="middle" font-size="9.5" fill="#fde68a" font-weight="700" font-family="BIZ UDPGothic, sans-serif">机は消えてもブランチはそのまま残り、どれが不要かわからなくなる</text>
+
+  <line x1="150" y1="210" x2="150" y2="238" stroke="#0f766e" stroke-width="2.2" marker-end="url(#t3ArrTeal)"/>
+
+  <rect x="56" y="242" width="188" height="58" rx="10" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="150" y="266" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">📁 メイン机 [main]</text>
+  <text x="150" y="286" text-anchor="middle" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">見た目は 1 フォルダ</text>
+
+  <rect x="266" y="242" width="176" height="58" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <text x="354" y="266" text-anchor="middle" font-size="10.5" font-weight="800" fill="#64748b" font-family="BIZ UDPGothic, sans-serif">📁 追加机は撤去済み</text>
+  <text x="354" y="286" text-anchor="middle" font-size="9.5" fill="#64748b" font-family="BIZ UDPGothic, sans-serif">（remove 完了）</text>
+
+  <text x="247" y="328" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6" font-family="BIZ UDPGothic, sans-serif">「机を片付ける」と「ブランチを消す」は別操作</text>
+
+  <!-- 右：OK 解決状態 -->
+  <rect x="490" y="74" width="446" height="272" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <rect x="490" y="74" width="446" height="32" rx="14" fill="#059669"/>
+  <rect x="490" y="92" width="446" height="14" fill="#059669"/>
+  <text x="713" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">✔ 解決：remove ＋ branch -d を必ず 2 行セットにする</text>
+
+  <!-- 上：スッキリした .git 倉庫 -->
+  <rect x="556" y="122" width="314" height="72" rx="12" fill="#0f766e"/>
+  <text x="713" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">🏛 共有の .git 倉庫（スッキリ！）</text>
+  <rect x="658" y="158" width="110" height="24" rx="12" fill="#dcfce7"/>
+  <text x="713" y="174" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857" font-family="Consolas, sans-serif">main のみ ✔</text>
+
+  <line x1="713" y1="194" x2="713" y2="226" stroke="#0f766e" stroke-width="2.4" marker-end="url(#t3ArrTeal)"/>
+
+  <rect x="615" y="230" width="196" height="54" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="713" y="253" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46" font-family="BIZ UDPGothic, sans-serif">📁 メイン机 [main]</text>
+  <text x="713" y="272" text-anchor="middle" font-size="9.5" fill="#047857" font-family="BIZ UDPGothic, sans-serif">フォルダもブランチも残骸ゼロ</text>
+
+  <rect x="514" y="298" width="398" height="34" rx="8" fill="#0f172a"/>
+  <text x="713" y="319" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6ee7b7" font-family="Consolas, sans-serif">git worktree remove ../my-app-feat-a  &amp;&amp;  git branch -d feat/a</text>
+</svg>

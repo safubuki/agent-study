@@ -38,7 +38,7 @@
 
   <!-- ルート1 -->
   <rect x="316" y="130" width="356" height="54" rx="10" fill="#eef2ff" stroke="#818cf8"/>
-  <text x="330" y="151" font-size="11.5" font-weight="800" fill="#3730a3" font-family="BIZ UDPGothic, sans-serif">① Copilot Coding Agent（クラウド非同期）</text>
+  <text x="330" y="151" font-size="11.5" font-weight="800" fill="#3730a3" font-family="BIZ UDPGothic, sans-serif">① Copilot cloud agent（クラウド非同期）</text>
   <text x="330" y="171" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">Issue に copilot を割当 → 実装・テスト・ドラフト PR を自動作成</text>
 
   <!-- ルート2 -->

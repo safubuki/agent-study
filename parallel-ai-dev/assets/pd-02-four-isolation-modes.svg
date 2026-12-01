@@ -11,17 +11,17 @@
   <text x="480" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">GitHub Copilot で選べる「4 つの隔離方式」</text>
   <text x="480" y="58" text-anchor="middle" font-size="12" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">「クラウドで完全非同期」か「手元で即確認」かで、最適な隔離方法を使い分ける</text>
 
-  <!-- 方式 A: Copilot Coding Agent -->
+  <!-- 方式 A: Copilot cloud agent -->
   <rect x="24" y="84" width="218" height="258" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.4"/>
   <rect x="24" y="84" width="218" height="38" rx="14" fill="#1d4ed8"/>
   <rect x="24" y="106" width="218" height="16" fill="#1d4ed8"/>
   <text x="133" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">★ 方式 A：クラウド自律実行</text>
-  <text x="133" y="144" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a" font-family="BIZ UDPGothic, sans-serif">Copilot Coding Agent</text>
+  <text x="133" y="144" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a" font-family="BIZ UDPGothic, sans-serif">Copilot cloud agent</text>
   <rect x="44" y="156" width="178" height="24" rx="12" fill="#dbeafe"/>
-  <text x="133" y="172" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">隔離単位：Actions 一時環境</text>
+  <text x="133" y="172" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">隔離単位：クラウドの独立環境</text>
   <text x="40" y="204" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・Issue に copilot を割当</text>
   <text x="40" y="224" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・PC 負荷ゼロで何本も並列</text>
-  <text x="40" y="244" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・完了後にドラフト PR 作成</text>
+  <text x="40" y="244" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・ドラフト PR で成果が届く</text>
   <rect x="38" y="266" width="190" height="60" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
   <text x="133" y="286" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">向く場面（本命）</text>
   <text x="133" y="304" text-anchor="middle" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">仕様明確な機能・バグ修正を</text>

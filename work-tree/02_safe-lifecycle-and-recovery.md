@@ -74,7 +74,7 @@ PR のマージが終わった Worktree をきれいに片付けたいです。
 このリポジトリの構成・サイズ・依存関係・ローカル起動手順を確認してください。
 複数機能を AI で並列開発する場合、次のどれが一番トラブルが少なく現実的か、理由と最初の一手を提案してください。
 
-- GitHub Copilot Coding Agent（クラウド並列）
+- GitHub Copilot cloud agent（クラウド並列）
 - VS Code の Worktree Isolation（自動 Worktree 管理）
 - 別フォルダへの 2 スロット git clone
 ```
@@ -89,7 +89,7 @@ PR のマージが終わった Worktree をきれいに片付けたいです。
 
 | 優先順 | 選び方 | ポイント |
 |---|---|---|
-| **第 1 選択** | **クラウド隔離**（GitHub Copilot Coding Agent） | そもそもローカル PC にフォルダを増やさず、終わったら環境ごと自動破棄される |
+| **第 1 選択** | **クラウド隔離**（GitHub Copilot cloud agent） | そもそもローカル PC にフォルダを増やさず、実行環境の後始末もクラウド側で管理される |
 | **第 2 選択** | **IDE / AI の自動 Worktree 管理**（VS Code Worktree Isolation / Claude Code `--worktree`） | 作成・命名・後片付けをツールが担うため、5 大トラブルをほぼ自動で回避できる |
 | **第 3 選択** | **AI に自然言語で頼む手動 Worktree**（または **別フォルダ Clone**） | 手動でコマンドを覚える必要なし。管理の単純さ最優先なら別 Clone でも全く問題なし |
 

@@ -40,11 +40,17 @@
 
 ## 罠④：親リポジトリの「中」に作ってしまい、フォルダ構造が二重に混乱
 
-![罠4：親リポジトリの中にWorktreeを入れ子配置するとgit statusや検索が混乱する構造と、兄弟フォルダ配置による解決図](assets/wt-trap-04-nested-folder.svg)
+![罠4：親リポジトリの中に除外設定なしでWorktreeを置くとgit statusや検索が混乱する構造と、兄弟フォルダ配置または.gitignore除外による解決図](assets/wt-trap-04-nested-folder.svg)
 
-- **起きる現象**：「`my-app/wt-feat-a` のように中に作ったら、`git status` に大量の未追跡ファイルが出たり、VS Code の検索で同じコードが 2 重にヒットして訳がわからなくなった」
-- **裏側で起きていたこと**：Git リポジトリの配下に別フォルダを置くと、親リポジトリから見れば「知らないフォルダが丸ごと増えた」状態に見えます。
-- **防ぎ方・直し方**：手動で作るときは必ず親の **「1 階層上の隣（兄弟フォルダ）」** に並べます（例：`C:\work\my-app` の隣に `C:\work\my-app-feat-a`）。VS Code や Claude Code の自動 Worktree 機能を使えば適切な場所へ自動配置してくれます。
+- **起きる現象**：「`my-app/wt-feat-a` のように中に作ったら、`git status` に見慣れないフォルダが出続けたり、VS Code の検索で同じコードが 2 重にヒットしたりして訳がわからなくなった」
+- **裏側で起きていたこと**：Git 自体は、リポジトリの中に Worktree を作ることを禁止していません（[sources.md](sources.md) G1）。問題は **除外設定をしていないこと** です。
+  - 親リポジトリから見ると、中の Worktree は「知らないフォルダ」なので、`git status` に `?? wt-feat-a/` という未追跡フォルダとして出続けます。
+  - その状態で `git add -A` を打つと、`adding embedded git repository` という警告とともに **埋め込みリポジトリとして親に誤って追加** されます。
+  - エディタの全体検索も、除外していなければ Worktree の中まで探すため、同じコードが 2 重にヒットします。
+- **防ぎ方・直し方**：
+  - **手動で作るなら、親の「1 階層上の隣（兄弟フォルダ）」に並べるのが一番シンプル** です（例：`C:\work\my-app` の隣に `C:\work\my-app-feat-a`）。
+  - 中に置く場合は、置き場所を **`.gitignore` で除外** します。たとえば Claude Code は既定で `.claude/worktrees/<名前>/` にリポジトリの中へ Worktree を作り、公式ドキュメントは `.claude/worktrees/` を `.gitignore` に追加するよう案内しています（[sources.md](sources.md) A1）。VS Code の検索は既定で `.gitignore` を尊重するため、除外すれば 2 重ヒットも収まります。
+  - すでに `git add` してしまった場合は、`git rm --cached <フォルダ名>` でインデックスから外します。
 
 ---
 
@@ -54,9 +60,9 @@
 
 - **起きる現象**：「新しいフォルダでアプリを動かそうとしたらエラーで動かない！」「2 つ同時に開発サーバーを起動したら片方が落ちた」
 - **裏側で起きていたこと**：
-  - Git Worktree が共有するのは **Git で追跡されている履歴だけ** です。`.gitignore` に入っている **`node_modules`・`.venv`・`.env`** は新しいフォルダに自動コピーされません（[sources.md](sources.md) H1, A1）。
-  - さらに隔離されるのはフォルダだけで、**PC のポート番号（`localhost:3000` 等）やローカル DB は共通** です。
-- **防ぎ方・直し方**：新フォルダで依存パッケージを再導入（`npm ci` 等）し、同時起動時はポートを `3001` / `3002` のようにずらします。環境差分ごと丸ごと隔離したい場合は、**GitHub Copilot Coding Agent（クラウド）** や **GitHub Codespaces** を使うほうが圧倒的にラクです。
+  - Git Worktree が共有するのは **Git で追跡されている履歴だけ** です。`.gitignore` に入っている **`node_modules`・`.venv`・`.env`** は新しいフォルダに入りません（[sources.md](sources.md) V1, A1）。
+  - さらに隔離されるのは作業ファイルだけで、PC そのものへのアクセスは分かれません（[sources.md](sources.md) V1）。つまり **PC のポート番号（`localhost:3000` 等）やローカル DB は共通** です。
+- **防ぎ方・直し方**：新フォルダで依存パッケージを再導入（`npm ci` 等）し、同時起動時はポートを `3001` / `3002` のようにずらします。Claude Code なら `.worktreeinclude` に `.env` などを書いておくと、新しい Worktree へ自動でコピーされます（[sources.md](sources.md) A1）。環境差分ごと丸ごと隔離したい場合は、**GitHub Copilot cloud agent（クラウド）** や **GitHub Codespaces** を使うほうが圧倒的にラクです。
 
 ---
 

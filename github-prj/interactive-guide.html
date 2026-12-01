@@ -754,7 +754,7 @@
           <span class="step-label">👇 3 つの連携ルートをクリックして使い分けを確認</span>
           <div class="select-grid" id="aiTabs">
             <button type="button" class="sel-btn active" data-ai="0">
-              <span class="sel-title">① Copilot Coding Agent</span>
+              <span class="sel-title">① Copilot cloud agent</span>
               <span class="sel-sub">Issue に割当 → クラウド自動実装</span>
             </button>
             <button type="button" class="sel-btn" data-ai="1">
@@ -1280,7 +1280,7 @@
       // STEP 4: AI 連携 3 ルート比較
       const AI_ROUTES = [
         {
-          title: "① Copilot Coding Agent（クラウド非同期）",
+          title: "① Copilot cloud agent（クラウド非同期）",
           desc: "GitHub の Issue 画面で担当（Assignees）に copilot を割り当てるだけで、クラウド上の独立環境でコードを編集・テストし、ドラフト PR を作成してくれます。",
           pros: "・自分のローカル PC や作業中ブランチを汚さない<br>・複数 Issue を同時にアサインして並列処理できる<br>・PR コメントで @copilot に修正指示して反復できる",
           fit: "・完了条件が明確なバグ修正、テスト追加、小〜中規模の機能実装<br>・前提：対応プランと組織での機能有効化が必要"

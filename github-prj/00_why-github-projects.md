@@ -23,21 +23,27 @@ GitHub 公式のプロジェクト運用ベストプラクティス（*Best prac
 | **コードとタスクの距離** | 外部連携プラグインや ID 転記が必要 | **PR の `Closes #123` で標準直結**。履歴も 1 画面で完結 |
 | **ステータス更新** | 完了後に別ツールを開いて手動変更しがち | **PR マージで Issue 自動閉鎖 → ボードも自動で `Done`** |
 | **追加費用・アカウント** | 別ツールの契約・権限管理が増える | 既存の GitHub アカウントと権限のまま始められる |
-| **AI エージェントとの相性** | 外部ツール用の認証や MCP 設定が別途必要 | **Copilot Coding Agent・GitHub MCP・`gh` CLI がネイティブ対応** |
+| **AI エージェントとの相性** | 外部ツール用の認証や MCP 設定が別途必要 | **Copilot cloud agent（旧称 coding agent）・GitHub MCP・`gh` CLI がネイティブ対応** |
 | **多面的な可視化** | ツール独自の高度なレポートが強み | **Table・Board・Roadmap・Insights・Status Update** で開発チームの可視化は十分カバー |
 
 ---
 
-## 3. GitHub 公式がすすめる 6 つの基本原則
+## 3. GitHub 公式がすすめる 10 のベストプラクティス
 
-GitHub 公式の *Best practices for Projects*（[sources.md](sources.md) G10）では、プロジェクトをうまく回すために次の 6 点を挙げています。本ガイドの設計は、すべてこの公式原則に沿っています。
+GitHub 公式の *Best practices for Projects*（[sources.md](sources.md) G10）では、プロジェクトをうまく回すために次の 10 項目を挙げています。右端に、本ガイドでそれぞれを扱っている章を示します。
 
-1. **Issue と PR を横断してやり取りする**：`@メンション` や担当者（Assignee）で責任を明確にし、関連する Issue と PR を必ずリンクする。
-2. **大きな課題は小さく分解する**：**Sub-issues（子課題）** や **依存関係（Dependencies）** を使い、チームメンバー（や AI）が並列に着手しやすく、PR レビューもしやすい粒度に切る。
-3. **説明・README・Status Update で背景を共有する**：プロジェクトの README に「各列の定義（何が揃ったら Ready にするか等）」を書き、定期的に **Status Update** で全体状況を共有する。
-4. **見る人に合わせて複数のビューを作る**：開発メンバー用のカンバン、優先度決定用のプライオリティボード、上長・関係者用のロードマップを、**同じ 1 つのデータから切り替える**。
-5. **唯一の情報源（Single Source of Truth）を保つ**：担当者・ラベル・マイルストーン・目標日などを 1 か所に集約し、あちこちに同じ情報を重複して書かない。
-6. **テンプレートで標準化する**：よく使うビュー・カスタム項目・自動化ルールを **Project Template（プロジェクトテンプレート）** に保存し、新しい案件でも同じ型で即スタートできるようにする。
+| # | 公式のベストプラクティス | 要点 | 本ガイドの該当箇所 |
+|---|---|---|---|
+| 1 | **Issue と PR を横断してやり取りする** | `@メンション` や担当者（Assignee）で責任を明確にし、関連する Issue と PR をリンクする | [02 章 ③](02_views-workflows-and-insights.md)（`Closes #番号`） |
+| 2 | **大きな課題は小さく分解する** | **Sub-issues（子課題）**・**Issue Types**・**依存関係（Dependencies）**、Milestone やラベルで、並列に着手しやすくレビューしやすい粒度に切る | [01 章](01_issue-design-and-taxonomy.md) |
+| 3 | **説明・README・Status Update で情報を共有する** | プロジェクトの目的やビューの使い方を説明・README に書き、**Status Update**（`On track` / `At risk` 等＋日付）で状況を共有する | [02 章 ④](02_views-workflows-and-insights.md)、[03 章 雛形④](03_ai-driven-project-loop.md) |
+| 4 | **目的に合わせたビューを作る** | Table・Board・Roadmap を、フィルタ・グループ化・並べ替え・スライス・フィールド合計・列の上限（Column limit）と組み合わせ、**同じ 1 つのデータから切り替える** | [02 章 ①②](02_views-workflows-and-insights.md) |
+| 5 | **フィールドの型を使い分けてメタデータを付ける** | 日付・数値・単一選択・テキスト・イテレーションのカスタムフィールドで、優先度・見積もり・日程などを持たせる | [02 章「フィールドの型」](02_views-workflows-and-insights.md) |
+| 6 | **自動化で常に最新に保つ** | 組み込みワークフロー（クローズで `Done` 等）・自動アーカイブ・自動追加を使い、さらに必要なら GitHub Actions や GraphQL API で拡張する | [02 章 ③](02_views-workflows-and-insights.md) |
+| 7 | **チャートとインサイトで進捗を可視化・共有する** | プロジェクトのアイテムからチャートを作り、プロジェクトを見られる人と進捗を共有する | [02 章 ④](02_views-workflows-and-insights.md) |
+| 8 | **プロジェクトテンプレートで標準化する** | ビュー・フィールド・ドラフト Issue・ワークフロー（自動追加を除く）・インサイトを設定済みのプロジェクトを、組織内でテンプレートとして共有する | [03 章 雛形④](03_ai-driven-project-loop.md) |
+| 9 | **プロジェクトをチームやリポジトリにリンクする** | リポジトリにリンクするとリポジトリの `Projects` タブから、チームにリンクするとチームの Projects ページからたどり着ける | [02 章「リンク」](02_views-workflows-and-insights.md) |
+| 10 | **唯一の情報源（Single Source of Truth）を保つ** | 同じ値を複数の場所で管理しない。担当者・マイルストーン・ラベルは Issue と自動で同期される | 本章 1・5 |
 
 ---
 
@@ -54,7 +60,7 @@ GitHub 公式の *Best practices for Projects*（[sources.md](sources.md) G10）
 - **お客様・社内の声を受けながら素早く改善を回す製品開発**
   - `Issue Type` × 3 つの声ラベル（`voice:customer` / `voice:internal` / `voice:dev`）× `Priority board` の組み合わせだけで、優先度判断から着手まで迷わず回せます。
 - **AI エージェントと並列に開発を進めたい場面**
-  - Copilot Coding Agent・GitHub MCP・`gh` CLI がネイティブにつながるため、「Issue を読んで実装 → PR で自動クローズ」まで一気通貫で自動化できます。
+  - Copilot cloud agent・GitHub MCP・`gh` CLI がネイティブにつながるため、「Issue を読んで実装 → PR で自動クローズ」まで一気通貫で自動化できます。
 
 ### 🔵 Jira（専用プロジェクト管理ツール）を使うべき場面
 

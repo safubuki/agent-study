@@ -330,7 +330,7 @@
           <div class="select-grid four" id="isoTabs">
             <button type="button" class="sel-btn active" data-iso="0">
               <span class="sel-title">★ 方式 A：クラウド自律</span>
-              <span class="sel-sub">Copilot Coding Agent</span>
+              <span class="sel-sub">Copilot cloud agent</span>
             </button>
             <button type="button" class="sel-btn" data-iso="1">
               <span class="sel-title">方式 B：VS Code 自動隔離</span>
@@ -369,7 +369,7 @@
         <div class="stage">
           <div class="diag-list" id="diagList">
             <div class="diag-row" data-q="0">
-              <div class="diag-q">Q1. 会社の GitHub で Copilot Coding Agent（クラウド実行）を利用できますか？</div>
+              <div class="diag-q">Q1. 会社の GitHub で Copilot cloud agent（クラウド実行）を利用できますか？</div>
               <div class="yn-group">
                 <button type="button" class="yn-btn active" data-v="cloud">はい（利用可・または有効化できる）</button>
                 <button type="button" class="yn-btn" data-v="local">いいえ（ローカル実行のみ許可）</button>
@@ -469,7 +469,7 @@
       <h2>Copilot / Codex / Claude Code / Antigravity（`/swarm`）を図で見比べる</h2>
       <div class="story-box">
         <strong>「Antigravity の <code>/swarm</code> って、機能ごとの並列開発とどう違うの？」：</strong>
-        結論から言うと<strong>得意分野が違う 2 種類の並列</strong>です。機能 A・B・C を別々の Issue から別々の PR で安全にレビュー＆マージしたいなら<strong>「タスク並列（Copilot クラウド / Codex サンドボックス / Worktree）」</strong>が最もシンプル。一方 <strong><code>/swarm</code> は「1 つの大きな目標を、本体と同等モデルで動く複数ワーカーが共有ボードで協調しながら仕上げるチーム並列」</strong>が本領です（隔離ワークスペースを使えば機能並列も技術的には可能ですが、司令塔の調整が入る分、独立 PR 運用には前者の方が軽快です）。
+        結論から言うと<strong>得意分野が違う 2 種類の並列</strong>です。機能 A・B・C を別々の Issue から別々の PR で安全にレビュー＆マージしたいなら<strong>「タスク並列（Copilot クラウド / Codex サンドボックス / Worktree）」</strong>が最もシンプル。一方 <strong><code>/swarm</code> は「1 つの大きな目標を、会話と同じモデルで動く複数ワーカーが共有メッセージボードで協調しながら仕上げるチーム並列」</strong>が本領です（ワーカーごとの作業コピーを使えば機能並列も技術的には可能ですが、司令塔の調整が入る分、独立 PR 運用には前者の方が軽快です）。
       </div>
 
       <div class="figure-frame">
@@ -534,10 +534,10 @@
       // STEP 1: 4方式比較
       const ISOS = [
         {
-          title: "★ 方式 A：GitHub Copilot Coding Agent（クラウド自律実行）",
-          desc: "Issue の担当者に copilot を割り当てると、タスクごとに独立した一時的 GitHub Actions 環境（Ephemeral Environment）が起動し、実装・テスト・ドラフト PR 作成まで裏で並列完了します。",
-          pros: "・自分の PC の負荷・ディスク・ポート消費がゼロ<br>・作業完了後に使い捨て破棄されるためゴミが残らない<br>・デフォルトでファイアウォール保護があり企業利用で安心",
-          care: "・初回だけ AI に頼んで copilot-setup-steps.yml を作らせると精度が劇的に向上<br>・ローカル専用アプリ（社内 CAD 等）には直接アクセスできない"
+          title: "★ 方式 A：GitHub Copilot cloud agent（クラウド自律実行）",
+          desc: "Issue の担当者に copilot を割り当てると、タスクごとに独立したクラウド環境（cloud sandbox または GitHub Actions 環境）が起動し、実装・テスト・ドラフト PR 作成まで裏で並列完了します（旧称 Copilot coding agent。2026 年 10 月から「Copilot in the cloud」に統合）。",
+          pros: "・自分の PC の負荷・ディスク・ポート消費がゼロ<br>・実行環境はクラウド側にあり、手元 PC にゴミが残らない<br>・デフォルトでファイアウォール保護があり企業利用で安心",
+          care: "・初回だけ AI に頼んで copilot-setup-steps.yml を作らせると精度が劇的に向上（この YAML は GitHub Actions 環境のセッションで使われる）<br>・ローカル専用アプリ（社内 CAD 等）には直接アクセスできない"
         },
         {
           title: "方式 B：VS Code Copilot Worktree Isolation（手元自動隔離）",
@@ -580,15 +580,15 @@
       const ans = ["cloud", "no", "async", "ok"];
       const PLANS = {
         A: {
-          title: "おすすめ：★ 方式 A（GitHub Copilot Coding Agent クラウド並列）",
-          why: "会社でクラウド実行が使えて自動テスト可能な案件なら、Coding Agent が本命です。ローカル PC を汚さず 2〜3 本の PR を裏で同時生成できます。",
+          title: "おすすめ：★ 方式 A（GitHub Copilot cloud agent クラウド並列）",
+          why: "会社でクラウド実行が使えて自動テスト可能な案件なら、cloud agent が本命です。ローカル PC を汚さず 2〜3 本の PR を裏で同時生成できます。",
           steps: [
             ["STEP 1：初回準備を AI に任せる", "VS Code の Copilot に下のプロンプトを貼り、.github/workflows/copilot-setup-steps.yml を自動生成して main へ反映する。"],
             ["STEP 2：独立 Issue を 2〜3 件用意", "編集ファイルが被らないタスクを選び、完了条件と対象範囲を書いて Issue 化する。"],
             ["STEP 3：Assignees に copilot を割当", "GitHub の各 Issue 画面で担当に copilot を割り当てる → クラウド独立環境 × 複数 が自動起動！"],
             ["STEP 4：PR を 1 本ずつレビュー＆マージ", "届いたドラフト PR に必要なら @copilot で修正依頼 → 確認できたら 1 本ずつ main へマージ。"]
           ],
-          prompt: "このリポジトリで GitHub Copilot Coding Agent を使うため、言語や依存関係を自動判定して `.github/workflows/copilot-setup-steps.yml`（ジョブ名 `copilot-setup-steps`）を作成してください。"
+          prompt: "このリポジトリで GitHub Copilot cloud agent を使うため、言語や依存関係を自動判定して `.github/workflows/copilot-setup-steps.yml`（ジョブ名 `copilot-setup-steps`）を作成してください。"
         },
         B: {
           title: "おすすめ：方式 B（VS Code Copilot Worktree Isolation）",
@@ -603,11 +603,11 @@
         },
         C: {
           title: "おすすめ：方式 C（GitHub Codespaces 複数起動）＋ 方式 A の併用",
-          why: "画面を見ながら対話したい重い機能は Codespaces で環境丸ごと分離し、並行して定型タスクは Coding Agent へ投げる二刀流が最適です。",
+          why: "画面を見ながら対話したい重い機能は Codespaces で環境丸ごと分離し、並行して定型タスクは cloud agent へ投げる二刀流が最適です。",
           steps: [
             ["STEP 1：Codespaces を 2 つ起動", "GitHub の「Code → Codespaces」から機能 A 用・機能 B 用を別ブランチで起動し、わかりやすい表示名を付ける。"],
             ["STEP 2：各環境で AI と対話開発", "ポート・DB・ブラウザプレビューまで完全分離されているため、干渉を気にせず画面確認しながら進める。"],
-            ["STEP 3：定型タスクは Coding Agent へ", "バグ修正やテスト追加は Issue に copilot をアサインして裏で並行処理させる。"],
+            ["STEP 3：定型タスクは cloud agent へ", "バグ修正やテスト追加は Issue に copilot をアサインして裏で並行処理させる。"],
             ["STEP 4：PR マージ後に環境を停止・削除", "マージが終わった Codespace は削除して計算枠・ストレージ消費を防ぐ。"]
           ],
           prompt: "この機能（Issue #番号）をこのブランチで実装してください。編集対象は <フォルダ名> に限定し、完了後は `Closes #番号` を付けた PR を作成してください。"
@@ -745,7 +745,7 @@
 
       // STEP 5: AI 汎用プロンプト 4 選
       const TPLS = [
-`このリポジトリで GitHub Copilot Coding Agent（クラウド並列実行）を使えるように準備したいです。
+`このリポジトリで GitHub Copilot cloud agent（クラウド並列実行）を使えるように準備したいです。
 リポジトリの言語・パッケージ管理・テストコマンドを自動で確認し、以下を作成・提案してください。
 
 1. \`.github/workflows/copilot-setup-steps.yml\` を公式仕様（ジョブ名 \`copilot-setup-steps\`・\`workflow_dispatch\` あり）に沿って作成する。

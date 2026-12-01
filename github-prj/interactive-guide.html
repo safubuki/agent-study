@@ -337,8 +337,44 @@
     .opt-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
     .opt-col { padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); font-size: 0.86rem; }
 
+    /* コラム（進化年表 & Jira 比較） */
+    .column-jump {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-top: 10px; padding: 10px 14px; border-radius: 11px;
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      color: var(--accent); text-decoration: none; font-size: 0.84rem; font-weight: 800;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .column-jump:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .timeline-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    }
+    .tl-item {
+      padding: 13px 14px; border-radius: 12px; background: var(--surface-soft);
+      border: 1.5px solid var(--border); font-size: 0.83rem; line-height: 1.55;
+    }
+    .tl-item.recent {
+      background: var(--emerald-soft); border-color: var(--emerald);
+    }
+    .tl-date {
+      display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 0.72rem; font-weight: 800;
+      background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink-muted); margin-bottom: 6px;
+    }
+    .tl-item.recent .tl-date {
+      background: var(--emerald); color: #ffffff; border-color: var(--emerald);
+    }
+    [data-theme="dark"] .tl-item.recent .tl-date { color: #0b1120; }
+    .tl-title { display: block; font-size: 0.9rem; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+    .verdict-pill {
+      display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 0.78rem; font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .verdict-gh { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald); }
+    .verdict-jira { background: var(--violet-soft); color: var(--violet); border: 1px solid var(--violet); }
+    .verdict-hybrid { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); }
+
     @media (max-width: 820px) {
-      .pillars, .toc-grid, .board-wrap, .chain-grid, .select-grid, .select-grid.four, .tax-grid, .opt-cols {
+      .pillars, .toc-grid, .board-wrap, .chain-grid, .select-grid, .select-grid.four, .tax-grid, .opt-cols, .timeline-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -422,6 +458,10 @@
         <a class="toc-item" href="#step4"><span class="toc-no">5</span>AI 連携 3 方式比較</a>
         <a class="toc-item" href="#step5"><span class="toc-no">6</span>すぐ使える雛形 4 種</a>
       </div>
+      <a class="column-jump" href="#jira-column">
+        <span>📌 コラム：なぜ「今」Jira の代替になるのか？（2022〜2025 進化年表 ＆ 使い分け判断ガイド）</span>
+        <span>読む →</span>
+      </a>
     </section>
 
     <!-- STEP 1 -->
@@ -623,6 +663,35 @@
           ① <strong>Priority board</strong>：<code>Column by → Priority</code>（＋フィルタ <code>is:open is:issue</code>）　② <strong>Milestones 一覧</strong>：<code>Group by → Milestone</code>（＋フィルタ <code>is:issue</code>）　③ <strong>カンバン</strong>：列の <code>... → Set column limit</code>（3 / 5）　④ <strong>Roadmap</strong>：<code>Date fields → Start date / Target date</code>
         </div>
       </div>
+
+      <div class="exp-card" style="margin-top:22px;">
+        <div class="step-bar">
+          <span class="step-label">📸 実物スクリーンショットで見る「同じ 1 データ → 4 ビュー」（SnapLite Camera 公開サンプル）</span>
+          <div class="select-grid four" id="realViewTabs">
+            <button type="button" class="sel-btn active" data-rv="0">
+              <span class="sel-title">📋 ① カンバン</span>
+              <span class="sel-sub">Status 5 列＋進捗バー</span>
+            </button>
+            <button type="button" class="sel-btn" data-rv="1">
+              <span class="sel-title">🔥 ② Priority board</span>
+              <span class="sel-sub">P0〜P3 優先度列</span>
+            </button>
+            <button type="button" class="sel-btn" data-rv="2">
+              <span class="sel-title">🚩 ③ Milestones 一覧</span>
+              <span class="sel-sub">リリース別にグループ化</span>
+            </button>
+            <button type="button" class="sel-btn" data-rv="3">
+              <span class="sel-title">📅 ④ Roadmap</span>
+              <span class="sel-sub">ガント風タイムライン</span>
+            </button>
+          </div>
+        </div>
+        <div class="stage" id="realViewStage"></div>
+        <div class="takeaway">
+          <span class="takeaway-head">🔗 実際に触れる公開サンプルボード</span>
+          上の 4 画面はすべて <a href="https://github.com/users/safubuki/projects/3" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800;">SnapLite Camera 開発プロジェクト（#3）</a> の実画面です。ラベルを <strong>3 つの声（<code>voice:customer</code> / <code>voice:internal</code> / <code>voice:dev</code>）だけ</strong> に絞ることで、色が増えすぎずどのビューでもスッキリ見渡せます。
+        </div>
+      </div>
     </section>
 
     <!-- STEP 3 -->
@@ -739,6 +808,87 @@
             <button type="button" class="copy-btn" id="copyTplBtn">📋 コピー</button>
             <pre class="code-pre" id="tplCode"></pre>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLUMN: 進化年表 & Jira との使い分け -->
+    <section class="lesson" id="jira-column">
+      <span class="lesson-kicker">COLUMN — なぜ今 Jira 代替として使えるようになったのか？</span>
+      <h2>GitHub Projects の進化年表（2022〜2025）＆ Jira との使い分け</h2>
+      <div class="story-box">
+        <strong>「昔より圧倒的に充実している」のは気のせいではありません：</strong>
+        ボードやロードマップの土台は 2022〜2024年に整いましたが、<strong>Jira 代替の決定打になった <code>Issue Types</code>・<code>Sub-issues</code>（親子階層）・<code>Dependencies</code>（依存関係）は 2025年春〜夏に一気に揃ったごく新しい機能群</strong>です。
+      </div>
+
+      <div class="exp-card" style="margin-bottom:20px;">
+        <div class="step-bar">
+          <span class="step-label">📅 GitHub 公式リリース年表（緑枠が 2025 年に揃った決定打）</span>
+        </div>
+        <div class="stage">
+          <div class="timeline-grid">
+            <div class="tl-item">
+              <span class="tl-date">2022年7月 GA</span>
+              <span class="tl-title">Projects（現行 v2）</span>
+              Table（表）・Board（看板）・カスタム項目・複数ビュー切替の土台が完成。
+            </div>
+            <div class="tl-item">
+              <span class="tl-date">2023年3月 / 6月</span>
+              <span class="tl-title">Roadmap ＆ WIP 上限</span>
+              タイムライン表示と、カンバン列ごとのソフトリミット上限表示を追加。
+            </div>
+            <div class="tl-item">
+              <span class="tl-date">2024年1月</span>
+              <span class="tl-title">Status Updates</span>
+              健康度（<code>On track</code> 等）と週次サマリーをプロジェクト右上に集約。
+            </div>
+            <div class="tl-item recent">
+              <span class="tl-date">2025年4月 GA ★</span>
+              <span class="tl-title">Issue Types（課題種別）</span>
+              ラベル頼みを卒業し、ネイティブの <code>Feature</code> / <code>Bug</code> / <code>Task</code> 分類に対応。
+            </div>
+            <div class="tl-item recent">
+              <span class="tl-date">2025年4月 GA ★</span>
+              <span class="tl-title">Sub-issues（親子階層）</span>
+              最大 8 階層の親子管理と、親カード上の自動進捗バーが正式提供。
+            </div>
+            <div class="tl-item recent">
+              <span class="tl-date">2025年8月 ★</span>
+              <span class="tl-title">Dependencies（依存関係）</span>
+              「先に終わるべき課題（<code>blocked by</code> / <code>blocking</code>）」を標準機能で管理可能に。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="step-bar">
+          <span class="step-label">👇 現場のシーンをクリックして「GitHub Projects vs. Jira」のおすすめ使い分けを確認</span>
+          <div class="select-grid four" id="jiraTabs">
+            <button type="button" class="sel-btn active" data-j="0">
+              <span class="sel-title">① 小〜中規模開発＆報告</span>
+              <span class="sel-sub">進捗・リリース報告をラクに</span>
+            </button>
+            <button type="button" class="sel-btn" data-j="1">
+              <span class="sel-title">② AI 並列・高速開発</span>
+              <span class="sel-sub">Copilot / MCP / gh 連動</span>
+            </button>
+            <button type="button" class="sel-btn" data-j="2">
+              <span class="sel-title">③ 厳密承認＆SLA管理</span>
+              <span class="sel-sub">強制ゲート・サポート窓口</span>
+            </button>
+            <button type="button" class="sel-btn" data-j="3">
+              <span class="sel-title">④ 非エンジニア混在組織</span>
+              <span class="sel-sub">全社業務・工数原価管理</span>
+            </button>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="opt-box" id="jiraDetail"></div>
+        </div>
+        <div class="takeaway">
+          <span class="takeaway-head">💡 選び方の結論</span>
+          <strong>小規模〜中規模の開発プロジェクトなら、GitHub Projects だけで十分に回ります。</strong>特に <strong>Status Update（週次3行報告）・Milestone（リリース達成率）・Roadmap（予定）・Insights（進捗推移）</strong> を転記ゼロでそのまま見せられるため、日々の進捗報告や関係者共有の負荷を大きく減らせます。
         </div>
       </div>
     </section>
@@ -1044,6 +1194,61 @@
       });
       renderProjectView();
 
+      // STEP 3 実物スクリーンショット 4 ビューギャラリー
+      const REAL_VIEWS = [
+        {
+          img: "assets/sample-view-01-kanban.jpg",
+          alt: "実物サンプル画面：カンバン（開発フロー）",
+          title: "① カンバン（開発フロー）— 毎日の作業と詰まりを一目で確認",
+          setting: "レイアウト：Board ／ Column by：Status ／ フィルタ：なし",
+          points: "・Backlog → Ready → In progress → In review → Done の 5 列で開発の流れを可視化<br>・#7 に Sub-issues 進捗バー（0/2）、#6 に PR #15 リンク、#9 に Blocked アイコン、右上に On track を自動表示<br>・ラベルを「誰の声か」3 種だけに絞っているため、カードがカラフルになりすぎず見やすい"
+        },
+        {
+          img: "assets/sample-view-02-priority.png",
+          alt: "実物サンプル画面：Priority board（優先度ボード）",
+          title: "② Priority board — 優先度会議で「次に何をやるか」を即決",
+          setting: "レイアウト：Board ／ Column by：Priority ／ フィルタ：is:open is:issue",
+          points: "・完了済みと PR を除外し、未完了の Issue だけを P0 最優先〜P3 将来の 4 列に自動整列<br>・各カードに現在の Status（Ready / In progress / In review）や Milestone がそのまま見える<br>・ドラッグ＆ドロップで優先度（P0〜P3）を動かすだけで全ビューに即時反映される"
+        },
+        {
+          img: "assets/sample-view-03-milestones.jpg",
+          alt: "実物サンプル画面：Milestones 一覧（マイルストーン別グループ表）",
+          title: "③ Milestones 一覧 — リリース単位の進捗報告にそのまま使える",
+          setting: "レイアウト：Table ／ Group by：Milestone ／ フィルタ：is:issue",
+          points: "・v0.1 基本撮影リリース（4件）／ v0.2 撮影体験・UI強化（5件）／ v0.3 将来機能（3件）ごとに自動グルーピング<br>・Status・Priority・Labels（誰の声か）・Linked PR・Sub-issues progress・Estimate を横並びで一望<br>・進捗報告の場でそのまま画面共有すれば、Excel の進捗管理表を作り直す必要がない"
+        },
+        {
+          img: "assets/sample-view-04-roadmap.jpg",
+          alt: "実物サンプル画面：Roadmap（ロードマップ・タイムライン）",
+          title: "④ Roadmap — 開始日〜目標日のスケジュールをガントチャート風に俯瞰",
+          setting: "レイアウト：Roadmap ／ Date fields：Start date 〜 Target date",
+          points: "・赤い縦線（今日）を基準に、完了済み〜進行中〜今後の予定がタイムライン上に自動で並ぶ<br>・Start date / Target date のバーの端をドラッグして日程調整することも可能<br>・上長や関係者へ「今月〜来月の全体スケジュール」を説明するビューとして最適"
+        }
+      ];
+      function renderRealView(idx) {
+        const v = REAL_VIEWS[idx];
+        document.getElementById("realViewStage").innerHTML =
+          '<div class="figure-frame" style="margin:0 0 14px;padding:10px;">' +
+            '<a href="' + v.img + '" target="_blank" rel="noopener" title="クリックで原寸画像を別タブ表示">' +
+              '<img src="' + v.img + '" alt="' + v.alt + '" style="border:1px solid var(--border);border-radius:8px;" />' +
+            '</a>' +
+          '</div>' +
+          '<div class="opt-box">' +
+            '<h4>' + v.title + '</h4>' +
+            '<div style="font-size:0.8rem;font-weight:800;color:var(--accent);margin-bottom:8px;">⚙ View 設定：' + v.setting + '</div>' +
+            '<div style="font-size:0.86rem;color:var(--ink-sub);line-height:1.7;">' + v.points + '</div>' +
+            '<div style="margin-top:8px;font-size:0.78rem;color:var(--ink-muted);">※ 画像をクリックすると別タブで大きく確認できます。</div>' +
+          '</div>';
+      }
+      document.querySelectorAll("#realViewTabs .sel-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#realViewTabs .sel-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderRealView(Number(btn.dataset.rv));
+        });
+      });
+      renderRealView(0);
+
       // STEP 3: 自動クローズ連動デモ
       function resetPrDemo() {
         ["chIssue", "chBoard", "chInsight"].forEach(id => {
@@ -1184,6 +1389,60 @@ gh label create "ai-ready"       --color "4f46e5" --description "完了条件が
         });
       });
       renderTpl(0);
+
+      // COLUMN: GitHub Projects vs. Jira シーン別使い分け
+      const JIRA_SCENES = [
+        {
+          verdictClass: "verdict-gh",
+          verdict: "🟢 おすすめ：GitHub Projects 単独で十分回る",
+          title: "① 小規模〜中規模（数名〜数十名）の開発 ＆ 進捗報告",
+          desc: "コード・PR・Issue・カンバンが 1 か所にまとまるため二重管理が消え、報告のための転記作業もなくなります。",
+          left: "・週次報告：右上の <strong>Status Update</strong>（On track 等＋3行要約）をそのまま共有<br>・リリース進捗：<strong>Milestones 一覧</strong>の自動進捗バーで残タスクを一目で提示<br>・スケジュール＆実績：<strong>Roadmap</strong> と <strong>Insights</strong>（バーンアップ）を画面共有",
+          right: "・別ツール（Excel や Jira）へのステータス転記がゼロになり、常に最新の事実を報告できる<br>・まずは <code>voice:*</code> の 3 ラベル＋5 ビューの軽い構成から始めると定着しやすい"
+        },
+        {
+          verdictClass: "verdict-gh",
+          verdict: "🟢 おすすめ：GitHub Projects が圧倒的に有利",
+          title: "② AI エージェントと並列に開発を回すチーム",
+          desc: "AI に実装や調査を任せる現場では、コードとタスク管理が同じ GitHub 上にあること自体が最大のスピード源になります。",
+          left: "・Issue に <code>copilot</code> を割り当てるだけでドラフト PR を自動生成<br>・GitHub MCP や <code>gh</code> CLI から Issue・Sub-issues・Projects を直接読み書き<br>・PR の <code>Closes #番号</code> で完了後のボード移動まで完全自動化",
+          right: "・Jira 等の別ツールだと認証・MCP 連携・ID 紐付けの手間が増えがち<br>・AI に「完了条件が揃った Issue を並べて」「今週の Status Update 下書きを作って」と頼めるのも強み"
+        },
+        {
+          verdictClass: "verdict-jira",
+          verdict: "🟣 おすすめ：Jira（専用 ITSM / PM ツール）が有利",
+          title: "③ 厳密な承認ワークフロー・SLA（応答時間保証）が必須の現場",
+          desc: "「承認者の押印なしでは次工程へ進めない」といった強制制御や、顧客サポート窓口の厳密な時間管理は Jira の本領です。",
+          left: "・特定ロールの承認や必須項目入力をシステム側でブロックする厳格な状態遷移<br>・問い合わせ受付から一次回答・解決までの SLA（応答時間保証）タイマー計測<br>・監査証跡や変更履歴の厳密なガバナンス要件への対応",
+          right: "・GitHub Projects の WIP 制限などは「注意喚起（ソフトリミット）」であり強制禁止ではない<br>・規制業種や運用サポート（ITSM）では専用ツールの強みを素直に活かすのが安全"
+        },
+        {
+          verdictClass: "verdict-hybrid",
+          verdict: "🟠 おすすめ：Jira 併用（または受付だけ分離するハイブリッド）",
+          title: "④ 非エンジニア部門を広く巻き込む全社業務・工数原価管理",
+          desc: "営業・法務・総務・経理など GitHub アカウントを持たないメンバーが多数参加する場合や、会計連携の工数管理が必要な場面です。",
+          left: "・全社共通の申請・承認ポータルや、プロジェクトごとの詳細な工数・原価計算<br>・複数部門にまたがる大規模ポートフォリオの経営レポート集計<br>・顧客や協力会社に GitHub リポジトリ権限を渡さずに進捗を見せたい場合",
+          right: "・<strong>現実的な折衷案</strong>：要望受付や全社管理は既存ツールに置き、実際の開発タスクと PR・進捗ボードは GitHub Projects に集約すると開発スピードを落とさずに済む"
+        }
+      ];
+      function renderJiraScene(idx) {
+        const s = JIRA_SCENES[idx];
+        document.getElementById("jiraDetail").innerHTML =
+          '<span class="verdict-pill ' + s.verdictClass + '">' + s.verdict + '</span>' +
+          '<h4>' + s.title + '</h4><p style="margin:0;font-size:0.9rem;color:var(--ink-sub);">' + s.desc + '</p>' +
+          '<div class="opt-cols">' +
+            '<div class="opt-col"><strong>📊 具体的な強み・進捗報告のしやすさ</strong><br>' + s.left + '</div>' +
+            '<div class="opt-col"><strong>💡 実務での判断ポイント</strong><br>' + s.right + '</div>' +
+          '</div>';
+      }
+      document.querySelectorAll("#jiraTabs .sel-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#jiraTabs .sel-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderJiraScene(Number(btn.dataset.j));
+        });
+      });
+      renderJiraScene(0);
     })();
   </script>
 </body>

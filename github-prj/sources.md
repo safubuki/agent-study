@@ -1,6 +1,6 @@
 # sources.md — 出典一覧（github-prj）
 
-`github-prj/` のガイド（`README.md`、`00`〜`03` 章、`interactive-guide.html`、SVG 図 6 枚）で根拠にした公式資料の一覧です。
+`github-prj/` のガイド（`README.md`、`00`〜`03` 章、`interactive-guide.html`、SVG 図 10 枚）で根拠にした公式資料の一覧です。
 
 - **確認日**：2026-12-02
 - **方針**：GitHub の仕様・上限値・機能名はすべて GitHub 公式ドキュメントおよび GitHub CLI 公式マニュアルの内容に基づいて記述しています。
@@ -25,6 +25,7 @@
 | **G11** | **GitHub Docs：About GitHub Copilot coding agent ／ Extending Copilot coding agent with MCP**<br/>https://docs.github.com/en/copilot/concepts/coding-agent/coding-agent<br/>https://docs.github.com/en/copilot/how-tos/agents/copilot-coding-agent/extending-copilot-coding-agent-with-mcp | ・Issue の担当者に `copilot` を割り当てることで、非同期に実装・テスト・ドラフト PR 作成を行い、PR 上の `@copilot` コメントで修正反復できる。<br/>・リポジトリ設定で MCP サーバー（GitHub MCP Server 等）を接続し、自律的にツールを利用できる。 | 03, HTML, gp-06 |
 | **G12** | **GitHub CLI 公式マニュアル：`gh auth login` / `gh issue` / `gh pr` / `gh project`**<br/>https://cli.github.com/manual/gh_auth_login<br/>https://cli.github.com/manual/gh_project_item-edit | ・`gh issue`・`gh pr`・`gh project` でターミナルから Issue 起票・PR 作成・Projects の作成と項目更新を一貫して実行できる。<br/>・Projects 操作には `project` スコープが必要（`gh auth login -s project` による OAuth 認証で OS の資格情報ストアへ安全保存され、GitHub の Authorized OAuth Apps からいつでも確認・失効可能）。 | 03, HTML, gp-06, gp-10 |
 | **G13** | **GitHub Docs：About milestones**<br/>https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones | ・Milestone はリポジトリ単位で関連する Issue / PR を束ね、タイトル・説明・目標日（Due date）・自動計算される進捗バー（完了率）で追跡できる。<br/>・GitHub Projects 側でも `Milestone` フィールドでグルーピングや絞り込みができる。 | 01, HTML, gp-09 |
+| **G14** | **GitHub Blog / Changelog（Projects・Issue Types・Dependencies の進化履歴）**<br/>https://github.blog/2022-07-27-planning-next-to-your-code-github-projects-is-now-generally-available/<br/>https://github.blog/changelog/2024-01-18-github-issues-projects-project-status-updates-issues-side-panel/<br/>https://github.blog/changelog/2025-08-21-dependencies-on-issues/ | ・2022年7月27日に現行 GitHub Projects（v2）が一般提供（GA）、2023年に Roadmap（3月）と Board Column Limits（6月）、2024年1月18日に Project Status Updates が追加。<br/>・2025年4月9日に Issue Types・Sub-issues・高度検索が一般提供（GA）、2025年8月21日に Issue Dependencies（`blocked by` / `blocking`）が提供開始。 | 00, HTML |
 
 ---
 

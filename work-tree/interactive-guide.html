@@ -116,7 +116,23 @@
     }
     .eyebrow { display: inline-block; font-size: 0.82rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
     .hero h1 { margin: 0 0 14px; font-size: clamp(1.55rem, 3vw, 2.08rem); line-height: 1.38; }
-    .hero p.lead { margin: 0 0 20px; color: var(--ink-sub); max-width: 780px; }
+
+    /* 人に一言で説明するボックス */
+    .oneliner-box {
+      padding: 18px 22px; border-radius: 16px;
+      background: var(--accent-soft); border: 2px solid var(--accent-border);
+      margin: 0 0 22px;
+    }
+    .oneliner-kicker {
+      display: inline-block; font-size: 0.8rem; font-weight: 800; color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .oneliner-main {
+      margin: 0 0 8px; font-size: 1.08rem; font-weight: 800; color: var(--ink); line-height: 1.6;
+    }
+    .oneliner-sub {
+      margin: 0; font-size: 0.92rem; color: var(--ink-sub); line-height: 1.7;
+    }
 
     .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
     .pillar-chip { padding: 12px 14px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.5; }
@@ -157,7 +173,7 @@
     .takeaway { padding: 15px 22px; background: var(--accent-soft); border-top: 1px solid var(--accent-border); font-size: 0.9rem; color: var(--ink-sub); }
     .takeaway-head { display: block; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
 
-    .select-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .select-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
     .select-grid.five { grid-template-columns: repeat(5, 1fr); }
     .sel-btn {
       padding: 10px 11px; border-radius: 11px; border: 1.5px solid var(--border-strong);
@@ -175,39 +191,47 @@
     .opt-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
     .opt-col { padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); font-size: 0.86rem; }
 
-    /* STEP 3: リアルタイム Worktree シミュレーター */
-    .wt-sim-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; }
-    .wt-cards { display: flex; flex-direction: column; gap: 10px; }
-    .wt-node {
-      padding: 12px 14px; border-radius: 12px; background: var(--surface-soft); border: 1.5px solid var(--border-strong);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    /* STEP 3: 4ステップ・ビジュアル動作フロー */
+    .flow-visual {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: start;
     }
-    .wt-node.main { border-color: var(--blue); background: var(--blue-soft); }
-    .wt-node.ghost { border-color: #dc2626; background: color-mix(in srgb, #fee2e2 40%, var(--surface-soft)); border-style: dashed; }
+    .desk-area {
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .desk-card {
+      padding: 13px 15px; border-radius: 12px; background: var(--surface-soft); border: 1.5px solid var(--border-strong);
+    }
+    .desk-card.repo { border-color: var(--accent); background: var(--accent-soft); }
+    .desk-card.main { border-color: var(--blue); background: var(--blue-soft); }
+    .desk-card.sub  { border-color: var(--emerald); background: var(--emerald-soft); }
+    .desk-card.warn { border-color: var(--amber); background: var(--amber-soft); border-style: dashed; }
+    .desk-card strong { display: block; font-size: 0.88rem; margin-bottom: 2px; }
+    .desk-card span { font-size: 0.8rem; color: var(--ink-sub); }
     .wt-term {
       background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 14px 16px;
       font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.65; white-space: pre-wrap;
     }
-    .btn-sm {
-      padding: 6px 10px; border-radius: 8px; border: 1.5px solid var(--border-strong);
-      background: var(--surface); color: var(--ink); font-family: inherit;
-      font-size: 0.76rem; font-weight: 800; cursor: pointer;
-    }
-    .btn-sm:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-sm.danger { border-color: #fca5a5; color: #b91c1c; background: #fef2f2; }
+    .nav-btns { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
     .action-btn {
-      padding: 9px 14px; border-radius: 10px; border: none; font-family: inherit;
+      padding: 8px 14px; border-radius: 9px; border: none; font-family: inherit;
       font-size: 0.84rem; font-weight: 800; cursor: pointer; background: var(--accent); color: #fff;
       box-shadow: var(--btn-shadow);
     }
     .action-btn:hover { background: var(--accent-hover); }
-    .action-btn.warn { background: #d97706; }
     .action-btn.sec { background: var(--surface); color: var(--ink); border: 1.5px solid var(--border-strong); }
+    .action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
+    /* STEP 5: 自然言語プロンプト＋裏コマンド */
+    .behind-box {
+      margin-top: 14px; padding: 14px 16px; border-radius: 12px;
+      background: var(--surface-soft); border: 1.5px solid var(--border);
+      font-size: 0.85rem; color: var(--ink-sub);
+    }
+    .behind-box strong { display: block; color: var(--ink); margin-bottom: 6px; font-size: 0.86rem; }
     .code-wrap { position: relative; }
     .code-pre {
       margin: 0; padding: 16px; border-radius: 12px; background: #0f172a; color: #e2e8f0;
-      font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.65; overflow-x: auto; white-space: pre;
+      font-family: var(--font-mono); font-size: 0.81rem; line-height: 1.65; overflow-x: auto; white-space: pre-wrap;
     }
     .copy-btn {
       position: absolute; top: 10px; right: 10px; padding: 6px 12px; border-radius: 8px;
@@ -217,7 +241,7 @@
     .copy-btn:hover { background: #334155; }
 
     @media (max-width: 820px) {
-      .pillars, .toc-grid, .select-grid, .select-grid.five, .opt-cols, .wt-sim-grid {
+      .pillars, .toc-grid, .select-grid, .select-grid.five, .opt-cols, .flow-visual {
         grid-template-columns: 1fr;
       }
     }
@@ -262,28 +286,36 @@
 
   <main id="top">
     <section class="hero">
-      <span class="eyebrow">2015 年の標準機能が AI 時代に大復権！ごちゃごちゃしない仕組みと安全な付き合い方</span>
+      <span class="eyebrow">他の人にも 10 秒で説明できる！仕組み・5 大トラブル図解・AI への頼み方</span>
       <h1>Git Worktree（ワークツリー）わかる動的ガイド</h1>
-      <p class="lead">
-        「1 つの <code>.git</code> 倉庫を共有し、作業机（フォルダ）だけを横に増やす」仕組みと、<strong>以前ごちゃごちゃになってしまった 5 つの原因</strong>、そして<strong>幽霊台帳の発生から復旧まで</strong>を手で動かしながらスッキリ理解できます。
-      </p>
+
+      <!-- 一言で説明するボックス -->
+      <div class="oneliner-box">
+        <span class="oneliner-kicker">📌 他の人に「Git Worktree って何？」と聞かれたら、この一言！</span>
+        <p class="oneliner-main">
+          「1 つの Git リポジトリ（履歴の本棚）を共有したまま、別々のブランチを開ける作業フォルダ（机）をもう 1 つ増やす機能」です。
+        </p>
+        <p class="oneliner-sub">
+          <strong>これによって何ができるの？</strong> → いまの作業を途中で退避（<code>stash</code>）したり重たい <code>clone</code> をやり直したりせず、<strong>「自分の作業」と「AI の別機能開発」を別フォルダで衝突させずに同時進行</strong>できます。
+        </p>
+      </div>
 
       <div class="pillars">
         <div class="pillar-chip">
           <strong>① 倉庫 1 つ＋机複数</strong>
-          <span>.git を共有し一瞬で別作業机</span>
+          <span>.git を共有し一瞬で別フォルダ</span>
         </div>
         <div class="pillar-chip">
           <strong>② AI 時代に再評価</strong>
           <span>IDE / AI 自動隔離の裏方基盤</span>
         </div>
         <div class="pillar-chip">
-          <strong>③ 5 つの罠を知る</strong>
-          <span>手動削除・重複禁止を回避</span>
+          <strong>③ 5 つの罠を図で理解</strong>
+          <span>裏側で何が壊れたか一目でわかる</span>
         </div>
         <div class="pillar-chip">
-          <strong>④ いつでも復旧 OK</strong>
-          <span>list / prune / AI 整理で安心</span>
+          <strong>④ AI に自然言語で依頼</strong>
+          <span>コマンド暗記不要＋裏仕組み解説</span>
         </div>
       </div>
 
@@ -293,10 +325,10 @@
 
       <div class="toc-grid">
         <a class="toc-item" href="#step1"><span class="toc-no">1</span>3 方式の違い比較</a>
-        <a class="toc-item" href="#step2"><span class="toc-no">2</span>5 大トラブル診断</a>
-        <a class="toc-item" href="#step3"><span class="toc-no">3</span>作成・幽霊・復旧デモ</a>
+        <a class="toc-item" href="#step2"><span class="toc-no">2</span>5 大トラブル現場図解</a>
+        <a class="toc-item" href="#step3"><span class="toc-no">3</span>4 ステップ動作フロー</a>
         <a class="toc-item" href="#step4"><span class="toc-no">4</span>今どきの判断基準</a>
-        <a class="toc-item" href="#step5"><span class="toc-no">5</span>安全コマンド＆AI 掃除</a>
+        <a class="toc-item" href="#step5"><span class="toc-no">5</span>AI 指示プロンプト 4 選</a>
       </div>
     </section>
 
@@ -311,23 +343,23 @@
 
     <!-- STEP 2 -->
     <section class="lesson" id="step2">
-      <span class="lesson-kicker">STEP 2 — 過去のモヤモヤの原因を特定</span>
-      <h2>「なぜ以前ごちゃごちゃしたのか？」5 大トラブル診断</h2>
+      <span class="lesson-kicker">STEP 2 — 言葉だけでなく図でスッキリ理解</span>
+      <h2>「なぜ以前ごちゃごちゃしたのか？」5 大トラブル現場図解</h2>
       <div class="story-box">
-        <strong>手動 Worktree には誰でも踏む 5 つの罠がある：</strong>
-        下の 5 つの症状から「そうそう、これで困った！」というものをクリックすると、裏側で起きていた原因と一発の解決策がわかります。
+        <strong>1 つずつ樹形図・フォルダ構造で見比べると一発でわかる：</strong>
+        下の 5 つのタブ（罠①〜⑤）を切り替えると、<strong>「左：問題が起きている構造（✕）」vs「右：解決した構造（✔）」</strong>の個別図解が切り替わります。
       </div>
 
       <div class="exp-card">
         <div class="step-bar">
-          <span class="step-label">👇 経験した症状・気になる罠をクリックしてください</span>
+          <span class="step-label">👇 5 つのトラブルをクリックして、裏側の構造図と解決策を 1 つずつ確認</span>
           <div class="select-grid five" id="trapTabs">
             <button type="button" class="sel-btn active" data-t="0">
-              <span class="sel-title">罠① 幽霊残骸</span>
-              <span class="sel-sub">手動削除で謎エラー</span>
+              <span class="sel-title">罠① 手動削除の残骸</span>
+              <span class="sel-sub">管理記録だけ残る</span>
             </button>
             <button type="button" class="sel-btn" data-t="1">
-              <span class="sel-title">罠② 重複禁止</span>
+              <span class="sel-title">罠② 重複チェックアウト</span>
               <span class="sel-sub">main 切替を拒否</span>
             </button>
             <button type="button" class="sel-btn" data-t="2">
@@ -345,6 +377,9 @@
           </div>
         </div>
         <div class="stage">
+          <div class="figure-frame" style="margin:0 0 16px;">
+            <img id="trapImg" src="assets/wt-trap-01-manual-delete.svg" alt="罠の構造図" />
+          </div>
           <div class="opt-box" id="trapDetail"></div>
         </div>
       </div>
@@ -352,38 +387,59 @@
 
     <!-- STEP 3 -->
     <section class="lesson" id="step3">
-      <span class="lesson-kicker">STEP 3 — 手で動かして仕組みを体得</span>
-      <h2>Worktree 作成・正規削除・幽霊発生＆prune 復旧シミュレーター</h2>
+      <span class="lesson-kicker">STEP 3 — はじめてでも順番に押すだけで全体像がつかめる</span>
+      <h2>1 ステップずつ目で追う！Worktree の動きがわかる動作フロー</h2>
       <div class="story-box">
-        <strong>「手動フォルダ削除」で何が起きるかを見てみよう：</strong>
-        まず <strong>「➕ Worktree を追加」</strong> で兄弟フォルダを増やし、あえて <strong>「💥 手動削除（NG）」</strong> を押してみてください。<code>git worktree list -v</code> に <code>prunable</code>（幽霊台帳）が残る様子と、<strong>「🧹 git worktree prune」</strong> で一発掃除できる流れを安全に体験できます。
+        <strong>「普段の 1 フォルダ」から「増やして→PR マージして→きれいに戻す」までを順番に見よう：</strong>
+        上のステップタブ（または「次へ →」ボタン）を順番に押すと、PC 上のフォルダと裏側の Git の状態がどう変わっていくかがひと目でわかります。最後の「※もし手でフォルダを消したら？」も確認できます。
       </div>
 
       <div class="exp-card">
         <div class="step-bar">
-          <span class="step-label">👇 操作ボタンを押して、左のフォルダ状態と右の git worktree list -v 出力の変化を見る</span>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="action-btn" id="btnAddWt">➕ Worktree を追加（git worktree add）</button>
-            <button type="button" class="action-btn warn" id="btnPruneWt">🧹 幽霊台帳を掃除（git worktree prune）</button>
-            <button type="button" class="action-btn sec" id="btnResetWt">↺ 初期状態に戻す</button>
+          <span class="step-label">👇 左から順番にクリックして、Worktree の一生を追ってみてください</span>
+          <div class="select-grid five" id="flowTabs">
+            <button type="button" class="sel-btn active" data-f="0">
+              <span class="sel-title">① 普段の状態</span>
+              <span class="sel-sub">作業机は 1 つだけ</span>
+            </button>
+            <button type="button" class="sel-btn" data-f="1">
+              <span class="sel-title">② 隣に机を増設</span>
+              <span class="sel-sub">別ブランチで並列開始</span>
+            </button>
+            <button type="button" class="sel-btn" data-f="2">
+              <span class="sel-title">③ PR で統合</span>
+              <span class="sel-sub">main 切替せず安全</span>
+            </button>
+            <button type="button" class="sel-btn" data-f="3">
+              <span class="sel-title">④ きれいに片付け</span>
+              <span class="sel-sub">机＋ブランチを整理</span>
+            </button>
+            <button type="button" class="sel-btn" data-f="4">
+              <span class="sel-title">⚠ 手動削除したら？</span>
+              <span class="sel-sub">管理記録の掃除方法</span>
+            </button>
           </div>
         </div>
         <div class="stage">
-          <div class="wt-sim-grid">
+          <div class="flow-visual">
             <div>
-              <div style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);margin-bottom:8px;">📁 PC 上のフォルダと .git 管理台帳の状態</div>
-              <div class="wt-cards" id="wtCards"></div>
+              <div style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);margin-bottom:8px;">📁 PC 上のフォルダと .git 本棚の状態</div>
+              <div class="desk-area" id="flowDesks"></div>
             </div>
             <div>
-              <div style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);margin-bottom:8px;">💻 ターミナル：`git worktree list -v` の出力</div>
-              <div class="wt-term" id="wtTerm"></div>
-              <div id="wtHint" style="margin-top:10px;font-size:0.82rem;color:var(--ink-sub);padding:10px 12px;border-radius:10px;background:var(--surface-soft);"></div>
+              <div style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);margin-bottom:8px;">🔍 裏側の状態（git worktree list -v）</div>
+              <div class="wt-term" id="flowTerm"></div>
+              <div id="flowNote" style="margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--surface-soft);font-size:0.84rem;color:var(--ink-sub);"></div>
             </div>
+          </div>
+          <div class="nav-btns">
+            <button type="button" class="action-btn sec" id="flowPrev">← 前のステップ</button>
+            <button type="button" class="action-btn" id="flowNext">次のステップへ →</button>
           </div>
         </div>
         <div class="takeaway">
           <span class="takeaway-head">💡 STEP 3 の要点</span>
-          フォルダを正規に <code>git worktree remove</code> すれば台帳も同時に消えます。うっかり手で消して <code>prunable</code>（幽霊）になっても壊れたわけではなく、<code>git worktree prune</code> 1 発できれいに直せます。
+          Worktree の正しい流れは<strong>「① 隣に増やす → ② push して GitHub で PR マージ → ③ 正規コマンドでフォルダとブランチを片付ける」</strong>の 3 段階だけです。これを自分で打たず、次の STEP 5 のように AI へ自然言語で頼めばミスがなくなります。
         </div>
       </div>
     </section>
@@ -399,31 +455,42 @@
 
     <!-- STEP 5 -->
     <section class="lesson" id="step5">
-      <span class="lesson-kicker">STEP 5 — 困ったときの辞書</span>
-      <h2>安全運用 5 コマンド ＆ AI 診断プロンプト（コピー可）</h2>
+      <span class="lesson-kicker">STEP 5 — コマンド暗記不要！実運用は AI へ自然言語で頼む</span>
+      <h2>AI にそのまま貼るプロンプト 4 選 ＋「裏で動く Git コマンド」解説</h2>
+      <div class="story-box">
+        <strong>普段は AI に日本語で頼み、裏側で何をしているかだけ知っておけば安心：</strong>
+        場面に合ったプロンプトを Copilot Chat 等に貼れば、安全に作成・片付け・復旧してくれます。下の枠には「そのとき AI が裏側で実行しているコマンド」も並べて解説しています。
+      </div>
+
       <div class="exp-card">
         <div class="step-bar">
-          <span class="step-label">👇 使いたいコマンド集を選んでコピーしてください</span>
+          <span class="step-label">👇 やりたい場面を選んでプロンプトをコピーしてください</span>
           <div class="select-grid" id="cmdTabs">
             <button type="button" class="sel-btn active" data-c="0">
-              <span class="sel-title">① 安全な 1 サイクル</span>
-              <span class="sel-sub">add → PR → remove → branch -d</span>
+              <span class="sel-title">① Worktree で並列開始</span>
+              <span class="sel-sub">2 機能を安全に準備</span>
             </button>
             <button type="button" class="sel-btn" data-c="1">
-              <span class="sel-title">② 救急復旧 3 ステップ</span>
-              <span class="sel-sub">list → prune / repair → remove</span>
+              <span class="sel-title">② 終了後のきれい片付け</span>
+              <span class="sel-sub">フォルダ＋ブランチ整理</span>
             </button>
             <button type="button" class="sel-btn" data-c="2">
-              <span class="sel-title">③ AI へ現状診断を頼む</span>
-              <span class="sel-sub">安全に片付け手順を出させる</span>
+              <span class="sel-title">③ ごちゃごちゃ診断＆復旧</span>
+              <span class="sel-sub">消す前に現状を表で調査</span>
+            </button>
+            <button type="button" class="sel-btn" data-c="3">
+              <span class="sel-title">④ そもそも使うべきか相談</span>
+              <span class="sel-sub">クラウド/Worktree/Clone</span>
             </button>
           </div>
         </div>
         <div class="stage">
+          <div style="font-size:0.8rem;font-weight:800;color:var(--accent);margin-bottom:6px;">💬 AI（Copilot Chat 等）へそのまま貼る自然言語プロンプト</div>
           <div class="code-wrap">
             <button type="button" class="copy-btn" id="copyCmdBtn">📋 コピー</button>
             <pre class="code-pre" id="cmdCode"></pre>
           </div>
+          <div class="behind-box" id="behindBox"></div>
         </div>
       </div>
     </section>
@@ -442,41 +509,54 @@
         themeBtn.textContent = dark ? "🌙 ダーク" : "☀️ ライト";
       });
 
-      // STEP 2: 5大トラブル診断
+      // STEP 2: 5大トラブル詳細（個別SVG切替つき）
       const TRAPS = [
         {
-          title: "罠①：エクスプローラーや rm -rf でフォルダだけ消してしまった（幽霊残骸）",
-          why: "フォルダを直接消しても、元の .git/worktrees/ 内に管理台帳だけが残ります。Git は「まだ別フォルダでそのブランチを使用中だ」と思い込み、切替や削除でエラーを出します。",
-          fix: "・次からは必ず <code>git worktree remove &lt;パス&gt;</code> で消す<br>・すでに手で消してしまったら <code>git worktree prune -v</code> で幽霊台帳を一発掃除！"
+          img: "assets/wt-trap-01-manual-delete.svg",
+          alt: "罠1：フォルダだけ手動削除すると.gitの管理記録が行き先を失って残る構造と解決図",
+          title: "罠①：フォルダだけ直接消してしまい、Git の管理記録だけが残る",
+          why: "エクスプローラーや rm -rf でフォルダだけ消しても、元の .git/worktrees/ 内に管理記録が残ります。Git は「まだ別フォルダでそのブランチを使用中だ」と思い込み、切替や削除でエラーを出します。",
+          fix: "・消すときは必ず <code>git worktree remove</code> を使う（AI に頼めば自動）<br>・すでに手で消してエラーが出たら <code>git worktree prune</code> で残った管理記録を掃除すれば一発復旧！"
         },
         {
-          title: "罠②：同じブランチを 2 か所で開こうとして拒否された（重複チェックアウト禁止）",
+          img: "assets/wt-trap-02-same-branch.svg",
+          alt: "罠2：同じブランチを2つのフォルダで同時に開けずマージ拒否される構造とPRマージ解決図",
+          title: "罠②：同じブランチを 2 つのフォルダで同時に開こうとしてマージ拒否",
           why: "Git は破壊を防ぐため、メインフォルダで main を開いた状態で別の Worktree から git checkout main を実行することを禁止しています（already checked out エラー）。",
-          fix: "・一番ラクな解：追加 Worktree からは <code>git push</code> → GitHub 上で PR マージする<br>・ローカル統合したい場合は、main を開いているメインフォルダ側で <code>git merge</code> する"
+          fix: "・一番ラクな解：追加フォルダからは <code>git push</code> → GitHub 上で PR マージする<br>・ローカル統合したい場合は、main を開いているメインフォルダ側でマージする"
         },
         {
-          title: "罠③：Worktree を消したのに昔のブランチが大量に残っている",
-          why: "git worktree remove が消すのは「作業フォルダと台帳」だけです。作ったブランチ自体は共有の .git 倉庫に残るため、使わない枝が溜まっていきます。",
-          fix: "・片付けは <code>git worktree remove &lt;パス&gt;</code> と <code>git branch -d &lt;ブランチ名&gt;</code> を必ず 2 行セットで行う"
+          img: "assets/wt-trap-03-lingering-branch.svg",
+          alt: "罠3：Worktreeのフォルダを消しても.git倉庫の中に古いブランチが残り続ける構造と解決図",
+          title: "罠③：作業フォルダを消したのに、古いブランチだけが倉庫に残っている",
+          why: "git worktree remove が消すのは「下の作業机と管理記録」だけです。上の .git 倉庫にあるブランチ本体はそのまま残るため、使わないブランチが溜まっていきます。",
+          fix: "・片付けは「フォルダ撤去（remove）」と「マージ済みブランチ削除（branch -d）」をセットで行う（STEP 5 のプロンプト②で AI に任せられます）"
         },
         {
-          title: "罠④：親リポジトリの「中」に Worktree を作ってしまい検索や status が混乱",
-          why: "my-app/worktree-a のように入れ子配置にすると、親側の git status やエディタ検索が子フォルダの中身まで巻き込み、どれが本物か分からなくなります。",
-          fix: "・手動で作る場合は必ず親の「外（兄弟フォルダ）」に置く（例：<code>../my-app-feat-a</code>）"
+          img: "assets/wt-trap-04-nested-folder.svg",
+          alt: "罠4：親リポジトリの中にWorktreeを入れ子配置するとgit statusや検索が混乱する構造と兄弟配置の解決図",
+          title: "罠④：親リポジトリの「中」に作ってしまい、フォルダ構造が二重に混乱",
+          why: "my-app/wt-feat-a のように親フォルダの中へ作ると、親側の git status やエディタ検索が子フォルダの中身まで巻き込み、どれが本物か分からなくなります。",
+          fix: "・手動で作る場合は必ず 1 階層上の「隣（兄弟フォルダ：../my-app-feat-a）」に並べる<br>・VS Code / Claude Code の自動管理なら適切な隔離場所へ自動配置される"
         },
         {
-          title: "罠⑤：node_modules / .env が無くて動かない・ローカルポートが衝突する",
-          why: "Worktree が共有するのは Git 履歴だけです。未追跡の依存パッケージや .env は空になり、PC の localhost:3000 や共有 DB も 2 つのフォルダで取り合いになります。",
-          fix: "・新しい Worktree で依存導入（npm ci 等）と .env コピーを行い、ポートをずらす<br>・環境ごと分離したいなら Copilot Coding Agent（クラウド）か Codespaces が最適"
+          img: "assets/wt-trap-05-deps-and-port.svg",
+          alt: "罠5：Worktreeで未追跡ファイルが引き継がれず、ローカルポート3000が衝突する構造と解決図",
+          title: "罠⑤：node_modules / .env が空で動かない・同じポート番号（3000 等）で衝突",
+          why: "Worktree が共有するのは Git 履歴だけです。未追跡の依存パッケージや .env は空になり、PC の localhost:3000 やローカル DB も 2 つのフォルダで取り合いになります。",
+          fix: "・新フォルダで依存導入（npm ci 等）＋ ポートを 3001 / 3002 へずらす<br>・環境ごと完全分離したいなら Copilot クラウドや Codespaces が圧倒的にラク"
         }
       ];
       function renderTrap(i) {
         const t = TRAPS[i];
+        const img = document.getElementById("trapImg");
+        img.src = t.img;
+        img.alt = t.alt;
         document.getElementById("trapDetail").innerHTML =
           '<h4>' + t.title + '</h4>' +
           '<div class="opt-cols">' +
             '<div class="opt-col"><strong>🔍 裏側で起きていた原因</strong><br>' + t.why + '</div>' +
-            '<div class="opt-col"><strong>✅ 一発対策・解決策</strong><br>' + t.fix + '</div>' +
+            '<div class="opt-col"><strong>✅ 防ぎ方・解決策</strong><br>' + t.fix + '</div>' +
           '</div>';
       }
       document.querySelectorAll("#trapTabs .sel-btn").forEach(btn => {
@@ -488,141 +568,117 @@
       });
       renderTrap(0);
 
-      // STEP 3: リアルタイム Worktree シミュレーター
-      let nextIdx = 0;
-      const NAMES = ["feat-a", "feat-b", "feat-c"];
-      let worktrees = [
-        { id: "main", path: "C:/git_home/my-app", branch: "main", hash: "a1b2c3d", main: true, ghost: false }
-      ];
-      let lastHint = "最初はメインフォルダ 1 つだけです。「➕ Worktree を追加」を押して兄弟フォルダを増やしてみましょう。";
-
-      function renderWtSim() {
-        const cards = document.getElementById("wtCards");
-        cards.innerHTML = worktrees.map(w => {
-          const cls = w.main ? "main" : (w.ghost ? "ghost" : "");
-          const status = w.main
-            ? "🏛 .git 倉庫本体を持つメインフォルダ"
-            : w.ghost
-              ? "👻 フォルダ本体は消失！.git 台帳だけ残存（prunable）"
-              : "🌿 独立作業机（.git は本体へのリンクファイル）";
-          const actions = w.main
-            ? '<span style="font-size:0.74rem;font-weight:800;color:var(--blue);">削除不可（本体）</span>'
-            : w.ghost
-              ? '<span style="font-size:0.74rem;font-weight:800;color:#b91c1c;">prune で掃除待ち</span>'
-              : '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-                  '<button type="button" class="btn-sm" data-act="remove" data-id="' + w.id + '">✔ 正規 remove</button>' +
-                  '<button type="button" class="btn-sm danger" data-act="manual" data-id="' + w.id + '">💥 手動削除(NG)</button>' +
-                '</div>';
-          return '<div class="wt-node ' + cls + '">' +
-            '<div><div style="font-weight:800;font-size:0.86rem;"><code>' + w.path + '</code></div>' +
-            '<div style="font-size:0.76rem;color:var(--ink-sub);">branch: <code>' + w.branch + '</code> · ' + status + '</div></div>' +
-            actions + '</div>';
-        }).join("");
-
-        cards.querySelectorAll("button[data-act]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const id = btn.dataset.id;
-            if (btn.dataset.act === "remove") {
-              worktrees = worktrees.filter(w => w.id !== id);
-              lastHint = "✅ 正規の `git worktree remove` を実行！フォルダも .git 管理台帳もきれいに消えました（仕上げに `git branch -d` でブランチも整理します）。";
-            } else {
-              const target = worktrees.find(w => w.id === id);
-              if (target) {
-                target.ghost = true;
-                lastHint = "⚠ フォルダだけ手動削除しました！右の `git worktree list -v` に `prunable`（幽霊台帳）が残ったのがわかりますか？「🧹 git worktree prune」で掃除しましょう！";
-              }
-            }
-            renderWtSim();
-          });
-        });
-
-        const termLines = ["$ git worktree list -v"];
-        worktrees.forEach(w => {
-          const pad = " ".repeat(Math.max(2, 30 - w.path.length));
-          let line = w.path + pad + w.hash + " [" + w.branch + "]";
-          if (w.ghost) line += "\n\tprunable gitdir file points to non-existent location";
-          termLines.push(line);
-        });
-        document.getElementById("wtTerm").textContent = termLines.join("\n");
-        document.getElementById("wtHint").textContent = lastHint;
-      }
-
-      document.getElementById("btnAddWt").addEventListener("click", () => {
-        const name = NAMES[nextIdx % NAMES.length] + (nextIdx >= 3 ? "-" + (nextIdx + 1) : "");
-        nextIdx++;
-        if (worktrees.length >= 4) {
-          lastHint = "📌 同時 3〜4 個までにしておくのが管理しやすい目安です。どれかを remove または手動削除してみてください。";
-          renderWtSim();
-          return;
+      // STEP 3: 4ステップ・ビジュアル動作フロー（＋手動削除の補足）
+      const FLOWS = [
+        {
+          desks: [
+            { cls: "repo", title: "🏛 共有の .git 本棚（C:/work/my-app/.git）", sub: "履歴・ブランチ情報の本体はここ 1 か所だけ" },
+            { cls: "main", title: "📁 メイン作業机（C:/work/my-app）", sub: "開いているブランチ：main（普段はここ 1 つだけ）" }
+          ],
+          term: "$ git worktree list -v\nC:/work/my-app   a1b2c3d [main]",
+          note: "<strong>① 普段の状態：</strong>まだ作業机は 1 つだけ。ここで自分と AI が同時に別機能を編集するとファイルが上書き衝突してしまいます。"
+        },
+        {
+          desks: [
+            { cls: "repo", title: "🏛 共有の .git 本棚（変わらず 1 つ）", sub: "履歴を二重コピーしないので 1 秒未満で増設完了！" },
+            { cls: "main", title: "📁 メイン作業机（C:/work/my-app）", sub: "ブランチ：main（人間が普通に作業しても一切汚れない）" },
+            { cls: "sub",  title: "📁 追加作業机（C:/work/my-app-feat-a）← 隣に新設！", sub: "ブランチ：feat/a（AI がここで自由に実装・テストできる）" }
+          ],
+          term: "$ git worktree add -b feat/a ../my-app-feat-a main\n$ git worktree list -v\nC:/work/my-app         a1b2c3d [main]\nC:/work/my-app-feat-a  a1b2c3d [feat/a]",
+          note: "<strong>② 隣（兄弟フォルダ）に机を増やす：</strong>メインフォルダの「外（隣）」に専用フォルダと専用ブランチが誕生。2 つの VS Code 窓で衝突ゼロの並列作業ができます。"
+        },
+        {
+          desks: [
+            { cls: "repo", title: "🏛 共有の .git 本棚", sub: "feat/a のコミットを GitHub へ push → PR マージ" },
+            { cls: "main", title: "📁 メイン作業机（C:/work/my-app）", sub: "git pull でマージ済みの最新 main を取得" },
+            { cls: "sub",  title: "📁 追加作業机（C:/work/my-app-feat-a）", sub: "✅ 実装・テスト・PR マージまで完了！（次は片付け）" }
+          ],
+          term: "# 追加作業机の中で push → GitHub で PR を作成＆マージ\n$ git push -u origin feat/a\n$ gh pr create --fill",
+          note: "<strong>③ ローカルで main に切り替えず PR で統合：</strong>追加机からそのまま GitHub PR を作ってマージすれば、「main が別フォルダで使用中」のエラー（罠②）を 100% 回避できます。"
+        },
+        {
+          desks: [
+            { cls: "repo", title: "🏛 共有の .git 本棚（feat/a ブランチも削除済み）", sub: "管理記録も古いブランチも残骸ゼロ！" },
+            { cls: "main", title: "📁 メイン作業机（C:/work/my-app）", sub: "最新の main が入ったスッキリ 1 フォルダに戻る" }
+          ],
+          term: "$ git worktree remove ../my-app-feat-a\n$ git branch -d feat/a\n$ git worktree list -v\nC:/work/my-app   e4f5g6h [main]",
+          note: "<strong>④ きれいに片付けて元どおり：</strong>「フォルダ撤去（remove）」と「ブランチ削除（branch -d）」をセットで行えば、① のきれいな状態に完全に戻ります。"
+        },
+        {
+          desks: [
+            { cls: "repo", title: "🏛 .git の管理記録（ここに残骸が残る！）", sub: "「../my-app-feat-a が使用中」と古い記録が残ったまま" },
+            { cls: "warn", title: "🗑 ../my-app-feat-a（エクスプローラーで手動削除済み）", sub: "フォルダ本体は無いのに記録だけ残る → これがエラーの正体！" }
+          ],
+          term: "$ git worktree list -v\nC:/work/my-app         a1b2c3d [main]\nC:/work/my-app-feat-a  a1b2c3d [feat/a]\n    prunable gitdir file points to non-existent location\n\n# ▼ この 1 行（prune）で古い管理記録だけ安全に掃除！\n$ git worktree prune -v",
+          note: "<strong>⚠ もしうっかり手でフォルダを消してしまったら：</strong>壊れたわけではありません。<code>git worktree list -v</code> に <code>prunable</code> と出るのがその合図で、<code>git worktree prune</code>（または AI への復旧依頼）で一発できれいに直せます。"
         }
-        worktrees.push({
-          id: "wt-" + nextIdx,
-          path: "C:/git_home/my-app-" + name,
-          branch: "feat/" + name,
-          hash: "a1b2c3d",
-          main: false,
-          ghost: false
-        });
-        lastHint = "🌿 兄弟フォルダ `../my-app-" + name + "` に専用ブランチ `feat/" + name + "` を作成しました！正規 remove と 手動削除(NG) の違いを試してみてください。";
-        renderWtSim();
-      });
+      ];
 
-      document.getElementById("btnPruneWt").addEventListener("click", () => {
-        const ghosts = worktrees.filter(w => w.ghost).length;
-        worktrees = worktrees.filter(w => !w.ghost);
-        lastHint = ghosts > 0
-          ? "✨ `git worktree prune` で " + ghosts + " 件の幽霊台帳（prunable）を一発掃除しました！これで元のクリーンな状態に完全復旧です。"
-          : "👍 現在 prunable な幽霊台帳はありません（すでにクリーンな状態です）。";
-        renderWtSim();
+      let curFlow = 0;
+      function renderFlow(i) {
+        curFlow = i;
+        document.querySelectorAll("#flowTabs .sel-btn").forEach((b, idx) => b.classList.toggle("active", idx === i));
+        const f = FLOWS[i];
+        document.getElementById("flowDesks").innerHTML = f.desks.map(d =>
+          '<div class="desk-card ' + d.cls + '"><strong>' + d.title + '</strong><span>' + d.sub + '</span></div>'
+        ).join("");
+        document.getElementById("flowTerm").textContent = f.term;
+        document.getElementById("flowNote").innerHTML = f.note;
+        document.getElementById("flowPrev").disabled = i === 0;
+        document.getElementById("flowNext").disabled = i === FLOWS.length - 1;
+      }
+      document.querySelectorAll("#flowTabs .sel-btn").forEach(btn => {
+        btn.addEventListener("click", () => renderFlow(Number(btn.dataset.f)));
       });
+      document.getElementById("flowPrev").addEventListener("click", () => { if (curFlow > 0) renderFlow(curFlow - 1); });
+      document.getElementById("flowNext").addEventListener("click", () => { if (curFlow < FLOWS.length - 1) renderFlow(curFlow + 1); });
+      renderFlow(0);
 
-      document.getElementById("btnResetWt").addEventListener("click", () => {
-        nextIdx = 0;
-        worktrees = [{ id: "main", path: "C:/git_home/my-app", branch: "main", hash: "a1b2c3d", main: true, ghost: false }];
-        lastHint = "初期状態に戻しました。もう一度試してみてください。";
-        renderWtSim();
-      });
-      renderWtSim();
-
-      // STEP 5: コマンド集
+      // STEP 5: 自然言語プロンプト 4 選 ＋ 裏コマンド解説
       const CMDS = [
-`# ① 兄弟フォルダに新 Worktree を作成（入れ子にしない！）
-git worktree add -b feat/export ../my-app-export main
+        {
+          prompt: `このリポジトリで、以下の 2 つの機能を Git Worktree を使って別フォルダに分けて並列開発したいです。
+親リポジトリの中（入れ子）にならないよう、1 つ上の兄弟フォルダに専用ブランチ付きで安全に準備する手順とコマンドを提案し、承認後に実行してください。
 
-# ② 新フォルダで作業 → push → GitHub で PR をマージ
-cd ../my-app-export
-git push -u origin feat/export
-gh pr create --fill
+- 機能 A：（やりたいことを書く）
+- 機能 B：（やりたいことを書く）
 
-# ③ メインに戻り、机（remove）とブランチ（branch -d）をセットで片付け
-cd ../my-app
-git pull origin main
-git worktree remove ../my-app-export
-git branch -d feat/export
-git worktree list -v`,
-`# STEP 1：現状を丸裸にする（見るだけで安全）
-git worktree list -v
+あわせて、依存関係（node_modules / .env 等）やローカルサーバーのポート番号で気をつける点があれば教えてください。`,
+          behind: "<strong>⚙ 裏側で AI が使う Git コマンド：</strong><code>git worktree add -b feat/a ../my-app-feat-a main</code> で親フォルダの隣に新フォルダ＋新ブランチを同時作成し、<code>git worktree list -v</code> で正しく並んだことを確認します。"
+        },
+        {
+          prompt: `PR のマージが終わった Worktree をきれいに片付けたいです。
+まだ削除は実行せず、まず今の Worktree 一覧と未コミット変更・未プッシュ変更の有無を確認して、
+「作業フォルダの正規削除」と「マージ済みブランチの削除」をセットで行う安全な手順を出してください。`,
+          behind: "<strong>⚙ 裏側で AI が使う Git コマンド：</strong><code>git status</code> で未保存変更がないか確認したうえで、<code>git worktree remove &lt;パス&gt;</code>（フォルダと管理記録を正規削除）と <code>git branch -d &lt;ブランチ名&gt;</code>（マージ済みブランチ削除）をセットで実行します。"
+        },
+        {
+          prompt: `このリポジトリで以前使った Git Worktree の状態がよくわからず、エラーや残骸が残っていそうです。
+まだ何も削除せず、\`git worktree list -v\` と \`git branch -vv\` を実行して現状を診断し、以下を日本語の表でわかりやすく教えてください。
 
-# STEP 2：幽霊台帳（prunable）を事前確認(-n)してから掃除
-git worktree prune -n -v
-git worktree prune -v
+1. 現在生きている Worktree と対応ブランチ、未コミット変更の有無
+2. フォルダだけ消えて管理記録だけ残っているもの（prunable）の有無
+3. 安全にクリーンアップするための推奨コマンド手順（まず確認用の -n から）`,
+          behind: "<strong>⚙ 裏側で AI が使う Git コマンド：</strong><code>git worktree list -v</code> で現状を調査し、手動削除後の残骸（<code>prunable</code>）があれば <code>git worktree prune -n -v</code>（事前確認）→ <code>git worktree prune -v</code> で安全に掃除します。フォルダを別パスへ移動しただけなら <code>git worktree repair</code> でリンク修復します。"
+        },
+        {
+          prompt: `このリポジトリの構成・サイズ・依存関係・ローカル起動手順を確認してください。
+複数機能を AI で並列開発する場合、次のどれが一番トラブルが少なく現実的か、理由と最初の一手を提案してください。
 
-# （※フォルダを別パスへ手動移動しただけなら repair）
-# git worktree repair <移動先のパス>
-
-# STEP 3：残った不要フォルダとブランチを正規削除
-git worktree remove <不要なパス>
-git branch -d <マージ済みブランチ>`,
-`このリポジトリで \`git worktree list -v\` と \`git branch -vv\` を実行して現状を診断してください。
-まだ削除コマンドは実行せず、以下を日本語の表でわかりやすくまとめてください。
-
-1. 生きている Worktree と対応ブランチ、未コミット変更の有無
-2. prunable（幽霊台帳）や不要な残骸の有無
-3. 安全にクリーンアップするための推奨コマンド手順`
+- GitHub Copilot Coding Agent（クラウド並列）
+- VS Code の Worktree Isolation（自動 Worktree 管理）
+- 別フォルダへの 2 スロット git clone`,
+          behind: "<strong>⚙ 裏側で AI が確認していること：</strong>リポジトリの容量・依存パッケージ（<code>package.json</code> 等）・ローカル DB や固定ポートの有無・自動テストの整備状況を読み取り、Worktree の罠⑤を踏みにくい最適解を提案します。"
+        }
       ];
       let curCmd = 0;
       const cmdPre = document.getElementById("cmdCode");
-      function renderCmd(i) { curCmd = i; cmdPre.textContent = CMDS[i]; }
+      const behindBox = document.getElementById("behindBox");
+      function renderCmd(i) {
+        curCmd = i;
+        cmdPre.textContent = CMDS[i].prompt;
+        behindBox.innerHTML = CMDS[i].behind;
+      }
       document.querySelectorAll("#cmdTabs .sel-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           document.querySelectorAll("#cmdTabs .sel-btn").forEach(b => b.classList.remove("active"));
@@ -631,7 +687,7 @@ git branch -d <マージ済みブランチ>`,
         });
       });
       document.getElementById("copyCmdBtn").addEventListener("click", () => {
-        navigator.clipboard.writeText(CMDS[curCmd]).then(() => {
+        navigator.clipboard.writeText(CMDS[curCmd].prompt).then(() => {
           const b = document.getElementById("copyCmdBtn");
           b.textContent = "✅ コピーしました";
           setTimeout(() => b.textContent = "📋 コピー", 1600);

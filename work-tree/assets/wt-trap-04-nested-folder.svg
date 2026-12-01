@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 370" role="img" aria-label="罠4：親リポジトリの中にWorktreeを入れ子配置するとgit statusや検索が混乱する構造と、兄弟フォルダ配置による解決図">
+  <defs>
+    <linearGradient id="t4Bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <marker id="t4ArrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="370" rx="18" fill="url(#t4Bg)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="480" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">罠④：親リポジトリの「中」に作ってしまい、フォルダ構造が二重に混乱</text>
+  <text x="480" y="55" text-anchor="middle" font-size="11.5" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">フォルダツリーで見ると一目瞭然。「中（入れ子）」ではなく「隣（兄弟）」に並べるのが鉄則</text>
+
+  <!-- 左：NG（入れ子フォルダ構造） -->
+  <rect x="24" y="74" width="446" height="272" rx="14" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+  <rect x="24" y="74" width="446" height="32" rx="14" fill="#dc2626"/>
+  <rect x="24" y="92" width="446" height="14" fill="#dc2626"/>
+  <text x="247" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">✕ NG：親フォルダの中に Worktree を入れる（入れ子）</text>
+
+  <!-- 入れ子ツリー -->
+  <rect x="44" y="120" width="406" height="184" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="60" y="144" font-size="11" font-weight="800" fill="#334155" font-family="Consolas, BIZ UDPGothic, sans-serif">📁 C:\work\</text>
+
+  <!-- 親箱 my-app -->
+  <rect x="74" y="156" width="358" height="134" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="90" y="178" font-size="11" font-weight="800" fill="#1d4ed8" font-family="Consolas, BIZ UDPGothic, sans-serif">📁 my-app\  [main]（親リポジトリ）</text>
+  <text x="108" y="200" font-size="10" fill="#475569" font-family="Consolas, sans-serif">├─ .git\  ／  src\  ／  package.json</text>
+
+  <!-- 子箱 wt-feat-a が中に入り込んでいる -->
+  <rect x="104" y="214" width="312" height="62" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="118" y="236" font-size="10.5" font-weight="800" fill="#b91c1c" font-family="Consolas, BIZ UDPGothic, sans-serif">└─ 📁 wt-feat-a\  [feat/a]  ← 中に混入!</text>
+  <text x="132" y="256" font-size="9.5" fill="#7f1d1d" font-family="BIZ UDPGothic, sans-serif">・親の git status に未追跡ファイルとして大量表示</text>
+  <text x="132" y="270" font-size="9.5" fill="#7f1d1d" font-family="BIZ UDPGothic, sans-serif">・VS Code 全体検索で同じコードが 2 重にヒット</text>
+
+  <text x="247" y="330" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c" font-family="BIZ UDPGothic, sans-serif">どれが本物の編集ファイルかわからなくなり大混乱</text>
+
+  <!-- 右：OK（兄弟フォルダ構造） -->
+  <rect x="490" y="74" width="446" height="272" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <rect x="490" y="74" width="446" height="32" rx="14" fill="#059669"/>
+  <rect x="490" y="92" width="446" height="14" fill="#059669"/>
+  <text x="713" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">✔ OK：1 階層上の「隣（兄弟フォルダ）」に並べる</text>
+
+  <!-- 兄弟ツリー -->
+  <rect x="510" y="120" width="406" height="168" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="526" y="144" font-size="11" font-weight="800" fill="#334155" font-family="Consolas, BIZ UDPGothic, sans-serif">📁 C:\work\</text>
+
+  <rect x="544" y="156" width="354" height="54" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="560" y="178" font-size="11" font-weight="800" fill="#1d4ed8" font-family="Consolas, BIZ UDPGothic, sans-serif">├─ 📁 my-app\  [main]（メイン机）</text>
+  <text x="576" y="198" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">ここに .git 倉庫本体がある（他の机が混ざらない）</text>
+
+  <rect x="544" y="220" width="354" height="54" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="560" y="242" font-size="11" font-weight="800" fill="#047857" font-family="Consolas, BIZ UDPGothic, sans-serif">└─ 📁 my-app-feat-a\  [feat/a]（隣に追加机）</text>
+  <text x="576" y="262" font-size="9.5" fill="#065f46" font-family="BIZ UDPGothic, sans-serif">完全に独立したフォルダなので status も検索もクリーン ✔</text>
+
+  <rect x="510" y="298" width="406" height="34" rx="8" fill="#0f172a"/>
+  <text x="713" y="319" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6ee7b7" font-family="Consolas, sans-serif">git worktree add -b feat/a  ../my-app-feat-a  main</text>
+</svg>

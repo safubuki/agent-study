@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-label="罠5：Worktreeで未追跡ファイルが引き継がれず、ローカルポート3000が衝突する構造と解決図">
+  <defs>
+    <linearGradient id="t5Bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f0fdfa"/>
+    </linearGradient>
+    <marker id="t5ArrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="t5ArrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="390" rx="18" fill="url(#t5Bg)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="480" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">罠⑤：依存ファイル（node_modules / .env）が空 ＆ ポート衝突</text>
+  <text x="480" y="55" text-anchor="middle" font-size="11.5" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">樹形図で共有されるのは「Git 履歴だけ」。未追跡ファイルと PC のポート番号（3000 等）は別問題</text>
+
+  <!-- 左：NG 状態 -->
+  <rect x="24" y="74" width="446" height="292" rx="14" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+  <rect x="24" y="74" width="446" height="32" rx="14" fill="#dc2626"/>
+  <rect x="24" y="92" width="446" height="14" fill="#dc2626"/>
+  <text x="247" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">✕ 新机で動かず、2 台同時起動でポート衝突</text>
+
+  <!-- 上：.git -->
+  <rect x="122" y="118" width="250" height="44" rx="9" fill="#0f766e"/>
+  <text x="247" y="138" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">🏛 .git 倉庫（Git 管理ファイルのみ）</text>
+  <text x="247" y="154" text-anchor="middle" font-size="9" fill="#ccfbf1" font-family="BIZ UDPGothic, sans-serif">.gitignore 対象は新フォルダへ配られない</text>
+
+  <line x1="190" y1="162" x2="132" y2="192" stroke="#0f766e" stroke-width="2" marker-end="url(#t5ArrTeal)"/>
+  <line x1="304" y1="162" x2="362" y2="192" stroke="#0f766e" stroke-width="2" marker-end="url(#t5ArrTeal)"/>
+
+  <!-- 2 つの机 -->
+  <rect x="42" y="196" width="180" height="72" rx="10" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="132" y="218" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">📁 メイン机</text>
+  <text x="132" y="238" text-anchor="middle" font-size="9.5" fill="#047857" font-family="Consolas, sans-serif">node_modules ✔ / .env ✔</text>
+  <text x="132" y="256" text-anchor="middle" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">開発サーバー起動中</text>
+
+  <rect x="272" y="196" width="182" height="72" rx="10" fill="#fef2f2" stroke="#ef4444"/>
+  <text x="363" y="218" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c" font-family="BIZ UDPGothic, sans-serif">📁 追加机（新設直後）</text>
+  <text x="363" y="238" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626" font-family="Consolas, sans-serif">node_modules ✕ / .env ✕</text>
+  <text x="363" y="256" text-anchor="middle" font-size="9.5" fill="#7f1d1d" font-family="BIZ UDPGothic, sans-serif">空なのでそのままではエラー!</text>
+
+  <!-- ポート衝突矢印 -->
+  <line x1="132" y1="268" x2="210" y2="306" stroke="#dc2626" stroke-width="2.2" marker-end="url(#t5ArrRed)"/>
+  <line x1="363" y1="268" x2="284" y2="306" stroke="#dc2626" stroke-width="2.2" marker-end="url(#t5ArrRed)"/>
+
+  <rect x="116" y="308" width="262" height="42" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="247" y="328" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c" font-family="BIZ UDPGothic, sans-serif">💥 localhost:3000 / ローカル DB</text>
+  <text x="247" y="344" text-anchor="middle" font-size="9.5" fill="#7f1d1d" font-family="BIZ UDPGothic, sans-serif">同じポートを取り合って片方がクラッシュ</text>
+
+  <!-- 右：OK 解決状態 -->
+  <rect x="490" y="74" width="446" height="292" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <rect x="490" y="74" width="446" height="32" rx="14" fill="#059669"/>
+  <rect x="490" y="92" width="446" height="14" fill="#059669"/>
+  <text x="713" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">✔ 解決：依存再導入＋ポート分離（or クラウド隔離）</text>
+
+  <rect x="512" y="122" width="184" height="84" rx="10" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="604" y="146" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">📁 メイン机</text>
+  <text x="604" y="168" text-anchor="middle" font-size="9.5" fill="#047857" font-family="Consolas, sans-serif">node_modules ✔ / .env ✔</text>
+  <text x="604" y="190" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8" font-family="Consolas, sans-serif">→ localhost:3001</text>
+
+  <rect x="730" y="122" width="184" height="84" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="822" y="146" text-anchor="middle" font-size="11" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">📁 追加机</text>
+  <text x="822" y="168" text-anchor="middle" font-size="9.5" fill="#047857" font-family="BIZ UDPGothic, sans-serif">npm ci ＋ .env コピー ✔</text>
+  <text x="822" y="190" text-anchor="middle" font-size="10" font-weight="800" fill="#047857" font-family="Consolas, sans-serif">→ localhost:3002</text>
+
+  <rect x="512" y="226" width="402" height="58" rx="10" fill="#f0fdfa" stroke="#0f766e"/>
+  <text x="713" y="249" text-anchor="middle" font-size="11" font-weight="800" fill="#115e59" font-family="BIZ UDPGothic, sans-serif">☁ もっとラクな選択肢：環境ごとクラウドへ分離</text>
+  <text x="713" y="270" text-anchor="middle" font-size="10" fill="#334155" font-family="BIZ UDPGothic, sans-serif">Copilot Coding Agent / Codespaces ならポートも依存も完全独立</text>
+
+  <rect x="512" y="302" width="402" height="46" rx="9" fill="#0f172a"/>
+  <text x="713" y="322" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">💡 Worktree は「フォルダの隔離」まで。</text>
+  <text x="713" y="339" text-anchor="middle" font-size="10" fill="#99f6e4" font-family="BIZ UDPGothic, sans-serif">依存とポートの分離だけ頭に入れておけばハマらない</text>
+</svg>

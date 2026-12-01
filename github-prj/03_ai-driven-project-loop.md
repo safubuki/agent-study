@@ -34,7 +34,27 @@ GitHub に課題・コード・ボードを集約した真価は、**AI と直�
 
 ---
 
-## 3. コピペですぐ使える実践雛形 4 種
+## 3. AI・`gh` CLI から Projects を操作する認証の仕組み（何を承認しているか）
+
+手元の PC から `gh` CLI（または AI エージェント経由の `gh` コマンド）で GitHub Projects を作成・更新するときは、通常のコード push（`repo` 権限）とは別に **`project` スコープ** の承認が必要です。
+
+![gh CLIからGitHub Projectsを操作するときのOAuth認証フローとproject権限の安全管理図](assets/gp-10-gh-auth-and-scopes.svg)
+
+### 具体的に何を行い、何を承認したのか？
+
+1. **なぜ最初はエラーになったのか？**
+   - 従来の `gh` 認証には `repo` / `workflow` / `read:org` だけが付いており、GitHub Projects（v2）の読み書き権限（`project`）が無かったため。
+   - また、既存のトークンが手動発行の個人用アクセストークン（`ghp_...` 形式）の場合、`gh auth refresh -s project` で権限を継ぎ足せないため、OAuth ブラウザ認証（`gho_...` 形式）へ切り替える必要がある。
+2. **コマンド実行とブラウザ承認で起きたこと**
+   - `gh auth login -h github.com -p https -w -s project` を実行すると、8 桁のワンタイムコードが発行される。
+   - ブラウザで GitHub にログイン済みの本人が **「GitHub 公式アプリ `GitHub CLI` に対して、自分のアカウントの `repo`・`workflow`・`read:org`・`gist`・`project` 権限を許可する」** ことを承認した。
+3. **トークンの保存場所とセキュリティの安心ポイント**
+   - 発行された OAuth トークン（`gho_...`）は **手元の Windows 資格情報マネージャー（OS の安全な Keyring）にのみ保存** され、**リポジトリのソースコードや Git 履歴には一切書き込まれない**。
+   - 付与中の権限はいつでも `gh auth status` で確認でき、不要になったら **GitHub の Settings → Applications → Authorized OAuth Apps → `GitHub CLI`** からいつでもワンクリックで取り消し（Revoke）できる。
+
+---
+
+## 4. コピペですぐ使える実践雛形 4 種
 
 ### 雛形①：Issue Form（`.github/ISSUE_TEMPLATE/work-item.yml`）
 
@@ -129,8 +149,12 @@ Issue の種別（`Bug` / `Feature` / `Task`）は **Issue Types** に任せ、�
   - `Priority`：`P0 (最優先)` / `P1 (高)` / `P2 (中)` / `P3 (低)`
   - `Start date`・`Target date`（Roadmap 用）
   - `Estimate`（数値、必要な場合のみ）
-- [ ] **5 つのビューを保存**：`Backlog（看板）` / `Priority board` / `Team items（表）` / `Roadmap` / `My items`
-- [ ] **WIP 上限を設定**：`Backlog` ビューの `In progress` に `3`、`In review` に `5`（チーム人数に合わせて調整）
+- [ ] **5 つのビューを作成し、`⚙ View` で軸を設定して `Save`**（API/CLI で作った場合も以下の軸指定は UI で仕上げる）：
+  - `カンバン（開発フロー）`：Board ／ `Column by: Status` ／ `In progress: 3`・`In review: 5` の WIP 上限設定
+  - `Priority board`：Board ／ `Column by: Priority` ／ フィルタ `is:open is:issue`
+  - `Milestones 一覧`：Table ／ `Group by: Milestone` ／ フィルタ `is:issue`
+  - `Roadmap`：Roadmap ／ `Date fields: Start date 〜 Target date`
+  - `全アイテム（Table）`：Table ／ 全フィールド一括表示
 - [ ] **組み込みワークフローをオン**：`Auto-add`、`Item added → Backlog`、`Item closed → Done`、`Pull request merged → Done`
 - [ ] **Insights チャートを 2 枚作成**：デフォルトのバーンアップチャート ＋「担当者別 × Status」現在グラフ
 - [ ] **Project README に列の定義を 5 行で書く**（「完了条件が書かれたものだけ `Ready` に入れる」など）

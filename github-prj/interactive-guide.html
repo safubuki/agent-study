@@ -358,6 +358,7 @@
         <span class="page-chip">📋 GitHub プロジェクト管理</span>
       </div>
       <div class="util-btns">
+        <a href="https://github.com/safubuki/github-prj-sample-camera-pj" target="_blank" rel="noopener" class="util-btn">🎥 実物サンプルRepo</a>
         <a href="README.md" class="util-btn">📖 README</a>
         <a href="sources.md" class="util-btn">🔎 出典一覧</a>
         <button type="button" class="util-btn" id="themeToggle">🌙 ダーク</button>
@@ -617,8 +618,9 @@
         <div class="stage" id="projectStage"></div>
 
         <div class="takeaway">
-          <span class="takeaway-head">💡 STEP 3 の要点</span>
-          WIP 制限（Column limit）は禁止ではなく「強調表示（ソフトリミット）」です。<code>In progress 4/3</code> と赤く目立たせることで、チーム全員が「新しく始める前に、やりかけを終わらせよう」と自然に動けます。また、Insights はアーカイブ済みアイテムを集計しない点に注意しましょう。
+          <span class="takeaway-head">💡 STEP 3 の要点（実画面の「⚙ View」仕上げ 4 ポイント）</span>
+          WIP 制限（Column limit）は禁止ではなく「強調表示（ソフトリミット）」です。また、CLI や API でビューを作った直後は初期値（Board は <code>Status</code> 列、Table はグループなし）になるため、最後にブラウザ右上の <strong><code>⚙ View</code></strong> から次の 4 点だけ設定して <strong><code>Save</code></strong> します：<br>
+          ① <strong>Priority board</strong>：<code>Column by → Priority</code>（＋フィルタ <code>is:open is:issue</code>）　② <strong>Milestones 一覧</strong>：<code>Group by → Milestone</code>（＋フィルタ <code>is:issue</code>）　③ <strong>カンバン</strong>：列の <code>... → Set column limit</code>（3 / 5）　④ <strong>Roadmap</strong>：<code>Date fields → Start date / Target date</code>
         </div>
       </div>
     </section>
@@ -699,6 +701,10 @@
         <div class="stage">
           <div class="opt-box" id="aiDetail"></div>
         </div>
+      </div>
+
+      <div class="figure-frame" style="margin-top:22px;">
+        <img src="assets/gp-10-gh-auth-and-scopes.svg" alt="gh CLIからGitHub Projectsを操作するときのOAuth認証フローとproject権限の安全管理図" />
       </div>
     </section>
 

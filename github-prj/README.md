@@ -40,7 +40,7 @@ GitHub 標準の **Issues（課題）**・**Issue Types（課題の種類）**�
 
 ---
 
-## 収録ベクター図解（SVG 全 9 枚）
+## 収録ベクター図解（SVG 全 10 枚）
 
 | 図 | テーマ | 主な収録章 |
 |---|---|---|
@@ -53,11 +53,13 @@ GitHub 標準の **Issues（課題）**・**Issue Types（課題の種類）**�
 | [gp-04](assets/gp-04-auto-close-chain.svg) | **自動クローズ連鎖**：`Closes #番号` の PR マージ → Issue 自動閉鎖 → Projects 自動 Done → グラフ反映 | 02 |
 | [gp-05](assets/gp-05-insights-and-status.svg) | **Insights ＆ Status Update**：バーンアップ・担当者負荷グラフ・定期報告・アーカイブ注意点 | 02 |
 | [gp-06](assets/gp-06-ai-workflow.svg) | **AI 連携ワークフロー**：人間の役割と AI 連携 3 ルート（Coding Agent / MCP / `gh` CLI） | 03 |
+| [gp-10](assets/gp-10-gh-auth-and-scopes.svg) | **`gh` CLI 認証と `project` 権限**：OAuth ブラウザ承認で何を許可したか・保存先・取り消し方法 | 03 / HTML |
 
 ---
 
-## 関連ガイド（このリポジトリ内）
+## 関連ガイド・実践サンプル（このリポジトリ内外）
 
+- **🎥 実物のサンプルプロジェクト（公開リポジトリ＆ボード）**：[safubuki/github-prj-sample-camera-pj（SnapLite Camera）](https://github.com/safubuki/github-prj-sample-camera-pj) ／ **[📋 公開 GitHub Projects ボード（#3）](https://github.com/users/safubuki/projects/3)** — 実際に動くブラウザカメラアプリを開発途中の状態で公開。ネイティブ Issue Type（`Feature`/`Bug`/`Task`）・声ラベル・3 つのマイルストーン（`v0.1` 完了 / `v0.2` 進行中 / `v0.3` 計画中）・親子 Issue（Sub-issues）・依存関係（`blocked by`）・レビュー中 PR・5 列 Status／Priority／日程付き Projects ボードの実例をそのまま確認できます。
 - [parallel-ai-dev/README.md](../parallel-ai-dev/README.md) — Projects に並べた複数の Issue を、AI を使って安全に同時並行で実装する手法
 - [work-tree/README.md](../work-tree/README.md) — ローカルで複数 Issue を並行作業する際の Git Worktree の仕組みと注意点
 - [knowledge-share/README.md](../knowledge-share/README.md) — GitHub を軽量なナレッジ蓄積先として使い、実行ログから AI のスキルを育てる方法
@@ -76,5 +78,5 @@ github-prj/
 ├─ 03_ai-driven-project-loop.md         ← AI 連携 3 ルートとコピペ雛形 4 種
 ├─ sources.md                           ← 公式ドキュメント出典一覧と運用目安の区別
 ├─ interactive-guide.html               ← 体験型ボード・自動クローズ連動・雛形コピー付き動的ガイド
-└─ assets/                              ← 説明用ベクター図解（SVG 全 9 枚）
+└─ assets/                              ← 説明用ベクター図解（SVG 全 10 枚）
 ```

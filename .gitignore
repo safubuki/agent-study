@@ -6,3 +6,6 @@
 
 # 図解生成スクリプトの --qa 実行時などに作られる Playwright 検証用の一時出力（各ガイド配下の output/ は対象外）
 /output/
+
+# サンプル公開リポジトリのローカルクローン（別リポジトリとして管理）
+/github-prj/github-prj-sample-camera-pj/

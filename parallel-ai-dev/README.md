@@ -8,7 +8,7 @@
 > [!TIP]
 > **まず触ってわかる！ブラウザで開く動的ガイド（ビルド・外部通信不要）**
 > - **[パラレル AI 開発 わかる動的ガイド（interactive-guide.html）](interactive-guide.html)**（図も表示する場合はこのフォルダごと利用してください）
->   - 4 つの隔離方式比較、**あなたの現場に合う方式かんたん診断**、**機能 A・B・C 並列実行＆コンフリクト AI 解消シミュレーター**、主要 AI ツール比較、コピペ雛形 3 種を収録！
+>   - 4 つの隔離方式比較、**あなたの現場に合う方式診断（具体的な手順図＆最初のプロンプト付き）**、**並列タスク指示書＆競合チェック自動ジェネレーター**、4 大 AI ツール仕組み図＆Swarm との違い、AI へ貼るだけ汎用プロンプト 4 選を収録！
 >
 > **30 秒でわかる要点（4 つの設計原則）**
 > 1. **大原則は「1 タスク＝1 隔離環境＝1 ブランチ＝1 PR」**：AI セッションだけを増やしても同じフォルダでは上書き衝突が起きる。作業場所そのものを分けるのが並列化の鍵。
@@ -40,15 +40,17 @@
 
 ---
 
-## 収録ベクター図解（SVG 全 5 枚）
+## 収録ベクター図解（SVG 全 7 枚）
 
 | 図 | テーマ | 主な収録章 |
 |---|---|---|
 | [pd-01](assets/pd-01-serial-vs-parallel.svg) | **直列の壁 vs 隔離並列**：なぜ 1 フォルダでは衝突するか、「1 タスク＝1 環境＝1 PR」の原則 | README / 00 |
 | [pd-02](assets/pd-02-four-isolation-modes.svg) | **4 つの隔離方式**：Copilot クラウド / VS Code Worktree / Codespaces / 別クローン比較 | 00 / 01 |
+| [pd-06](assets/pd-06-how-to-start-steps.svg) | **方式別・最初の行動 4 ステップ**：選んだ方式で「今日何をすればいいか」を 2×2 で図解 | 01 / HTML |
 | [pd-03](assets/pd-03-copilot-cloud-flow.svg) | **Copilot クラウド並列フロー**：Issue A・B・C → Actions 一時環境 × 3 → Draft PR × 3 → 順次マージ | 01 |
-| [pd-04](assets/pd-04-conflict-prevention-merge.svg) | **競合ゼロ分割＆AI 解消**：共通土台を先に 1 本 → ファイル分離で並列 → 1 本ずつマージ＆AI 競合解消 | 02 |
-| [pd-05](assets/pd-05-agent-landscape.svg) | **主要 AI ツール比較マップ**：GitHub Copilot / Google Antigravity / Claude Code / OpenAI Codex | 03 |
+| [pd-04](assets/pd-04-conflict-prevention-merge.svg) | **競合ゼロ分割＆AI 解消**：共通土台を先に 1 本 → ファイル分離で並列 → 1 本ずつマージ＆AI 競合解消 | 02 / HTML |
+| [pd-07](assets/pd-07-four-tools-architecture.svg) | **4 大 AI ツール仕組み図＆Swarm との違い**：Copilot / Codex / Claude Code / Antigravity の隔離と合流 | 03 / HTML |
+| [pd-05](assets/pd-05-agent-landscape.svg) | **主要 AI ツール一覧マップ**：クラウド・ローカル機能と強みの早見表 | 03 |
 
 ---
 
@@ -71,5 +73,5 @@ parallel-ai-dev/
 ├─ 03_cross-tool-comparison-and-templates.md  ← Antigravity / Claude Code / Codex 比較＆雛形 3 種
 ├─ sources.md                                 ← 公式ドキュメント出典一覧と運用目安の区別
 ├─ interactive-guide.html                     ← 4 方式比較・現場診断・並列＆競合解消デモ付き動的ガイド
-└─ assets/                                    ← 説明用ベクター図解（SVG 全 5 枚）
+└─ assets/                                    ← 説明用ベクター図解（SVG 全 7 枚）
 ```

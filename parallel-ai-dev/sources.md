@@ -1,6 +1,6 @@
 # sources.md — 出典一覧（parallel-ai-dev）
 
-`parallel-ai-dev/` のガイド（`README.md`、`00`〜`03` 章、`interactive-guide.html`、SVG 図 5 枚）で根拠にした公式資料の一覧です。
+`parallel-ai-dev/` のガイド（`README.md`、`00`〜`03` 章、`interactive-guide.html`、SVG 図 7 枚）で根拠にした公式資料の一覧です。
 
 - **確認日**：2026-12-02
 - **方針**：GitHub Copilot・VS Code・GitHub Codespaces・Claude Code・Antigravity 等の仕様は、各提供元の公式ドキュメントおよび公式発表に基づいて記述しています。

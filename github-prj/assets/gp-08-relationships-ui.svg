@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" role="img" aria-label="GitHub Issue右サイドバーのRelationshipsメニュー5項目とAdd sub-issueの使い分け図">
+  <defs>
+    <linearGradient id="gpBg8" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f0fdfa"/>
+    </linearGradient>
+    <marker id="gpArr8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="410" rx="18" fill="url(#gpBg8)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">GitHub 実画面での設定方法：Relationships メニューの使い分け</text>
+  <text x="480" y="56" text-anchor="middle" font-size="12" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">Issue 右サイドバーの「Relationships」から親子・依存・関連を迷わず紐づける</text>
+
+  <!-- 左: GitHub UI 風 Relationships メニューのベクター再現 -->
+  <rect x="28" y="80" width="330" height="270" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+  <rect x="44" y="96" width="298" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="58" y="118" font-size="12.5" font-weight="800" fill="#334155" font-family="BIZ UDPGothic, sans-serif">Relationships</text>
+  <text x="320" y="118" text-anchor="end" font-size="13" fill="#64748b" font-family="BIZ UDPGothic, sans-serif">⚙</text>
+
+  <!-- メニュー行 1 -->
+  <rect x="44" y="140" width="298" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="58" y="162" font-size="12" font-weight="800" fill="#1d4ed8" font-family="Consolas, BIZ UDPGothic, sans-serif">Add parent</text>
+  <rect x="256" y="147" width="74" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="293" y="162" text-anchor="middle" font-size="10" font-weight="700" fill="#475569" font-family="Consolas, sans-serif">Alt ⇧ P</text>
+
+  <!-- メニュー行 2 -->
+  <rect x="44" y="182" width="298" height="36" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="58" y="204" font-size="12" font-weight="800" fill="#b91c1c" font-family="Consolas, BIZ UDPGothic, sans-serif">Mark as blocked by</text>
+  <rect x="280" y="189" width="22" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="291" y="204" text-anchor="middle" font-size="10" font-weight="700" fill="#475569" font-family="Consolas, sans-serif">B</text>
+  <rect x="308" y="189" width="22" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="319" y="204" text-anchor="middle" font-size="10" font-weight="700" fill="#475569" font-family="Consolas, sans-serif">B</text>
+
+  <!-- メニュー行 3 -->
+  <rect x="44" y="224" width="298" height="36" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="58" y="246" font-size="12" font-weight="800" fill="#b45309" font-family="Consolas, BIZ UDPGothic, sans-serif">Mark as blocking</text>
+  <rect x="280" y="231" width="22" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="291" y="246" text-anchor="middle" font-size="10" font-weight="700" fill="#475569" font-family="Consolas, sans-serif">B</text>
+  <rect x="308" y="231" width="22" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="319" y="246" text-anchor="middle" font-size="10" font-weight="700" fill="#475569" font-family="Consolas, sans-serif">X</text>
+
+  <!-- メニュー行 4 -->
+  <rect x="44" y="266" width="298" height="36" rx="8" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="58" y="288" font-size="12" font-weight="800" fill="#0f766e" font-family="Consolas, BIZ UDPGothic, sans-serif">Add relates to</text>
+  <rect x="280" y="273" width="22" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="291" y="288" text-anchor="middle" font-size="10" font-weight="700" fill="#475569" font-family="Consolas, sans-serif">B</text>
+  <rect x="308" y="273" width="22" height="22" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="319" y="288" text-anchor="middle" font-size="10" font-weight="700" fill="#475569" font-family="Consolas, sans-serif">R</text>
+
+  <!-- メニュー行 5 -->
+  <rect x="44" y="308" width="298" height="30" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="58" y="327" font-size="11.5" font-weight="700" fill="#475569" font-family="Consolas, BIZ UDPGothic, sans-serif">Add security alert</text>
+
+  <!-- 右: 各項目の意味と使い分け -->
+  <rect x="386" y="80" width="546" height="270" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="408" y="108" font-size="13" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, sans-serif">📌 5 つのメニューの正確な意味と使い分け</text>
+
+  <text x="408" y="144" font-size="11.5" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">① Add parent（親を設定）</text>
+  <text x="418" y="163" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">この Issue の「親 Issue」を指定する（＝自分が親の Sub-issue になる）</text>
+
+  <text x="408" y="192" font-size="11.5" font-weight="800" fill="#b91c1c" font-family="BIZ UDPGothic, sans-serif">② Mark as blocked by（前提タスクあり）</text>
+  <text x="418" y="211" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">「〇〇が終わらないと着手できない」前提 Issue を指定（Blocked 表示）</text>
+
+  <text x="408" y="240" font-size="11.5" font-weight="800" fill="#b45309" font-family="BIZ UDPGothic, sans-serif">③ Mark as blocking（後続タスクを止めている）</text>
+  <text x="418" y="259" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">「自分が終わらないと進めない」後続 Issue を指定（優先度上げの根拠）</text>
+
+  <text x="408" y="288" font-size="11.5" font-weight="800" fill="#0f766e" font-family="BIZ UDPGothic, sans-serif">④ Add relates to（関連・参考のみ）</text>
+  <text x="418" y="307" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">親子でも順序縛りでもないが、仕様や経緯を並べて見たい Issue を紐づけ</text>
+
+  <text x="408" y="335" font-size="11" font-weight="700" fill="#475569" font-family="BIZ UDPGothic, sans-serif">⑤ Add security alert：脆弱性アラートを修正用 Issue に紐づけ</text>
+
+  <!-- 矢印 -->
+  <line x1="358" y1="215" x2="382" y2="215" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#gpArr8)"/>
+
+  <!-- 下部まとめ -->
+  <rect x="28" y="364" width="904" height="32" rx="9" fill="#0f172a"/>
+  <text x="480" y="384" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">💡 親子のつなぎ方は 2 通り：子側から「Relationships → Add parent」、または親側の本文下「Add sub-issue」</text>
+</svg>

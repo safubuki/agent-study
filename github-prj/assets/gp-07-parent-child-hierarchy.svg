@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" role="img" aria-label="2〜3名のAI高速開発にも合う現実的な親子Issue設計4パターン（2列×2行）">
+  <defs>
+    <linearGradient id="gpBg7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <marker id="gpArr7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="680" rx="18" fill="url(#gpBg7)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- タイトル -->
+  <text x="480" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">現実的な親子 Issue の設計パターン 4 選（2〜3 名の AI 高速開発にも対応）</text>
+  <text x="480" y="58" text-anchor="middle" font-size="12" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">無理に全部を親子にしない。「単体で爆速回転」を基本にし、必要な塊だけ親でまとめる</text>
+
+  <!-- ==================== 1行目左：パターン A（単体完結・AI高速開発の主役） ==================== -->
+  <rect x="24" y="78" width="446" height="248" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.4"/>
+  <rect x="24" y="78" width="446" height="36" rx="14" fill="#1d4ed8"/>
+  <rect x="24" y="100" width="446" height="14" fill="#1d4ed8"/>
+  <text x="44" y="101" font-size="12.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">★ A. 単体で爆速回転（2〜3 名 AI 開発の主役）</text>
+  <text x="44" y="134" font-size="11" fill="#334155" font-family="BIZ UDPGothic, sans-serif">要望をそのまま Feature、気づいた不具合は Bug で単体起票 → AI へ即投入</text>
+
+  <!-- Feature 群 -->
+  <rect x="40" y="148" width="200" height="34" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="52" y="169" font-size="10.5" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">Feature  #226 ガイドボタン常設</text>
+
+  <rect x="40" y="190" width="200" height="34" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="52" y="211" font-size="10.5" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">Feature  #227 保存UIを分離</text>
+
+  <rect x="40" y="232" width="200" height="34" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="52" y="253" font-size="10.5" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">Feature  #232 字幕一括追加</text>
+
+  <!-- Bug 群 -->
+  <rect x="254" y="148" width="200" height="34" rx="8" fill="#fef2f2" stroke="#ef4444"/>
+  <text x="266" y="169" font-size="10.5" font-weight="800" fill="#b91c1c" font-family="BIZ UDPGothic, sans-serif">Bug  #231 長尺で映像が飛ぶ</text>
+
+  <rect x="254" y="190" width="200" height="34" rx="8" fill="#fef2f2" stroke="#ef4444"/>
+  <text x="266" y="211" font-size="10.5" font-weight="800" fill="#b91c1c" font-family="BIZ UDPGothic, sans-serif">Bug  #235 保存時エラー表示</text>
+
+  <rect x="254" y="232" width="200" height="34" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <text x="354" y="253" text-anchor="middle" font-size="10" font-weight="700" fill="#475569" font-family="BIZ UDPGothic, sans-serif">バグは単体でポンポン上げる！</text>
+
+  <rect x="40" y="278" width="414" height="34" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="247" y="299" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af" font-family="BIZ UDPGothic, sans-serif">💡 AI が 1 PR で完結できるなら、細かい Task 分割は省略して OK</text>
+
+  <!-- ==================== 1行目右：パターン B（親 Feature → 子 Task × 複数） ==================== -->
+  <rect x="490" y="78" width="446" height="248" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  <rect x="490" y="78" width="446" height="36" rx="14" fill="#0f766e"/>
+  <rect x="490" y="100" width="446" height="14" fill="#0f766e"/>
+  <text x="510" y="101" font-size="12.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">B. 大きい機能だけ 2 階層（親 Feature → 子 Task 複数）</text>
+  <text x="510" y="134" font-size="11" fill="#334155" font-family="BIZ UDPGothic, sans-serif">1 PR に収まらない大きい機能だけ、実装単位の子 Task へ割る</text>
+
+  <!-- 親 Feature -->
+  <rect x="526" y="148" width="374" height="38" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="713" y="171" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">親 Feature  #240 自動字幕生成機能（進捗 1 / 3）</text>
+
+  <!-- 接続線（3分岐） -->
+  <line x1="713" y1="186" x2="713" y2="202" stroke="#475569" stroke-width="1.6"/>
+  <line x1="572" y1="202" x2="854" y2="202" stroke="#475569" stroke-width="1.6"/>
+  <line x1="572" y1="202" x2="572" y2="216" stroke="#475569" stroke-width="1.6" marker-end="url(#gpArr7)"/>
+  <line x1="713" y1="202" x2="713" y2="216" stroke="#475569" stroke-width="1.6" marker-end="url(#gpArr7)"/>
+  <line x1="854" y1="202" x2="854" y2="216" stroke="#475569" stroke-width="1.6" marker-end="url(#gpArr7)"/>
+
+  <!-- 子 Task 3つ -->
+  <rect x="506" y="220" width="132" height="46" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="572" y="239" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">子 Task #241</text>
+  <text x="572" y="256" text-anchor="middle" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">音声認識 API 連携</text>
+
+  <rect x="647" y="220" width="132" height="46" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="713" y="239" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">子 Task #242</text>
+  <text x="713" y="256" text-anchor="middle" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">字幕編集 UI 実装</text>
+
+  <rect x="788" y="220" width="132" height="46" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="854" y="239" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">子 Task #243</text>
+  <text x="854" y="256" text-anchor="middle" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">結合テスト＆文書</text>
+
+  <rect x="506" y="278" width="414" height="34" rx="8" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="713" y="299" text-anchor="middle" font-size="10.5" font-weight="700" fill="#115e59" font-family="BIZ UDPGothic, sans-serif">💡 並列 AI 開発（3 本同時実装）とも相性抜群。親は進捗バーで見守る</text>
+
+  <!-- ==================== 2行目左：パターン C（ざっくり親まとめ枠 → 小 Feature 複数） ==================== -->
+  <rect x="24" y="344" width="446" height="248" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="24" y="344" width="446" height="36" rx="14" fill="#7c3aed"/>
+  <rect x="24" y="366" width="446" height="14" fill="#7c3aed"/>
+  <text x="44" y="367" font-size="12.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">C. 人間が把握する「親まとめ枠」→ 小 Feature 複数</text>
+  <text x="44" y="400" font-size="11" fill="#334155" font-family="BIZ UDPGothic, sans-serif">新規開発で増えた小 Feature を、大まかなテーマ親の下に束ねる運用</text>
+
+  <!-- 親まとめ枠 -->
+  <rect x="60" y="414" width="374" height="38" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="247" y="437" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6" font-family="BIZ UDPGothic, sans-serif">親（Epic / 大Feature）#250 初心者向け UI 改善</text>
+
+  <!-- 接続線（3分岐） -->
+  <line x1="247" y1="452" x2="247" y2="468" stroke="#475569" stroke-width="1.6"/>
+  <line x1="106" y1="468" x2="388" y2="468" stroke="#475569" stroke-width="1.6"/>
+  <line x1="106" y1="468" x2="106" y2="482" stroke="#475569" stroke-width="1.6" marker-end="url(#gpArr7)"/>
+  <line x1="247" y1="468" x2="247" y2="482" stroke="#475569" stroke-width="1.6" marker-end="url(#gpArr7)"/>
+  <line x1="388" y1="468" x2="388" y2="482" stroke="#475569" stroke-width="1.6" marker-end="url(#gpArr7)"/>
+
+  <!-- 小 Feature 3つ -->
+  <rect x="40" y="486" width="132" height="46" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="106" y="505" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">小 Feature #251</text>
+  <text x="106" y="522" text-anchor="middle" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">常設ガイドボタン</text>
+
+  <rect x="181" y="486" width="132" height="46" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="247" y="505" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">小 Feature #252</text>
+  <text x="247" y="522" text-anchor="middle" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">保存と素材UI分離</text>
+
+  <rect x="322" y="486" width="132" height="46" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="388" y="505" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">小 Feature #253</text>
+  <text x="388" y="522" text-anchor="middle" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">ヘルプ図解の刷新</text>
+
+  <rect x="40" y="544" width="414" height="34" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="247" y="565" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6" font-family="BIZ UDPGothic, sans-serif">💡 Tips：親枠は Task ではなく Epic / 大Feature（または Milestone）にすると混ざらない</text>
+
+  <!-- ==================== 2行目右：パターン D（大 Task → 小 Task × 複数） ==================== -->
+  <rect x="490" y="344" width="446" height="248" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <rect x="490" y="344" width="446" height="36" rx="14" fill="#d97706"/>
+  <rect x="490" y="366" width="446" height="14" fill="#d97706"/>
+  <text x="510" y="367" font-size="12.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">D. 機能以外の大きな技術作業（親 Task → 小 Task 複数）</text>
+  <text x="510" y="400" font-size="11" fill="#334155" font-family="BIZ UDPGothic, sans-serif">基盤移行・セキュリティ対応・リファクタなど複数ステップの作業に</text>
+
+  <!-- 親 Task -->
+  <rect x="526" y="414" width="374" height="38" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="713" y="437" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e" font-family="BIZ UDPGothic, sans-serif">親 Task  #260 認証ライブラリ刷新・移行</text>
+
+  <!-- 接続線（3分岐） -->
+  <line x1="713" y1="452" x2="713" y2="468" stroke="#475569" stroke-width="1.6"/>
+  <line x1="572" y1="468" x2="854" y2="468" stroke="#475569" stroke-width="1.6"/>
+  <line x1="572" y1="468" x2="572" y2="482" stroke="#475569" stroke-width="1.6" marker-end="url(#gpArr7)"/>
+  <line x1="713" y1="468" x2="713" y2="482" stroke="#475569" stroke-width="1.6" marker-end="url(#gpArr7)"/>
+  <line x1="854" y1="468" x2="854" y2="482" stroke="#475569" stroke-width="1.6" marker-end="url(#gpArr7)"/>
+
+  <!-- 小 Task 3つ -->
+  <rect x="506" y="486" width="132" height="46" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="572" y="505" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">子 Task #261</text>
+  <text x="572" y="522" text-anchor="middle" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">影響箇所の棚卸し</text>
+
+  <rect x="647" y="486" width="132" height="46" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="713" y="505" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">子 Task #262</text>
+  <text x="713" y="522" text-anchor="middle" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">新方式への切替実装</text>
+
+  <rect x="788" y="486" width="132" height="46" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="854" y="505" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">子 Task #263</text>
+  <text x="854" y="522" text-anchor="middle" font-size="9.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">回帰テスト＆旧削除</text>
+
+  <rect x="506" y="544" width="414" height="34" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="713" y="565" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e" font-family="BIZ UDPGothic, sans-serif">💡 同じ Task 同士の親子も、大きな段取りを割るなら自然で分かりやすい</text>
+
+  <!-- 最下部まとめ帯（大型3階層の補足＋AIへの整理任せ） -->
+  <rect x="24" y="610" width="912" height="52" rx="12" fill="#0f172a"/>
+  <text x="480" y="632" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff" font-family="BIZ UDPGothic, sans-serif">🚀 2〜3 名チームの現実解：まずは「A（単体 Feature＆Bug）」で爆速回転 → 塊が見えたら B・C・D で束ねる</text>
+  <text x="480" y="651" text-anchor="middle" font-size="10.5" fill="#cbd5e1" font-family="BIZ UDPGothic, sans-serif">※「Epic → Feature → Task」の 3 階層は大型案件だけで OK ／ 増えた Issue を親へ紐づける整理も AI に任せられる</text>
+</svg>

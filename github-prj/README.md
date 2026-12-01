@@ -40,12 +40,15 @@ GitHub 標準の **Issues（課題）**・**Issue Types（課題の種類）**�
 
 ---
 
-## 収録ベクター図解（SVG 全 6 枚）
+## 収録ベクター図解（SVG 全 9 枚）
 
 | 図 | テーマ | 主な収録章 |
 |---|---|---|
 | [gp-01](assets/gp-01-overview-loop.svg) | **全体ループ**：起票 → 優先度＆計画 → AI＋人の実装＆PR → 自動完了 → インサイト可視化 | README / 00 |
 | [gp-02](assets/gp-02-issue-taxonomy.svg) | **3 軸分類＋階層**：Issue Type × ラベル（声・領域）× Projects 項目 ＋ Sub-issues / 依存関係 | 01 |
+| [gp-07](assets/gp-07-parent-child-hierarchy.svg) | **現実的な親子 Issue 4 パターン**：単体 `Feature`/`Bug` 爆速型・`Feature → 子Task`・親まとめ枠→小 `Feature`・`大Task → 小Task` | 01 |
+| [gp-08](assets/gp-08-relationships-ui.svg) | **実画面 Relationships メニュー**：`Add parent` / `Mark as blocked by` / `Mark as blocking` / `Add relates to` / `Add security alert` | 01 |
+| [gp-09](assets/gp-09-milestone-grouping.svg) | **Milestone（マイルストーン）活用**：Issue の入れ子を避け、単体 `Feature`・`Bug` を自動進捗バーで束ねる王道 | 01 |
 | [gp-03](assets/gp-03-views-and-wip.svg) | **ビュー設計＆WIP 上限**：1 つのデータを切り替えるカンバン・優先度ボード・ロードマップ・テーブル | 02 |
 | [gp-04](assets/gp-04-auto-close-chain.svg) | **自動クローズ連鎖**：`Closes #番号` の PR マージ → Issue 自動閉鎖 → Projects 自動 Done → グラフ反映 | 02 |
 | [gp-05](assets/gp-05-insights-and-status.svg) | **Insights ＆ Status Update**：バーンアップ・担当者負荷グラフ・定期報告・アーカイブ注意点 | 02 |
@@ -73,5 +76,5 @@ github-prj/
 ├─ 03_ai-driven-project-loop.md         ← AI 連携 3 ルートとコピペ雛形 4 種
 ├─ sources.md                           ← 公式ドキュメント出典一覧と運用目安の区別
 ├─ interactive-guide.html               ← 体験型ボード・自動クローズ連動・雛形コピー付き動的ガイド
-└─ assets/                              ← 説明用ベクター図解（SVG 全 6 枚）
+└─ assets/                              ← 説明用ベクター図解（SVG 全 9 枚）
 ```

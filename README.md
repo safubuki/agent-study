@@ -112,7 +112,7 @@ agent-study/
 │
 ├─ real-lite-mock/           ← ⑦ リアルライトモック開発手法（超高速試作 → 本番資産化＋動的版）
 │   ├─ 00〜03 *.md                    … コンセプト・ワークフロー・有効性と類似手法・実践プレイブック
-│   ├─ assets/                        … SVG ベクター図解（6 枚）
+│   ├─ assets/                        … SVG ベクター図解（9 枚）
 │   └─ interactive-guide.html         … 3 パターン並行試作×▶自動再生デモ体験＆コピペ用プロンプト
 │
 ├─ knowledge-share/          ← ⑨ ナレッジシェア（実行記録を GitHub に溜めて AI を育てる＋動的版）
@@ -122,7 +122,7 @@ agent-study/
 │
 ├─ github-prj/               ← ⑩ GitHub プロジェクト管理（Issues × Projects × Insights × AI＋動的版）
 │   ├─ 00〜03 *.md / sources.md       … 全体像・3 軸分類・多面ビュー＆WIP制限・自動クローズ・AI 連携雛形
-│   ├─ assets/                        … SVG ベクター図解（6 枚）
+│   ├─ assets/                        … SVG ベクター図解（9 枚）
 │   └─ interactive-guide.html         … 3 軸分類・WIP 上限体験ボード・PR 自動クローズ連動デモ
 │
 ├─ parallel-ai-dev/          ← ⑪ パラレル AI 開発（GitHub Copilot 主体の並列機能開発＋動的版）

@@ -156,7 +156,7 @@
     }
     .figure-frame img { width: 100%; height: auto; display: block; border-radius: 8px; }
 
-    .toc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 18px; }
+    .toc-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 18px; }
     .toc-item {
       display: flex; align-items: center; gap: 8px; padding: 10px 12px;
       border-radius: 11px; border: 1px solid var(--border); background: var(--surface-soft);
@@ -415,10 +415,11 @@
 
       <div class="toc-grid">
         <a class="toc-item" href="#step1"><span class="toc-no">1</span>Issue 3 軸シミュレーター</a>
-        <a class="toc-item" href="#step2"><span class="toc-no">2</span>4 ビュー＆WIP 上限体験</a>
-        <a class="toc-item" href="#step3"><span class="toc-no">3</span>PR 自動クローズ連動</a>
-        <a class="toc-item" href="#step4"><span class="toc-no">4</span>AI 連携 3 方式比較</a>
-        <a class="toc-item" href="#step5"><span class="toc-no">5</span>すぐ使える雛形 4 種</a>
+        <a class="toc-item" href="#step1b"><span class="toc-no">2</span>親子設計＆Relationships</a>
+        <a class="toc-item" href="#step2"><span class="toc-no">3</span>4 ビュー＆WIP 上限体験</a>
+        <a class="toc-item" href="#step3"><span class="toc-no">4</span>PR 自動クローズ連動</a>
+        <a class="toc-item" href="#step4"><span class="toc-no">5</span>AI 連携 3 方式比較</a>
+        <a class="toc-item" href="#step5"><span class="toc-no">6</span>すぐ使える雛形 4 種</a>
       </div>
     </section>
 
@@ -471,9 +472,119 @@
       </div>
     </section>
 
+    <!-- STEP 1B: 親子設計＆Relationships -->
+    <section class="lesson" id="step1b">
+      <span class="lesson-kicker">STEP 2 — 親子関係（Sub-issues）と Relationships の迷わない設計</span>
+      <h2>「どの Type を親・子にする？」「ざっくり始めるには？」を整理する</h2>
+      <div class="story-box">
+        <strong>2〜3 名の AI 高速開発なら「基本は単体 Feature ＋ 単体 Bug」で爆速回転して OK：</strong>
+        全部を細かく <code>Task</code> 分割したり、最初から <code>blocking</code> を全部に張ったりする必要はありません。1 PR で終わる要望は単体 <code>Feature</code>、気づいた不具合は単体 <code>Bug</code> でどんどん回し、<strong>大きくなった塊や人間が俯瞰したいまとまりだけ親子で束ねる</strong>のが現実的です。
+      </div>
+
+      <div class="figure-frame">
+        <img src="assets/gp-07-parent-child-hierarchy.svg" alt="2〜3名のAI高速開発にも合う現実的な親子Issue設計4パターン（2列×2行）" />
+      </div>
+
+      <div class="exp-card" style="margin-bottom:20px;">
+        <div class="step-bar">
+          <span class="step-label">👇 現場でよく使う 4 パターンを切り替えて、使い分けと一言 Tips を確認</span>
+          <div class="select-grid four" id="hierTabs">
+            <button type="button" class="sel-btn active" data-h="0">
+              <span class="sel-title">★ A. 単体で爆速回転</span>
+              <span class="sel-sub">Feature＆Bug を単体即投入</span>
+            </button>
+            <button type="button" class="sel-btn" data-h="1">
+              <span class="sel-title">B. 親 Feature → 子 Task</span>
+              <span class="sel-sub">大きい機能だけ 3 分割</span>
+            </button>
+            <button type="button" class="sel-btn" data-h="2">
+              <span class="sel-title">C. 親まとめ → 小 Feature</span>
+              <span class="sel-sub">人間が全体把握＋Tips</span>
+            </button>
+            <button type="button" class="sel-btn" data-h="3">
+              <span class="sel-title">D. 親 Task → 小 Task</span>
+              <span class="sel-sub">基盤移行・技術作業の分割</span>
+            </button>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="opt-box" id="hierDetail"></div>
+        </div>
+      </div>
+
+      <div class="figure-frame">
+        <img src="assets/gp-09-milestone-grouping.svg" alt="GitHub Milestoneを使って単体Issue群をシンプルに束ね、自動進捗バーで管理する図解" />
+      </div>
+
+      <div class="exp-card" style="margin-bottom:20px;">
+        <div class="step-bar">
+          <span class="step-label">👇 Milestone 体験：単体 Feature / Bug をクリックして完了（Closed）にすると、親 Issue なしで進捗バーが自動更新されます</span>
+        </div>
+        <div class="stage">
+          <div style="padding:14px 16px;border-radius:12px;background:var(--surface-soft);border:1.5px solid var(--emerald);margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <strong style="font-size:0.96rem;">🚩 Milestone：v1.2 初心者向け UI 改善（目標日：12/20）</strong>
+              <span id="msStat" style="font-size:0.84rem;font-weight:800;color:var(--emerald);">50% 完了（2 / 4 件）</span>
+            </div>
+            <div style="height:12px;border-radius:99px;background:var(--border-strong);overflow:hidden;">
+              <div id="msBar" style="height:100%;width:50%;background:#10b981;transition:width 0.25s var(--ease);"></div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;" id="msList"></div>
+        </div>
+        <div class="takeaway">
+          <span class="takeaway-head">💡 Milestone の要点（宙ぶらりん防止）</span>
+          Issue の中にまた Issue を入れると管理が重くなりがちです。2〜3 名チームでは、<strong>「v1.2」「UI 改善」といった大まかなまとまりは Milestone にして単体 Feature・Bug を 1 クリックで紐づける</strong>と、親 Issue の閉じ忘れ（宙ぶらりん）が構造的に起きません。
+        </div>
+      </div>
+
+      <div class="figure-frame">
+        <img src="assets/gp-08-relationships-ui.svg" alt="GitHub Issue右サイドバーのRelationshipsメニュー5項目とAdd sub-issueの使い分け図" />
+      </div>
+
+      <div class="exp-card">
+        <div class="step-bar">
+          <span class="step-label">👇 GitHub 実画面の右サイドバー「Relationships」5 項目をクリックして使い分けを確認</span>
+          <div class="select-grid" id="relTabs">
+            <button type="button" class="sel-btn active" data-r="0">
+              <span class="sel-title">Add parent（Alt ⇧ P）</span>
+              <span class="sel-sub">子側から親 Issue を紐づけ</span>
+            </button>
+            <button type="button" class="sel-btn" data-r="1">
+              <span class="sel-title">Mark as blocked by（B B）</span>
+              <span class="sel-sub">前提タスク（必須の順番だけ）</span>
+            </button>
+            <button type="button" class="sel-btn" data-r="2">
+              <span class="sel-title">Mark as blocking（B X）</span>
+              <span class="sel-sub">後続を止めている親玉タスク</span>
+            </button>
+            <button type="button" class="sel-btn" data-r="3">
+              <span class="sel-title">Add relates to（B R）</span>
+              <span class="sel-sub">ざっくり関連・参考メモ用</span>
+            </button>
+            <button type="button" class="sel-btn" data-r="4">
+              <span class="sel-title">Add security alert</span>
+              <span class="sel-sub">脆弱性アラートとの連携</span>
+            </button>
+            <button type="button" class="sel-btn" data-r="5">
+              <span class="sel-title">親側：Add sub-issue</span>
+              <span class="sel-sub">親本文の下から子を増やす</span>
+            </button>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="opt-box" id="relDetail"></div>
+        </div>
+        <div class="takeaway">
+          <span class="takeaway-head">💡 STEP 2 の要点</span>
+          最初から全タスクに <code>Mark as blocked by</code> を張る必要はありません。<strong>① ざっくり <code>Feature</code> 1 本 → ② 着手前に <code>Add sub-issue</code>（または子側から <code>Add parent</code>）でタスク A・B・C 化 → ③ 本当に順番が重要な箇所だけ <code>Mark as blocked by</code>、ゆるい関連は <code>Add relates to</code></strong> の軽さが最も続きます。
+        </div>
+      </div>
+    </section>
+
     <!-- STEP 2 -->
     <section class="lesson" id="step2">
-      <span class="lesson-kicker">STEP 2 — 1 つのデータを多面的に見る</span>
+      <span class="lesson-kicker">STEP 3 — 1 つのデータを多面的に見る</span>
       <h2>Projects 4 ビュー切替 ＆ WIP 上限アラートを体験する</h2>
       <div class="story-box">
         <strong>同じ Issue を切り口だけで変える：</strong>
@@ -506,7 +617,7 @@
         <div class="stage" id="projectStage"></div>
 
         <div class="takeaway">
-          <span class="takeaway-head">💡 STEP 2 の要点</span>
+          <span class="takeaway-head">💡 STEP 3 の要点</span>
           WIP 制限（Column limit）は禁止ではなく「強調表示（ソフトリミット）」です。<code>In progress 4/3</code> と赤く目立たせることで、チーム全員が「新しく始める前に、やりかけを終わらせよう」と自然に動けます。また、Insights はアーカイブ済みアイテムを集計しない点に注意しましょう。
         </div>
       </div>
@@ -514,7 +625,7 @@
 
     <!-- STEP 3 -->
     <section class="lesson" id="step3">
-      <span class="lesson-kicker">STEP 3 — 二重更新をゼロにする自動化</span>
+      <span class="lesson-kicker">STEP 4 — 二重更新をゼロにする自動化</span>
       <h2>PR マージ → Issue 自動閉鎖 → Projects 自動 Done 連動デモ</h2>
       <div class="story-box">
         <strong>「PR 本文に 1 行書くだけ」で管理のズレが消える：</strong>
@@ -553,7 +664,7 @@
           </p>
         </div>
         <div class="takeaway">
-          <span class="takeaway-head">💡 STEP 3 の要点</span>
+          <span class="takeaway-head">💡 STEP 4 の要点</span>
           <code>Closes #番号</code>（または <code>Fixes</code> / <code>Resolves</code>）を AI の指示ファイル（<code>.github/copilot-instructions.md</code>）に必須ルールとして書いておけば、人間のうっかりミスごと仕組みで防げます。
         </div>
       </div>
@@ -561,7 +672,7 @@
 
     <!-- STEP 4 -->
     <section class="lesson" id="step4">
-      <span class="lesson-kicker">STEP 4 — AI とのつなぎ方</span>
+      <span class="lesson-kicker">STEP 5 — AI とのつなぎ方</span>
       <h2>AI × GitHub Projects 連携 3 つのルートを比べる</h2>
       <div class="figure-frame">
         <img src="assets/gp-06-ai-workflow.svg" alt="人間とAIが連携してGitHub Projectsと開発を回す3つの連携ルート" />
@@ -593,7 +704,7 @@
 
     <!-- STEP 5 -->
     <section class="lesson" id="step5">
-      <span class="lesson-kicker">STEP 5 — 今日から使える実務テンプレート</span>
+      <span class="lesson-kicker">STEP 6 — 今日から使える実務テンプレート</span>
       <h2>コピペで導入できる雛形 4 種</h2>
       <div class="exp-card">
         <div class="step-bar">
@@ -705,6 +816,136 @@
       bindChips("voiceChips", v => selVoice = v);
       bindChips("extraChips", v => selExtra = v);
       renderTaxonomy();
+
+      // STEP 1B: 親子設計パターン & Relationships 解説
+      const HIERS = [
+        {
+          title: "★ A. 単体で爆速回転（2〜3 名の AI 新規開発の主役）",
+          desc: "会議やお客様の声から出た要望をどんどん単体 Feature にしてそのまま AI へ投入し、気づいた不具合も単体 Bug でポンポン上げて即修正する超高速スタイルです。",
+          left: "・Feature #226「ガイドボタン常設」→ AI で 1 PR 完結<br>・Feature #227「保存と素材 UI 分離」→ AI で 1 PR 完結<br>・Bug #231「長尺で映像が飛ぶ」→ 単体で即修正<br>・Bug #235「保存時エラー表示」→ 単体で即修正",
+          right: "・AI が 1 PR で完結できるなら、わざわざ細かい Task に分解しなくて OK！<br>・バグは親に無理に紐づけず、単体でバンバン上げて優先度でさばくのが最も現実的"
+        },
+        {
+          title: "B. 大きい機能だけ 2 階層：親 Feature → 子 Task × 複数",
+          desc: "1 PR に収まらない大きい機能や、並列 AI 開発で 2〜3 本に分けて同時実装したいときだけ、親 Feature の下に子 Task を複数ぶら下げます。",
+          left: "・親 Feature #240「自動字幕生成機能」（進捗 1 / 3）<br>　├─ 子 Task #241「音声認識 API 連携」（PR #1）<br>　├─ 子 Task #242「字幕編集 UI 実装」（PR #2）<br>　└─ 子 Task #243「結合テスト＆文書」（PR #3）",
+          right: "・まずは Feature 本文のチェックリストにざっくり書き、着手直前に Add sub-issue で子 Task 化<br>・カンバンは子 Task を動かし、親は進捗バーで見守る"
+        },
+        {
+          title: "C. 人間が把握する「親まとめ枠」→ 小 Feature × 複数（実体験パターン＋Tips）",
+          desc: "新規開発でどんどん増えた小 Feature を、人間が全体を把握しやすい大きなテーマ親の下に束ねる運用です。",
+          left: "・親（Epic / 大 Feature）#250「初心者向け UI 改善」<br>　├─ 小 Feature #251「常設ガイドボタン」<br>　├─ 小 Feature #252「保存と素材 UI 分離」<br>　└─ 小 Feature #253「ヘルプ図解の刷新」",
+          right: "💡 一言 Tips：親まとめ枠の Type を「Task」にすると、あとで「大きいまとめ Task」と「細かい実作業 Task」が混ざりやすいです。親枠は「Epic」「大 Feature」または GitHub 標準の「Milestone」を使うとスッキリ！ さらに「どの小 Feature をどの親に紐づけるか」の整理も AI に任せられます。"
+        },
+        {
+          title: "D. 機能以外の大きな技術作業：親 Task → 小 Task × 複数",
+          desc: "ライブラリ刷新・インフラ移行・大規模リファクタのように、新機能（Feature）ではないが複数ステップに分かれる段取り作業のパターンです。",
+          left: "・親 Task #260「認証ライブラリ刷新・移行」<br>　├─ 子 Task #261「影響箇所の棚卸し」<br>　├─ 子 Task #262「新方式への切替実装」<br>　└─ 子 Task #263「回帰テスト＆旧削除」",
+          right: "・同じ Task 同士の親子でも「上＝まとめ役、下＝1 PR の実作業」が揃っていれば迷わない<br>・途中で別機能が増えたら「別 Feature に切り出して Add relates to」でつなぐと破綻しない"
+        }
+      ];
+      function renderHier(i) {
+        const h = HIERS[i];
+        document.getElementById("hierDetail").innerHTML =
+          '<h4>' + h.title + '</h4><p style="margin:0;font-size:0.88rem;color:var(--ink-sub);">' + h.desc + '</p>' +
+          '<div class="opt-cols">' +
+            '<div class="opt-col"><strong>🌳 具体例・構造</strong><br>' + h.left + '</div>' +
+            '<div class="opt-col"><strong>💡 運用のコツ</strong><br>' + h.right + '</div>' +
+          '</div>';
+      }
+      document.querySelectorAll("#hierTabs .sel-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#hierTabs .sel-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderHier(Number(btn.dataset.h));
+        });
+      });
+      renderHier(0);
+
+      const RELS = [
+        {
+          title: "Add parent（ショートカット：Alt + Shift + P）",
+          desc: "いま開いている子 Issue の右サイドバー「Relationships」から、上位の親 Issue を指定します。設定すると、自動的に自分がその親の Sub-issue（子課題）になります。",
+          when: "すでに作成した Task や Bug を、あとから親 Feature（または親 Task）の配下へまとめたいとき。",
+          tip: "親子関係は Projects の「Sub-issues progress」進捗バーへ自動集計されます。"
+        },
+        {
+          title: "Mark as blocked by（ショートカット：B → B）",
+          desc: "「この Issue は、別の前提 Issue が終わらないと着手できない」という順序関係を設定します。ボードや一覧で Blocked 状態が見える化されます。",
+          when: "DB 変更や共通 API が終わる前に画面側へ着手すると確実に手戻りする、といった「本当に重要な 1〜2 箇所」だけ。",
+          tip: "最初は全部に張らなくて OK！ ざっくり進めて、実際に待ちが発生した箇所だけ登録すると疲れません。"
+        },
+        {
+          title: "Mark as blocking（ショートカット：B → X）",
+          desc: "「この Issue が終わらないせいで、後続の Issue が止まっている」ことを登録します（Mark as blocked by の逆向きで、片方を設定すれば双方に反映されます）。",
+          when: "他タスクのボトルネックになっている土台タスクを目立たせて優先度（P0）を上げたいとき。",
+          tip: "並列 AI 開発で「最初に直列で通す土台 PR」に付けておくと、後続タスクの開始合図が明確になります。"
+        },
+        {
+          title: "Add relates to（ショートカット：B → R）",
+          desc: "親子関係でも順序縛り（Blocked）でもない、「関連・参考になる Issue」をゆるく紐づけます。",
+          when: "ざっくり検討中に別機能へ切り出した Issue や、似た顧客要望・過去の調査メモを並べて見たいとき。",
+          tip: "進捗バーや Blocked 表示に影響しないため、迷ったときの「とりあえずリンク」に最適です。"
+        },
+        {
+          title: "Add security alert",
+          desc: "リポジトリのセキュリティアラート（Dependabot やコードスキャン等）を修正用 Issue に直接紐づけます。",
+          when: "脆弱性修正タスクと元アラートの対応状況を追跡管理したいとき。",
+          tip: "通常の機能開発では使わなくて大丈夫です。"
+        },
+        {
+          title: "親 Issue 側のボタン：Add sub-issue",
+          desc: "親 Issue（Feature 等）の本文すぐ下にある「Add sub-issue」ボタンから、その場で子 Issue を新規作成したり既存 Issue をぶら下げたりできます。",
+          when: "親 Feature の本文チェックリストを眺めながら、タスク A・B・C をまとめて子 Issue へ切り出したいとき。",
+          tip: "親から「Add sub-issue」しても、子から「Relationships → Add parent」しても、結果はまったく同じ親子関係になります。"
+        }
+      ];
+      function renderRel(i) {
+        const r = RELS[i];
+        document.getElementById("relDetail").innerHTML =
+          '<h4>' + r.title + '</h4><p style="margin:0;font-size:0.88rem;color:var(--ink-sub);">' + r.desc + '</p>' +
+          '<div class="opt-cols">' +
+            '<div class="opt-col"><strong>🎯 いつ使うか</strong><br>' + r.when + '</div>' +
+            '<div class="opt-col"><strong>💡 実務のコツ</strong><br>' + r.tip + '</div>' +
+          '</div>';
+      }
+      document.querySelectorAll("#relTabs .sel-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#relTabs .sel-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderRel(Number(btn.dataset.r));
+        });
+      });
+      renderRel(0);
+
+      // Milestone 進捗バー自動連動ミニ体験
+      const MS_ITEMS = [
+        { id: 226, type: "Feature", title: "常設ガイドボタン追加", done: true },
+        { id: 227, type: "Feature", title: "保存と素材 UI の分離", done: true },
+        { id: 231, type: "Bug", title: "長尺プレビュー映像飛び修正", done: false },
+        { id: 232, type: "Feature", title: "字幕一括追加の改善", done: false }
+      ];
+      function renderMs() {
+        const doneCount = MS_ITEMS.filter(x => x.done).length;
+        const pct = Math.round((doneCount / MS_ITEMS.length) * 100);
+        document.getElementById("msBar").style.width = pct + "%";
+        document.getElementById("msStat").textContent = pct + "% 完了（" + doneCount + " / " + MS_ITEMS.length + " 件）" + (pct === 100 ? " 🎉 達成！" : "");
+        const list = document.getElementById("msList");
+        list.innerHTML = MS_ITEMS.map((item, idx) =>
+          '<button type="button" class="sel-btn ' + (item.done ? 'active' : '') + '" data-ms="' + idx + '">' +
+            '<span class="sel-title">' + (item.done ? '✅ Closed' : '🟢 Open') + ' · ' + item.type + ' #' + item.id + '</span>' +
+            '<span class="sel-sub">' + item.title + '（クリックで完了切替）</span>' +
+          '</button>'
+        ).join("");
+        list.querySelectorAll("button").forEach(b => {
+          b.addEventListener("click", () => {
+            const i = Number(b.dataset.ms);
+            MS_ITEMS[i].done = !MS_ITEMS[i].done;
+            renderMs();
+          });
+        });
+      }
+      renderMs();
 
       // STEP 2: Projects 4ビュー体験ラボ
       const CARDS = [

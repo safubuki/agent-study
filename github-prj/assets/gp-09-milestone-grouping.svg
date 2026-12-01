@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-label="GitHub Milestoneを使って単体Issue群をシンプルに束ね、自動進捗バーで管理する図解">
+  <defs>
+    <linearGradient id="gpBg9" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#ecfdf5"/>
+    </linearGradient>
+    <marker id="gpArr9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="460" rx="18" fill="url(#gpBg9)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- タイトル -->
+  <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">Issue の入れ子を避ける王道：「Milestone（マイルストーン）」で束ねる</text>
+  <text x="480" y="56" text-anchor="middle" font-size="12" fill="#475569" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">親 Issue を作らず、単体 Feature・Bug に Milestone を 1 クリックで付けるだけで進捗が自動集計される</text>
+
+  <!-- 上段: Milestone ボックス -->
+  <rect x="130" y="76" width="700" height="100" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2.4"/>
+  <rect x="148" y="92" width="114" height="24" rx="12" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="205" y="108" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d" font-family="BIZ UDPGothic, sans-serif">🚩 Milestone</text>
+  <text x="276" y="109" font-size="14" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, sans-serif">v1.2 初心者向け UI 改善</text>
+  <text x="812" y="109" text-anchor="end" font-size="11" font-weight="700" fill="#475569" font-family="BIZ UDPGothic, sans-serif">📅 目標日：12/20</text>
+
+  <!-- 進捗バー -->
+  <rect x="148" y="126" width="664" height="16" rx="8" fill="#e2e8f0"/>
+  <rect x="148" y="126" width="498" height="16" rx="8" fill="#10b981"/>
+  <text x="148" y="160" font-size="11.5" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">75% 完了（3 件クローズ / 残り 1 件）</text>
+  <text x="812" y="160" text-anchor="end" font-size="10.5" fill="#475569" font-family="BIZ UDPGothic, sans-serif">Issue が閉じるたびに自動で更新（親の閉じ忘れなし）</text>
+
+  <!-- 接続矢印（4本の単体 Issue → Milestone） -->
+  <line x1="142" y1="218" x2="260" y2="180" stroke="#059669" stroke-width="2" marker-end="url(#gpArr9)"/>
+  <line x1="366" y1="218" x2="400" y2="180" stroke="#059669" stroke-width="2" marker-end="url(#gpArr9)"/>
+  <line x1="590" y1="218" x2="556" y2="180" stroke="#059669" stroke-width="2" marker-end="url(#gpArr9)"/>
+  <line x1="814" y1="218" x2="700" y2="180" stroke="#059669" stroke-width="2" marker-end="url(#gpArr9)"/>
+
+  <!-- 中段: 単体 Issue 4 枚 -->
+  <!-- Issue 1 -->
+  <rect x="36" y="222" width="212" height="84" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="52" y="246" font-size="10.5" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">✔ Closed · Feature #226</text>
+  <text x="52" y="268" font-size="11.5" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, sans-serif">常設ガイドボタン追加</text>
+  <text x="52" y="290" font-size="9.5" fill="#047857" font-family="BIZ UDPGothic, sans-serif">単体 PR マージで自動完了</text>
+
+  <!-- Issue 2 -->
+  <rect x="260" y="222" width="212" height="84" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="276" y="246" font-size="10.5" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">✔ Closed · Feature #227</text>
+  <text x="276" y="268" font-size="11.5" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, sans-serif">保存と素材 UI の分離</text>
+  <text x="276" y="290" font-size="9.5" fill="#047857" font-family="BIZ UDPGothic, sans-serif">単体 PR マージで自動完了</text>
+
+  <!-- Issue 3 -->
+  <rect x="484" y="222" width="212" height="84" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="500" y="246" font-size="10.5" font-weight="800" fill="#047857" font-family="BIZ UDPGothic, sans-serif">✔ Closed · Bug #231</text>
+  <text x="500" y="268" font-size="11.5" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, sans-serif">長尺プレビュー飛び修正</text>
+  <text x="500" y="290" font-size="9.5" fill="#047857" font-family="BIZ UDPGothic, sans-serif">単体バグも一緒に束ねOK</text>
+
+  <!-- Issue 4 -->
+  <rect x="708" y="222" width="216" height="84" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="724" y="246" font-size="10.5" font-weight="800" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">● Open · Feature #232</text>
+  <text x="724" y="268" font-size="11.5" font-weight="800" fill="#0f172a" font-family="BIZ UDPGothic, sans-serif">字幕一括追加の改善</text>
+  <text x="724" y="290" font-size="9.5" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">これ 1 件終われば 100%！</text>
+
+  <!-- 下段: Milestone vs Sub-issues のスッキリ使い分け -->
+  <rect x="36" y="330" width="436" height="106" rx="12" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+  <text x="54" y="355" font-size="12" font-weight="800" fill="#065f46" font-family="BIZ UDPGothic, sans-serif">🚩 Milestone が向くとき（2〜3 名チームのイチオシ）</text>
+  <text x="54" y="378" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・単体 Feature や単体 Bug を「v1.2」「UI 改善」でゆるく束ねたい</text>
+  <text x="54" y="398" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・Issue の入れ子を避け、宙ぶらりんな親 Issue を作りたくない</text>
+  <text x="54" y="418" font-size="10.5" font-weight="700" fill="#047857" font-family="BIZ UDPGothic, sans-serif">→ Projects でも Milestone 別のグループ表示・絞り込みができる</text>
+
+  <rect x="488" y="330" width="436" height="106" rx="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="506" y="355" font-size="12" font-weight="800" fill="#1e40af" font-family="BIZ UDPGothic, sans-serif">🌳 Sub-issues（Add parent）が向くとき</text>
+  <text x="506" y="378" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・1 つの巨大な機能を複数 PR（API / UI / テスト）へ明確に割る</text>
+  <text x="506" y="398" font-size="10.5" fill="#334155" font-family="BIZ UDPGothic, sans-serif">・複数リポジトリにまたがる課題を 1 つの親で束ねたい</text>
+  <text x="506" y="418" font-size="10.5" font-weight="700" fill="#1d4ed8" font-family="BIZ UDPGothic, sans-serif">→ 親 Issue 自体に詳しい仕様書や議論スレッドを残したいとき</text>
+</svg>

@@ -30,7 +30,31 @@ GitHub Projects の最大の強みは、**裏側の Issue データは 1 つだ�
 
 > [!TIP]
 > **レイアウトの選び方のコツ**  
-> すべての情報を 1 つのカンバンに詰め込もうとすると見にくくなります。「優先度を決める会議では `Priority board`」「日程を説明するときは `Roadmap`」「日々の着工・レビューは `Backlog`（カンバン）」とタブを分けるだけで、管理画面が一気にすっきりします。
+> すべての情報を 1 つのカンバンに詰め込もうとすると見にくくなります。「優先度を決める会議では `Priority board`」「日程を説明するときは `Roadmap`」「日々の着工・レビューは `カンバン`」とタブを分けるだけで、管理画面が一気にすっきりします。
+
+### 📸 実物サンプル画面（同じ 1 データから作る 4 ビュー実例）
+
+実際に公開しているサンプルプロジェクト（[SnapLite Camera プロジェクトボード #3](https://github.com/users/safubuki/projects/3)）で、ラベルを **3 つの声（`voice:customer` / `voice:internal` / `voice:dev`）だけ** に絞り、上の 4 ビューを設定したリアル画面です。**同じ Issue 群が、タブを切り替えるだけで別物の管理画面に早変わりする**ことが分かります。
+
+#### ① カンバン（開発フロー）— `Board` × `Column by: Status`
+- **見どころ**：`Backlog` → `Ready` → `In progress` → `In review` → `Done` の流れが一目瞭然。カード上に **親子進捗バー（`0 / 2`）**・**紐づく PR（`#15`）**・**ブロック中マーク（`#9`）**・右上の **`On track`** まで集約されています。ラベルを声 3 種に絞ったことで視認性が抜群です。
+
+![実物サンプル画面：カンバン（開発フロー）](assets/sample-view-01-kanban.jpg)
+
+#### ② Priority board — `Board` × `Column by: Priority` × フィルタ `is:open is:issue`
+- **見どころ**：完了済みと PR を除いた **未完了 Issue だけ** を `P0 最優先` / `P1 高` / `P2 中` / `P3 将来` の列に並べ替え。優先度会議では「今すぐやるべきお客様の声（`voice:customer`）が P0/P1 に揃っているか」を即座に確認できます。
+
+![実物サンプル画面：Priority board（優先度ボード）](assets/sample-view-02-priority.png)
+
+#### ③ Milestones 一覧 — `Table` × `Group by: Milestone` × フィルタ `is:issue`
+- **見どころ**：`v0.1 基本撮影リリース`・`v0.2 撮影体験・UI強化`・`v0.3 将来機能` のリリース単位で自動グループ化。リリースごとの残タスク・ステータス・見積もり・声の内訳をそのまま進捗報告に使えます。
+
+![実物サンプル画面：Milestones 一覧（マイルストーン別グループ表）](assets/sample-view-03-milestones.jpg)
+
+#### ④ Roadmap — `Roadmap` × `Date fields: Start date 〜 Target date`
+- **見どころ**：同じタスク群を横軸タイムライン（ガントチャート風）で自動描画。赤い縦線（今日）を基準に「いま何が進んでいて、次にどの機能が控えているか」を関係者へそのまま共有できます。
+
+![実物サンプル画面：Roadmap（ロードマップ・タイムライン）](assets/sample-view-04-roadmap.jpg)
 
 ---
 

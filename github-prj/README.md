@@ -78,5 +78,5 @@ github-prj/
 ├─ 03_ai-driven-project-loop.md         ← AI 連携 3 ルートとコピペ雛形 4 種
 ├─ sources.md                           ← 公式ドキュメント出典一覧と運用目安の区別
 ├─ interactive-guide.html               ← 体験型ボード・自動クローズ連動・雛形コピー付き動的ガイド
-└─ assets/                              ← 説明用ベクター図解（SVG 全 10 枚）
+└─ assets/                              ← 説明用ベクター図解（SVG 全 10 枚）＋ 実物ビュー画面 4 枚
 ```

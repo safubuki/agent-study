@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-label="ファイルの重さメーター。run.jsonやsteps.jsonlのテキストは数KBから数十KBでGitHubにそのまま置ける。CADは数十MB、動画は数百MB、測定データはGB級で、GitHubは1ファイル50MiBで警告、100MiBで拒否する。GitHubそのまま・Git LFS・Boxなどが受け持つ大きさの範囲を示す。右は、1つ10MBのファイルでも実行のたびに足すと履歴に積み上がり、100回で1GBに届く様子" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">
+  <defs>
+    <linearGradient id="k15bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#f0fdfa"/>
+    </linearGradient>
+    <g id="k15paper">
+      <rect x="-10" y="-13" width="20" height="26" rx="2" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+      <line x1="-5" y1="-6" x2="5" y2="-6" stroke="#93c5fd" stroke-width="1.6"/>
+      <line x1="-5" y1="-1" x2="5" y2="-1" stroke="#93c5fd" stroke-width="1.6"/>
+      <line x1="-5" y1="4" x2="3" y2="4" stroke="#93c5fd" stroke-width="1.6"/>
+    </g>
+    <g id="k15cube">
+      <path d="M 0 -14 L 13 -7 L 0 0 L -13 -7 Z" fill="#5eead4"/>
+      <path d="M -13 -7 L 0 0 L 0 14 L -13 7 Z" fill="#14b8a6"/>
+      <path d="M 13 -7 L 0 0 L 0 14 L 13 7 Z" fill="#0f766e"/>
+    </g>
+    <clipPath id="k15grow">
+      <rect x="720" y="372" width="160" height="0">
+        <animate attributeName="y" values="372;150;150;372" keyTimes="0;0.7;0.92;1" dur="6s" begin="-4.6s" repeatCount="indefinite"/>
+        <animate attributeName="height" values="0;222;222;0" keyTimes="0;0.7;0.92;1" dur="6s" begin="-4.6s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+  </defs>
+
+  <rect width="960" height="430" rx="18" fill="url(#k15bg)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">重さメーター：どこまで GitHub に置けるか</text>
+
+  <!-- ===== 左：重さの物差し（対数目盛） ===== -->
+  <!-- もの（上） -->
+  <use href="#k15paper" x="94" y="132"/>
+  <text x="94" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8" font-family="Consolas, monospace">run.json</text>
+  <use href="#k15paper" x="188" y="132"/>
+  <use href="#k15paper" x="194" y="126"/>
+  <text x="190" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8" font-family="Consolas, monospace">steps.jsonl</text>
+  <!-- スクショ -->
+  <rect x="252" y="118" width="32" height="26" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <path d="M 255 141 L 264 130 L 270 136 L 274 132 L 281 141 Z" fill="#94a3b8"/>
+  <text x="268" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">スクショ</text>
+  <!-- CAD -->
+  <use href="#k15cube" x="414" y="131"/>
+  <text x="414" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">CAD</text>
+  <!-- 動画 -->
+  <rect x="508" y="118" width="36" height="26" rx="3" fill="#0f766e"/>
+  <path d="M 521 124 L 533 131 L 521 138 Z" fill="#ffffff"/>
+  <text x="526" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">動画</text>
+  <!-- 測定データ -->
+  <rect x="574" y="118" width="28" height="26" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <polyline points="577,139 582,130 587,134 592,123 598,128" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="588" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">測定データ</text>
+
+  <!-- 柱 -->
+  <g stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 3">
+    <line x1="94" y1="172" x2="94" y2="220"/>
+    <line x1="188" y1="172" x2="188" y2="220"/>
+    <line x1="268" y1="172" x2="268" y2="220"/>
+    <line x1="414" y1="172" x2="414" y2="220"/>
+    <line x1="526" y1="172" x2="526" y2="220"/>
+    <line x1="588" y1="172" x2="588" y2="220"/>
+  </g>
+  <!-- 物差し本体 -->
+  <rect x="70" y="222" width="240" height="16" fill="#86efac"/>
+  <rect x="310" y="222" width="138" height="16" fill="#fde68a"/>
+  <rect x="448" y="222" width="24" height="16" fill="#fdba74"/>
+  <rect x="472" y="222" width="158" height="16" fill="#fca5a5"/>
+  <rect x="70" y="222" width="560" height="16" rx="3" fill="none" stroke="#475569" stroke-width="1.4"/>
+  <g fill="#0f172a">
+    <circle cx="94" cy="230" r="4.5"/>
+    <circle cx="188" cy="230" r="4.5"/>
+    <circle cx="268" cy="230" r="4.5"/>
+    <circle cx="414" cy="230" r="4.5"/>
+    <circle cx="526" cy="230" r="4.5"/>
+    <circle cx="588" cy="230" r="4.5"/>
+  </g>
+
+  <!-- 目盛 -->
+  <g font-size="11" fill="#475569" text-anchor="middle" font-weight="700">
+    <text x="70" y="256">1 KB</text>
+    <text x="150" y="256" fill="#94a3b8">10 KB</text>
+    <text x="230" y="256" fill="#94a3b8">100 KB</text>
+    <text x="310" y="256">1 MB</text>
+    <text x="390" y="256" fill="#94a3b8">10 MB</text>
+    <text x="550" y="256">1 GB</text>
+    <text x="630" y="256">10 GB</text>
+  </g>
+
+  <!-- 50 MiB 警告 / 100 MiB 拒否 -->
+  <line x1="448" y1="238" x2="448" y2="282" stroke="#ea580c" stroke-width="2"/>
+  <rect x="384" y="270" width="62" height="22" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="415" y="285" text-anchor="middle" font-size="11" font-weight="800" fill="#c2410c">⚠ 50 MiB</text>
+  <line x1="472" y1="238" x2="472" y2="282" stroke="#dc2626" stroke-width="2.4"/>
+  <rect x="474" y="270" width="70" height="22" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="509" y="285" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">✕ 100 MiB</text>
+
+  <!-- 受け持つ範囲 -->
+  <g font-size="12" font-weight="800">
+    <line x1="70" y1="318" x2="310" y2="318" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+    <line x1="310" y1="318" x2="446" y2="318" stroke="#16a34a" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 9" opacity="0.7"/>
+    <text x="78" y="310" text-anchor="start" fill="#15803d">GitHub そのまま</text>
+
+    <line x1="472" y1="352" x2="574" y2="352" stroke="#7c3aed" stroke-width="6" stroke-linecap="round"/>
+    <text x="580" y="357" text-anchor="start" fill="#6d28d9">Git LFS</text>
+
+    <line x1="310" y1="386" x2="630" y2="386" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 630 378 L 644 386 L 630 394 Z" fill="#0f766e"/>
+    <text x="300" y="391" text-anchor="end" fill="#0f766e">Box など</text>
+  </g>
+
+  <!-- ===== 右：積み上がる履歴 ===== -->
+  <line x1="660" y1="80" x2="660" y2="400" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="800" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">1 つは小さくても…</text>
+
+  <!-- 器（リポジトリ） -->
+  <rect x="716" y="110" width="168" height="266" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <line x1="704" y1="150" x2="890" y2="150" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="700" y="155" text-anchor="end" font-size="11.5" font-weight="800" fill="#b91c1c">1 GB</text>
+
+  <g clip-path="url(#k15grow)">
+    <g fill="#14b8a6" stroke="#0f766e" stroke-width="1">
+      <rect x="724" y="352" width="36" height="16" rx="2"/><rect x="764" y="352" width="36" height="16" rx="2"/><rect x="804" y="352" width="36" height="16" rx="2"/><rect x="844" y="352" width="32" height="16" rx="2"/>
+      <rect x="724" y="334" width="36" height="16" rx="2"/><rect x="764" y="334" width="36" height="16" rx="2"/><rect x="804" y="334" width="36" height="16" rx="2"/><rect x="844" y="334" width="32" height="16" rx="2"/>
+      <rect x="724" y="316" width="36" height="16" rx="2"/><rect x="764" y="316" width="36" height="16" rx="2"/><rect x="804" y="316" width="36" height="16" rx="2"/><rect x="844" y="316" width="32" height="16" rx="2"/>
+      <rect x="724" y="298" width="36" height="16" rx="2"/><rect x="764" y="298" width="36" height="16" rx="2"/><rect x="804" y="298" width="36" height="16" rx="2"/><rect x="844" y="298" width="32" height="16" rx="2"/>
+      <rect x="724" y="280" width="36" height="16" rx="2"/><rect x="764" y="280" width="36" height="16" rx="2"/><rect x="804" y="280" width="36" height="16" rx="2"/><rect x="844" y="280" width="32" height="16" rx="2"/>
+      <rect x="724" y="262" width="36" height="16" rx="2"/><rect x="764" y="262" width="36" height="16" rx="2"/><rect x="804" y="262" width="36" height="16" rx="2"/><rect x="844" y="262" width="32" height="16" rx="2"/>
+      <rect x="724" y="244" width="36" height="16" rx="2"/><rect x="764" y="244" width="36" height="16" rx="2"/><rect x="804" y="244" width="36" height="16" rx="2"/><rect x="844" y="244" width="32" height="16" rx="2"/>
+      <rect x="724" y="226" width="36" height="16" rx="2"/><rect x="764" y="226" width="36" height="16" rx="2"/><rect x="804" y="226" width="36" height="16" rx="2"/><rect x="844" y="226" width="32" height="16" rx="2"/>
+      <rect x="724" y="208" width="36" height="16" rx="2"/><rect x="764" y="208" width="36" height="16" rx="2"/><rect x="804" y="208" width="36" height="16" rx="2"/><rect x="844" y="208" width="32" height="16" rx="2"/>
+      <rect x="724" y="190" width="36" height="16" rx="2"/><rect x="764" y="190" width="36" height="16" rx="2"/><rect x="804" y="190" width="36" height="16" rx="2"/><rect x="844" y="190" width="32" height="16" rx="2"/>
+      <rect x="724" y="172" width="36" height="16" rx="2"/><rect x="764" y="172" width="36" height="16" rx="2"/><rect x="804" y="172" width="36" height="16" rx="2"/><rect x="844" y="172" width="32" height="16" rx="2"/>
+      <rect x="724" y="154" width="36" height="16" rx="2"/><rect x="764" y="154" width="36" height="16" rx="2"/><rect x="804" y="154" width="36" height="16" rx="2"/><rect x="844" y="154" width="32" height="16" rx="2"/>
+    </g>
+  </g>
+  <text x="800" y="400" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">10 MB × 100 回</text>
+</svg>

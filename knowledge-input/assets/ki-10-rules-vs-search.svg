@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="ルールは鍵で選び、ノウハウは似たものを探す。左：顧客Aと穴あけを鍵にすると、何回やっても同じルールのカードが選ばれる。右：似たもの検索は言い方で結果が変わり、3回目には絶対ルールのカードが抜けてしまう。だからルールは検索に任せない" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">
+  <defs>
+    <linearGradient id="k10bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#f7fee7"/>
+    </linearGradient>
+    <g id="k10R"><rect width="26" height="32" rx="4" fill="#fff1f2" stroke="#be123c" stroke-width="2"/><rect width="26" height="7" rx="3" fill="#be123c"/></g>
+    <g id="k10B"><rect width="26" height="32" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><rect width="26" height="7" rx="3" fill="#1d4ed8"/></g>
+    <g id="k10A"><rect width="26" height="32" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="2"/><rect width="26" height="7" rx="3" fill="#b45309"/><text x="13" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">A</text></g>
+    <g id="k10V"><rect width="26" height="32" rx="4" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/><rect width="26" height="7" rx="3" fill="#6d28d9"/></g>
+    <g id="k10ok"><circle r="11" fill="#15803d"/><path d="M -5 0 L -1 4 L 6 -4" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+
+  <rect width="960" height="440" rx="18" fill="url(#k10bg)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">ルールは鍵で選ぶ。ノウハウは似たものを探す</text>
+
+  <!-- 左：鍵で選ぶ -->
+  <rect x="36" y="60" width="430" height="356" rx="16" fill="#ffffff" stroke="#4d7c0f" stroke-width="2.2"/>
+  <g transform="translate(70 90)">
+    <circle cx="-8" cy="0" r="7" fill="#ffffff" stroke="#b45309" stroke-width="3"/>
+    <path d="M -1 0 H 16 M 10 0 V 6 M 15 0 V 5" stroke="#b45309" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </g>
+  <text x="96" y="96" font-size="15" font-weight="800" fill="#3f6212">鍵で選ぶ</text>
+  <rect x="190" y="76" width="122" height="30" rx="15" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+  <text x="251" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">顧客 A ＋ 穴あけ</text>
+
+  <g font-size="12.5" font-weight="800" fill="#475569">
+    <text x="60" y="160">1 回目</text>
+    <text x="60" y="240">2 回目</text>
+    <text x="60" y="320">3 回目</text>
+  </g>
+  <g>
+    <use href="#k10R" x="130" y="136"/><use href="#k10R" x="164" y="136"/><use href="#k10A" x="198" y="136"/><use href="#k10B" x="232" y="136"/><use href="#k10V" x="266" y="136"/>
+    <use href="#k10ok" x="330" y="152"/>
+    <animate attributeName="opacity" values="0;1;1;1" keyTimes="0;0.08;0.9;1" dur="6s" repeatCount="indefinite"/>
+  </g>
+  <g>
+    <use href="#k10R" x="130" y="216"/><use href="#k10R" x="164" y="216"/><use href="#k10A" x="198" y="216"/><use href="#k10B" x="232" y="216"/><use href="#k10V" x="266" y="216"/>
+    <use href="#k10ok" x="330" y="232"/>
+    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.25;0.33;1" dur="6s" repeatCount="indefinite"/>
+  </g>
+  <g>
+    <use href="#k10R" x="130" y="296"/><use href="#k10R" x="164" y="296"/><use href="#k10A" x="198" y="296"/><use href="#k10B" x="232" y="296"/><use href="#k10V" x="266" y="296"/>
+    <use href="#k10ok" x="330" y="312"/>
+    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.5;0.58;1" dur="6s" repeatCount="indefinite"/>
+  </g>
+  <text x="251" y="384" text-anchor="middle" font-size="13.5" font-weight="800" fill="#3f6212">毎回、同じものが選ばれる</text>
+
+  <!-- 右：似たものを探す -->
+  <rect x="494" y="60" width="430" height="356" rx="16" fill="#ffffff" stroke="#6d28d9" stroke-width="2.2"/>
+  <g transform="translate(528 90)">
+    <circle r="9" fill="#ffffff" stroke="#6d28d9" stroke-width="3"/>
+    <path d="M 7 7 L 14 14" stroke="#6d28d9" stroke-width="3.4" stroke-linecap="round"/>
+  </g>
+  <text x="552" y="96" font-size="15" font-weight="800" fill="#4c1d95">似たものを探す</text>
+
+  <g font-size="12" font-weight="800">
+    <rect x="512" y="140" width="96" height="26" rx="13" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+    <text x="560" y="158" text-anchor="middle" fill="#5b21b6">穴をあけて</text>
+    <rect x="512" y="220" width="96" height="26" rx="13" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+    <text x="560" y="238" text-anchor="middle" fill="#5b21b6">φ20 の穴</text>
+    <rect x="512" y="300" width="96" height="26" rx="13" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+    <text x="560" y="318" text-anchor="middle" fill="#5b21b6">貫通させて</text>
+  </g>
+
+  <!-- 結果は言い方で変わる -->
+  <g>
+    <use href="#k10V" x="624" y="136"/><use href="#k10R" x="658" y="136"/><use href="#k10V" x="692" y="136"/><use href="#k10A" x="726" y="136"/>
+    <g fill="#c4b5fd"><rect x="770" y="140" width="80" height="6" rx="3"/><rect x="770" y="150" width="62" height="6" rx="3"/><rect x="770" y="160" width="44" height="6" rx="3"/></g>
+    <animate attributeName="opacity" values="0;1;1;1" keyTimes="0;0.08;0.9;1" dur="6s" repeatCount="indefinite"/>
+  </g>
+  <g>
+    <use href="#k10V" x="624" y="216"/><use href="#k10V" x="658" y="216"/><use href="#k10R" x="692" y="216"/><use href="#k10B" x="726" y="216"/>
+    <g fill="#c4b5fd"><rect x="770" y="220" width="74" height="6" rx="3"/><rect x="770" y="230" width="70" height="6" rx="3"/><rect x="770" y="240" width="38" height="6" rx="3"/></g>
+    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.25;0.33;1" dur="6s" repeatCount="indefinite"/>
+  </g>
+  <g>
+    <use href="#k10V" x="624" y="296"/><use href="#k10V" x="658" y="296"/><use href="#k10V" x="692" y="296"/>
+    <rect x="726" y="296" width="26" height="32" rx="4" fill="none" stroke="#be123c" stroke-width="2" stroke-dasharray="4 3"/>
+    <g fill="#c4b5fd"><rect x="770" y="300" width="78" height="6" rx="3"/><rect x="770" y="310" width="60" height="6" rx="3"/><rect x="770" y="320" width="52" height="6" rx="3"/></g>
+    <g transform="translate(878 312)">
+      <circle r="12" fill="#dc2626"/>
+      <rect x="-1.8" y="-7" width="3.6" height="9" rx="1.8" fill="#ffffff"/>
+      <circle cx="0" cy="6" r="2" fill="#ffffff"/>
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="1.4s" repeatCount="indefinite"/>
+    </g>
+    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.5;0.58;1" dur="6s" repeatCount="indefinite"/>
+  </g>
+  <text x="709" y="384" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4c1d95">言い方で変わる。ルールが抜けることも</text>
+</svg>

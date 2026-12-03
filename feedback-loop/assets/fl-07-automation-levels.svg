@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-label="ループを自動にしていく4段階。1 手で週1回まわす、2 手元のPCで自動（フック・コマンド）、3 GitHubで自動（Actions）、4 クラウドで常時。段が上がるほどループが速く回り、使う人や記録の量が増えたら次の段へ進む" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">
+  <defs>
+    <linearGradient id="f7bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#ecfeff"/>
+    </linearGradient>
+    <g id="f7ring">
+      <circle r="1" fill="none" stroke="#0e7490" stroke-width="0.16" stroke-dasharray="4.4 1.9"/>
+      <path d="M 0.85 -0.62 L 1.18 -0.12 L 0.62 -0.2 Z" fill="#0e7490"/>
+    </g>
+  </defs>
+
+  <rect width="960" height="420" rx="18" fill="url(#f7bg)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">小さく手で回し、育ったら自動へ</text>
+
+  <!-- 段 -->
+  <rect x="40" y="330" width="210" height="50" fill="#cffafe"/>
+  <rect x="250" y="280" width="210" height="100" fill="#a5f3fc"/>
+  <rect x="460" y="230" width="210" height="150" fill="#67e8f9"/>
+  <rect x="670" y="180" width="250" height="200" fill="#22d3ee"/>
+  <g font-size="14" font-weight="800" text-anchor="middle" fill="#0f172a">
+    <text x="145" y="361">① 手で回す</text>
+    <text x="355" y="311">② 手元で自動</text>
+    <text x="565" y="261">③ GitHub で自動</text>
+    <text x="795" y="211">④ クラウドで常時</text>
+  </g>
+
+  <!-- ① 人＋カレンダー -->
+  <circle cx="112" cy="268" r="11" fill="#fbcfe8" stroke="#9d174d" stroke-width="1.8"/>
+  <path d="M 94 312 C 94 288, 130 288, 130 312 Z" fill="#9d174d"/>
+  <rect x="140" y="270" width="40" height="40" rx="5" fill="#ffffff" stroke="#0e7490" stroke-width="2"/>
+  <rect x="140" y="270" width="40" height="11" rx="5" fill="#0e7490"/>
+  <circle cx="171" cy="297" r="6" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+  <g fill="#94a3b8"><rect x="146" y="287" width="5" height="5"/><rect x="155" y="287" width="5" height="5"/><rect x="146" y="297" width="5" height="5"/><rect x="155" y="297" width="5" height="5"/></g>
+  <g transform="translate(212 226) scale(18)"><use href="#f7ring"/>
+    <animateTransform attributeName="transform" type="rotate" additive="sum" from="0" to="360" dur="10s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- ② ノート PC ＋ フック -->
+  <rect x="300" y="218" width="64" height="42" rx="5" fill="#1e293b"/>
+  <rect x="306" y="224" width="52" height="30" rx="2" fill="#ecfeff"/>
+  <path d="M 292 262 L 372 262 L 366 270 L 298 270 Z" fill="#334155"/>
+  <path d="M 334 228 L 326 241 L 333 241 L 329 251 L 340 236 L 333 236 Z" fill="#f59e0b"/>
+  <g transform="translate(418 176) scale(22)"><use href="#f7ring"/>
+    <animateTransform attributeName="transform" type="rotate" additive="sum" from="0" to="360" dur="7s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- ③ リポジトリ＋歯車＋時計 -->
+  <rect x="506" y="156" width="40" height="48" rx="5" fill="#0e7490"/>
+  <rect x="512" y="161" width="30" height="38" rx="3" fill="#cffafe"/>
+  <line x1="506" y1="156" x2="506" y2="204" stroke="#164e63" stroke-width="5"/>
+  <g transform="translate(566 196)">
+    <circle r="12" fill="none" stroke="#0f172a" stroke-width="7" stroke-dasharray="4.7 4.7">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="9" fill="#0f172a"/><circle r="3.5" fill="#ffffff"/>
+  </g>
+  <circle cx="574" cy="160" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <line x1="574" y1="160" x2="574" y2="152" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="574" y1="160" x2="580" y2="160" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+  <g transform="translate(632 124) scale(26)"><use href="#f7ring"/>
+    <animateTransform attributeName="transform" type="rotate" additive="sum" from="0" to="360" dur="4.5s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- ④ クラウド＋ダッシュボード -->
+  <path d="M 728 150 C 708 150, 706 124, 726 122 C 728 104, 752 98, 762 112 C 772 100, 796 104, 796 122 C 814 122, 816 150, 796 150 Z" fill="#ffffff" stroke="#0e7490" stroke-width="2.4"/>
+  <g fill="#0e7490"><rect x="738" y="130" width="8" height="14"/><rect x="750" y="124" width="8" height="20"/><rect x="762" y="134" width="8" height="10"/><rect x="774" y="120" width="8" height="24"/></g>
+  <g transform="translate(866 102) scale(30)"><use href="#f7ring"/>
+    <animateTransform attributeName="transform" type="rotate" additive="sum" from="0" to="360" dur="2.5s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- 下：育つ方向 -->
+  <line x1="60" y1="400" x2="890" y2="400" stroke="#0e7490" stroke-width="2.4"/>
+  <path d="M 890 392 L 906 400 L 890 408 Z" fill="#0e7490"/>
+  <text x="70" y="394" font-size="12" font-weight="800" fill="#0e7490">使う人・記録の量</text>
+</svg>

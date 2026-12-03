@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-label="レビュー指摘ループ。AIと人が作る、PRを出す、レビューで指摘が付く、毎週自動で指摘をまとめる、人が教訓のPRを採用する、教訓がリポジトリに入る。教訓は作るAIとレビューするAIの両方が読むので、次の周では指摘が3つから1つに減る" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">
+  <defs>
+    <linearGradient id="f5bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#ecfeff"/>
+    </linearGradient>
+    <marker id="f5arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9d174d"/>
+    </marker>
+    <path id="f5loop" d="M 130 270 C 130 170, 200 120, 290 120 L 670 120 C 760 120, 830 170, 830 270 C 830 370, 760 420, 670 420 L 290 420 C 200 420, 130 370, 130 270 Z"/>
+    <g id="f5bot">
+      <rect x="-20" y="-17" width="40" height="32" rx="9" fill="#0f172a"/>
+      <line x1="0" y1="-17" x2="0" y2="-25" stroke="#0f172a" stroke-width="2.6"/>
+      <circle cx="0" cy="-27" r="3.4" fill="#22d3ee"/>
+      <circle cx="-8" cy="-3" r="4.4" fill="#22d3ee"/>
+      <circle cx="8" cy="-3" r="4.4" fill="#22d3ee"/>
+      <path d="M -7 7 Q 0 11 7 7" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="f5person">
+      <circle cx="0" cy="-12" r="9" fill="#fbcfe8" stroke="#9d174d" stroke-width="1.8"/>
+      <path d="M -14 18 C -14 0, 14 0, 14 18 Z" fill="#9d174d"/>
+    </g>
+    <g id="f5bubble">
+      <path d="M -15 -12 L 15 -12 Q 20 -12 20 -7 L 20 5 Q 20 10 15 10 L -4 10 L -11 17 L -10 10 L -15 10 Q -20 10 -20 5 L -20 -7 Q -20 -12 -15 -12 Z" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+      <text x="0" y="4" text-anchor="middle" font-size="13" font-weight="800" fill="#e11d48">!</text>
+    </g>
+    <g id="f5doc">
+      <rect x="-18" y="-23" width="36" height="46" rx="4" fill="#ffffff" stroke="#0e7490" stroke-width="2"/>
+      <line x1="-10" y1="-12" x2="10" y2="-12" stroke="#a5f3fc" stroke-width="2.4"/>
+      <line x1="-10" y1="-4" x2="10" y2="-4" stroke="#a5f3fc" stroke-width="2.4"/>
+      <line x1="-10" y1="4" x2="4" y2="4" stroke="#a5f3fc" stroke-width="2.4"/>
+    </g>
+  </defs>
+
+  <rect width="960" height="500" rx="18" fill="url(#f5bg)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">レビュー指摘ループ：指摘が「次の AI」に効く</text>
+
+  <!-- 道 -->
+  <use href="#f5loop" fill="none" stroke="#cffafe" stroke-width="22" stroke-linejoin="round"/>
+  <g fill="#0e7490">
+    <path d="M 470 112 L 486 120 L 470 128 Z"/>
+    <path d="M 838 262 L 830 278 L 822 262 Z"/>
+    <path d="M 490 412 L 474 420 L 490 428 Z"/>
+    <path d="M 122 278 L 130 262 L 138 278 Z"/>
+  </g>
+
+  <!-- 教訓 → 見る AI へ（もう 1 本の矢印） -->
+  <path d="M 312 398 C 420 330, 560 240, 650 156" fill="none" stroke="#9d174d" stroke-width="2.6" stroke-dasharray="7 6" marker-end="url(#f5arr)">
+    <animate attributeName="stroke-dashoffset" from="26" to="0" dur="1.1s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- 回る光 -->
+  <g>
+    <circle r="11" fill="#22d3ee" opacity="0.4"/>
+    <circle r="6.5" fill="#0e7490"/>
+    <animateMotion dur="8s" repeatCount="indefinite"><mpath href="#f5loop"/></animateMotion>
+  </g>
+
+  <!-- ① 作る：AI＋人 -->
+  <circle cx="130" cy="270" r="54" fill="#ffffff" stroke="#0e7490" stroke-width="2.4"/>
+  <use href="#f5bot" x="114" y="272"/>
+  <use href="#f5person" x="150" y="268"/>
+  <text x="130" y="350" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">作る</text>
+
+  <!-- ② PR -->
+  <circle cx="290" cy="120" r="44" fill="#ffffff" stroke="#0e7490" stroke-width="2.4"/>
+  <use href="#f5doc" x="290" y="120"/>
+  <circle cx="281" cy="131" r="3" fill="#0e7490"/>
+  <circle cx="299" cy="131" r="3" fill="#0e7490"/>
+  <path d="M 281 131 Q 281 123 290 123 Q 299 123 299 131" fill="none" stroke="#0e7490" stroke-width="1.8"/>
+  <text x="290" y="186" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">PR</text>
+
+  <!-- ③ 指摘：レビューする人・AI -->
+  <circle cx="670" cy="120" r="44" fill="#ffffff" stroke="#0e7490" stroke-width="2.4"/>
+  <use href="#f5person" x="656" y="124"/>
+  <use href="#f5bot" x="688" y="128" transform="translate(220 41) scale(0.68)"/>
+  <!-- 1 周目：指摘 3 つ -->
+  <g>
+    <use href="#f5bubble" x="726" y="72"/>
+    <use href="#f5bubble" x="762" y="96"/>
+    <use href="#f5bubble" x="740" y="126"/>
+    <animate attributeName="opacity" values="1;0" keyTimes="0;0.5" calcMode="discrete" dur="16s" repeatCount="indefinite"/>
+  </g>
+  <!-- 2 周目：指摘 1 つ -->
+  <g opacity="0">
+    <use href="#f5bubble" x="738" y="86"/>
+    <animate attributeName="opacity" values="0;1" keyTimes="0;0.5" calcMode="discrete" dur="16s" repeatCount="indefinite"/>
+  </g>
+  <text x="670" y="186" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">指摘</text>
+
+  <!-- ④ 毎週まとめる：自動 -->
+  <circle cx="830" cy="270" r="54" fill="#ffffff" stroke="#0e7490" stroke-width="2.4"/>
+  <use href="#f5bot" x="814" y="276"/>
+  <circle cx="852" cy="252" r="15" fill="#ffffff" stroke="#0e7490" stroke-width="2"/>
+  <line x1="852" y1="252" x2="852" y2="242" stroke="#0e7490" stroke-width="2.2" stroke-linecap="round">
+    <animateTransform attributeName="transform" type="rotate" from="0 852 252" to="360 852 252" dur="4s" repeatCount="indefinite"/>
+  </line>
+  <line x1="852" y1="252" x2="859" y2="252" stroke="#0e7490" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="806" y="306" width="48" height="20" rx="10" fill="#0e7490"/>
+  <text x="830" y="320" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">自動</text>
+  <text x="830" y="350" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">毎週まとめる</text>
+
+  <!-- ⑤ 採用：人 -->
+  <circle cx="670" cy="420" r="44" fill="#ffffff" stroke="#9d174d" stroke-width="2.6"/>
+  <use href="#f5doc" x="660" y="420"/>
+  <text x="660" y="409" text-anchor="middle" font-size="13" font-weight="800" fill="#16a34a">+</text>
+  <circle cx="688" cy="438" r="12" fill="#16a34a"/>
+  <polyline points="682,438 686,442 694,433" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="646" y="373" width="48" height="20" rx="10" fill="#9d174d"/>
+  <text x="670" y="387" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">人</text>
+  <text x="670" y="486" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">採用する</text>
+
+  <!-- ⑥ 教訓（リポジトリの中） -->
+  <circle cx="290" cy="420" r="44" fill="#fef3c7" stroke="#d97706" stroke-width="2.6"/>
+  <path d="M 266 404 Q 278 398 290 404 L 290 438 Q 278 432 266 438 Z" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <path d="M 314 404 Q 302 398 290 404 L 290 438 Q 302 432 314 438 Z" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+  <path d="M 302 410 L 304 415 L 309 416 L 305 419 L 306 424 L 302 421 L 298 424 L 299 419 L 295 416 L 300 415 Z" fill="#f59e0b"/>
+  <text x="290" y="486" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">教訓</text>
+
+  <!-- 見る AI も読む -->
+  <rect x="448" y="262" width="108" height="24" rx="12" fill="#fdf2f8" stroke="#f9a8d4"/>
+  <text x="502" y="279" text-anchor="middle" font-size="12" font-weight="800" fill="#9d174d">見る AI も読む</text>
+</svg>

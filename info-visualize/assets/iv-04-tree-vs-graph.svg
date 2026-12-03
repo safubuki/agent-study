@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="木とグラフの違い。同じロボットアームの部品構成を、左は木で描くと同じモーターやボルトが何度も出てくる。右はグラフで描くと共通の部品は1つで、使う側からの線が集まる" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">
+<defs><linearGradient id="v4bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#fdf4ff"/></linearGradient></defs>
+<rect width="960" height="440" rx="18" fill="url(#v4bg)" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="480" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">共通の部品があるなら、木よりグラフ</text>
+<rect x="28" y="58" width="440" height="364" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/><rect x="492" y="58" width="440" height="364" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="48" y="84" font-size="14" font-weight="800" fill="#334155">木</text><text x="512" y="84" font-size="14" font-weight="800" fill="#a21caf">グラフ</text>
+<g stroke="#94a3b8" stroke-width="1.8" fill="none">
+<path d="M248 118 L110 198"/>
+<path d="M248 118 L248 198"/>
+<path d="M248 118 L386 198"/>
+<path d="M110 198 L60 300"/>
+<path d="M110 198 L112 300"/>
+<path d="M110 198 L164 300"/>
+<path d="M248 198 L216 300"/>
+<path d="M248 198 L268 300"/>
+<path d="M248 198 L320 300"/>
+<path d="M386 198 L372 300"/>
+<path d="M386 198 L424 300"/>
+</g>
+<g transform="translate(248 118)"><circle r="10" fill="#334155" stroke="#334155" stroke-width="2.2"></circle><text y="-16" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">ロボットアーム</text></g>
+<g transform="translate(110 198)"><circle r="8" fill="#ffffff" stroke="#334155" stroke-width="2.2"></circle><text y="-14" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">ベース</text></g>
+<g transform="translate(248 198)"><circle r="8" fill="#ffffff" stroke="#334155" stroke-width="2.2"></circle><text y="-14" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">アーム</text></g>
+<g transform="translate(386 198)"><circle r="8" fill="#ffffff" stroke="#334155" stroke-width="2.2"></circle><text y="-14" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">ハンド</text></g>
+<g transform="translate(60 300)"><circle r="7" fill="#f59e0b" stroke="#f59e0b" stroke-width="2.2"><animate attributeName="r" values="7;10;7" dur="1.6s" repeatCount="indefinite"/></circle><text y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">モーター</text></g>
+<g transform="translate(112 300)"><circle r="7" fill="#ea580c" stroke="#ea580c" stroke-width="2.2"><animate attributeName="r" values="7;10;7" dur="1.6s" repeatCount="indefinite"/></circle><text y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">ボルト</text></g>
+<g transform="translate(164 300)"><circle r="7" fill="#ffffff" stroke="#334155" stroke-width="2.2"></circle><text y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">台座</text></g>
+<g transform="translate(216 300)"><circle r="7" fill="#f59e0b" stroke="#f59e0b" stroke-width="2.2"><animate attributeName="r" values="7;10;7" dur="1.6s" repeatCount="indefinite"/></circle><text y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">モーター</text></g>
+<g transform="translate(268 300)"><circle r="7" fill="#ea580c" stroke="#ea580c" stroke-width="2.2"><animate attributeName="r" values="7;10;7" dur="1.6s" repeatCount="indefinite"/></circle><text y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">ボルト</text></g>
+<g transform="translate(320 300)"><circle r="7" fill="#ffffff" stroke="#334155" stroke-width="2.2"></circle><text y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">リンク</text></g>
+<g transform="translate(372 300)"><circle r="7" fill="#ffffff" stroke="#334155" stroke-width="2.2"></circle><text y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">指</text></g>
+<g transform="translate(424 300)"><circle r="7" fill="#ea580c" stroke="#ea580c" stroke-width="2.2"><animate attributeName="r" values="7;10;7" dur="1.6s" repeatCount="indefinite"/></circle><text y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">ボルト</text></g>
+<path d="M60 324 C 60 360, 216 360, 216 324" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M112 324 C 112 384, 268 384, 268 324 M268 324 C 268 396, 424 396, 424 324" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="248" y="414" text-anchor="middle" font-size="12" font-weight="800" fill="#64748b">同じ部品が何度も出る（箱 12 個）</text>
+<g stroke="#94a3b8" stroke-width="1.8" fill="none">
+<path d="M712 118 L580 198"/>
+<path d="M712 118 L712 198"/>
+<path d="M712 118 L844 198"/>
+</g>
+<path id="v4e0" d="M580 198 L560 312" stroke="#94a3b8" stroke-width="1.8" fill="none"/>
+<path id="v4e1" d="M580 198 L640 312" stroke="#f59e0b" stroke-width="2.6" fill="none"/>
+<circle r="4" fill="#f59e0b"><animateMotion dur="1.8s" begin="-0.3s" repeatCount="indefinite"><mpath href="#v4e1"/></animateMotion></circle>
+<path id="v4e2" d="M580 198 L724 322" stroke="#ea580c" stroke-width="2.6" fill="none"/>
+<circle r="4" fill="#ea580c"><animateMotion dur="1.8s" begin="-0.6s" repeatCount="indefinite"><mpath href="#v4e2"/></animateMotion></circle>
+<path id="v4e3" d="M712 198 L640 312" stroke="#f59e0b" stroke-width="2.6" fill="none"/>
+<circle r="4" fill="#f59e0b"><animateMotion dur="1.8s" begin="-0.9s" repeatCount="indefinite"><mpath href="#v4e3"/></animateMotion></circle>
+<path id="v4e4" d="M712 198 L724 322" stroke="#ea580c" stroke-width="2.6" fill="none"/>
+<circle r="4" fill="#ea580c"><animateMotion dur="1.8s" begin="-1.2s" repeatCount="indefinite"><mpath href="#v4e4"/></animateMotion></circle>
+<path id="v4e5" d="M712 198 L800 312" stroke="#94a3b8" stroke-width="1.8" fill="none"/>
+<path id="v4e6" d="M844 198 L724 322" stroke="#ea580c" stroke-width="2.6" fill="none"/>
+<circle r="4" fill="#ea580c"><animateMotion dur="1.8s" begin="-1.8s" repeatCount="indefinite"><mpath href="#v4e6"/></animateMotion></circle>
+<path id="v4e7" d="M844 198 L880 312" stroke="#94a3b8" stroke-width="1.8" fill="none"/>
+<g transform="translate(712 118)"><circle r="10" fill="#334155" stroke="#334155" stroke-width="2.2"></circle><text y="-16" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">ロボットアーム</text></g>
+<g transform="translate(580 198)"><circle r="8" fill="#ffffff" stroke="#334155" stroke-width="2.2"></circle><text y="-14" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">ベース</text></g>
+<g transform="translate(712 198)"><circle r="8" fill="#ffffff" stroke="#334155" stroke-width="2.2"></circle><text y="-14" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">アーム</text></g>
+<g transform="translate(844 198)"><circle r="8" fill="#ffffff" stroke="#334155" stroke-width="2.2"></circle><text y="-14" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">ハンド</text></g>
+<g transform="translate(560 312)"><circle r="7" fill="#ffffff" stroke="#334155" stroke-width="2.2"></circle><text y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">台座</text></g>
+<g transform="translate(640 312)"><circle r="11" fill="#f59e0b" stroke="#f59e0b" stroke-width="2.2"></circle><text y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">モーター</text></g>
+<g transform="translate(724 322)"><circle r="14" fill="#ea580c" stroke="#ea580c" stroke-width="2.2"></circle><text y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">ボルト</text></g>
+<g transform="translate(800 312)"><circle r="7" fill="#ffffff" stroke="#334155" stroke-width="2.2"></circle><text y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">リンク</text></g>
+<g transform="translate(880 312)"><circle r="7" fill="#ffffff" stroke="#334155" stroke-width="2.2"></circle><text y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">指</text></g>
+<text x="746" y="327" font-size="13" font-weight="800" fill="#ea580c">×3</text><text x="622" y="316" text-anchor="end" font-size="13" font-weight="800" fill="#b45309">×2</text>
+<text x="712" y="414" text-anchor="middle" font-size="12" font-weight="800" fill="#64748b">共通の部品は 1 つ。線が集まる（箱 9 個）</text>
+</svg>

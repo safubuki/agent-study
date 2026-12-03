@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="同じ3つの数を5つの見せ方で表す。位置と長さは違いがすぐ分かり、角度・面積・色の濃さは違いが読み取りにくい。数がゆっくり変わる" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">
+<defs><linearGradient id="v2bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#fdf4ff"/></linearGradient><linearGradient id="v2ar" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="880" y2="0"><stop offset="0" stop-color="#a21caf"/><stop offset="1" stop-color="#f0abfc"/></linearGradient></defs>
+<rect width="960" height="440" rx="18" fill="url(#v2bg)" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="480" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">同じ 3 つの数でも、見せ方で読み取りやすさが違う</text>
+<path d="M60 74 H880" stroke="url(#v2ar)" stroke-width="6" stroke-linecap="round"/><path d="M880 64 L902 74 L880 84 Z" fill="#f0abfc"/>
+<text x="60" y="100" font-size="13" font-weight="800" fill="#a21caf">読み取りやすい</text><text x="900" y="100" text-anchor="end" font-size="13" font-weight="800" fill="#c084fc">読み取りにくい</text>
+<rect x="28" y="118" width="164" height="250" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="110" y="396" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">位置（そろった目盛り）</text>
+<rect x="208" y="118" width="164" height="250" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="290" y="396" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">長さ（棒）</text>
+<rect x="398" y="118" width="164" height="250" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="480" y="396" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">角度（円グラフ）</text>
+<rect x="588" y="118" width="164" height="250" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="670" y="396" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">面積（円の大きさ）</text>
+<rect x="768" y="118" width="164" height="250" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="850" y="396" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">色の濃さ</text>
+<path d="M48 330 H172" stroke="#e7e7e7" stroke-width="1"/>
+<path d="M48 290 H172" stroke="#e7e7e7" stroke-width="1"/>
+<path d="M48 250 H172" stroke="#e7e7e7" stroke-width="1"/>
+<path d="M48 210 H172" stroke="#e7e7e7" stroke-width="1"/>
+<path d="M48 170 H172" stroke="#e7e7e7" stroke-width="1"/>
+<path d="M48 130 H172" stroke="#e7e7e7" stroke-width="1"/>
+<path d="M48 330 H172" stroke="#c2c2c2" stroke-width="1"/>
+<circle cx="70" cy="210" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"><animate attributeName="cy" values="210;186;210" keyTimes="0;0.5;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/></circle>
+<circle cx="110" cy="150" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"><animate attributeName="cy" values="150;170;150" keyTimes="0;0.5;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/></circle>
+<circle cx="150" cy="230" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"><animate attributeName="cy" values="230;234;230" keyTimes="0;0.5;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/></circle>
+<path d="M228 330 H352" stroke="#c2c2c2" stroke-width="1"/>
+<rect x="239" y="210" width="22" height="120" rx="3" fill="#257de0"><animate attributeName="y" values="210;186;210" keyTimes="0;0.5;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/><animate attributeName="height" values="120;144;120" keyTimes="0;0.5;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/></rect>
+<rect x="279" y="150" width="22" height="180" rx="3" fill="#257de0"><animate attributeName="y" values="150;170;150" keyTimes="0;0.5;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/><animate attributeName="height" values="180;160;180" keyTimes="0;0.5;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/></rect>
+<rect x="319" y="230" width="22" height="100" rx="3" fill="#257de0"><animate attributeName="y" values="230;234;230" keyTimes="0;0.5;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/><animate attributeName="height" values="100;96;100" keyTimes="0;0.5;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/></rect>
+<path d="M480 236 L480.00 170.00 A66 66 0 0 1 542.77 256.40 Z" fill="#84b9f3" stroke="#ffffff" stroke-width="2"><animate attributeName="d" values="M480 236 L480.00 170.00 A66 66 0 0 1 542.77 256.40 Z;M480 236 L480.00 170.00 A66 66 0 0 1 530.85 278.07 Z;M480 236 L480.00 170.00 A66 66 0 0 1 542.77 256.40 Z" keyTimes="0;0.5;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/></path>
+<path d="M480 236 L542.77 256.40 A66 66 0 0 1 414.00 236.00 Z" fill="#257de0" stroke="#ffffff" stroke-width="2"><animate attributeName="d" values="M480 236 L542.77 256.40 A66 66 0 0 1 414.00 236.00 Z;M480 236 L530.85 278.07 A66 66 0 0 1 414.13 231.86 Z;M480 236 L542.77 256.40 A66 66 0 0 1 414.00 236.00 Z" keyTimes="0;0.5;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/></path>
+<path d="M480 236 L414.00 236.00 A66 66 0 0 1 480.00 170.00 Z" fill="#0f4a96" stroke="#ffffff" stroke-width="2"><animate attributeName="d" values="M480 236 L414.00 236.00 A66 66 0 0 1 480.00 170.00 Z;M480 236 L414.13 231.86 A66 66 0 0 1 480.00 170.00 Z;M480 236 L414.00 236.00 A66 66 0 0 1 480.00 170.00 Z" keyTimes="0;0.5;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/></path>
+<circle cx="630" cy="236" r="18.62" fill="#257de0" fill-opacity="0.85"><animate attributeName="r" values="18.62;20.40;18.62" keyTimes="0;0.5;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/></circle>
+<circle cx="670" cy="236" r="22.81" fill="#257de0" fill-opacity="0.85"><animate attributeName="r" values="22.81;21.50;22.81" keyTimes="0;0.5;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/></circle>
+<circle cx="710" cy="236" r="17.00" fill="#257de0" fill-opacity="0.85"><animate attributeName="r" values="17.00;16.66;17.00" keyTimes="0;0.5;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/></circle>
+<rect x="793" y="219" width="34" height="34" rx="6" fill="#257de0" fill-opacity="0.60"><animate attributeName="fill-opacity" values="0.60;0.72;0.60" keyTimes="0;0.5;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/></rect>
+<rect x="833" y="219" width="34" height="34" rx="6" fill="#257de0" fill-opacity="0.90"><animate attributeName="fill-opacity" values="0.90;0.80;0.90" keyTimes="0;0.5;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/></rect>
+<rect x="873" y="219" width="34" height="34" rx="6" fill="#257de0" fill-opacity="0.50"><animate attributeName="fill-opacity" values="0.50;0.48;0.50" keyTimes="0;0.5;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/></rect>
+<text x="480" y="424" text-anchor="middle" font-size="12" fill="#64748b">3 つの数がゆっくり変わる。どの見せ方で、変化と大小がすぐ分かるか</text>
+</svg>

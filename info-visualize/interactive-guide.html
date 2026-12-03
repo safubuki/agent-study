@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>情報の可視化 わかる動的カタログ — info-visualize</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-soft: #f1f5f9; --border: #e2e8f0; --border-strong: #cbd5e1;
+      --ink: #0f172a; --ink-sub: #334155; --ink-muted: #475569;
+      --accent: #a21caf; --accent-hover: #86198f; --accent-soft: #fdf4ff; --accent-border: #f0abfc;
+      /* データの色（dataviz の検証済みパレット。系列は決まった順で使う） */
+      --c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600; --c5: #ee7fac; --c6: #008a17; --c7: #6a4ce2; --c8: #ec4647;
+      --s1: #cce3fd; --s2: #9dc8f7; --s3: #6aabf1; --s4: #338ced; --s5: #2370cd; --s6: #1757ac; --s7: #0e3d7e;
+      --mute: #c2c2c2; --grid: #e7e7e7; --axis: #c2c2c2; --bad: #dc3c3d; --good: #0aac23;
+      --chart-bg: #ffffff;
+      --card-shadow: 0 4px 24px -8px rgba(15, 23, 42, 0.08);
+      --btn-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      --primary-shadow: 0 6px 18px -4px rgba(162, 28, 175, 0.32);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+      --font-mono: "Cascadia Code", "Fira Code", Consolas, monospace;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120; --surface: #111827; --surface-soft: #1e293b; --border: #1e293b; --border-strong: #334155;
+      --ink: #f8fafc; --ink-sub: #cbd5e1; --ink-muted: #94a3b8;
+      --accent: #e879f9; --accent-hover: #d946ef; --accent-soft: rgba(217, 70, 239, 0.16); --accent-border: rgba(232, 121, 249, 0.38);
+      --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23; --c7: #9887ef; --c8: #eb6263;
+      --s1: #10294f; --s2: #0f4a96; --s3: #1757ac; --s4: #2370cd; --s5: #338ced; --s6: #6aabf1; --s7: #b6d5f8;
+      --mute: #4b5563; --grid: #263244; --axis: #475569; --bad: #f87171; --good: #4ade80;
+      --chart-bg: #111827;
+      --card-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.5);
+      --btn-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font-sans); font-size: 16px; line-height: 1.85; background: var(--bg); color: var(--ink); transition: background-color 0.3s var(--ease), color 0.3s var(--ease); }
+    :not(pre) > code { font-family: var(--font-mono); font-size: 0.86em; padding: 1px 6px; border-radius: 6px; background: var(--surface-soft); border: 1px solid var(--border); color: var(--ink); }
+    .progress-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--accent); z-index: 200; }
+
+    header.topbar { position: sticky; top: 0; z-index: 100; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .topbar-row1 { max-width: 1040px; margin: 0 auto; padding: 10px 20px 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; color: var(--ink); text-decoration: none; white-space: nowrap; }
+    .brand-icon { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #2563eb, #0f766e); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+    .page-chip { border-radius: 99px; font-weight: 800; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); white-space: nowrap; }
+    .util-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .util-btn { border-radius: 8px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink-sub); font-family: inherit; font-weight: 700; cursor: pointer; box-shadow: var(--btn-shadow); text-decoration: none; white-space: nowrap; }
+    .util-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .topbar-row2 { border-top: 1px solid var(--border); background: color-mix(in srgb, var(--surface-soft) 72%, transparent); }
+    .guide-nav { max-width: 1040px; margin: 0 auto; padding: 6px 20px; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: thin; }
+    .guide-nav a { border-radius: 8px; color: var(--ink-muted); text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: background 0.15s, color 0.15s; }
+    .guide-nav a:hover { color: var(--ink); background: var(--surface); }
+    .guide-nav a.current { color: #fff; background: var(--accent); }
+    [data-theme="dark"] .guide-nav a.current { color: #0b1120; }
+    header.topbar, header.topbar * { font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif !important; letter-spacing: 0 !important; }
+    header.topbar .topbar-row1 { min-height: 48px; box-sizing: border-box; }
+    header.topbar .brand { font-size: 15px !important; line-height: 1.3 !important; }
+    header.topbar .page-chip { font-size: 12px !important; line-height: 1.4 !important; padding: 3px 10px !important; }
+    header.topbar .util-btn { font-size: 12.5px !important; line-height: 1.3 !important; padding: 6px 11px !important; }
+    header.topbar .guide-nav { gap: 4px !important; min-height: 42px; box-sizing: border-box; }
+    header.topbar .guide-nav a { font-size: 13px !important; line-height: 1.4 !important; padding: 5px 11px !important; font-weight: 700 !important; }
+
+    main { max-width: 1040px; margin: 0 auto; padding: 34px 20px 96px; }
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 34px 32px; margin-bottom: 52px; box-shadow: var(--card-shadow); }
+    .eyebrow { display: inline-block; font-size: 0.82rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+    .hero h1 { margin: 0 0 14px; font-size: clamp(1.55rem, 3vw, 2.08rem); line-height: 1.38; }
+    .hero p.lead { margin: 0 0 20px; color: var(--ink-sub); max-width: 820px; }
+    .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
+    .pillar-chip { padding: 12px 14px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.5; }
+    .pillar-chip strong { display: block; color: var(--ink); font-size: 0.88rem; margin-bottom: 2px; }
+    .pillar-chip span { color: var(--ink-muted); font-size: 0.78rem; }
+    .figure-frame { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: #ffffff; margin: 18px 0 22px; padding: 8px; }
+    .figure-frame img { display: block; width: 100%; height: auto; }
+    .toc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .toc-item { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); text-decoration: none; font-size: 0.85rem; font-weight: 700; transition: all 0.2s var(--ease); }
+    .toc-item:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); transform: translateX(2px); }
+    .toc-no { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; background: var(--accent); color: #fff; font-size: 0.76rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+    [data-theme="dark"] .toc-no { color: #0b1120; }
+    section.lesson { margin-bottom: 68px; scroll-margin-top: 112px; }
+    .lesson-kicker { font-size: 0.8rem; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; display: block; margin-bottom: 4px; }
+    .lesson h2 { margin: 0 0 12px; font-size: clamp(1.32rem, 2.3vw, 1.62rem); line-height: 1.38; }
+    .story-box { padding: 15px 20px; border-radius: 14px; background: var(--surface-soft); border-left: 4px solid var(--accent); margin-bottom: 18px; font-size: 0.94rem; color: var(--ink-sub); }
+    .story-box strong { color: var(--ink); }
+    .story-box a, .takeaway a { color: var(--accent); font-weight: 800; }
+    .exp-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: var(--card-shadow); }
+    .step-bar { padding: 16px 22px; background: var(--surface-soft); border-bottom: 1px solid var(--border); }
+    .step-label { display: block; font-size: 0.82rem; font-weight: 800; color: var(--ink-muted); margin-bottom: 10px; }
+    .stage { padding: 22px; }
+    .takeaway { padding: 18px 24px; background: var(--surface-soft); border-top: 1px solid var(--border); font-size: 0.93rem; }
+    .takeaway-head { font-size: 0.8rem; font-weight: 800; color: var(--accent); display: block; margin-bottom: 4px; }
+    .run-btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; border-radius: 10px; border: 2px solid var(--accent); background: var(--accent); color: #fff; font-family: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer; box-shadow: var(--primary-shadow); transition: all 0.2s var(--ease); }
+    [data-theme="dark"] .run-btn { color: #0b1120; }
+    .run-btn:hover { background: var(--accent-hover); }
+    .sub-btn, .mini-btn { display: inline-flex; align-items: center; gap: 5px; border-radius: 9px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink); font-family: inherit; font-weight: 700; cursor: pointer; box-shadow: var(--btn-shadow); }
+    .sub-btn { padding: 8px 13px; font-size: 0.82rem; }
+    .mini-btn { padding: 4px 10px; font-size: 0.74rem; box-shadow: none; }
+    .sub-btn:hover, .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .mini-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    [data-theme="dark"] .mini-btn.on { color: #0b1120; }
+
+    /* 目的から選ぶ */
+    .purpose-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+    .purpose-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px 6px; border-radius: 12px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer; transition: all 0.2s var(--ease); }
+    .purpose-btn:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
+    .purpose-btn svg { width: 60px; height: 34px; }
+    .purpose-btn .pq { font-size: 0.66rem; font-weight: 700; color: var(--ink-muted); line-height: 1.3; text-align: center; }
+
+    /* 読み取りやすさの体験 */
+    .perc-ctrl { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; font-size: 0.86rem; font-weight: 700; color: var(--ink-sub); }
+    .perc-ctrl input[type="range"] { width: 220px; accent-color: var(--accent); }
+
+    /* カタログ */
+    .cat-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    .search { flex: 1; min-width: 220px; padding: 9px 13px; border-radius: 11px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 0.88rem; }
+    .search:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .cat { border: 1.5px solid var(--border); border-radius: 16px; background: var(--surface); margin-bottom: 12px; overflow: hidden; scroll-margin-top: 120px; box-shadow: var(--card-shadow); }
+    .cat[open] { border-color: var(--accent-border); }
+    .cat > summary { list-style: none; display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 12px; padding: 12px 18px; cursor: pointer; }
+    .cat > summary::-webkit-details-marker { display: none; }
+    .cat > summary:hover { background: var(--accent-soft); }
+    .cat-glyph { width: 70px; height: 40px; }
+    .cat-title { font-size: 1.02rem; font-weight: 800; color: var(--ink); line-height: 1.4; }
+    .cat-title small { display: block; font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); }
+    .cat-count { font-size: 0.78rem; font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .cat-count::after { content: " ▾"; }
+    .cat[open] .cat-count::after { content: " ▴"; }
+    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 4px 18px 18px; }
+    .vcard { border: 1px solid var(--border); border-radius: 14px; background: var(--surface-soft); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .vcard.hidden { display: none; }
+    .vcard h4 { margin: 0; font-size: 0.98rem; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .vcard h4 .vid { font-size: 0.7rem; font-weight: 800; color: var(--accent); font-family: var(--font-mono); }
+    .vone { font-size: 0.8rem; color: var(--ink-sub); line-height: 1.55; margin: -2px 0 0; }
+    .demo { background: var(--chart-bg); border-radius: 10px; border: 1px solid var(--border); position: relative; overflow: hidden; }
+    .demo-svg { width: 100%; height: auto; display: block; user-select: none; -webkit-user-select: none; }
+    .demo-svg text { font-family: var(--font-sans); font-size: 10px; fill: var(--ink-muted); }
+    .demo-svg .t-strong { fill: var(--ink); font-weight: 700; }
+    .demo-svg .t-inv { fill: #ffffff; font-weight: 700; }
+    .demo-svg .t-onseq { fill: #ffffff; font-weight: 700; }
+    [data-theme="dark"] .demo-svg .t-onseq { fill: #0b1120; }
+    .demo-ctrl { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; min-height: 26px; font-size: 0.74rem; color: var(--ink-muted); font-weight: 700; }
+    .demo-ctrl input[type="range"] { width: 120px; accent-color: var(--accent); }
+    .vmeta { font-size: 0.76rem; color: var(--ink-sub); display: grid; gap: 2px; line-height: 1.5; }
+    .vmeta b { color: var(--ink); }
+    .vmeta .ng b { color: var(--bad); }
+    .md-chip { font-family: var(--font-mono); font-size: 0.72rem; padding: 0 6px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border); color: var(--ink); }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.72rem; color: var(--ink-muted); padding: 6px 10px 0; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+    .legend i.line { height: 3px; border-radius: 2px; vertical-align: 2px; }
+    .hit { cursor: pointer; outline: none; }
+    .hit:focus-visible { outline: 2px solid var(--accent); }
+    #tip { position: fixed; z-index: 300; pointer-events: none; min-width: 90px; max-width: 260px; padding: 7px 10px; border-radius: 9px; background: var(--surface); border: 1px solid var(--border-strong); box-shadow: 0 8px 22px -8px rgba(15, 23, 42, 0.35); font-size: 0.76rem; line-height: 1.5; color: var(--ink-sub); opacity: 0; transition: opacity 0.1s; }
+    #tip.show { opacity: 1; }
+    #tip b { color: var(--ink); font-size: 0.86rem; }
+    #tip .k { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; }
+    .empty-note { display: none; padding: 14px; text-align: center; font-weight: 700; color: var(--ink-muted); }
+
+    /* 部品展開グラフ */
+    .bom-layout { display: grid; grid-template-columns: 1fr 260px; gap: 14px; align-items: start; }
+    .bom-stage { border-radius: 14px; border: 1.5px solid var(--border); background: var(--chart-bg); position: relative; overflow: hidden; touch-action: none; }
+    .bom-side { display: grid; gap: 10px; }
+    .side-card { padding: 12px 14px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 0.82rem; color: var(--ink-sub); line-height: 1.6; }
+    .side-card h4 { margin: 0 0 4px; font-size: 0.95rem; color: var(--ink); }
+    .stat-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat { padding: 8px 10px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); }
+    .stat .sl { font-size: 0.7rem; font-weight: 700; color: var(--ink-muted); display: block; }
+    .stat .sv { font-size: 1.3rem; font-weight: 800; color: var(--ink); line-height: 1.3; }
+    .bom-ctrl { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .used-list { margin: 4px 0 0; padding-left: 1.2em; }
+
+    /* ダッシュボード */
+    .dash-filter { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; font-size: 0.8rem; font-weight: 800; color: var(--ink-muted); }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+    .kpi { padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+    .kpi .kl { font-size: 0.74rem; font-weight: 700; color: var(--ink-muted); }
+    .kpi .kv { font-size: 1.6rem; font-weight: 800; color: var(--ink); line-height: 1.25; }
+    .kpi .kd { font-size: 0.74rem; font-weight: 800; }
+    .kpi .kd.up { color: var(--good); } .kpi .kd.down { color: var(--bad); } .kpi .kd.flat { color: var(--ink-muted); }
+    .dash-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .panel { border-radius: 12px; background: var(--chart-bg); border: 1px solid var(--border); padding: 8px 10px; min-width: 0; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 800; color: var(--ink); padding: 2px 2px 4px; }
+    .dash-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+    .dash-table th, .dash-table td { padding: 5px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    .dash-table th { color: var(--ink-muted); font-size: 0.72rem; }
+    details.tv { font-size: 0.76rem; margin-top: 4px; }
+    details.tv summary { cursor: pointer; font-weight: 700; color: var(--ink-muted); }
+
+    /* 失敗と代わり */
+    .ap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .ap-card { border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; background: var(--surface-soft); display: grid; gap: 8px; }
+    .ap-card h4 { margin: 0; font-size: 0.95rem; }
+    .ap-note { font-size: 0.8rem; color: var(--ink-sub); line-height: 1.6; min-height: 3.2em; }
+    .ap-note b { color: var(--ink); }
+
+    /* Mermaid */
+    .prompt-wrap { border-radius: 14px; border: 1.5px solid var(--border); overflow: hidden; background: var(--surface-soft); }
+    .prompt-head { padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--border); background: var(--surface); }
+    .prompt-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .prompt-tab { padding: 6px 12px; border-radius: 8px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink-sub); font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .prompt-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    [data-theme="dark"] .prompt-tab.active { color: #0b1120; }
+    .tpl-where { padding: 8px 18px; font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); border-bottom: 1px solid var(--border); }
+    .prompt-pre { margin: 0; padding: 16px 18px; white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.62; color: var(--ink); max-height: 360px; overflow-y: auto; }
+
+    footer.foot { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; font-size: 0.86rem; color: var(--ink-muted); }
+    footer.foot a { color: var(--accent); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .pillars, .toc-grid, .cat-grid, .bom-layout, .dash-grid, .ap-grid { grid-template-columns: 1fr; }
+      .purpose-grid { grid-template-columns: repeat(3, 1fr); }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .cat > summary { grid-template-columns: 52px 1fr; }
+      .cat-count { grid-column: 2; }
+      .hero { padding: 24px 20px; }
+      .stage { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <div id="tip" role="status"></div>
+
+  <header class="topbar">
+    <div class="topbar-row1">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+        <a href="../index.html" class="brand"><span class="brand-icon">🧭</span><span>agent-study</span></a>
+        <span class="page-chip">📊 情報の可視化</span>
+      </div>
+      <div class="util-btns">
+        <a href="README.md" class="util-btn">📖 README</a>
+        <a href="sources.md" class="util-btn">🔎 出典一覧</a>
+        <button type="button" class="util-btn" id="themeToggle">🌙 ダーク</button>
+      </div>
+    </div>
+    <div class="topbar-row2">
+      <nav class="guide-nav" aria-label="学習ガイド一覧">
+        <a href="../index.html">🏠 トップ</a>
+        <a href="../agent-guide/interactive-guide.html">1. エージェント</a>
+        <a href="../copilot-fusion/interactive-guide.html">2. Fusion</a>
+        <a href="../hook-guide/interactive-guide.html">3. フック</a>
+        <a href="../mcp-guide/interactive-guide.html">4. MCP</a>
+        <a href="../uml-guide/interactive-guide.html">5. UML・要求図</a>
+        <a href="../agent-skill/interactive-guide.html">6. スキル</a>
+        <a href="../ui-guide/interactive-guide.html">7. AI・UI設計</a>
+        <a href="../real-lite-mock/interactive-guide.html">8. リアルライトモック</a>
+        <a href="../knowledge-share/interactive-guide.html">9. ナレッジシェア</a>
+        <a href="../github-prj/interactive-guide.html">10. GitHub管理</a>
+        <a href="../parallel-ai-dev/interactive-guide.html">11. パラレルAI開発</a>
+        <a href="../work-tree/interactive-guide.html">12. Worktree解説</a>
+        <a href="../feedback-loop/interactive-guide.html">13. フィードバックループ</a>
+        <a href="../knowledge-input/interactive-guide.html">14. ナレッジインプット</a>
+        <a href="interactive-guide.html" class="current">15. 情報の可視化</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <span class="eyebrow">見て・触って・選べる。情報の見せ方カタログ（外部ライブラリなし・すべて手で動く）</span>
+      <h1>情報の可視化（Info Visualize）わかる動的カタログ</h1>
+      <p class="lead">
+        棒グラフや折れ線から、ツリー図・Obsidian のようなグラフビュー・Git のブランチグラフ・マインドマップ・分解図まで。<strong>「何を見せたいか」で 12 に分類した約 55 の見せ方</strong>を、その場で動く実物で並べました。分類を開き、マウスを乗せ、ボタンで切り替えて、向き・不向きを体で覚えてください。最後に、CAD の部品構成から発想した<strong>「部品展開グラフ」</strong>と、連動するダッシュボードの応用例があります。
+      </p>
+      <div class="pillars">
+        <div class="pillar-chip"><strong>① 名前より目的で選ぶ</strong><span>比べる・時間・内訳・構造…</span></div>
+        <div class="pillar-chip"><strong>② 位置と長さが読みやすい</strong><span>角度・面積・色は大ざっぱ</span></div>
+        <div class="pillar-chip"><strong>③ 共有するならグラフ</strong><span>共通部品は 1 つ、線が集まる</span></div>
+        <div class="pillar-chip"><strong>④ 全体 → 絞る → 詳細</strong><span>最初から全部を見せない</span></div>
+      </div>
+      <div class="figure-frame"><img src="assets/iv-01-purpose-compass.svg" alt="見せたいものから選ぶ12の分類" /></div>
+      <div class="toc-grid">
+        <a class="toc-item" href="#step1"><span class="toc-no">1</span>目的から選ぶ・読みやすさの差</a>
+        <a class="toc-item" href="#step2"><span class="toc-no">2</span>動くカタログ（12 分類・約 55 種）</a>
+        <a class="toc-item" href="#step3"><span class="toc-no">3</span>応用①：部品展開グラフ</a>
+        <a class="toc-item" href="#step4"><span class="toc-no">4</span>応用②：連動ダッシュボード</a>
+        <a class="toc-item" href="#step5"><span class="toc-no">5</span>よくある失敗と代わり</a>
+        <a class="toc-item" href="#step6"><span class="toc-no">6</span>Markdown（Mermaid）で描く</a>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="lesson" id="step1">
+      <span class="lesson-kicker">STEP 1 — 選び方の土台</span>
+      <h2>何を見せたい？ から選ぶ。そして、読み取りやすさには差がある</h2>
+      <div class="story-box">
+        <strong>グラフの名前から選ぶと迷います。</strong>見る人に何を分かってほしいかを先に決めると、形はほぼ決まります。下の 12 個から選ぶと、カタログのその分類が開きます。
+      </div>
+      <div class="exp-card">
+        <div class="step-bar">
+          <span class="step-label">👇 見せたいものを選ぶ（カタログの分類が開きます）</span>
+          <div class="purpose-grid" id="purposeGrid"></div>
+        </div>
+        <div class="stage">
+          <div class="step-label" style="margin-bottom:6px;">🔬 体験：同じ 3 つの数（A・B・C）を、5 つの見た目で表す。B を動かして、どの見た目で差が分かるか試す</div>
+          <div class="perc-ctrl">
+            <label for="percB">B の値</label><input type="range" id="percB" min="20" max="60" value="45" /><output id="percOut">45</output>
+            <span style="color:var(--ink-muted);font-weight:700;">（A = 40、C = 25）</span>
+          </div>
+          <div class="demo" id="percDemo"></div>
+          <div class="figure-frame" style="margin-bottom:0;"><img src="assets/iv-03-choose-flow.svg" alt="数は1つならタイル、時間なら折れ線、内訳なら横棒、構造なら共有の有無で木かグラフ" /></div>
+        </div>
+        <div class="takeaway">
+          <span class="takeaway-head">💡 ここがポイント</span>
+          B を 40（A と同じ）の近くにすると、<strong>位置と長さでは差が分かるのに、角度・面積・色の濃さではほとんど分かりません</strong>。細かい差を比べさせたいときは、棒やドットを使います（<a href="00_how-to-choose.md">00 章</a>）。
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="lesson" id="step2">
+      <span class="lesson-kicker">STEP 2 — 動くカタログ</span>
+      <h2>12 分類・約 55 の見せ方を、実物で触る</h2>
+      <div class="story-box">
+        <strong>分類を開くと、中の図が動き出します。</strong>マウスを乗せると値が出て、ボタンで並べ替え・切り替え・広げるができます。各カードの下に、<strong>向く場面・気をつけること・Markdown（Mermaid）で描くときの種類</strong>を書いています。
+      </div>
+      <div class="cat-tools">
+        <input type="search" class="search" id="catSearch" placeholder="🔍 名前やキーワードで探す（例：木、時間、Git、割合）" />
+        <button type="button" class="sub-btn" id="openAll">すべて開く</button>
+        <button type="button" class="sub-btn" id="closeAll">すべて閉じる</button>
+      </div>
+      <div id="catalog"></div>
+      <div class="empty-note" id="emptyNote">見つかりませんでした。別の言葉で探してみてください。</div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="lesson" id="step3">
+      <span class="lesson-kicker">STEP 3 — 応用①：CAD の部品構成から発想する</span>
+      <h2>部品展開グラフ：大きな対象から広げて、共通の部品はつなぐ</h2>
+      <div class="story-box">
+        <strong>最初はロボットアーム 1 つだけ。</strong>丸をクリックすると、組み立て単位、さらに部品へと広がります。モーターやボルトのような<strong>共通の部品は 1 つだけ</strong>で、使っている組み立てから線が集まります。部品をクリックすると、<strong>それを使っている先（逆展開）</strong>が光り、1 台に何個使うかが出ます。丸はドラッグで動かせます（Obsidian のグラフビューと同じ力学モデル）。
+      </div>
+      <div class="figure-frame"><img src="assets/iv-04-tree-vs-graph.svg" alt="同じ部品構成を、木で描くと共通部品が何度も出る。グラフで描くと共通部品は1つで線が集まる" /></div>
+      <div class="exp-card">
+        <div class="stage">
+          <div class="bom-ctrl">
+            <button type="button" class="run-btn" id="bomStep">▶ 1 段広げる</button>
+            <button type="button" class="sub-btn" id="bomAll">すべて広げる</button>
+            <button type="button" class="sub-btn" id="bomReset">↺ たたむ</button>
+            <button type="button" class="mini-btn on" id="bomShared">共通部品を強調</button>
+            <button type="button" class="mini-btn" id="bomTree">木で見る（比較）</button>
+          </div>
+          <div class="bom-layout">
+            <div class="bom-stage" id="bomStage"></div>
+            <div class="bom-side">
+              <div class="stat-pair">
+                <div class="stat"><span class="sl">表示中</span><span class="sv" id="bomShown">1</span></div>
+                <div class="stat"><span class="sl">共通の部品</span><span class="sv" id="bomSharedN">0</span></div>
+              </div>
+              <div class="side-card" id="bomDetail"></div>
+            </div>
+          </div>
+        </div>
+        <div class="takeaway">
+          <span class="takeaway-head">💡 ここがポイント</span>
+          「木で見る」に切り替えると、同じ部品が何度も出てきます。<strong>共通の部品を 1 つにまとめると、変更の影響（どこで使われているか）が一目で分かります</strong>。データの形と作り方は <a href="04_applied.md#1-部品展開グラフ大きな対象から広げて共通の部品はつなぐ">04 章</a> へ。
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="lesson" id="step4">
+      <span class="lesson-kicker">STEP 4 — 応用②：組み合わせて、連動させる</span>
+      <h2>連動ダッシュボード：絞り込みも、棒のクリックも、全部に効く</h2>
+      <div class="story-box">
+        <strong>問いは 1 つ：「この 8 週間、AI アプリはうまく動いたか」。</strong>上の絞り込みで顧客を選ぶと、数字・推移・内訳・明細がそろって変わります。内訳の棒をクリックすると、その失敗の種類だけに絞られます（連動ビュー）。データは説明用の架空のものです。
+      </div>
+      <div class="exp-card">
+        <div class="stage">
+          <div class="dash-filter" id="dashFilter"></div>
+          <div class="kpi-row" id="dashKpi"></div>
+          <div class="dash-grid">
+            <div class="panel">
+              <div class="panel-head"><span>週ごとの成功率</span><span class="legend" style="padding:0;" id="dashLegend"></span></div>
+              <div id="dashLine"></div>
+              <details class="tv"><summary>表で見る</summary><table class="dash-table" id="dashLineTable"></table></details>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><span>失敗の内訳（多い順・クリックで絞る）</span></div>
+              <div id="dashBars"></div>
+              <details class="tv"><summary>表で見る</summary><table class="dash-table" id="dashBarTable"></table></details>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><span>明細（新しい順・最大 6 件）</span><span id="dashCount" style="color:var(--ink-muted);"></span></div>
+            <table class="dash-table" id="dashTable"></table>
+          </div>
+        </div>
+        <div class="takeaway">
+          <span class="takeaway-head">💡 ここがポイント</span>
+          絞り込みは<strong>上に 1 列</strong>、全部に効かせる。数字は<strong>数字のまま</strong>（前の週との差を添える）。系列の<strong>色は顧客ごとに固定</strong>で、絞り込んでも変わりません。すべての図に「表で見る」を付けています（<a href="04_applied.md#2-ダッシュボード上から絞る--数字--推移と内訳--明細">04 章</a>）。
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="lesson" id="step5">
+      <span class="lesson-kicker">STEP 5 — よくある失敗</span>
+      <h2>よくある失敗と、代わりの形を切り替えて見る</h2>
+      <div class="story-box">
+        <strong>同じデータでも、形を変えるだけで読めるようになります。</strong>「✕ 失敗」と「◯ 代わり」を切り替えてみてください。
+      </div>
+      <div class="exp-card"><div class="stage"><div class="ap-grid" id="apGrid"></div></div>
+        <div class="takeaway">
+          <span class="takeaway-head">💡 ほかにも</span>
+          3D のグラフ、全部の点に数字、9 色以上の色分け、最初から全部の詳細を見せる——どれも「見る人が何を分かればよいか」が決まっていないときに起きます（<a href="00_how-to-choose.md#4-よくある失敗と代わりの形">00 章 4 節</a>）。
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 6 -->
+    <section class="lesson" id="step6">
+      <span class="lesson-kicker">STEP 6 — Markdown で描く</span>
+      <h2>GitHub の Markdown にそのまま貼れる Mermaid の雛形</h2>
+      <div class="story-box">
+        <strong>GitHub の Markdown は、```mermaid のコードブロックを図として表示します。</strong>設計書・PR・Issue に図を貼るときの雛形です。表示できる種類は、GitHub が使っている Mermaid の版によります。
+      </div>
+      <div class="exp-card"><div class="stage">
+        <div class="prompt-wrap">
+          <div class="prompt-head"><div class="prompt-tabs" id="mmTabs"></div><button type="button" class="sub-btn" id="mmCopy">📋 コピー</button></div>
+          <div class="tpl-where" id="mmWhere"></div>
+          <pre class="prompt-pre" id="mmPre"></pre>
+        </div></div>
+        <div class="takeaway">
+          <span class="takeaway-head">🎉 おつかれさまでした！</span>
+          分類ごとの詳しい解説は <a href="README.md">info-visualize/README.md</a>、出典は <a href="sources.md">sources.md</a> にまとめています。実行記録の数え方は <a href="../knowledge-share/interactive-guide.html">9. ナレッジシェア</a>、知識のつながりは <a href="../knowledge-input/interactive-guide.html">14. ナレッジインプット</a> もあわせてどうぞ。
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      agent-study / info-visualize — ビルド・外部通信・外部ライブラリ不要で動作するカタログです（図も表示する場合はフォルダごと利用してください）。
+      <a href="../index.html">🏠 学習ポータルへ戻る</a>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    "use strict";
+    /* ===== 共通：ダークモード・進捗バー ===== */
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+      themeBtn.textContent = dark ? "🌙 ダーク" : "☀️ ライト";
+    });
+    const progressBar = document.getElementById("progressBar");
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + "%" : "0%";
+    }, { passive: true });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ===== 小さなグラフの道具箱（外部ライブラリなし） ===== */
+    const NS = "http://www.w3.org/2000/svg";
+    function el(tag, attrs, parent, text) {
+      const n = document.createElementNS(NS, tag);
+      if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]);
+      if (text !== undefined) n.textContent = text;
+      if (parent) parent.appendChild(n);
+      return n;
+    }
+    function mk(host, w, h) {
+      const old = host.querySelector("svg.demo-svg");
+      if (old) old.remove();
+      const s = el("svg", { viewBox: "0 0 " + (w || 320) + " " + (h || 180), class: "demo-svg", role: "img" });
+      host.insertBefore(s, host.firstChild);
+      return s;
+    }
+    function rng(seed) {
+      return function () {
+        seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function normal(r, mu, sd) { const u = 1 - r(), v = r(); return mu + sd * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+    const lin = (d0, d1, r0, r1) => (v) => r0 + ((v - d0) / (d1 - d0)) * (r1 - r0);
+    const C = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)", "var(--c7)", "var(--c8)"];
+    const SEQ = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)", "var(--s5)", "var(--s6)", "var(--s7)"];
+    const seqOf = (v, max) => SEQ[Math.min(SEQ.length - 1, Math.floor((v / (max + 1e-9)) * SEQ.length))];
+    const fmt = (v) => (Math.round(v * 10) / 10).toLocaleString("ja-JP");
+
+    /* ツールチップ（値が主役、名前は添える） */
+    const tipEl = document.getElementById("tip");
+    function placeTip(x, y) {
+      const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+      let L = x + 14, T = y + 14;
+      if (L + w > window.innerWidth - 8) L = x - w - 14;
+      if (T + h > window.innerHeight - 8) T = y - h - 14;
+      tipEl.style.left = L + "px"; tipEl.style.top = T + "px";
+    }
+    function tipOn(node, fn, onHl, onUnhl) {
+      node.classList.add("hit");
+      node.setAttribute("tabindex", "0");
+      const show = (x, y) => { tipEl.innerHTML = fn(); tipEl.classList.add("show"); placeTip(x, y); if (onHl) onHl(); };
+      const hide = () => { tipEl.classList.remove("show"); if (onUnhl) onUnhl(); };
+      node.addEventListener("pointerenter", (e) => show(e.clientX, e.clientY));
+      node.addEventListener("pointermove", (e) => placeTip(e.clientX, e.clientY));
+      node.addEventListener("pointerleave", hide);
+      node.addEventListener("focus", () => { const r = node.getBoundingClientRect(); show(r.right, r.top); });
+      node.addEventListener("blur", hide);
+    }
+    const TT = (value, name, color) => (color ? '<span class="k" style="background:' + color + '"></span>' : "") + "<b>" + value + "</b> " + (name || "");
+    function btn(ctrl, label, onClick, on) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "mini-btn" + (on ? " on" : ""); b.textContent = label;
+      b.addEventListener("click", () => onClick(b));
+      ctrl.appendChild(b);
+      return b;
+    }
+    function toggles(ctrl, labels, onPick, initial) {
+      const bs = labels.map((l, i) => btn(ctrl, l, () => { bs.forEach((x) => x.classList.remove("on")); bs[i].classList.add("on"); onPick(i); }, i === (initial || 0)));
+      return bs;
+    }
+    function slider(ctrl, label, min, max, step, val, onInput) {
+      const wrap = document.createElement("label");
+      wrap.style.display = "inline-flex"; wrap.style.alignItems = "center"; wrap.style.gap = "6px";
+      wrap.textContent = label;
+      const inp = document.createElement("input");
+      inp.type = "range"; inp.min = min; inp.max = max; inp.step = step; inp.value = val;
+      const out = document.createElement("output"); out.textContent = val;
+      inp.addEventListener("input", () => { out.textContent = inp.value; onInput(Number(inp.value)); });
+      wrap.append(inp, out);
+      ctrl.appendChild(wrap);
+      return inp;
+    }
+    function legend(host, items) {
+      let d = host.querySelector(".legend");
+      if (!d) { d = document.createElement("div"); d.className = "legend"; host.appendChild(d); }
+      d.innerHTML = items.map((it) => '<span><i class="' + (it[2] ? "line" : "") + '" style="background:' + it[0] + '"></i>' + it[1] + "</span>").join("");
+    }
+    function gridY(s, x0, x1, y, ticks, f) {
+      ticks.forEach((t, i) => {
+        el("line", { x1: x0, x2: x1, y1: y(t), y2: y(t), stroke: i === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1 }, s);
+        el("text", { x: x0 - 5, y: y(t) + 3, "text-anchor": "end" }, s, f ? f(t) : String(t));
+      });
+    }
+    /* 上だけ角を丸めた縦棒・右だけ角を丸めた横棒（基準線側は四角） */
+    function vbar(x, y, w, h) {
+      if (h <= 0.5) return "M0,0";
+      const r = Math.min(3, h, w / 2);
+      return "M" + x + "," + (y + h) + "V" + (y + r) + "Q" + x + "," + y + " " + (x + r) + "," + y + "H" + (x + w - r) + "Q" + (x + w) + "," + y + " " + (x + w) + "," + (y + r) + "V" + (y + h) + "Z";
+    }
+    function hbar(x, y, w, h) {
+      if (w <= 0.5) return "M0,0";
+      const r = Math.min(3, w, h / 2);
+      return "M" + x + "," + y + "H" + (x + w - r) + "Q" + (x + w) + "," + y + " " + (x + w) + "," + (y + r) + "V" + (y + h - r) + "Q" + (x + w) + "," + (y + h) + " " + (x + w - r) + "," + (y + h) + "H" + x + "Z";
+    }
+    function arcPath(cx, cy, r0, r1, a0, a1) {
+      const p = (r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+      const large = a1 - a0 > Math.PI ? 1 : 0;
+      const [x0, y0] = p(r1, a0), [x1, y1] = p(r1, a1);
+      if (r0 <= 0) return "M" + cx + "," + cy + "L" + x0 + "," + y0 + "A" + r1 + "," + r1 + " 0 " + large + " 1 " + x1 + "," + y1 + "Z";
+      const [x2, y2] = p(r0, a1), [x3, y3] = p(r0, a0);
+      return "M" + x0 + "," + y0 + "A" + r1 + "," + r1 + " 0 " + large + " 1 " + x1 + "," + y1 + "L" + x2 + "," + y2 + "A" + r0 + "," + r0 + " 0 " + large + " 0 " + x3 + "," + y3 + "Z";
+    }
+    /* 動きのある図は、分類が開いていて画面に見えているときだけ動かす */
+    function alive(host) {
+      if (!host.isConnected) return false;
+      const d = host.closest("details");
+      return !d || d.open;
+    }
+    function loop(host, step) {
+      let last = performance.now();
+      function f(t) {
+        if (!host.isConnected) return;
+        if (alive(host) && !document.hidden) step(Math.min(50, t - last));
+        last = t;
+        requestAnimationFrame(f);
+      }
+      requestAnimationFrame(f);
+    }
+
+    /* 小さな力学モデル（Obsidian のグラフビューや d3-force と同じ考え方：
+       つながっているものは引き合い、全部のものは互いに離れ、全体は中心へ寄る） */
+    function forceStep(nodes, links, opt) {
+      const rep = opt.repel || 600, len = opt.len || 50, k = opt.spring || 0.04, g = opt.gravity || 0.01;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          let dx = a.x - b.x, dy = a.y - b.y;
+          let d2 = dx * dx + dy * dy;
+          if (d2 < 1) { dx = Math.random() - 0.5; dy = Math.random() - 0.5; d2 = 1; }
+          const f = rep / d2, d = Math.sqrt(d2);
+          a.vx += (dx / d) * f; a.vy += (dy / d) * f;
+          b.vx -= (dx / d) * f; b.vy -= (dy / d) * f;
+        }
+      }
+      for (const l of links) {
+        const a = l.a, b = l.b;
+        const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+        const f = (d - (l.len || len)) * k;
+        a.vx += (dx / d) * f; a.vy += (dy / d) * f;
+        b.vx -= (dx / d) * f; b.vy -= (dy / d) * f;
+      }
+      for (const n of nodes) {
+        n.vx += (opt.cx - n.x) * g; n.vy += (opt.cy - n.y) * g;
+        if (n.fixed) { n.vx = 0; n.vy = 0; continue; }
+        n.vx *= 0.82; n.vy *= 0.82;
+        n.x += Math.max(-8, Math.min(8, n.vx)); n.y += Math.max(-8, Math.min(8, n.vy));
+        n.x = Math.max(opt.pad, Math.min(opt.w - opt.pad, n.x));
+        n.y = Math.max(opt.pad, Math.min(opt.h - opt.pad, n.y));
+      }
+    }
+    function svgPoint(s, e) {
+      const p = s.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+      return p.matrixTransform(s.getScreenCTM().inverse());
+    }
+    function draggable(s, node, g, onMove) {
+      g.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        node.fixed = true;
+        g.setPointerCapture(e.pointerId);
+        const move = (ev) => { const p = svgPoint(s, ev); node.x = p.x; node.y = p.y; if (onMove) onMove(); };
+        const up = () => { node.fixed = false; g.removeEventListener("pointermove", move); g.removeEventListener("pointerup", up); };
+        g.addEventListener("pointermove", move);
+        g.addEventListener("pointerup", up);
+      });
+    }
+
+    /* ===== 分類と、カタログの登録 ===== */
+    const G = {
+      bars: '<g fill="var(--accent)"><rect x="12" y="16" width="10" height="18" rx="2"/><rect x="28" y="6" width="10" height="28" rx="2"/><rect x="44" y="22" width="10" height="12" rx="2"/></g><path d="M6 34 H62" stroke="var(--axis)"/>',
+      line: '<polyline points="6,30 18,22 30,26 42,12 54,16 64,6" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/><path d="M6 34 H64" stroke="var(--axis)"/>',
+      part: '<rect x="6" y="12" width="28" height="14" rx="3" fill="var(--accent)"/><rect x="36" y="12" width="16" height="14" rx="3" fill="var(--accent-border)"/><rect x="54" y="12" width="10" height="14" rx="3" fill="var(--accent-soft)" stroke="var(--accent-border)"/>',
+      dist: '<g fill="var(--accent)"><rect x="10" y="26" width="8" height="8"/><rect x="20" y="18" width="8" height="16"/><rect x="30" y="6" width="8" height="28"/><rect x="40" y="14" width="8" height="20"/><rect x="50" y="24" width="8" height="10"/></g>',
+      rel: '<g fill="var(--accent)"><circle cx="14" cy="28" r="3"/><circle cx="22" cy="24" r="3"/><circle cx="30" cy="20" r="3"/><circle cx="38" cy="18" r="3"/><circle cx="46" cy="12" r="3"/><circle cx="56" cy="8" r="3"/><circle cx="34" cy="28" r="3"/></g><path d="M8 4 V34 H66" fill="none" stroke="var(--axis)"/>',
+      tree: '<g stroke="var(--accent)" stroke-width="2" fill="none"><path d="M35 6 L18 20 M35 6 L52 20 M18 20 L10 32 M18 20 L26 32 M52 20 L44 32 M52 20 L60 32"/></g><g fill="var(--accent)"><circle cx="35" cy="6" r="4"/><circle cx="18" cy="20" r="3.5"/><circle cx="52" cy="20" r="3.5"/><circle cx="10" cy="32" r="3"/><circle cx="26" cy="32" r="3"/><circle cx="44" cy="32" r="3"/><circle cx="60" cy="32" r="3"/></g>',
+      net: '<g stroke="var(--accent)" stroke-width="2" fill="none"><path d="M14 10 L35 20 L58 8 M35 20 L20 32 M35 20 L52 32 M14 10 L20 32 M58 8 L52 32"/></g><g fill="var(--accent)"><circle cx="35" cy="20" r="5"/><circle cx="14" cy="10" r="3.5"/><circle cx="58" cy="8" r="3.5"/><circle cx="20" cy="32" r="3.5"/><circle cx="52" cy="32" r="3.5"/></g>',
+      flow: '<g fill="none" stroke="var(--accent)" stroke-width="2"><rect x="4" y="12" width="16" height="14" rx="3"/><rect x="27" y="12" width="16" height="14" rx="3"/><rect x="50" y="12" width="16" height="14" rx="3"/><path d="M20 19 H26 M43 19 H49"/></g>',
+      event: '<path d="M4 26 H66" stroke="var(--accent)" stroke-width="2.4"/><path d="M24 26 C30 26 30 10 38 10 H48 C54 10 54 26 58 26" fill="none" stroke="var(--accent-border)" stroke-width="2.4"/><g fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><circle cx="10" cy="26" r="3.5"/><circle cx="22" cy="26" r="3.5"/><circle cx="38" cy="10" r="3.5"/><circle cx="48" cy="10" r="3.5"/><circle cx="60" cy="26" r="3.5"/></g>',
+      idea: '<g stroke="var(--accent)" stroke-width="2"><path d="M35 20 L12 8 M35 20 L58 8 M35 20 L12 32 M35 20 L58 32"/></g><ellipse cx="35" cy="20" rx="10" ry="7" fill="var(--accent)"/><g fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><circle cx="58" cy="8" r="4"/><circle cx="12" cy="32" r="4"/><circle cx="58" cy="32" r="4"/></g>',
+      space: '<g fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"><path d="M8 20 L18 14 L28 20 L28 32 L18 38 L8 32 Z"/><path d="M42 6 L52 0 L62 6 L62 18 L52 24 L42 18 Z"/></g><path d="M30 22 L40 16" stroke="var(--accent)" stroke-dasharray="3 3"/>',
+      combo: '<g fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"><rect x="6" y="4" width="16" height="10" rx="2"/><rect x="27" y="4" width="16" height="10" rx="2"/><rect x="48" y="4" width="16" height="10" rx="2"/><rect x="6" y="18" width="58" height="16" rx="2"/></g><polyline points="10,30 22,24 34,28 46,22 60,24" fill="none" stroke="var(--accent)" stroke-width="1.8"/>'
+    };
+    const CATS = [
+      { id: "A", name: "比べる", sub: "どれがいちばん多い？", q: "どれが多い？", g: G.bars },
+      { id: "B", name: "時間で変わる", sub: "増えている？ いつ変わった？", q: "増えた？", g: G.line },
+      { id: "C", name: "内訳（全体と部分）", sub: "全体のうち、何がどれだけ？", q: "何がどれだけ？", g: G.part },
+      { id: "D", name: "ばらつき（分布）", sub: "ふつうはどのくらい？ 外れは？", q: "ふつうは？", g: G.dist },
+      { id: "E", name: "関係（相関）", sub: "片方が増えると、もう片方は？", q: "関係ある？", g: G.rel },
+      { id: "F", name: "階層（木）", sub: "何が何に含まれる？", q: "何に含まれる？", g: G.tree },
+      { id: "G", name: "つながり（ネットワーク）", sub: "何と何がつながっている？", q: "何とつながる？", g: G.net },
+      { id: "H", name: "流れ・手順", sub: "どの順で進む？ どこへ流れる？", q: "どの順？", g: G.flow },
+      { id: "I", name: "出来事・履歴", sub: "いつ何があった？ どう分かれた？", q: "いつ何が？", g: G.event },
+      { id: "J", name: "考えを整理する", sub: "何を考える？ どう分ける？", q: "どう分ける？", g: G.idea },
+      { id: "K", name: "形・空間", sub: "どこにある？ どう組み合わさる？", q: "どこに？", g: G.space },
+      { id: "L", name: "組み合わせ（応用）", sub: "1 画面で見て、掘り下げる", q: "全体と詳細", g: G.combo }
+    ];
+    const ENTRIES = [];
+    /* add(分類, 名前, ひとこと, 向く, 気をつける, Markdown, 描く関数, 探す言葉) */
+    function add(cat, name, one, good, caution, md, demo, kw) {
+      ENTRIES.push({ cat, name, one, good, caution, md, demo, kw: kw || "" });
+    }
+    /* =====================================================================
+       A. 比べる
+    ===================================================================== */
+    add("A", "縦棒", "項目ごとの大きさを、棒の高さで比べる。", "項目が少ない（〜12）。月ごとなど順番があるもの", "棒は 0 から始める。太すぎない棒にする", "XY Chart（棒）", (host, ctrl) => {
+      const data = [["1月", 12], ["2月", 18], ["3月", 15], ["4月", 22], ["5月", 19], ["6月", 26]];
+      let sorted = false;
+      function draw() {
+        const s = mk(host, 320, 180);
+        const d = sorted ? [...data].sort((a, b) => b[1] - a[1]) : data;
+        const y = lin(0, 30, 150, 20);
+        gridY(s, 34, 310, y, [0, 10, 20, 30]);
+        const band = 270 / d.length, bw = 22, max = Math.max(...d.map((v) => v[1]));
+        d.forEach(([k, v], i) => {
+          const x = 40 + i * band + (band - bw) / 2;
+          const p = el("path", { d: vbar(x, y(v), bw, 150 - y(v)), fill: "var(--c1)" }, s);
+          el("text", { x: x + bw / 2, y: 166, "text-anchor": "middle" }, s, k);
+          if (v === max) el("text", { x: x + bw / 2, y: y(v) - 5, "text-anchor": "middle", class: "t-strong" }, s, v + " 件");
+          const hit = el("rect", { x: 40 + i * band, y: 20, width: band, height: 150, fill: "transparent" }, s);
+          tipOn(hit, () => TT(v + " 件", k + "の失敗", "var(--c1)"), () => p.setAttribute("opacity", "0.7"), () => p.removeAttribute("opacity"));
+        });
+      }
+      btn(ctrl, "大きい順に並べる", (b) => { sorted = !sorted; b.classList.toggle("on", sorted); draw(); });
+      draw();
+    }, "棒 bar 縦棒 比較 月");
+
+    add("A", "横棒（多い順）", "順位と差がひと目で分かる。名前が長くても読める。", "項目が多い・名前が長い。ランキング", "並びは多い順（順番に意味がある項目はその順）", "XY Chart（棒）", (host, ctrl) => {
+      const data = [["面の参照エラー", 34], ["単位の抜け", 27], ["寸法の誤り", 19], ["タイムアウト", 12], ["権限エラー", 8], ["形状の失敗", 6], ["その他", 4]];
+      let mode = 0;
+      function draw() {
+        const s = mk(host, 320, 180);
+        const d = mode === 0 ? [...data].sort((a, b) => b[1] - a[1]) : [...data].sort((a, b) => a[0].localeCompare(b[0], "ja"));
+        const x = lin(0, 40, 104, 290);
+        d.forEach(([k, v], i) => {
+          const y0 = 14 + i * 22;
+          el("text", { x: 98, y: y0 + 12, "text-anchor": "end" }, s, k);
+          const p = el("path", { d: hbar(104, y0 + 2, x(v) - 104, 14), fill: "var(--c1)" }, s);
+          el("text", { x: x(v) + 5, y: y0 + 13, class: "t-strong" }, s, String(v));
+          const hit = el("rect", { x: 0, y: y0, width: 320, height: 22, fill: "transparent" }, s);
+          tipOn(hit, () => TT(v + " 件", k, "var(--c1)"), () => p.setAttribute("opacity", "0.7"), () => p.removeAttribute("opacity"));
+        });
+        el("line", { x1: 104, x2: 104, y1: 12, y2: 170, stroke: "var(--axis)" }, s);
+      }
+      toggles(ctrl, ["多い順", "名前順"], (i) => { mode = i; draw(); });
+      draw();
+    }, "横棒 ランキング 順位 失敗の種類");
+
+    add("A", "グループ棒", "2〜3 の系列を、項目ごとに並べて比べる。", "「去年と今年」を顧客ごとに比べる", "系列は 3 つまで。多ければ小さく並べる（L3）", "—", (host) => {
+      const items = ["A 社", "B 社", "C 社", "D 社"], ser = [["去年", [14, 9, 12, 6]], ["今年", [9, 8, 15, 3]]];
+      const s = mk(host, 320, 170);
+      const y = lin(0, 16, 140, 16);
+      gridY(s, 30, 312, y, [0, 5, 10, 15]);
+      const band = 280 / items.length, bw = 16;
+      items.forEach((it, i) => {
+        ser.forEach(([name, vals], j) => {
+          const x = 36 + i * band + band / 2 - bw - 1 + j * (bw + 2);
+          const v = vals[i];
+          const p = el("path", { d: vbar(x, y(v), bw, 140 - y(v)), fill: C[j] }, s);
+          tipOn(p, () => TT(v + " 件", it + "・" + name, C[j]));
+        });
+        el("text", { x: 36 + i * band + band / 2, y: 156, "text-anchor": "middle" }, s, it);
+      });
+      legend(host, [[C[0], "去年"], [C[1], "今年"]]);
+    }, "グループ 系列 比較 去年 今年");
+
+    add("A", "ドットプロット", "点の位置で正確に比べる。棒より軽く、0 から始めなくてよい。", "値が近い・項目が多いとき", "点が重なるなら、少しずらすか横棒へ", "—", (host, ctrl) => {
+      const data = [["穴あけ", 91], ["面取り", 86], ["曲げ", 78], ["図面", 95], ["フィレット", 83], ["押し出し", 97], ["パターン", 74], ["組立", 88]];
+      let sorted = false;
+      function draw() {
+        const s = mk(host, 320, 190);
+        const d = sorted ? [...data].sort((a, b) => b[1] - a[1]) : data;
+        const x = lin(70, 100, 90, 300);
+        [70, 80, 90, 100].forEach((t) => { el("line", { x1: x(t), x2: x(t), y1: 8, y2: 172, stroke: "var(--grid)" }, s); el("text", { x: x(t), y: 184, "text-anchor": "middle" }, s, t + "%"); });
+        d.forEach(([k, v], i) => {
+          const yy = 16 + i * 20;
+          el("line", { x1: 90, x2: x(v), y1: yy, y2: yy, stroke: "var(--grid)" }, s);
+          el("text", { x: 84, y: yy + 3, "text-anchor": "end" }, s, k);
+          const c = el("circle", { cx: x(v), cy: yy, r: 5, fill: "var(--c1)", stroke: "var(--chart-bg)", "stroke-width": 2 }, s);
+          tipOn(c, () => TT(v + "%", k + "の成功率", "var(--c1)"));
+        });
+      }
+      btn(ctrl, "大きい順に並べる", (b) => { sorted = !sorted; b.classList.toggle("on", sorted); draw(); });
+      draw();
+    }, "ドット 点 位置 成功率 正確");
+
+    add("A", "数字タイル（KPI）", "数が 1 つなら、グラフにせず数字そのものを大きく見せる。", "「今週の失敗は 12 件（先週より −2）」", "前の期間との差と、小さな推移を添える。1 本の棒グラフにしない", "表・太字", (host, ctrl) => {
+      const weeks = [23, 19, 21, 18, 14, 12, 15, 11];
+      let i = 5;
+      function draw() {
+        const v = weeks[i], prev = weeks[i - 1], d = v - prev;
+        const cls = d < 0 ? "var(--good)" : d > 0 ? "var(--bad)" : "var(--ink-muted)";
+        const pts = weeks.slice(0, i + 1).map((w, k) => (8 + k * (140 / 7)).toFixed(1) + "," + (40 - (w - 8) * 1.8).toFixed(1)).join(" ");
+        host.innerHTML = '<div style="padding:16px 18px;display:grid;gap:4px;">' +
+          '<span style="font-size:0.78rem;font-weight:700;color:var(--ink-muted);">' + (i + 1) + ' 週目の失敗</span>' +
+          '<span style="font-size:3rem;font-weight:800;line-height:1.1;color:var(--ink);">' + v + ' <small style="font-size:1rem;color:var(--ink-muted);">件</small></span>' +
+          '<span style="font-size:0.86rem;font-weight:800;color:' + cls + ';">' + (d < 0 ? "▼ " : d > 0 ? "▲ +" : "± ") + d + " 件（前の週より）" + (d < 0 ? "　減って良い" : d > 0 ? "　増えた" : "") + "</span>" +
+          '<svg viewBox="0 0 160 46" style="width:180px;height:52px;"><polyline points="' + pts + '" fill="none" stroke="var(--mute)" stroke-width="2"/><circle cx="' + pts.split(" ").pop().split(",")[0] + '" cy="' + pts.split(" ").pop().split(",")[1] + '" r="4" fill="var(--c1)"/></svg></div>';
+      }
+      btn(ctrl, "◀ 前の週", () => { if (i > 1) { i--; draw(); } });
+      btn(ctrl, "次の週 ▶", () => { if (i < weeks.length - 1) { i++; draw(); } });
+      draw();
+    }, "KPI 数字 タイル スタット 指標");
+
+    add("A", "レーダーチャート", "いくつかの観点のバランスを、多角形の形で見せる。", "2〜3 個の対象を、5〜8 観点で見比べる", "形と面積の印象に引っぱられる。正確な比較は横棒で", "Radar（beta）", (host, ctrl) => {
+      const axes = ["速さ", "正確さ", "安全", "説明", "費用", "手軽さ"];
+      const A = [4, 3, 5, 2, 3, 4], B = [3, 5, 3, 4, 4, 2];
+      let showB = true;
+      function draw() {
+        const s = mk(host, 320, 190), cx = 160, cy = 98, R = 70;
+        const pt = (k, v) => [cx + (R * v) / 5 * Math.cos(-Math.PI / 2 + (k * 2 * Math.PI) / 6), cy + (R * v) / 5 * Math.sin(-Math.PI / 2 + (k * 2 * Math.PI) / 6)];
+        [1, 2, 3, 4, 5].forEach((r) => el("polygon", { points: axes.map((_, k) => pt(k, r).join(",")).join(" "), fill: "none", stroke: "var(--grid)" }, s));
+        axes.forEach((a, k) => {
+          const [x, y] = pt(k, 5); el("line", { x1: cx, y1: cy, x2: x, y2: y, stroke: "var(--grid)" }, s);
+          const [lx, ly] = pt(k, 6.1); el("text", { x: lx, y: ly + 3, "text-anchor": "middle" }, s, a);
+        });
+        [[A, "案 A", C[0]], [B, "案 B", C[1]]].forEach(([vals, name, col], j) => {
+          if (j === 1 && !showB) return;
+          el("polygon", { points: vals.map((v, k) => pt(k, v).join(",")).join(" "), fill: col, "fill-opacity": 0.1, stroke: col, "stroke-width": 2 }, s);
+          vals.forEach((v, k) => { const [x, y] = pt(k, v); const c = el("circle", { cx: x, cy: y, r: 4, fill: col, stroke: "var(--chart-bg)", "stroke-width": 2 }, s); tipOn(c, () => TT(v + " / 5", name + "・" + axes[k], col)); });
+        });
+        legend(host, showB ? [[C[0], "案 A"], [C[1], "案 B"]] : [[C[0], "案 A"]]);
+      }
+      btn(ctrl, "案 B を重ねる", (b) => { showB = !showB; b.classList.toggle("on", showB); draw(); }, true);
+      draw();
+    }, "レーダー クモの巣 バランス 観点");
+
+    /* =====================================================================
+       B. 時間で変わる
+    ===================================================================== */
+    add("B", "折れ線", "時間の流れと変わり目を、線の傾きで見せる。", "時間の流れ。系列は 4 本くらいまで", "線は細く。多いときは強調か小さく並べる", "XY Chart（折れ線）", (host) => {
+      const A = [78, 80, 79, 83, 82, 86, 85, 88, 90, 89, 92, 93], B = [70, 72, 75, 74, 73, 71, 76, 78, 77, 81, 82, 84];
+      const s = mk(host, 320, 180);
+      const x = lin(0, 11, 36, 278), y = lin(60, 100, 160, 14);
+      gridY(s, 36, 300, y, [60, 70, 80, 90, 100], (t) => t + "%");
+      [0, 3, 6, 9, 11].forEach((i) => el("text", { x: x(i), y: 174, "text-anchor": "middle" }, s, i + 1 + "週"));
+      [[A, "A 社", C[0]], [B, "B 社", C[1]]].forEach(([vals, name, col]) => {
+        el("polyline", { points: vals.map((v, i) => x(i) + "," + y(v)).join(" "), fill: "none", stroke: col, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, s);
+        el("text", { x: x(11) + 6, y: y(vals[11]) + 3, class: "t-strong" }, s, name);
+      });
+      const cross = el("line", { y1: 14, y2: 160, stroke: "var(--ink-muted)", "stroke-width": 1, opacity: 0 }, s);
+      const dots = [C[0], C[1]].map((c) => el("circle", { r: 4, fill: c, stroke: "var(--chart-bg)", "stroke-width": 2, opacity: 0 }, s));
+      const hit = el("rect", { x: 30, y: 10, width: 260, height: 152, fill: "transparent" }, s);
+      let idx = 0;
+      tipOn(hit, () => (idx + 1) + " 週目<br>" + TT(A[idx] + "%", "A 社", C[0]) + "<br>" + TT(B[idx] + "%", "B 社", C[1]), null, () => { cross.setAttribute("opacity", 0); dots.forEach((d) => d.setAttribute("opacity", 0)); });
+      hit.addEventListener("pointermove", (e) => {
+        const p = svgPoint(s, e); idx = Math.max(0, Math.min(11, Math.round((p.x - 36) / (242 / 11))));
+        cross.setAttribute("x1", x(idx)); cross.setAttribute("x2", x(idx)); cross.setAttribute("opacity", 0.5);
+        dots[0].setAttribute("cx", x(idx)); dots[0].setAttribute("cy", y(A[idx])); dots[1].setAttribute("cx", x(idx)); dots[1].setAttribute("cy", y(B[idx]));
+        dots.forEach((d) => d.setAttribute("opacity", 1));
+        tipEl.innerHTML = (idx + 1) + " 週目<br>" + TT(A[idx] + "%", "A 社", C[0]) + "<br>" + TT(B[idx] + "%", "B 社", C[1]);
+      });
+      legend(host, [[C[0], "A 社", true], [C[1], "B 社", true]]);
+    }, "折れ線 推移 時系列 トレンド 成功率");
+
+    add("B", "面グラフ", "1 つの系列の推移を、線の下を薄く塗って目立たせる。", "累計や 1 系列の量の推移", "面を何枚も重ねると、下以外の変化が読みにくい", "—", (host) => {
+      let acc = 0;
+      const vals = [8, 12, 9, 15, 14, 18, 16, 21, 19, 24, 22, 27].map((v) => (acc += v));
+      const s = mk(host, 320, 180);
+      const x = lin(0, 11, 40, 300), y = lin(0, 220, 160, 14);
+      gridY(s, 40, 304, y, [0, 100, 200]);
+      const line = vals.map((v, i) => x(i) + "," + y(v)).join(" ");
+      el("polygon", { points: x(0) + "," + y(0) + " " + line + " " + x(11) + "," + y(0), fill: "var(--c1)", "fill-opacity": 0.12 }, s);
+      el("polyline", { points: line, fill: "none", stroke: "var(--c1)", "stroke-width": 2, "stroke-linejoin": "round" }, s);
+      el("circle", { cx: x(11), cy: y(vals[11]), r: 4, fill: "var(--c1)", stroke: "var(--chart-bg)", "stroke-width": 2 }, s);
+      el("text", { x: x(11) - 6, y: y(vals[11]) - 8, "text-anchor": "end", class: "t-strong" }, s, "累計 " + vals[11] + " 回");
+      const dot = el("circle", { r: 4, fill: "var(--c1)", stroke: "var(--chart-bg)", "stroke-width": 2, opacity: 0 }, s);
+      const hit = el("rect", { x: 34, y: 10, width: 272, height: 152, fill: "transparent" }, s);
+      let idx = 0;
+      tipOn(hit, () => TT(vals[idx] + " 回", (idx + 1) + " 週目までの累計", "var(--c1)"), null, () => dot.setAttribute("opacity", 0));
+      hit.addEventListener("pointermove", (e) => {
+        const p = svgPoint(s, e); idx = Math.max(0, Math.min(11, Math.round((p.x - 40) / (260 / 11))));
+        dot.setAttribute("cx", x(idx)); dot.setAttribute("cy", y(vals[idx])); dot.setAttribute("opacity", 1);
+        tipEl.innerHTML = TT(vals[idx] + " 回", (idx + 1) + " 週目までの累計", "var(--c1)");
+      });
+    }, "面 エリア 累計");
+
+    add("B", "スパークライン", "文や表の中に置く、目盛りのない小さな推移。", "数字タイルや表の横に、形だけを添える", "正確な値は読めない。数字と一緒に使う", "—", (host) => {
+      const rows = [["実行回数", [40, 42, 45, 44, 48, 52, 55, 54, 58, 61], "61 回"], ["成功率", [82, 84, 83, 86, 85, 88, 87, 90, 91, 92], "92%"], ["平均時間", [62, 60, 58, 59, 55, 53, 52, 50, 49, 48], "48 秒"], ["👎 の数", [9, 8, 10, 7, 7, 6, 5, 6, 4, 3], "3 件"]];
+      host.innerHTML = '<div style="padding:10px 14px;display:grid;gap:6px;">' + rows.map(([n, v, last]) => {
+        const mn = Math.min(...v), mx = Math.max(...v);
+        const pts = v.map((w, i) => (2 + i * 13).toFixed(1) + "," + (22 - ((w - mn) / (mx - mn || 1)) * 18).toFixed(1)).join(" ");
+        const lp = pts.split(" ").pop().split(",");
+        return '<div style="display:grid;grid-template-columns:90px 130px 1fr;align-items:center;gap:8px;font-size:0.84rem;"><span style="font-weight:700;color:var(--ink-sub);">' + n + '</span><svg viewBox="0 0 122 26" style="width:122px;height:26px;"><polyline points="' + pts + '" fill="none" stroke="var(--mute)" stroke-width="1.6"/><circle cx="' + lp[0] + '" cy="' + lp[1] + '" r="3" fill="var(--c1)"/></svg><b style="color:var(--ink);">' + last + "</b></div>";
+      }).join("") + "</div>";
+    }, "スパークライン 小さい 推移 表の中");
+
+    add("B", "カレンダーヒートマップ", "日ごと・曜日ごとの多い少ないを、色の濃さで見せる。", "1 年の活動、曜日のくせ", "色の濃さは細かい差に向かない。数はマウスを乗せて見る", "—", (host) => {
+      const r = rng(11), days = ["月", "火", "水", "木", "金", "土", "日"];
+      const s = mk(host, 320, 180);
+      const data = [];
+      for (let w = 0; w < 13; w++) for (let d = 0; d < 7; d++) data.push({ w, d, v: Math.max(0, Math.round((d >= 5 ? 1.5 : 6) + r() * 6 + w * 0.3 - 2)) });
+      const max = Math.max(...data.map((x) => x.v));
+      days.forEach((dn, d) => el("text", { x: 22, y: 26 + d * 19 + 9, "text-anchor": "end" }, s, dn));
+      data.forEach(({ w, d, v }) => {
+        const rc = el("rect", { x: 30 + w * 21, y: 22 + d * 19, width: 18, height: 16, rx: 3, fill: v === 0 ? "var(--grid)" : seqOf(v, max) }, s);
+        tipOn(rc, () => TT(v + " 回", (w + 1) + " 週目の" + days[d] + "曜日", null));
+      });
+      el("text", { x: 30, y: 172 }, s, "少");
+      SEQ.forEach((c, i) => el("rect", { x: 46 + i * 14, y: 163, width: 12, height: 10, rx: 2, fill: c }, s));
+      el("text", { x: 46 + 7 * 14 + 4, y: 172 }, s, "多");
+    }, "カレンダー ヒートマップ 曜日 日ごと 色の濃さ");
+
+    add("B", "ダンベル／スロープ", "2 つの時点の前後を、項目ごとに線でつないで見せる。", "「対策の前と後」を項目ごとに", "時点は 2 つだけ。3 つ以上なら折れ線", "—", (host, ctrl) => {
+      const data = [["面の参照", 14, 3], ["単位", 11, 4], ["寸法", 8, 7], ["時間切れ", 6, 6], ["権限", 5, 1], ["形状", 4, 5]];
+      let mode = 0;
+      function draw() {
+        const s = mk(host, 320, 180);
+        if (mode === 0) {
+          const x = lin(0, 16, 90, 300);
+          [0, 5, 10, 15].forEach((t) => { el("line", { x1: x(t), x2: x(t), y1: 8, y2: 160, stroke: "var(--grid)" }, s); el("text", { x: x(t), y: 172, "text-anchor": "middle" }, s, String(t)); });
+          data.forEach(([k, a, b], i) => {
+            const y = 20 + i * 24;
+            el("text", { x: 84, y: y + 3, "text-anchor": "end" }, s, k);
+            el("line", { x1: x(a), x2: x(b), y1: y, y2: y, stroke: "var(--s3)", "stroke-width": 3 }, s);
+            const c1 = el("circle", { cx: x(a), cy: y, r: 5, fill: "var(--s3)", stroke: "var(--chart-bg)", "stroke-width": 2 }, s);
+            const c2 = el("circle", { cx: x(b), cy: y, r: 5, fill: "var(--s6)", stroke: "var(--chart-bg)", "stroke-width": 2 }, s);
+            tipOn(c1, () => TT(a + " 件", k + "（対策前）", "var(--s3)")); tipOn(c2, () => TT(b + " 件", k + "（対策後）", "var(--s6)"));
+          });
+        } else {
+          const y = lin(0, 15, 160, 20);
+          el("line", { x1: 100, x2: 100, y1: 16, y2: 162, stroke: "var(--axis)" }, s); el("line", { x1: 220, x2: 220, y1: 16, y2: 162, stroke: "var(--axis)" }, s);
+          el("text", { x: 100, y: 176, "text-anchor": "middle" }, s, "対策前"); el("text", { x: 220, y: 176, "text-anchor": "middle" }, s, "対策後");
+          data.forEach(([k, a, b]) => {
+            const up = b > a;
+            const ln = el("line", { x1: 100, x2: 220, y1: y(a), y2: y(b), stroke: up ? "var(--c2)" : "var(--s5)", "stroke-width": 2 }, s);
+            el("circle", { cx: 100, cy: y(a), r: 4, fill: "var(--s5)" }, s); el("circle", { cx: 220, cy: y(b), r: 4, fill: up ? "var(--c2)" : "var(--s5)" }, s);
+            el("text", { x: 226, y: y(b) + 3 }, s, k);
+            tipOn(ln, () => TT(a + " → " + b + " 件", k, up ? "var(--c2)" : "var(--s5)"));
+          });
+        }
+        legend(host, mode === 0 ? [["var(--s3)", "対策前"], ["var(--s6)", "対策後"]] : [["var(--s5)", "減った・同じ", true], ["var(--c2)", "増えた", true]]);
+      }
+      toggles(ctrl, ["ダンベル", "スロープ"], (i) => { mode = i; draw(); });
+      draw();
+    }, "ダンベル スロープ 前後 比較 対策");
+
+    /* =====================================================================
+       C. 内訳
+    ===================================================================== */
+    const PARTS = [["面の参照", 38], ["単位", 27], ["寸法", 18], ["時間切れ", 11], ["その他", 6]];
+    add("C", "多い順の横棒（割合）", "内訳どうしを比べるなら、まずこれ。1 本の基準線にそろう。", "内訳の比較の第一候補", "合計（全体の件数）も一緒に書く", "XY Chart（棒）", (host) => {
+      const s = mk(host, 320, 160);
+      const x = lin(0, 45, 80, 290);
+      el("text", { x: 300, y: 14, "text-anchor": "end" }, s, "失敗 全 100 件の内訳");
+      PARTS.forEach(([k, v], i) => {
+        const y = 24 + i * 26;
+        el("text", { x: 74, y: y + 13, "text-anchor": "end" }, s, k);
+        const p = el("path", { d: hbar(80, y + 3, x(v) - 80, 16), fill: "var(--c1)" }, s);
+        el("text", { x: x(v) + 5, y: y + 15, class: "t-strong" }, s, v + "%");
+        tipOn(p, () => TT(v + "%", k, "var(--c1)"));
+      });
+      el("line", { x1: 80, x2: 80, y1: 22, y2: 154, stroke: "var(--axis)" }, s);
+    }, "内訳 割合 横棒 パーセント");
+
+    add("C", "積み上げ棒", "内訳の変化や、いくつかの全体を並べて比べる。", "月ごとの内訳の移り変わり", "一番下以外の部分は比べにくい。部分の比較は横棒で", "—", (host) => {
+      const months = ["9月", "10月", "11月", "12月"], ser = [["面の参照", [14, 12, 8, 5]], ["単位", [9, 8, 7, 4]], ["その他", [6, 7, 5, 5]]];
+      const s = mk(host, 320, 170);
+      const y = lin(0, 30, 146, 14);
+      gridY(s, 30, 310, y, [0, 10, 20, 30]);
+      const band = 270 / 4, bw = 30;
+      months.forEach((m, i) => {
+        let base = 0;
+        const x0 = 40 + i * band + (band - bw) / 2;
+        ser.forEach(([name, vals], j) => {
+          const v = vals[i];
+          const top = j === ser.length - 1;
+          const y1 = y(base + v), y0 = y(base) - (base > 0 ? 2 : 0);
+          const p = el("path", { d: top ? vbar(x0, y1, bw, y0 - y1) : "M" + x0 + "," + y0 + "H" + (x0 + bw) + "V" + y1 + "H" + x0 + "Z", fill: C[j] }, s);
+          tipOn(p, () => TT(v + " 件", m + "・" + name, C[j]));
+          base += v;
+        });
+        el("text", { x: x0 + bw / 2, y: 160, "text-anchor": "middle" }, s, m);
+      });
+      legend(host, ser.map((sr, j) => [C[j], sr[0]]));
+    }, "積み上げ スタック 内訳 推移");
+
+    add("C", "セグメントバー", "1 つの全体を、1 本の帯で割合に分ける。", "カードや表の中で、1 本だけ内訳を見せる", "6 つまで。細かい部分は「その他」へまとめる", "—", (host, ctrl) => {
+      let thin = false;
+      function draw() {
+        const s = mk(host, 320, 110);
+        const x = lin(0, 100, 16, 304);
+        let acc = 0;
+        el("text", { x: 16, y: 22, class: "t-strong" }, s, "失敗 全 100 件");
+        PARTS.forEach(([k, v], i) => {
+          const x0 = x(acc) + (i ? 1 : 0), w = x(acc + v) - x(acc) - (i ? 1 : 0) - (i < PARTS.length - 1 ? 1 : 0);
+          const h = thin ? 8 : 28, yy = thin ? 46 : 36;
+          const r = el("rect", { x: x0, y: yy, width: w, height: h, rx: thin ? 4 : 4, fill: C[i] }, s);
+          if (!thin && w > 34) el("text", { x: x0 + 6, y: yy + 18, class: i === 3 ? "t-strong" : "t-inv" }, s, v + "%");
+          tipOn(r, () => TT(v + "%（" + v + " 件）", k, C[i]));
+          acc += v;
+        });
+      }
+      btn(ctrl, "細い版（文字なし）", (b) => { thin = !thin; b.classList.toggle("on", thin); draw(); });
+      draw();
+      legend(host, PARTS.map((p, i) => [C[i], p[0]]));
+    }, "セグメント 帯 割合 内訳 100%");
+
+    add("C", "円・ドーナツ", "だいたいの割合（半分以上、など）を伝える。", "2〜6 個を、ざっくり伝えるとき", "近い値の比較に使わない。3D にしない。比較は横棒で", "pie", (host, ctrl) => {
+      let donut = false, near = false;
+      function draw() {
+        const d = near ? [["面の参照", 23], ["単位", 21], ["寸法", 20], ["時間切れ", 19], ["その他", 17]] : PARTS;
+        const s = mk(host, 320, 180), tot = d.reduce((a, b) => a + b[1], 0);
+        let a0 = -Math.PI / 2;
+        d.forEach(([k, v], i) => {
+          const a1 = a0 + (v / tot) * Math.PI * 2;
+          const p = el("path", { d: arcPath(110, 92, donut ? 42 : 0, 74, a0, a1), fill: C[i], stroke: "var(--chart-bg)", "stroke-width": 2 }, s);
+          tipOn(p, () => TT(v + "%", k, C[i]), () => p.setAttribute("opacity", 0.75), () => p.removeAttribute("opacity"));
+          a0 = a1;
+        });
+        if (donut) el("text", { x: 110, y: 97, "text-anchor": "middle", class: "t-strong" }, s, "100 件");
+        el("text", { x: 200, y: 60, class: "t-strong" }, s, near ? "どれがいちばん多い？" : "面の参照が 4 割近く");
+        el("text", { x: 200, y: 78 }, s, near ? "→ 角度では、ほぼ分からない" : "→ ざっくりなら伝わる");
+        legend(host, d.map((p, i) => [C[i], p[0]]));
+      }
+      btn(ctrl, "ドーナツ", (b) => { donut = !donut; b.classList.toggle("on", donut); draw(); });
+      btn(ctrl, "近い値で試す", (b) => { near = !near; b.classList.toggle("on", near); draw(); });
+      draw();
+    }, "円グラフ ドーナツ パイ 割合");
+
+    add("C", "ツリーマップ", "階層つきの内訳を、四角の面積で見せる。", "容量・費用の内訳（フォルダの大きさなど）", "面積の比較は大ざっぱ。小さすぎる四角には文字を入れない", "Treemap", (host) => {
+      const groups = [["AI 呼び出し", [["計画", 30], ["検査", 12], ["要約", 8]]], ["CAD 計算", [["形状", 26], ["描画", 10]]], ["保存", [["ログ", 9], ["図面", 6]]], ["その他", [["その他", 5]]]];
+      const s = mk(host, 320, 180);
+      function split(items, x, y, w, h, out) {
+        if (items.length === 1) { out.push({ it: items[0], x, y, w, h }); return; }
+        const tot = items.reduce((a, b) => a + b.v, 0);
+        let acc = 0, k = 0;
+        while (k < items.length - 1 && acc + items[k].v <= tot / 2) acc += items[k++].v;
+        if (k === 0) { acc = items[0].v; k = 1; }
+        const f = acc / tot;
+        if (w >= h) { split(items.slice(0, k), x, y, w * f, h, out); split(items.slice(k), x + w * f, y, w * (1 - f), h, out); }
+        else { split(items.slice(0, k), x, y, w, h * f, out); split(items.slice(k), x, y + h * f, w, h * (1 - f), out); }
+      }
+      const gi = groups.map(([g, ch], i) => ({ g, ch, i, v: ch.reduce((a, b) => a + b[1], 0) }));
+      const outer = []; split(gi, 4, 4, 312, 172, outer);
+      outer.forEach(({ it, x, y, w, h }) => {
+        const inner = []; split(it.ch.map(([n, v]) => ({ n, v })), x, y, w, h, inner);
+        inner.forEach((c) => {
+          const r = el("rect", { x: c.x + 1, y: c.y + 1, width: Math.max(0, c.w - 2), height: Math.max(0, c.h - 2), rx: 3, fill: C[it.i], "fill-opacity": 0.85 }, s);
+          if (c.w > 44 && c.h > 26) el("text", { x: c.x + 6, y: c.y + 15, class: it.i === 3 ? "t-strong" : "t-inv" }, s, c.it.n);
+          tipOn(r, () => TT(c.it.v + " 万円", it.g + "・" + c.it.n, C[it.i]));
+        });
+      });
+      legend(host, groups.map((g, i) => [C[i], g[0]]));
+    }, "ツリーマップ 面積 内訳 階層 容量 費用");
+
+    add("C", "ワッフル", "100 マスのうち何マスか、で割合を見せる。", "「10 回に 3 回」を直感的に伝える", "細かい差には向かない", "—", (host, ctrl) => {
+      let v = 37;
+      function draw() {
+        const s = mk(host, 320, 170);
+        for (let i = 0; i < 100; i++) {
+          const col = i % 10, row = Math.floor(i / 10);
+          el("rect", { x: 20 + col * 14, y: 14 + row * 14, width: 12, height: 12, rx: 2, fill: i < v ? "var(--c1)" : "var(--grid)" }, s);
+        }
+        el("text", { x: 180, y: 70, class: "t-strong", style: "font-size:28px" }, s, v + "%");
+        el("text", { x: 180, y: 92 }, s, "100 回のうち " + v + " 回は");
+        el("text", { x: 180, y: 108 }, s, "やり直しが発生");
+      }
+      slider(ctrl, "割合", 0, 100, 1, v, (n) => { v = n; draw(); });
+      draw();
+    }, "ワッフル 100マス 割合");
+
+    /* =====================================================================
+       D. ばらつき
+    ===================================================================== */
+    const r1 = rng(5), SAMPLE = Array.from({ length: 160 }, () => Math.max(18, Math.min(88, normal(r1, 48, 10))));
+    SAMPLE.push(84, 86, 22);
+    add("D", "ヒストグラム", "値がどのあたりに多いかを、区切りごとの数で見せる。", "実行時間・寸法誤差の分布", "区切りの幅で形が変わる。幅を変えて確かめる", "—", (host, ctrl) => {
+      let bw = 5;
+      function draw() {
+        const s = mk(host, 320, 180);
+        const bins = [];
+        for (let a = 15; a < 90; a += bw) bins.push({ a, b: a + bw, n: SAMPLE.filter((v) => v >= a && v < a + bw).length });
+        const mx = Math.max(...bins.map((b) => b.n));
+        const x = lin(15, 90, 36, 306), y = lin(0, mx * 1.1, 156, 14);
+        gridY(s, 36, 306, y, [0, Math.round(mx / 2), mx]);
+        bins.forEach((b) => {
+          const p = el("path", { d: vbar(x(b.a) + 1, y(b.n), x(b.b) - x(b.a) - 2, 156 - y(b.n)), fill: "var(--c1)" }, s);
+          tipOn(p, () => TT(b.n + " 回", b.a + "〜" + b.b + " 秒", "var(--c1)"));
+        });
+        [20, 40, 60, 80].forEach((t) => el("text", { x: x(t), y: 172, "text-anchor": "middle" }, s, t + " 秒"));
+      }
+      slider(ctrl, "区切りの幅（秒）", 2, 12, 1, bw, (n) => { bw = n; draw(); });
+      draw();
+    }, "ヒストグラム 分布 度数 ばらつき 実行時間");
+
+    add("D", "箱ひげ図", "真ん中・ばらつき・外れ値を、1 本の箱に要約する。", "いくつかのグループを並べて比べる", "見慣れない人がいるので、説明を 1 行添える", "—", (host) => {
+      const r = rng(9);
+      const groups = [["スキル v1", 55, 12], ["スキル v2", 48, 8], ["スキル v3", 42, 6]].map(([n, m, sd]) => [n, Array.from({ length: 60 }, () => normal(r, m, sd)).concat([m + sd * 3.2]).sort((a, b) => a - b)]);
+      const s = mk(host, 320, 180);
+      const y = lin(15, 95, 160, 14);
+      gridY(s, 40, 306, y, [20, 40, 60, 80], (t) => t + "秒");
+      groups.forEach(([n, v], i) => {
+        const q = (p) => { const k = (v.length - 1) * p, lo = Math.floor(k), hi = Math.ceil(k); return v[lo] + (v[hi] - v[lo]) * (k - lo); };
+        const q1 = q(0.25), q2 = q(0.5), q3 = q(0.75), iqr = q3 - q1;
+        const lo = v.find((x) => x >= q1 - 1.5 * iqr), hi = [...v].reverse().find((x) => x <= q3 + 1.5 * iqr);
+        const cx = 90 + i * 90;
+        el("line", { x1: cx, x2: cx, y1: y(lo), y2: y(hi), stroke: "var(--ink-muted)" }, s);
+        [lo, hi].forEach((t) => el("line", { x1: cx - 8, x2: cx + 8, y1: y(t), y2: y(t), stroke: "var(--ink-muted)" }, s));
+        const box = el("rect", { x: cx - 18, y: y(q3), width: 36, height: y(q1) - y(q3), rx: 3, fill: "var(--c1)", "fill-opacity": 0.18, stroke: "var(--c1)", "stroke-width": 2 }, s);
+        el("line", { x1: cx - 18, x2: cx + 18, y1: y(q2), y2: y(q2), stroke: "var(--c1)", "stroke-width": 3 }, s);
+        v.filter((x) => x < lo || x > hi).forEach((o) => el("circle", { cx, cy: y(o), r: 3.5, fill: "var(--c2)" }, s));
+        el("text", { x: cx, y: 174, "text-anchor": "middle" }, s, n);
+        tipOn(box, () => "<b>" + n + "</b><br>真ん中 " + fmt(q2) + " 秒<br>半分が " + fmt(q1) + "〜" + fmt(q3) + " 秒");
+      });
+      legend(host, [["var(--c1)", "箱＝真ん中の半分・太線＝真ん中"], ["var(--c2)", "外れ値"]]);
+    }, "箱ひげ ボックスプロット 分布 外れ値 四分位");
+
+    add("D", "点の分布（ビースウォーム）", "1 つ 1 つの値を点で並べ、かたまりと外れを見せる。", "件数が数百まで。外れを見つける", "多すぎると重なる。そのときはヒストグラムへ", "—", (host) => {
+      const s = mk(host, 320, 170);
+      const x = lin(15, 90, 20, 300);
+      const vals = SAMPLE.slice(0, 90).concat([84, 86, 22]).sort((a, b) => a - b);
+      const placed = [];
+      vals.forEach((v) => {
+        const px = x(v);
+        let off = 0, k = 0;
+        while (placed.some((p) => Math.abs(p.x - px) < 7 && Math.abs(p.y - (80 + off)) < 7)) { k++; off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 7; }
+        placed.push({ x: px, y: 80 + off, v });
+      });
+      const mean = vals.reduce((a, b) => a + b, 0) / vals.length, sd = Math.sqrt(vals.reduce((a, b) => a + (b - mean) ** 2, 0) / vals.length);
+      placed.forEach((p) => {
+        const out = Math.abs(p.v - mean) > 2 * sd;
+        const c = el("circle", { cx: p.x, cy: p.y, r: 3.3, fill: out ? "var(--c2)" : "var(--c1)", stroke: "var(--chart-bg)", "stroke-width": 1 }, s);
+        tipOn(c, () => TT(fmt(p.v) + " 秒", out ? "外れ（平均から大きく離れている）" : "1 回の実行時間", out ? "var(--c2)" : "var(--c1)"));
+      });
+      el("line", { x1: 20, x2: 300, y1: 150, y2: 150, stroke: "var(--axis)" }, s);
+      [20, 40, 60, 80].forEach((t) => el("text", { x: x(t), y: 164, "text-anchor": "middle" }, s, t + " 秒"));
+      legend(host, [["var(--c1)", "1 回の実行"], ["var(--c2)", "外れ"]]);
+    }, "ビースウォーム 点 分布 ストリップ 外れ");
+
+    /* =====================================================================
+       E. 関係
+    ===================================================================== */
+    add("E", "散布図", "2 つの量の関係と、外れを点の位置で見せる。", "「手順が多いほど失敗しやすい？」", "相関は原因とは限らない。外れの理由を見る", "—", (host, ctrl) => {
+      const r = rng(21);
+      const pts = Array.from({ length: 40 }, () => { const xv = 3 + r() * 12; return [xv, Math.max(0, 2 + 1.6 * xv + normal(r, 0, 3.5))]; });
+      pts.push([5, 24]);
+      let showLine = false;
+      function draw() {
+        const s = mk(host, 320, 180);
+        const x = lin(2, 16, 40, 306), y = lin(0, 32, 156, 14);
+        gridY(s, 40, 306, y, [0, 10, 20, 30], (t) => t + "%");
+        [4, 8, 12, 16].forEach((t) => el("text", { x: x(t), y: 172, "text-anchor": "middle" }, s, t + " 手順"));
+        if (showLine) {
+          const n = pts.length, mx = pts.reduce((a, p) => a + p[0], 0) / n, my = pts.reduce((a, p) => a + p[1], 0) / n;
+          const b = pts.reduce((a, p) => a + (p[0] - mx) * (p[1] - my), 0) / pts.reduce((a, p) => a + (p[0] - mx) ** 2, 0), a0 = my - b * mx;
+          el("line", { x1: x(2), y1: y(a0 + b * 2), x2: x(16), y2: y(a0 + b * 16), stroke: "var(--ink-muted)", "stroke-width": 1.5 }, s);
+        }
+        pts.forEach(([xv, yv], i) => {
+          const c = el("circle", { cx: x(xv), cy: y(yv), r: 4.5, fill: i === pts.length - 1 ? "var(--c2)" : "var(--c1)", stroke: "var(--chart-bg)", "stroke-width": 2 }, s);
+          tipOn(c, () => TT(fmt(yv) + "%", Math.round(xv) + " 手順の作業の失敗率" + (i === pts.length - 1 ? "（外れ：理由を調べる）" : ""), i === pts.length - 1 ? "var(--c2)" : "var(--c1)"));
+        });
+      }
+      btn(ctrl, "傾向の線", (b) => { showLine = !showLine; b.classList.toggle("on", showLine); draw(); });
+      draw();
+    }, "散布図 相関 関係 外れ 回帰");
+
+    add("E", "バブル", "散布図に、3 つ目の量を円の大きさで足す。", "「使った回数 × 成功率」に失敗件数を足す", "面積は読み取りにくい。大きさは補助と考える", "—", (host) => {
+      const d = [["穴あけ", 120, 91, 11], ["面取り", 80, 86, 11], ["曲げ", 45, 78, 10], ["図面", 150, 95, 8], ["フィレット", 60, 83, 10], ["押し出し", 200, 97, 6], ["パターン", 30, 74, 8], ["組立", 95, 88, 11]];
+      const s = mk(host, 320, 180);
+      const x = lin(0, 220, 40, 306), y = lin(70, 100, 156, 14);
+      gridY(s, 40, 306, y, [70, 80, 90, 100], (t) => t + "%");
+      [0, 100, 200].forEach((t) => el("text", { x: x(t), y: 172, "text-anchor": "middle" }, s, t + " 回"));
+      d.forEach(([n, u, sr, f]) => {
+        const c = el("circle", { cx: x(u), cy: y(sr), r: Math.sqrt(f) * 4, fill: "var(--c1)", "fill-opacity": 0.55, stroke: "var(--c1)", "stroke-width": 1.5 }, s);
+        tipOn(c, () => "<b>" + n + "</b><br>使った回数 " + u + "・成功率 " + sr + "%・失敗 " + f + " 件");
+      });
+      el("text", { x: 300, y: 26, "text-anchor": "end" }, s, "円の大きさ＝失敗の件数");
+    }, "バブル 散布 大きさ 3つの量");
+
+    add("E", "ヒートマップ（行列）", "2 つの分類の組み合わせごとの量を、マスの濃さで見せる。", "「スキル × 失敗の種類」の件数", "色の濃さは大ざっぱ。数字も出せるようにする", "—", (host, ctrl) => {
+      const rows = ["穴あけ", "面取り", "曲げ", "図面", "組立"], cols = ["面の参照", "単位", "寸法", "時間切れ"];
+      const m = [[12, 3, 2, 1], [9, 1, 4, 0], [1, 2, 7, 3], [0, 6, 2, 1], [3, 1, 1, 8]];
+      let nums = false;
+      function draw() {
+        const s = mk(host, 320, 180);
+        cols.forEach((c, j) => el("text", { x: 96 + j * 54 + 25, y: 16, "text-anchor": "middle" }, s, c));
+        rows.forEach((rw, i) => {
+          el("text", { x: 90, y: 24 + i * 30 + 19, "text-anchor": "end" }, s, rw);
+          cols.forEach((c, j) => {
+            const v = m[i][j];
+            const rc = el("rect", { x: 96 + j * 54, y: 24 + i * 30, width: 50, height: 26, rx: 4, fill: v === 0 ? "var(--grid)" : seqOf(v, 12) }, s);
+            if (nums) el("text", { x: 96 + j * 54 + 25, y: 24 + i * 30 + 17, "text-anchor": "middle", class: v >= 7 ? "t-onseq" : "t-strong" }, s, String(v));
+            tipOn(rc, () => TT(v + " 件", rw + " × " + c));
+          });
+        });
+      }
+      btn(ctrl, "数字を表示", (b) => { nums = !nums; b.classList.toggle("on", nums); draw(); });
+      draw();
+    }, "ヒートマップ 行列 マトリクス クロス集計 濃さ");
+    /* =====================================================================
+       F. 階層（木）
+    ===================================================================== */
+    const TREE = { n: "ロボットアーム", c: [
+      { n: "ベース", c: [{ n: "台座" }, { n: "脚" }, { n: "モーター M1" }] },
+      { n: "アーム", c: [{ n: "上腕", c: [{ n: "リンク A" }, { n: "モーター M2" }] }, { n: "前腕", c: [{ n: "リンク B" }, { n: "ベアリング" }] }] },
+      { n: "ハンド", c: [{ n: "指" }, { n: "センサー" }] }] };
+    add("F", "ツリー図（折りたたみ）", "親子関係と深さを、枝分かれで見せる。クリックで開閉。", "組織、分類、部品構成、判断の木", "横に広がりやすい。折りたたみを付け、最初は浅く見せる", "flowchart", (host) => {
+      const closed = new Set(["アーム"]);
+      function draw() {
+        const s = mk(host, 320, 200);
+        let leaf = 0;
+        const pos = [];
+        (function lay(nd, d) {
+          const kids = nd.c && !closed.has(nd.n) ? nd.c : [];
+          let y;
+          if (kids.length) { const ys = kids.map((k) => lay(k, d + 1)); y = (ys[0] + ys[ys.length - 1]) / 2; }
+          else { y = 16 + leaf * 19; leaf++; }
+          pos.push({ nd, d, y, kids });
+          return y;
+        })(TREE, 0);
+        const X = (d) => 16 + d * 92;
+        pos.forEach((p) => p.kids.forEach((k) => { const q = pos.find((z) => z.nd === k); el("path", { d: "M" + X(p.d) + "," + p.y + " C" + (X(p.d) + 40) + "," + p.y + " " + (X(q.d) - 40) + "," + q.y + " " + X(q.d) + "," + q.y, fill: "none", stroke: "var(--mute)", "stroke-width": 1.5 }, s); }));
+        pos.forEach((p) => {
+          const has = !!p.nd.c, isClosed = closed.has(p.nd.n);
+          const g = el("g", { transform: "translate(" + X(p.d) + " " + p.y + ")" }, s);
+          el("circle", { r: has ? 6 : 4, fill: has && isClosed ? "var(--accent)" : "var(--chart-bg)", stroke: "var(--accent)", "stroke-width": 2 }, g);
+          const above = has && !isClosed;
+          el("text", { x: above ? -4 : 9, y: above ? -10 : 3.5, class: has ? "t-strong" : "" }, g, p.nd.n + (has && isClosed ? "（" + p.nd.c.length + "）" : ""));
+          if (has) { g.classList.add("hit"); g.setAttribute("tabindex", "0"); g.addEventListener("click", () => { closed.has(p.nd.n) ? closed.delete(p.nd.n) : closed.add(p.nd.n); draw(); }); }
+        });
+      }
+      draw();
+      legend(host, [["var(--accent)", "塗りつぶし＝たたんでいる（クリックで開く）"]]);
+    }, "ツリー 木 階層 折りたたみ 親子 部品構成");
+
+    add("F", "インデントの木（フォルダ表示）", "深い階層を、字下げで縦に並べる。", "ファイル、BOM（部品表）、目次", "全体の形は見えにくい。全体はツリー図やツリーマップで", "TreeView（beta）", (host) => {
+      const T = ["my-cad-ai-app/", [["knowledge/", [["rules/", ["R-002-min-wall.md"]], ["customers/", [["a-corp/", ["C-A-003-hole-pitch.md"]], ["b-corp/", ["C-B-001-english.md"]]]], ["knowhow/", ["K-012-faces.md"]]]], ["src/knowledge/", ["build-context.mjs", "checks.mjs"]], ["feedback/lessons/", ["L-012.md", "L-013.md"]], "README.md"]];
+      const open = new Set(["my-cad-ai-app/", "my-cad-ai-app/knowledge/"]);
+      function html(node, depth, path) {
+        if (typeof node === "string") return '<div style="padding-left:' + (depth * 16 + 18) + 'px;color:var(--ink-sub);">📄 ' + node + "</div>";
+        const [name, kids] = node, key = path + name, isOpen = open.has(key);
+        return '<div class="hit" tabindex="0" data-k="' + key + '" style="padding-left:' + depth * 16 + 'px;font-weight:700;color:var(--ink);cursor:pointer;">' + (isOpen ? "▾ 📂 " : "▸ 📁 ") + name + (isOpen ? "" : '<span style="font-weight:400;color:var(--ink-muted);">（' + kids.length + "）</span>") + "</div>" + (isOpen ? kids.map((k) => html(k, depth + 1, key)).join("") : "");
+      }
+      function draw() {
+        host.innerHTML = '<div style="padding:10px 14px;font-family:var(--font-mono);font-size:0.78rem;line-height:1.75;min-height:180px;">' + html(T, 0, "") + "</div>";
+        host.querySelectorAll("[data-k]").forEach((d) => d.addEventListener("click", () => { const k = d.dataset.k; if (open.has(k)) open.delete(k); else open.add(k); draw(); }));
+      }
+      draw();
+    }, "インデント フォルダ ファイル 字下げ BOM 部品表 目次");
+
+    const GROUPS = [["AI 呼び出し", [["計画", 30], ["検査", 12], ["要約", 8]]], ["CAD 計算", [["形状", 26], ["描画", 10]]], ["保存", [["ログ", 9], ["図面", 6]]], ["その他", [["その他", 5]]]];
+    add("F", "サンバースト", "階層と各部分の割合を、同心円の輪で見せる。", "容量・費用の内訳を階層ごとに", "外側ほど細く、読みにくい。クリックで 1 つに絞る", "—", (host) => {
+      let focus = -1;
+      function draw() {
+        const s = mk(host, 320, 190), cx = 160, cy = 95;
+        const gs = focus < 0 ? GROUPS.map((g, i) => [g, i]) : [[GROUPS[focus], focus]];
+        const tot = gs.reduce((a, [g]) => a + g[1].reduce((x, y) => x + y[1], 0), 0);
+        let a0 = -Math.PI / 2;
+        gs.forEach(([g, i]) => {
+          const gv = g[1].reduce((x, y) => x + y[1], 0), a1 = a0 + (gv / tot) * Math.PI * 2;
+          const inner = el("path", { d: arcPath(cx, cy, 26, 54, a0, a1 - 0.0001), fill: C[i], stroke: "var(--chart-bg)", "stroke-width": 2 }, s);
+          tipOn(inner, () => TT(gv + " 万円", g[0] + "（クリックで絞る）", C[i]));
+          inner.addEventListener("click", () => { focus = focus < 0 ? i : -1; draw(); });
+          let b0 = a0;
+          g[1].forEach(([n, v]) => {
+            const b1 = b0 + (v / tot) * Math.PI * 2;
+            const o = el("path", { d: arcPath(cx, cy, 56, 86, b0, b1 - 0.0001), fill: C[i], "fill-opacity": 0.55, stroke: "var(--chart-bg)", "stroke-width": 2 }, s);
+            tipOn(o, () => TT(v + " 万円", g[0] + "・" + n, C[i]));
+            b0 = b1;
+          });
+          a0 = a1;
+        });
+        const c = el("circle", { cx, cy, r: 24, fill: "var(--surface-soft)" }, s);
+        el("text", { x: cx, y: cy + 4, "text-anchor": "middle", class: "t-strong" }, s, focus < 0 ? "全体" : "戻る");
+        if (focus >= 0) { c.classList.add("hit"); c.addEventListener("click", () => { focus = -1; draw(); }); }
+        legend(host, GROUPS.map((g, i) => [C[i], g[0]]));
+      }
+      draw();
+    }, "サンバースト 同心円 階層 内訳");
+
+    add("F", "アイシクル", "サンバーストを四角にしたもの。深さを左から右へ。", "階層つきの内訳。深さが 3〜4 段", "横幅が要る。小さい部分は文字を省く", "—", (host) => {
+      const s = mk(host, 320, 180);
+      const tot = GROUPS.reduce((a, g) => a + g[1].reduce((x, y) => x + y[1], 0), 0);
+      const y = lin(0, tot, 8, 172);
+      const r0 = el("rect", { x: 8, y: 8, width: 64, height: 164, rx: 4, fill: "var(--mute)" }, s);
+      el("text", { x: 14, y: 22, class: "t-strong" }, s, "全体");
+      tipOn(r0, () => TT(tot + " 万円", "全体"));
+      let acc = 0;
+      GROUPS.forEach(([gn, ch], i) => {
+        const gv = ch.reduce((a, b) => a + b[1], 0);
+        const g = el("rect", { x: 74, y: y(acc) + 1, width: 104, height: y(acc + gv) - y(acc) - 2, rx: 3, fill: C[i] }, s);
+        if (y(acc + gv) - y(acc) > 16) el("text", { x: 80, y: y(acc) + 14, class: i === 3 ? "t-strong" : "t-inv" }, s, gn);
+        tipOn(g, () => TT(gv + " 万円", gn, C[i]));
+        let b = acc;
+        ch.forEach(([n, v]) => {
+          const c = el("rect", { x: 180, y: y(b) + 1, width: 132, height: y(b + v) - y(b) - 2, rx: 3, fill: C[i], "fill-opacity": 0.55 }, s);
+          if (y(b + v) - y(b) > 15) el("text", { x: 186, y: y(b) + 13, class: "t-strong" }, s, n + " " + v);
+          tipOn(c, () => TT(v + " 万円", gn + "・" + n, C[i]));
+          b += v;
+        });
+        acc += gv;
+      });
+    }, "アイシクル パーティション 階層 内訳");
+
+    add("F", "円パッキング", "入れ子のかたまりを、円の中の円で見せる。", "「何が何に含まれるか」をざっくり", "大きさの比較は不正確。正確な量は横棒で", "—", (host) => {
+      const s = mk(host, 320, 190), cx = 160, cy = 95, R = 88;
+      el("circle", { cx, cy, r: R, fill: "var(--surface-soft)", stroke: "var(--border-strong)" }, s);
+      const gv = GROUPS.map(([n, ch]) => ch.reduce((a, b) => a + b[1], 0));
+      const tot = gv.reduce((a, b) => a + b, 0);
+      const rr = gv.map((v) => Math.sqrt(v / tot) * R * 0.95);
+      const angles = [-2.4, -0.3, 1.25, 2.55], ring = [26, 38, 52, 56];
+      GROUPS.forEach(([gn, ch], i) => {
+        const gx = cx + Math.cos(angles[i]) * ring[i], gy = cy + Math.sin(angles[i]) * ring[i];
+        const gc = el("circle", { cx: gx, cy: gy, r: rr[i], fill: C[i], "fill-opacity": 0.15, stroke: C[i], "stroke-width": 1.5 }, s);
+        tipOn(gc, () => TT(gv[i] + " 万円", gn, C[i]));
+        const cr = ch.map(([, v]) => Math.sqrt(v / gv[i]) * rr[i] * 0.62);
+        ch.forEach(([n, v], j) => {
+          const a = (j / ch.length) * Math.PI * 2 - Math.PI / 2;
+          const d = ch.length === 1 ? 0 : rr[i] - cr[j] - 3;
+          const c = el("circle", { cx: gx + Math.cos(a) * d * 0.95, cy: gy + Math.sin(a) * d * 0.95, r: Math.max(3, cr[j] - 1), fill: C[i], "fill-opacity": 0.7 }, s);
+          tipOn(c, () => TT(v + " 万円", gn + "・" + n, C[i]));
+        });
+      });
+      legend(host, GROUPS.map((g, i) => [C[i], g[0]]));
+    }, "円パッキング 入れ子 バブル 階層");
+
+    /* =====================================================================
+       G. つながり（ネットワーク）
+    ===================================================================== */
+    const NET_NAMES = ["穴あけ", "面取り", "フィレット", "面の参照", "cad.list_faces", "単位", "寸法", "公差", "A 社", "B 社", "図面", "注記", "教訓 L-012", "教訓 L-013", "検査", "スキル", "ルール", "評価ケース"];
+    const NET_GROUP = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2];
+    const NET_LINKS = [[0, 1], [0, 3], [1, 3], [2, 3], [3, 4], [0, 4], [1, 2], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11], [6, 10], [5, 8], [12, 13], [12, 14], [13, 14], [14, 15], [15, 16], [16, 17], [12, 16], [3, 12], [5, 13], [15, 0], [16, 8]];
+    function netData(w, h) {
+      const r = rng(3);
+      const nodes = NET_NAMES.map((n, i) => ({ i, n, g: NET_GROUP[i], x: w / 2 + (r() - 0.5) * w * 0.6, y: h / 2 + (r() - 0.5) * h * 0.6, vx: 0, vy: 0 }));
+      const links = NET_LINKS.map(([a, b]) => ({ a: nodes[a], b: nodes[b] }));
+      return { nodes, links };
+    }
+    const nbr = (i) => new Set(NET_LINKS.filter((l) => l[0] === i || l[1] === i).map((l) => (l[0] === i ? l[1] : l[0])));
+    add("G", "ノードリンク図（力学モデル）", "つながりを線で結び、引き合う力・離れる力で自然に並べる。Obsidian のグラフビューと同じ考え方。", "メモのつながり、依存関係、部品の共有", "数百を超えると絡まる。色分け・絞り込み・ローカル表示を付ける", "flowchart", (host, ctrl) => {
+      const W = 320, H = 210, s = mk(host, W, H);
+      const { nodes, links } = netData(W, H);
+      const opt = { repel: 700, len: 42, cx: W / 2, cy: H / 2, w: W, h: H, pad: 10 };
+      const lg = el("g", {}, s), ng = el("g", {}, s);
+      const lines = links.map(() => el("line", { stroke: "var(--mute)", "stroke-width": 1.4 }, lg));
+      const dots = nodes.map((n) => {
+        const g = el("g", {}, ng);
+        el("circle", { r: 6.5, fill: C[n.g], stroke: "var(--chart-bg)", "stroke-width": 2 }, g);
+        const nb = nbr(n.i);
+        tipOn(g, () => "<b>" + n.n + "</b><br>つながり " + nb.size + " 本", () => {
+          dots.forEach((d, j) => d.setAttribute("opacity", j === n.i || nb.has(j) ? 1 : 0.2));
+          lines.forEach((l, j) => l.setAttribute("opacity", links[j].a === n || links[j].b === n ? 1 : 0.15));
+        }, () => { dots.forEach((d) => d.removeAttribute("opacity")); lines.forEach((l) => l.removeAttribute("opacity")); });
+        draggable(s, n, g);
+        return g;
+      });
+      loop(host, () => {
+        forceStep(nodes, links, opt);
+        links.forEach((l, j) => { lines[j].setAttribute("x1", l.a.x); lines[j].setAttribute("y1", l.a.y); lines[j].setAttribute("x2", l.b.x); lines[j].setAttribute("y2", l.b.y); });
+        nodes.forEach((n, j) => dots[j].setAttribute("transform", "translate(" + n.x.toFixed(1) + " " + n.y.toFixed(1) + ")"));
+      });
+      slider(ctrl, "離れる力", 200, 2000, 50, opt.repel, (v) => { opt.repel = v; });
+      slider(ctrl, "線の長さ", 15, 90, 1, opt.len, (v) => { opt.len = v; });
+      legend(host, [[C[0], "形の作業"], [C[1], "寸法・顧客"], [C[2], "知識・ループ"]]);
+    }, "ノードリンク グラフ ネットワーク 力学 Obsidian グラフビュー force");
+
+    add("G", "ローカルグラフ", "1 つのものの近所（1〜2 段先）だけを出す。", "「このメモ／部品は何とつながる？」", "段数（深さ）を選べるようにする", "—", (host, ctrl) => {
+      let center = 3, depth = 1;
+      function draw() {
+        const s = mk(host, 320, 200), cx = 160, cy = 100;
+        const d1 = [...nbr(center)], seen = new Set([center, ...d1]);
+        const d2 = depth > 1 ? [...new Set(d1.flatMap((i) => [...nbr(i)]))].filter((i) => !seen.has(i)) : [];
+        const pos = {};
+        pos[center] = [cx, cy];
+        d1.forEach((i, k) => { const a = (k / d1.length) * Math.PI * 2 - Math.PI / 2; pos[i] = [cx + Math.cos(a) * 62, cy + Math.sin(a) * 50]; });
+        d2.forEach((i, k) => { const a = (k / d2.length) * Math.PI * 2 - Math.PI / 2 + 0.3; pos[i] = [cx + Math.cos(a) * 135, cy + Math.sin(a) * 84]; });
+        NET_LINKS.forEach(([a, b]) => { if (pos[a] && pos[b]) el("line", { x1: pos[a][0], y1: pos[a][1], x2: pos[b][0], y2: pos[b][1], stroke: "var(--mute)", "stroke-width": 1.3 }, s); });
+        Object.keys(pos).forEach((k) => {
+          const i = Number(k), [x, y] = pos[i];
+          const g = el("g", { transform: "translate(" + x + " " + y + ")" }, s);
+          el("circle", { r: i === center ? 10 : 6, fill: i === center ? "var(--accent)" : C[NET_GROUP[i]], stroke: "var(--chart-bg)", "stroke-width": 2 }, g);
+          el("text", { y: i === center ? -14 : -9, "text-anchor": "middle", class: i === center ? "t-strong" : "" }, g, NET_NAMES[i]);
+          g.classList.add("hit"); g.setAttribute("tabindex", "0");
+          g.addEventListener("click", () => { center = i; draw(); });
+        });
+      }
+      toggles(ctrl, ["深さ 1", "深さ 2"], (i) => { depth = i + 1; draw(); });
+      draw();
+      legend(host, [["var(--accent)", "中心（ほかをクリックで移動）"]]);
+    }, "ローカルグラフ 近所 深さ Obsidian");
+
+    add("G", "隣接行列", "つながりを、行と列の交わるマスで見せる。", "ノードが多く、線が絡まるとき", "形は見えにくい。並び順で見え方が変わる", "—", (host, ctrl) => {
+      const N = 12;
+      let mode = 0;
+      function draw() {
+        const s = mk(host, 320, 210);
+        const deg = (i) => NET_LINKS.filter((l) => (l[0] === i || l[1] === i) && l[0] < N && l[1] < N).length;
+        const order = [...Array(N).keys()];
+        if (mode === 1) order.sort((a, b) => deg(b) - deg(a));
+        const cs = 13, x0 = 104, y0 = 34;
+        const rowL = [], colL = [];
+        order.forEach((i, k) => {
+          rowL.push(el("text", { x: x0 - 4, y: y0 + k * cs + 10, "text-anchor": "end", style: "font-size:9px" }, s, NET_NAMES[i]));
+          colL.push(el("text", { x: x0 + k * cs + 9, y: y0 - 4, "text-anchor": "start", transform: "rotate(-55 " + (x0 + k * cs + 9) + " " + (y0 - 4) + ")", style: "font-size:8px" }, s, NET_NAMES[i]));
+        });
+        order.forEach((i, r) => order.forEach((j, c) => {
+          const on = NET_LINKS.some((l) => (l[0] === i && l[1] === j) || (l[0] === j && l[1] === i));
+          const rc = el("rect", { x: x0 + c * cs, y: y0 + r * cs, width: cs - 1.5, height: cs - 1.5, rx: 2, fill: on ? C[NET_GROUP[i] === NET_GROUP[j] ? NET_GROUP[i] : 3] : "var(--grid)", "fill-opacity": on ? 1 : 0.5 }, s);
+          if (on) tipOn(rc, () => "<b>" + NET_NAMES[i] + "</b> ― <b>" + NET_NAMES[j] + "</b>", () => { rowL[r].classList.add("t-strong"); colL[c].classList.add("t-strong"); }, () => { rowL[r].classList.remove("t-strong"); colL[c].classList.remove("t-strong"); });
+        }));
+      }
+      toggles(ctrl, ["名前の順", "つながりの多い順"], (i) => { mode = i; draw(); });
+      draw();
+    }, "隣接行列 マトリクス つながり");
+
+    add("G", "アークダイアグラム", "1 列に並べて、つながりを弧で結ぶ。", "順番のあるもの（工程・章）のつながり", "全体のかたまりは見えにくい", "—", (host) => {
+      const N = 12, s = mk(host, 320, 190), x = (i) => 18 + i * 26, base = 112;
+      const arcs = NET_LINKS.filter((l) => l[0] < N && l[1] < N).map(([a, b]) => {
+        const r = Math.abs(x(b) - x(a)) / 2;
+        return { a, b, p: el("path", { d: "M" + x(a) + "," + base + " A" + r + "," + r + " 0 0 1 " + x(b) + "," + base, fill: "none", stroke: "var(--mute)", "stroke-width": 1.6 }, s) };
+      });
+      for (let i = 0; i < N; i++) {
+        const g = el("g", { transform: "translate(" + x(i) + " " + base + ")" }, s);
+        el("circle", { r: 5, fill: C[NET_GROUP[i]], stroke: "var(--chart-bg)", "stroke-width": 2 }, g);
+        el("text", { x: 4, y: 12, transform: "rotate(45)", style: "font-size:9px" }, g, NET_NAMES[i]);
+        tipOn(g, () => "<b>" + NET_NAMES[i] + "</b>", () => arcs.forEach((a) => { const on = a.a === i || a.b === i; a.p.setAttribute("stroke", on ? "var(--accent)" : "var(--mute)"); a.p.setAttribute("opacity", on ? 1 : 0.3); }), () => arcs.forEach((a) => { a.p.setAttribute("stroke", "var(--mute)"); a.p.removeAttribute("opacity"); }));
+      }
+    }, "アーク 弧 つながり 一列");
+
+    /* =====================================================================
+       H. 流れ・手順
+    ===================================================================== */
+    function tokenRun(s, pts, color, dur, done) {
+      const tok = el("circle", { r: 7, fill: color, stroke: "var(--chart-bg)", "stroke-width": 2.5 }, s);
+      const segs = [];
+      let total = 0;
+      for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(d); total += d; }
+      const t0 = performance.now();
+      function f(t) {
+        let k = Math.min(1, (t - t0) / dur) * total, i = 0;
+        while (i < segs.length - 1 && k > segs[i]) { k -= segs[i]; i++; }
+        const u = segs[i] ? Math.min(1, k / segs[i]) : 1;
+        tok.setAttribute("cx", pts[i][0] + (pts[i + 1][0] - pts[i][0]) * u);
+        tok.setAttribute("cy", pts[i][1] + (pts[i + 1][1] - pts[i][1]) * u);
+        if (t - t0 < dur) requestAnimationFrame(f); else { if (done) done(); setTimeout(() => tok.remove(), 600); }
+      }
+      requestAnimationFrame(f);
+    }
+    add("H", "フローチャート", "手順と分かれ道を、箱と矢印で見せる。", "作業の手順、判断の流れ", "1 枚 15 個くらいまで。超えたら分ける", "flowchart", (host, ctrl) => {
+      const s = mk(host, 320, 190);
+      const mkr = el("marker", { id: "fcArr", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }, el("defs", {}, s));
+      el("path", { d: "M0 1 L10 5 L0 9 z", fill: "var(--ink-muted)" }, mkr);
+      const box = (x, y, t, w) => { el("rect", { x: x - (w || 50) / 2, y: y - 14, width: w || 50, height: 28, rx: 8, fill: "var(--chart-bg)", stroke: "var(--ink-muted)", "stroke-width": 1.6 }, s); el("text", { x, y: y + 4, "text-anchor": "middle", class: "t-strong" }, s, t); };
+      const ar = (d) => el("path", { d, fill: "none", stroke: "var(--ink-muted)", "stroke-width": 1.5, "marker-end": "url(#fcArr)" }, s);
+      ar("M60 40 H96"); ar("M146 40 H188"); ar("M250 40 H286 V60"); ar("M206 52 Q176 84 140 54");
+      box(35, 40, "依頼"); box(121, 40, "計画"); box(286, 76, "実行"); box(286, 120, "完了");
+      el("path", { d: "M220 18 L250 40 L220 62 L190 40 Z", fill: "var(--accent-soft)", stroke: "var(--accent)", "stroke-width": 1.6 }, s);
+      el("text", { x: 220, y: 44, "text-anchor": "middle", class: "t-strong" }, s, "検査");
+      ar("M286 90 V104");
+      el("text", { x: 262, y: 32 }, s, "OK"); el("text", { x: 156, y: 78 }, s, "NG：直す");
+      el("text", { x: 20, y: 172 }, s, "▶ を押すと、1 回目は検査で差し戻され、2 回目で通る");
+      const route = [[35, 40], [121, 40], [220, 40], [170, 70], [121, 40], [220, 40], [286, 40], [286, 76], [286, 120]];
+      btn(ctrl, "▶ 流す", () => tokenRun(s, route, "var(--accent)", 3600));
+      if (!reduceMotion) setTimeout(() => tokenRun(s, route, "var(--accent)", 3600), 400);
+    }, "フローチャート 手順 分岐 判断 流れ図");
+
+    add("H", "スイムレーン", "誰（どこ）が、どの手順をするかを、列に分けて見せる。", "人・AI・システムの受け渡し", "列（レーン）は 5 つくらいまで", "flowchart の subgraph／Swimlanes（beta）", (host, ctrl) => {
+      const s = mk(host, 320, 190), lanes = ["人", "AI", "CAD"];
+      lanes.forEach((l, i) => { el("rect", { x: 4, y: 8 + i * 58, width: 312, height: 54, rx: 8, fill: i % 2 ? "var(--surface-soft)" : "var(--chart-bg)", stroke: "var(--border)" }, s); el("text", { x: 14, y: 39 + i * 58, class: "t-strong" }, s, l); });
+      const steps = [[70, 0, "依頼"], [120, 1, "計画"], [170, 1, "検査"], [220, 2, "実行"], [262, 1, "報告"], [292, 0, "確認"]];
+      const P = steps.map(([x, l]) => [x, 35 + l * 58]);
+      el("polyline", { points: P.map((p) => p.join(",")).join(" "), fill: "none", stroke: "var(--mute)", "stroke-width": 1.5 }, s);
+      steps.forEach(([x, l, t]) => { el("rect", { x: x - 22, y: 23 + l * 58, width: 44, height: 24, rx: 6, fill: "var(--chart-bg)", stroke: "var(--accent)", "stroke-width": 1.6 }, s); el("text", { x, y: 39 + l * 58, "text-anchor": "middle", class: "t-strong" }, s, t); });
+      btn(ctrl, "▶ 流す", () => tokenRun(s, P, "var(--accent)", 3000));
+    }, "スイムレーン 担当 受け渡し 業務フロー");
+
+    add("H", "状態遷移図", "状態と、移り変わるきっかけを見せる。", "Issue の状態、機械の動作モード", "状態が多すぎるときは分ける", "stateDiagram-v2", (host, ctrl) => {
+      const S = { 未着手: [40, 70], 作業中: [130, 70], レビュー中: [230, 70], 完了: [270, 150] };
+      const E = [["着手", "未着手", "作業中"], ["PR を出す", "作業中", "レビュー中"], ["差し戻す", "レビュー中", "作業中"], ["承認", "レビュー中", "完了"]];
+      let cur = "未着手";
+      const bs = {};
+      function draw(flash) {
+        const s = mk(host, 320, 180);
+        const mkr = el("marker", { id: "stArr", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }, el("defs", {}, s));
+        el("path", { d: "M0 1 L10 5 L0 9 z", fill: "var(--ink-muted)" }, mkr);
+        const path = { 着手: "M68 70 H98", "PR を出す": "M162 64 H194", 差し戻す: "M196 82 Q180 104 162 80", 承認: "M244 86 L266 132" };
+        E.forEach(([ev]) => el("path", { d: path[ev], fill: "none", stroke: flash === ev ? "var(--accent)" : "var(--ink-muted)", "stroke-width": flash === ev ? 3 : 1.5, "marker-end": "url(#stArr)" }, s));
+        el("text", { x: 70, y: 62 }, s, "着手"); el("text", { x: 160, y: 56 }, s, "PR を出す"); el("text", { x: 150, y: 112 }, s, "差し戻す"); el("text", { x: 262, y: 108 }, s, "承認");
+        Object.entries(S).forEach(([n, [x, y]]) => {
+          el("rect", { x: x - 32, y: y - 15, width: 64, height: 30, rx: 15, fill: n === cur ? "var(--accent)" : "var(--chart-bg)", stroke: "var(--accent)", "stroke-width": 1.8 }, s);
+          el("text", { x, y: y + 4, "text-anchor": "middle", class: n === cur ? "t-inv" : "t-strong" }, s, n);
+        });
+        el("text", { x: 10, y: 170 }, s, "いまの状態から進めるきっかけだけが押せる");
+        E.forEach(([ev, from]) => { if (bs[ev]) bs[ev].disabled = from !== cur; });
+      }
+      E.forEach(([ev, from, to]) => { bs[ev] = btn(ctrl, ev, () => { if (cur === from) { cur = to; draw(ev); } }); });
+      btn(ctrl, "↺", () => { cur = "未着手"; draw(); });
+      draw();
+    }, "状態遷移 ステート ステートマシン 状態");
+
+    add("H", "シーケンス図", "時間の順に、誰が誰に何を伝えたかを見せる。", "AI・ツール・人のメッセージのやり取り", "登場人物は 6 つくらいまで", "sequenceDiagram", (host, ctrl) => {
+      const P = [["人", 50], ["AI アプリ", 160], ["CAD ツール", 270]];
+      const M = [[0, 1, "穴をあけて"], [1, 2, "list_faces()"], [2, 1, "面の一覧"], [1, 2, "create_hole(F3)"], [2, 1, "成功"], [1, 0, "できました"]];
+      let n = 1;
+      function draw() {
+        const s = mk(host, 320, 200);
+        const mkr = el("marker", { id: "sqArr", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }, el("defs", {}, s));
+        el("path", { d: "M0 1 L10 5 L0 9 z", fill: "var(--accent)" }, mkr);
+        P.forEach(([t, x]) => { el("rect", { x: x - 36, y: 6, width: 72, height: 22, rx: 6, fill: "var(--chart-bg)", stroke: "var(--ink-muted)", "stroke-width": 1.5 }, s); el("text", { x, y: 21, "text-anchor": "middle", class: "t-strong" }, s, t); el("line", { x1: x, x2: x, y1: 28, y2: 194, stroke: "var(--mute)", "stroke-dasharray": "4 4" }, s); });
+        M.slice(0, n).forEach(([a, b, t], i) => {
+          const y = 46 + i * 25, xa = P[a][1], xb = P[b][1];
+          el("line", { x1: xa, x2: xb + (xb > xa ? -4 : 4), y1: y, y2: y, stroke: "var(--accent)", "stroke-width": 1.6, "stroke-dasharray": b < a ? "5 3" : "", "marker-end": "url(#sqArr)" }, s);
+          el("text", { x: (xa + xb) / 2, y: y - 4, "text-anchor": "middle", class: i === n - 1 ? "t-strong" : "", style: "font-family:var(--font-mono);font-size:9.5px" }, s, (i + 1) + ". " + t);
+        });
+      }
+      btn(ctrl, "次へ ▶", () => { if (n < M.length) { n++; draw(); } });
+      btn(ctrl, "↺ 最初から", () => { n = 1; draw(); });
+      draw();
+      legend(host, [["var(--accent)", "呼び出し（実線）・返事（点線）", true]]);
+    }, "シーケンス やり取り メッセージ 時系列 API");
+
+    add("H", "サンキー図", "量の流れと分かれ方を、帯の太さで見せる。", "「実行 → 成功／失敗 → 原因」の件数", "線が多いと絡まる。主な流れだけにする", "Sankey", (host) => {
+      const s = mk(host, 320, 190);
+      const k = 1.5, col = [20, 150, 280], nodeW = 12;
+      const N = { 実行: [col[0], 20, 100], 成功: [col[1], 14, 78], 失敗: [col[1], 14 + 78 * k + 14, 22], 面の参照: [col[2], 110, 10], 単位: [col[2], 110 + 10 * k + 8, 7], その他: [col[2], 110 + 17 * k + 16, 5] };
+      const F = [["実行", "成功", 78, "var(--c1)"], ["実行", "失敗", 22, "var(--c2)"], ["失敗", "面の参照", 10, "var(--c2)"], ["失敗", "単位", 7, "var(--c2)"], ["失敗", "その他", 5, "var(--c2)"]];
+      const outOff = {}, inOff = {};
+      F.forEach(([a, b, v, c]) => {
+        const [ax, ay] = N[a], [bx, by] = N[b];
+        const y0 = ay + (outOff[a] || 0), y1 = by + (inOff[b] || 0), h = v * k;
+        outOff[a] = (outOff[a] || 0) + h; inOff[b] = (inOff[b] || 0) + h;
+        const x0 = ax + nodeW, x1 = bx, m = (x0 + x1) / 2;
+        const p = el("path", { d: "M" + x0 + "," + y0 + " C" + m + "," + y0 + " " + m + "," + y1 + " " + x1 + "," + y1 + " V" + (y1 + h) + " C" + m + "," + (y1 + h) + " " + m + "," + (y0 + h) + " " + x0 + "," + (y0 + h) + " Z", fill: c, "fill-opacity": 0.3 }, s);
+        tipOn(p, () => TT(v + " 件", a + " → " + b, c), () => p.setAttribute("fill-opacity", 0.55), () => p.setAttribute("fill-opacity", 0.3));
+      });
+      Object.entries(N).forEach(([n, [x, y, v]]) => {
+        el("rect", { x, y, width: nodeW, height: v * k, rx: 2, fill: n === "実行" || n === "成功" ? "var(--c1)" : "var(--c2)" }, s);
+        el("text", { x: n === "実行" ? x + 16 : x + (x > 200 ? -4 : 16), y: y + (v * k) / 2 + 3, "text-anchor": x > 200 ? "end" : "start", class: "t-strong" }, s, n + " " + v);
+      });
+    }, "サンキー 流れ 分岐 件数 フロー");
+
+    add("H", "ファネル", "段階ごとに減っていく数を、細くなる帯で見せる。", "「依頼 → 計画 → 合格 → 成功」の歩留まり", "段の順が決まっているときだけ", "—", (host) => {
+      const st = [["依頼", 120], ["計画できた", 110], ["検査に合格", 96], ["実行に成功", 84]];
+      const s = mk(host, 320, 180);
+      const w = lin(0, 120, 0, 240);
+      st.forEach(([n, v], i) => {
+        const y = 12 + i * 42, ww = w(v);
+        const r = el("rect", { x: 170 - ww / 2 + 20, y, width: ww, height: 26, rx: 5, fill: "var(--c1)", "fill-opacity": 1 - i * 0.15 }, s);
+        el("text", { x: 190, y: y + 17, "text-anchor": "middle", class: "t-inv" }, s, n + " " + v);
+        if (i) el("text", { x: 316, y: y - 4, "text-anchor": "end" }, s, "↓ " + Math.round((v / st[i - 1][1]) * 100) + "%");
+        tipOn(r, () => TT(v + " 件", n + "（最初の " + Math.round((v / 120) * 100) + "%）", "var(--c1)"));
+      });
+    }, "ファネル 歩留まり 段階 減少");
+
+    /* =====================================================================
+       I. 出来事・履歴
+    ===================================================================== */
+    add("I", "タイムライン", "いつ、何が起きたかを、1 本の時間の線の上に並べる。", "障害の経緯、製品の歴史、年表", "出来事は 1 行で。間隔が不ぞろいなら目盛りを付ける", "timeline", (host) => {
+      const ev = [[1, "試作", "AI アプリの最初の版"], [3, "スキル導入", "手順をスキルにまとめた"], [5, "記録を共有", "ナレッジシェアを始めた"], [7, "単位の事故", "寸法が 25.4 倍になった"], [8, "検査を追加", "単位のない値を止める"], [10, "ループ開始", "毎週のまとめを自動に"], [12, "クラウド検討", "利用者が社外にも"]];
+      const s = mk(host, 320, 176), x = lin(1, 12, 20, 300);
+      el("line", { x1: 14, x2: 306, y1: 90, y2: 90, stroke: "var(--axis)", "stroke-width": 2 }, s);
+      for (let m = 1; m <= 12; m++) { el("line", { x1: x(m), x2: x(m), y1: 86, y2: 94, stroke: "var(--axis)" }, s); if (m % 2 === 1) el("text", { x: x(m), y: 108, "text-anchor": "middle" }, s, m + "月"); }
+      const cap = el("text", { x: 160, y: 166, "text-anchor": "middle", class: "t-strong" }, s, "点にマウスを乗せると、何があったかが出る");
+      ev.forEach(([m, t, d], i) => {
+        const up = i % 2 === 0, bad = t === "単位の事故";
+        el("line", { x1: x(m), x2: x(m), y1: 90, y2: up ? 54 : 126, stroke: "var(--mute)" }, s);
+        el("text", { x: x(m), y: up ? 48 : 138, "text-anchor": m >= 12 ? "end" : m <= 1 ? "start" : "middle", class: "t-strong", style: "font-size:9.5px" }, s, t);
+        const c = el("circle", { cx: x(m), cy: 90, r: 6, fill: bad ? "var(--c2)" : "var(--c1)", stroke: "var(--chart-bg)", "stroke-width": 2 }, s);
+        tipOn(c, () => "<b>" + m + "月：" + t + "</b><br>" + d, () => { cap.textContent = m + "月：" + d; }, null);
+      });
+    }, "タイムライン 年表 経緯 歴史 出来事");
+
+    add("I", "Git のブランチグラフ", "分かれて、合流した履歴を線路のように見せる。ボタンで作ってみる。", "誰の変更がいつ main に入ったか", "線が多いと読めない。必要なブランチだけ", "gitGraph", (host, ctrl) => {
+      let commits, featHead, mainHead, seq;
+      function reset() { seq = 1; commits = [{ id: "c1", lane: 0, parents: [], msg: "最初のコミット" }]; mainHead = "c1"; featHead = null; }
+      const MSG = ["板の形を作る", "単位を mm に", "図面を出力", "穴あけを追加", "面取りを追加", "面を取り直す", "テストを足す"];
+      function nc(lane, parents, msg) { seq++; const c = { id: "c" + seq, lane, parents, msg }; commits.push(c); return c.id; }
+      function draw() {
+        const s = mk(host, 320, 120);
+        const view = commits.slice(-9), x = (i) => 44 + i * 32, y = (l) => (l === 0 ? 80 : 36);
+        const idx = (id) => view.findIndex((c) => c.id === id);
+        el("text", { x: 4, y: 84, style: "font-size:9px" }, s, "main"); el("text", { x: 4, y: 26, style: "font-size:9px", fill: "var(--c1)" }, s, "feature");
+        view.forEach((c, i) => c.parents.forEach((p) => {
+          const j = idx(p); if (j < 0) return;
+          const pc = view[j];
+          el("path", { d: "M" + x(j) + "," + y(pc.lane) + " C" + (x(j) + 17) + "," + y(pc.lane) + " " + (x(i) - 17) + "," + y(c.lane) + " " + x(i) + "," + y(c.lane), fill: "none", stroke: c.lane === 1 || pc.lane === 1 ? "var(--c1)" : "var(--accent)", "stroke-width": 3 }, s);
+        }));
+        view.forEach((c, i) => {
+          const g = el("g", { transform: "translate(" + x(i) + " " + y(c.lane) + ")" }, s);
+          el("circle", { r: c.parents.length > 1 ? 8 : 6.5, fill: "var(--chart-bg)", stroke: c.lane ? "var(--c1)" : "var(--accent)", "stroke-width": 3 }, g);
+          tipOn(g, () => "<b>" + c.id + "</b> " + c.msg + (c.parents.length > 1 ? "（マージ）" : ""));
+        });
+        // 文字の図（簡略）
+        const lines = [];
+        let open = false;
+        [...commits].reverse().slice(0, 8).forEach((c) => {
+          if (c.parents.length > 1) { lines.push("*   " + c.id + " Merge feature"); lines.push("|\\"); open = true; }
+          else if (c.lane === 1) { lines.push("| * " + c.id + " " + c.msg); open = true; const p = commits.find((z) => z.id === c.parents[0]); if (p && p.lane === 0) { lines.push("|/"); open = false; } }
+          else lines.push((open ? "* | " : "* ") + c.id + " " + c.msg);
+        });
+        let pre = host.querySelector("pre");
+        if (!pre) { pre = document.createElement("pre"); pre.style.cssText = "margin:0;padding:8px 12px;background:#0f172a;color:#e2e8f0;font-family:var(--font-mono);font-size:0.72rem;line-height:1.5;max-height:150px;overflow:auto;"; host.appendChild(pre); }
+        pre.textContent = "$ git log --graph --oneline（簡略）\n" + lines.join("\n");
+      }
+      btn(ctrl, "main にコミット", () => { mainHead = nc(0, [mainHead], MSG[seq % 3]); draw(); });
+      btn(ctrl, "feature にコミット", () => { featHead = nc(1, [featHead || mainHead], MSG[3 + (seq % 4)]); draw(); });
+      btn(ctrl, "マージ", () => { if (!featHead) return; mainHead = nc(0, [mainHead, featHead], "Merge feature"); featHead = null; draw(); });
+      btn(ctrl, "↺", () => { reset(); draw(); });
+      reset();
+      mainHead = nc(0, [mainHead], "板の形を作る"); featHead = nc(1, [mainHead], "穴あけを追加"); mainHead = nc(0, [mainHead], "単位を mm に"); featHead = nc(1, [featHead], "面を取り直す");
+      draw();
+    }, "Git ブランチ グラフ マージ コミット 履歴 log graph");
+
+    add("I", "ガントチャート", "予定の期間と重なりを、横の帯で見せる。", "作業の予定、並行作業、遅れの確認", "細かくしすぎない（1 行 1 作業）", "gantt", (host, ctrl) => {
+      const T = [["設計", 1, 3], ["スキル", 2, 5], ["検査", 4, 6], ["テスト", 5, 8], ["公開", 8, 9]], deps = [[0, 1], [1, 2], [2, 3], [3, 4]];
+      let showDeps = false;
+      function draw() {
+        const s = mk(host, 320, 170), x = lin(1, 10, 60, 310);
+        for (let w = 1; w <= 9; w++) { el("line", { x1: x(w), x2: x(w), y1: 8, y2: 150, stroke: "var(--grid)" }, s); el("text", { x: x(w) + 2, y: 162 }, s, w + "週"); }
+        T.forEach(([n, a, b], i) => {
+          const y = 14 + i * 27;
+          el("text", { x: 54, y: y + 12, "text-anchor": "end" }, s, n);
+          const r = el("rect", { x: x(a), y, width: x(b) - x(a) - 2, height: 16, rx: 4, fill: "var(--c1)", "fill-opacity": a < 5.5 && b <= 5.5 ? 0.45 : 1 }, s);
+          tipOn(r, () => TT(a + "〜" + b + " 週", n, "var(--c1)"));
+        });
+        if (showDeps) deps.forEach(([p, q]) => { const yp = 22 + p * 27, yq = 22 + q * 27; el("path", { d: "M" + (x(T[p][2]) - 2) + "," + yp + " h6 V" + yq + " H" + x(T[q][1]), fill: "none", stroke: "var(--accent)", "stroke-width": 1.4 }, s); });
+        el("line", { x1: x(5.5), x2: x(5.5), y1: 4, y2: 152, stroke: "var(--c2)", "stroke-width": 2 }, s);
+        el("text", { x: x(5.5) + 3, y: 10, class: "t-strong" }, s, "今日");
+      }
+      btn(ctrl, "前後のつながり", (b) => { showDeps = !showDeps; b.classList.toggle("on", showDeps); draw(); });
+      draw();
+    }, "ガント 予定 スケジュール 工程");
+
+    add("I", "カンバン", "仕事を状態ごとの列に並べ、流れと詰まりを見せる。カードをクリックで右へ。", "「未着手 → 作業中 → 確認 → 完了」", "列は 5 つくらいまで。作業中の上限を決める", "kanban", (host) => {
+      const cols = ["未着手", "作業中", "確認", "完了"];
+      let cards = [["単位の検査", 0], ["面の取り直し", 0], ["図面の英語化", 1], ["評価ケース", 1], ["README", 2], ["スキル v1.4", 3]];
+      function draw() {
+        host.innerHTML = '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;min-height:180px;">' + cols.map((c, i) => {
+          const items = cards.filter((k) => k[1] === i), over = i === 1 && items.length > 2;
+          return '<div style="background:var(--surface-soft);border-radius:8px;padding:6px;border:1px solid ' + (over ? "var(--bad)" : "var(--border)") + ';"><div style="font-size:0.72rem;font-weight:800;color:' + (over ? "var(--bad)" : "var(--ink-sub)") + ';">' + c + " " + items.length + (i === 1 ? " / 上限 2" : "") + "</div>" +
+            items.map((k) => '<div class="hit" tabindex="0" data-n="' + k[0] + '" style="margin-top:5px;padding:5px 6px;border-radius:6px;background:var(--chart-bg);border:1px solid var(--border-strong);font-size:0.72rem;font-weight:700;color:var(--ink);">' + k[0] + "</div>").join("") + "</div>";
+        }).join("") + "</div>";
+        host.querySelectorAll("[data-n]").forEach((d) => d.addEventListener("click", () => { const k = cards.find((z) => z[0] === d.dataset.n); if (k[1] < 3) k[1]++; draw(); }));
+      }
+      draw();
+    }, "カンバン ボード 状態 タスク 列");
+
+    /* =====================================================================
+       J. 考えを整理する
+    ===================================================================== */
+    add("J", "マインドマップ", "1 つのテーマから、枝分かれで考えを広げる。枝をクリックで開閉。", "アイデア出し、ノートのまとめ", "横のつながりは描けない。必要ならコンセプトマップへ", "mindmap", (host) => {
+      const B = [["ルール", ["絶対", "顧客別", "職場"]], ["記録", ["run.json", "steps"]], ["画面", ["共有ボタン", "👍👎"]], ["テスト", ["回帰", "評価ケース"]]];
+      const closed = new Set();
+      function draw() {
+        const s = mk(host, 320, 200), cx = 160, cy = 100;
+        B.forEach(([n, kids], i) => {
+          const a = [-2.5, -0.65, 0.65, 2.5][i], bx = cx + Math.cos(a) * 70, by = cy + Math.sin(a) * 50;
+          el("path", { d: "M" + cx + "," + cy + " Q" + (cx + Math.cos(a) * 40) + "," + (cy + Math.sin(a) * 10) + " " + bx + "," + by, fill: "none", stroke: C[i], "stroke-width": 5, "stroke-linecap": "round" }, s);
+          if (!closed.has(n)) kids.forEach((k, j) => {
+            const a2 = a + (j - (kids.length - 1) / 2) * 0.42, lx = bx + Math.cos(a2) * 40, ly = by + Math.sin(a2) * 34;
+            el("line", { x1: bx, y1: by, x2: lx, y2: ly, stroke: C[i], "stroke-width": 2 }, s);
+            el("text", { x: lx + (Math.cos(a2) > 0 ? 4 : -4), y: ly + 3, "text-anchor": Math.cos(a2) > 0 ? "start" : "end" }, s, k);
+          });
+          const g = el("g", { transform: "translate(" + bx + " " + by + ")" }, s);
+          el("rect", { x: -27, y: -12, width: 54, height: 24, rx: 12, fill: closed.has(n) ? C[i] : "var(--chart-bg)", stroke: C[i], "stroke-width": 2 }, g);
+          el("text", { y: 4, "text-anchor": "middle", class: closed.has(n) ? "t-inv" : "t-strong" }, g, n);
+          g.classList.add("hit"); g.setAttribute("tabindex", "0");
+          g.addEventListener("click", () => { closed.has(n) ? closed.delete(n) : closed.add(n); draw(); });
+        });
+        el("ellipse", { cx, cy, rx: 40, ry: 18, fill: "var(--accent)" }, s);
+        el("text", { x: cx, y: cy + 4, "text-anchor": "middle", class: "t-inv" }, s, "AI アプリ");
+      }
+      draw();
+    }, "マインドマップ 発想 アイデア 枝 放射");
+
+    add("J", "コンセプトマップ", "言葉どうしを、名前のある線でつなぐ。輪も描ける。", "仕組みの説明、用語の関係", "線の名前（「使う」「含む」）を必ず書く", "flowchart（線にラベル）", (host, ctrl) => {
+      const N = { AI: [160, 26], 記録: [276, 92], 教訓: [160, 164], ルール: [44, 92], スキル: [70, 164] };
+      const E = [["AI", "記録", "残す"], ["記録", "教訓", "から作る"], ["教訓", "ルール", "に足す"], ["ルール", "AI", "読む"], ["教訓", "スキル", "に足す"], ["スキル", "AI", "使う"]];
+      const s = mk(host, 320, 190);
+      const mkr = el("marker", { id: "cmArr", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }, el("defs", {}, s));
+      el("path", { d: "M0 1 L10 5 L0 9 z", fill: "var(--ink-muted)" }, mkr);
+      const paths = E.map(([a, b, t]) => {
+        const [x1, y1] = N[a], [x2, y2] = N[b], d = Math.hypot(x2 - x1, y2 - y1);
+        const sx = x1 + ((x2 - x1) / d) * 26, sy = y1 + ((y2 - y1) / d) * 14, ex = x2 - ((x2 - x1) / d) * 28, ey = y2 - ((y2 - y1) / d) * 16;
+        const p = el("path", { d: "M" + sx + "," + sy + " L" + ex + "," + ey, stroke: "var(--ink-muted)", "stroke-width": 1.6, "marker-end": "url(#cmArr)" }, s);
+        el("text", { x: (sx + ex) / 2, y: (sy + ey) / 2 - 3, "text-anchor": "middle", class: "t-strong", style: "font-size:9.5px" }, s, t);
+        return { a, b, p, pts: [[sx, sy], [ex, ey]] };
+      });
+      Object.entries(N).forEach(([n, [x, y]]) => {
+        const g = el("g", { transform: "translate(" + x + " " + y + ")" }, s);
+        el("rect", { x: -26, y: -13, width: 52, height: 26, rx: 7, fill: "var(--chart-bg)", stroke: "var(--ink-muted)", "stroke-width": 1.6 }, g);
+        el("text", { y: 4, "text-anchor": "middle", class: "t-strong" }, g, n);
+        tipOn(g, () => "<b>" + n + "</b>", () => paths.forEach((p) => p.p.setAttribute("stroke", p.a === n || p.b === n ? "var(--accent)" : "var(--mute)")), () => paths.forEach((p) => p.p.setAttribute("stroke", "var(--ink-muted)")));
+      });
+      const loopPts = [0, 1, 2, 3].flatMap((i) => paths[i].pts);
+      btn(ctrl, "▶ 輪をたどる", () => tokenRun(s, loopPts, "var(--accent)", 3200));
+    }, "コンセプトマップ 概念図 関係 用語 ループ");
+
+    add("J", "親和図（付箋を寄せる）", "ばらばらの付箋を、似たもので集めてかたまりにする。", "振り返り、意見・不具合の分類", "かたまりに見出しを付ける。数を数える", "—", (host, ctrl) => {
+      const notes = [["mm が抜けた", 0], ["インチで解釈", 0], ["単位の型", 0], ["F3 が消えた", 1], ["面番号が変わる", 1], ["list_faces 忘れ", 1], ["CAD が遅い", 2], ["AI の待ち", 2], ["タイムアウト", 2], ["25.4 倍", 0], ["フィレット後", 1], ["夜は速い", 2]];
+      const r = rng(4), W = 320, H = 200;
+      const scatter = notes.map(() => [8 + r() * (W - 108), 8 + r() * (H - 40)]);
+      const groupPos = notes.map(([, g], i) => { const k = notes.slice(0, i).filter((n) => n[1] === g).length; return [8 + g * 104, 34 + k * 30]; });
+      let grouped = false, t = 0;
+      const s = mk(host, W, H);
+      const heads = ["単位", "面の参照", "時間"].map((h, g) => el("text", { x: 12 + g * 104, y: 22, class: "t-strong", opacity: 0 }, s, h + "（" + notes.filter((n) => n[1] === g).length + "）"));
+      const cards = notes.map(([txt, g]) => { const gg = el("g", {}, s); el("rect", { width: 92, height: 24, rx: 3, fill: ["#fef3c7", "#dbeafe", "#dcfce7"][g], stroke: "var(--border-strong)" }, gg); el("text", { x: 6, y: 16, style: "font-size:9.5px;fill:#1e293b" }, gg, txt); return gg; });
+      function place() { cards.forEach((c, i) => { const a = scatter[i], b = groupPos[i]; c.setAttribute("transform", "translate(" + (a[0] + (b[0] - a[0]) * t) + " " + (a[1] + (b[1] - a[1]) * t) + ")"); }); heads.forEach((h) => h.setAttribute("opacity", t)); }
+      place();
+      btn(ctrl, "▶ 寄せる／ばらす", () => {
+        grouped = !grouped; const from = t, to = grouped ? 1 : 0, t0 = performance.now();
+        (function f(n) { const u = Math.min(1, (n - t0) / 700); t = from + (to - from) * (1 - Math.pow(1 - u, 3)); place(); if (u < 1) requestAnimationFrame(f); })(t0);
+      });
+    }, "親和図 KJ法 付箋 分類 振り返り");
+
+    add("J", "2×2 マトリクス（象限）", "2 つの軸で、4 つの象限に分けて位置を見せる。", "「効果 × 手間」で優先順位を決める", "軸の意味をはっきり書く。点の位置は話し合って決める", "quadrantChart", (host, ctrl) => {
+      const items = [["単位の検査を足す", 0.25, 0.85], ["面の取り直しを自動化", 0.7, 0.8], ["説明文を整える", 0.2, 0.3], ["全部を作り直す", 0.9, 0.55], ["評価ケースを足す", 0.35, 0.65], ["画面の色を変える", 0.55, 0.15]];
+      let hl = false;
+      function draw() {
+        const s = mk(host, 320, 200), x = lin(0, 1, 40, 310), y = lin(0, 1, 176, 10);
+        if (hl) el("rect", { x: x(0), y: y(1), width: x(0.5) - x(0), height: y(0.5) - y(1), fill: "var(--accent-soft)" }, s);
+        el("line", { x1: x(0.5), x2: x(0.5), y1: y(0), y2: y(1), stroke: "var(--axis)" }, s); el("line", { x1: x(0), x2: x(1), y1: y(0.5), y2: y(0.5), stroke: "var(--axis)" }, s);
+        el("rect", { x: x(0), y: y(1), width: x(1) - x(0), height: y(0) - y(1), fill: "none", stroke: "var(--axis)" }, s);
+        el("text", { x: x(0.02), y: y(0.95) }, s, "まずやる"); el("text", { x: x(0.52), y: y(0.95) }, s, "計画してやる"); el("text", { x: x(0.02), y: y(0.03) }, s, "すきまで"); el("text", { x: x(0.52), y: y(0.03) }, s, "やらない");
+        el("text", { x: 175, y: 194, "text-anchor": "middle" }, s, "手間 →"); el("text", { x: 14, y: 96, transform: "rotate(-90 14 96)", "text-anchor": "middle" }, s, "効果 →");
+        items.forEach(([n, ex, ey]) => { const c = el("circle", { cx: x(ex), cy: y(ey), r: 6, fill: "var(--c1)", stroke: "var(--chart-bg)", "stroke-width": 2 }, s); tipOn(c, () => "<b>" + n + "</b>"); });
+      }
+      btn(ctrl, "「まずやる」を強調", (b) => { hl = !hl; b.classList.toggle("on", hl); draw(); });
+      draw();
+    }, "2x2 象限 マトリクス 優先順位 効果 手間");
+
+    add("J", "ベン図", "集合の重なり（どちらにも当てはまる）を見せる。", "2〜3 個の集合の重なり", "4 つ以上は読めない。表かアップセット図へ", "Venn（beta）", (host, ctrl) => {
+      let three = true;
+      function draw() {
+        const s = mk(host, 320, 190);
+        const circ = three ? [[130, 80, "単位の誤り", 0], [190, 80, "面の参照", 1], [160, 128, "時間切れ", 2]] : [[135, 95, "単位の誤り", 0], [185, 95, "面の参照", 1]];
+        circ.forEach(([x, y, n, i]) => el("circle", { cx: x, cy: y, r: 52, fill: C[i], "fill-opacity": 0.22, stroke: C[i], "stroke-width": 2 }, s));
+        const nums = three ? [[104, 70, 9], [216, 70, 12], [160, 160, 6], [160, 66, 3], [134, 116, 2], [186, 116, 4], [160, 96, 1]] : [[110, 98, 12], [210, 98, 15], [160, 98, 4]];
+        nums.forEach(([x, y, v]) => el("text", { x, y, "text-anchor": "middle", class: "t-strong", style: "font-size:12px" }, s, String(v)));
+        legend(host, circ.map(([, , n, i]) => [C[i], n]));
+      }
+      toggles(ctrl, ["3 つ", "2 つ"], (i) => { three = i === 0; draw(); });
+      draw();
+    }, "ベン図 集合 重なり");
+
+    add("J", "特性要因図（フィッシュボーン）", "1 つの問題の、原因の候補を分類して並べる。", "不具合の原因の洗い出し（再発防止の前に）", "分類（人・方法・材料・機械など）を先に決める", "Ishikawa", (host) => {
+      const s = mk(host, 320, 190);
+      el("line", { x1: 16, x2: 246, y1: 95, y2: 95, stroke: "var(--ink-muted)", "stroke-width": 3 }, s);
+      el("rect", { x: 248, y: 76, width: 66, height: 38, rx: 8, fill: "var(--accent)" }, s);
+      el("text", { x: 281, y: 92, "text-anchor": "middle", class: "t-inv" }, s, "穴の");
+      el("text", { x: 281, y: 106, "text-anchor": "middle", class: "t-inv" }, s, "位置ずれ");
+      const bones = [["人", 60, -1, ["確認を省いた", "図面の読み違い"]], ["方法", 160, -1, ["面番号の使い回し", "手順が古い"]], ["材料", 60, 1, ["板の反り"]], ["AI・道具", 160, 1, ["単位の既定値", "検査がない"]]];
+      bones.forEach(([n, x, dir, causes]) => {
+        const yEnd = 95 + dir * 72, xEnd = x - 30;
+        el("line", { x1: x + 40, y1: 95, x2: xEnd, y2: yEnd, stroke: "var(--ink-muted)", "stroke-width": 2 }, s);
+        el("text", { x: xEnd, y: yEnd + (dir < 0 ? -6 : 14), "text-anchor": "middle", class: "t-strong" }, s, n);
+        causes.forEach((c, j) => {
+          const t = 0.35 + j * 0.3, cx = x + 40 + (xEnd - x - 40) * t, cy = 95 + (yEnd - 95) * t;
+          const ln = el("line", { x1: cx, y1: cy, x2: cx + 46, y2: cy, stroke: "var(--mute)", "stroke-width": 1.5 }, s);
+          const tx = el("text", { x: cx + 48, y: cy + 3, style: "font-size:9px" }, s, c);
+          tipOn(ln, () => "<b>" + c + "</b><br>分類：" + n, () => { tx.classList.add("t-strong"); ln.setAttribute("stroke", "var(--accent)"); }, () => { tx.classList.remove("t-strong"); ln.setAttribute("stroke", "var(--mute)"); });
+        });
+      });
+    }, "特性要因図 フィッシュボーン 石川 原因 なぜ");
+
+    /* =====================================================================
+       K. 形・空間
+    ===================================================================== */
+    add("K", "分解図", "部品を組み立ての向きに離して、組み合わせ方を見せる。", "組み立て手順、部品の位置関係", "部品が多いときは、組み立て単位ごとに分ける", "—", (host, ctrl) => {
+      let t = 0.6;
+      function draw() {
+        const s = mk(host, 320, 210);
+        const iso = (x, y, z) => [160 + (x - z) * 0.87, 122 + (x + z) * 0.5 - y];
+        function box(x, y, z, w, h, d, col, name) {
+          const P = (a, b, c) => iso(x + a, y + b, z + c).join(",");
+          const g = el("g", {}, s);
+          el("polygon", { points: [P(0, h, 0), P(w, h, 0), P(w, h, d), P(0, h, d)].join(" "), fill: col, "fill-opacity": 0.35, stroke: col, "stroke-width": 1.4 }, g);
+          el("polygon", { points: [P(w, 0, 0), P(w, h, 0), P(w, h, d), P(w, 0, d)].join(" "), fill: col, "fill-opacity": 0.6, stroke: col, "stroke-width": 1.4 }, g);
+          el("polygon", { points: [P(0, 0, d), P(w, 0, d), P(w, h, d), P(0, h, d)].join(" "), fill: col, "fill-opacity": 0.85, stroke: col, "stroke-width": 1.4 }, g);
+          tipOn(g, () => "<b>" + name + "</b>");
+          return g;
+        }
+        const up = t * 50;
+        if (t > 0.05) [[20, 20], [60, 20], [20, 50], [60, 50]].forEach(([bx, bz]) => { const a = iso(bx, 8, bz), b = iso(bx, 8 + up * 2.2 + 20, bz); el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "var(--mute)", "stroke-dasharray": "3 3" }, s); });
+        box(0, 0, 0, 80, 8, 70, "var(--c1)", "台座（ベース）");
+        box(25, 8 + up, 20, 30, 26, 30, "var(--c2)", "モーター");
+        box(15, 34 + up * 1.7, 12, 50, 6, 46, "var(--c3)", "カバー");
+        [[20, 20], [60, 20], [20, 50], [60, 50]].forEach(([bx, bz]) => { const [px, py] = iso(bx, 8 + up * 2.2 + 20, bz); const c = el("circle", { cx: px, cy: py, r: 4, fill: "var(--c4)", stroke: "var(--chart-bg)", "stroke-width": 1.5 }, s); tipOn(c, () => "<b>ボルト M6</b>（4 本）"); });
+      }
+      slider(ctrl, "分解", 0, 1, 0.05, t, (v) => { t = v; draw(); });
+      draw();
+      legend(host, [[C[0], "台座"], [C[1], "モーター"], [C[2], "カバー"], [C[3], "ボルト"]]);
+    }, "分解図 展開 組立 CAD 部品 アイソメ");
+
+    add("K", "平面図の上の点", "どこで起きたかを、図面や地図の上の点で見せる。", "工場のどの機械で、建物のどこで", "背景は薄く。点を主役にする", "—", (host) => {
+      const s = mk(host, 320, 190);
+      el("rect", { x: 10, y: 10, width: 300, height: 168, rx: 6, fill: "var(--surface-soft)", stroke: "var(--border-strong)" }, s);
+      el("line", { x1: 160, x2: 160, y1: 10, y2: 120, stroke: "var(--border-strong)" }, s); el("line", { x1: 10, x2: 310, y1: 120, y2: 120, stroke: "var(--border-strong)" }, s);
+      el("text", { x: 18, y: 26 }, s, "加工エリア"); el("text", { x: 168, y: 26 }, s, "組立エリア"); el("text", { x: 18, y: 136 }, s, "検査・出荷");
+      const M = [["M1", 50, 70, 12], ["M2", 110, 70, 3], ["M3", 200, 60, 7], ["M4", 260, 80, 1], ["M5", 70, 155, 5], ["M6", 220, 155, 2]];
+      M.forEach(([n, x, y, v]) => {
+        el("rect", { x: x - 16, y: y - 10, width: 32, height: 20, rx: 3, fill: "var(--chart-bg)", stroke: "var(--mute)" }, s);
+        el("text", { x, y: y + 4, "text-anchor": "middle" }, s, n);
+        const c = el("circle", { cx: x + 22, cy: y - 14, r: 3 + Math.sqrt(v) * 3, fill: "var(--c2)", "fill-opacity": 0.75, stroke: "var(--chart-bg)", "stroke-width": 1.5 }, s);
+        tipOn(c, () => TT(v + " 回", n + " の停止（今月）", "var(--c2)"));
+      });
+      legend(host, [["var(--c2)", "円の大きさ＝停止の回数"]]);
+    }, "平面図 配置 レイアウト 工場 位置");
+
+    add("K", "地図（タイルの地図）", "地域ごとの量を、地図の形に並べたマスで見せる。", "拠点・地域ごとの件数", "本物の地図は面積の大きい地域が目立ちすぎる。タイルや表も検討", "GeoJSON・TopoJSON（GitHub）", (host) => {
+      const R = [["北海道", 5, 0, 4], ["東北", 5, 1, 7], ["関東", 5, 2, 28], ["中部", 4, 2, 16], ["近畿", 3, 2, 19], ["中国", 2, 2, 6], ["四国", 3, 3, 3], ["九州", 1, 3, 9]];
+      const s = mk(host, 320, 200), max = 28;
+      R.forEach(([n, cx, cy, v]) => {
+        const x = 20 + cx * 46, y = 14 + cy * 44;
+        const r = el("rect", { x, y, width: 42, height: 40, rx: 6, fill: seqOf(v, max) }, s);
+        el("text", { x: x + 21, y: y + 17, "text-anchor": "middle", class: v > 14 ? "t-onseq" : "t-strong", style: "font-size:9.5px" }, s, n);
+        el("text", { x: x + 21, y: y + 31, "text-anchor": "middle", class: v > 14 ? "t-onseq" : "t-strong" }, s, String(v));
+        tipOn(r, () => TT(v + " 件", n + "の拠点からの依頼"));
+      });
+      el("text", { x: 20, y: 194 }, s, "少");
+      SEQ.forEach((c, i) => el("rect", { x: 34 + i * 14, y: 185, width: 12, height: 10, rx: 2, fill: c }, s));
+      el("text", { x: 34 + 7 * 14 + 4, y: 194 }, s, "多");
+    }, "地図 タイル 地域 拠点 GeoJSON");
+
+    add("K", "3D モデル", "形そのものを、回して見せる。ドラッグで回転。", "部品の形の確認", "印刷やレビューには 2D の図も添える", "ASCII STL（GitHub）", (host, ctrl) => {
+      const prof = [[0, 0], [60, 0], [60, 6], [6, 6], [6, 50], [0, 50]];
+      const V = [], E = [];
+      [0, 40].forEach((z) => prof.forEach(([x, y]) => V.push([x, y, z])));
+      for (let i = 0; i < 6; i++) { E.push([i, (i + 1) % 6], [6 + i, 6 + ((i + 1) % 6)], [i, 6 + i]); }
+      const hole = [];
+      for (let k = 0; k < 18; k++) { const a = (k / 18) * Math.PI * 2; hole.push([36 + Math.cos(a) * 7, 6, 20 + Math.sin(a) * 7]); }
+      let yaw = 0.7, pitch = 0.45, auto = true;
+      const s = mk(host, 320, 200);
+      const g = el("g", {}, s);
+      function proj([x, y, z]) {
+        x -= 30; y -= 25; z -= 20;
+        const X = x * Math.cos(yaw) + z * Math.sin(yaw), Z = -x * Math.sin(yaw) + z * Math.cos(yaw);
+        const Y = y * Math.cos(pitch) - Z * Math.sin(pitch);
+        return [160 + X * 2, 104 - Y * 2];
+      }
+      function draw() {
+        g.textContent = "";
+        E.forEach(([a, b]) => { const p = proj(V[a]), q = proj(V[b]); el("line", { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: "var(--c1)", "stroke-width": 1.8 }, g); });
+        el("polygon", { points: hole.map((p) => proj(p).join(",")).join(" "), fill: "none", stroke: "var(--c2)", "stroke-width": 1.6 }, g);
+      }
+      let drag = null;
+      s.addEventListener("pointerdown", (e) => { drag = [e.clientX, e.clientY, yaw, pitch]; s.setPointerCapture(e.pointerId); });
+      s.addEventListener("pointermove", (e) => { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * 0.01; pitch = Math.max(-1.2, Math.min(1.2, drag[3] + (e.clientY - drag[1]) * 0.01)); draw(); });
+      s.addEventListener("pointerup", () => { drag = null; });
+      s.style.cursor = "grab"; s.style.touchAction = "none";
+      btn(ctrl, "自動で回す", (b) => { auto = !auto; b.classList.toggle("on", auto); }, true);
+      loop(host, (dt) => { if (auto && !drag && !reduceMotion) { yaw += dt * 0.0006; draw(); } });
+      draw();
+      legend(host, [["var(--c1)", "L 字ブラケット", true], ["var(--c2)", "穴", true]]);
+    }, "3D モデル 回転 STL CAD 形状");
+
+    /* =====================================================================
+       L. 組み合わせ（応用）
+    ===================================================================== */
+    add("L", "部品展開グラフ", "大きな対象から、クリックで組み立て・部品へ広げる。共通の部品は 1 つで、線が集まる。", "部品構成（BOM）、知識のつながり、依存関係", "最初は 1 つだけ。広げる・逆にたどる・詳細はカードで", "flowchart（静的な図）", (host, ctrl) => {
+      host.innerHTML = '<img src="assets/iv-06-bom-expand.svg" alt="部品展開グラフの図" style="display:block;width:100%;height:auto;background:#fff;" />';
+      btn(ctrl, "▶ STEP 3 で触る", () => document.getElementById("step3").scrollIntoView({ behavior: "smooth" }));
+    }, "部品展開 BOM 部品表 CAD グラフ 共通部品 逆展開 Obsidian");
+
+    add("L", "ダッシュボード", "絞り込み・数字・推移・内訳・明細を 1 画面に組み合わせる。", "「今週、うまく動いたか」を 1 画面で", "1 画面 1 つの問い。絞り込みは上に 1 列で全部に効かせる", "—", (host, ctrl) => {
+      host.innerHTML = '<img src="assets/iv-10-dashboard.svg" alt="ダッシュボードの組み立ての図" style="display:block;width:100%;height:auto;background:#fff;" />';
+      btn(ctrl, "▶ STEP 4 で触る", () => document.getElementById("step4").scrollIntoView({ behavior: "smooth" }));
+    }, "ダッシュボード KPI 一覧 画面");
+
+    add("L", "スモールマルチプル／強調", "線が多いときは、1 本を強調するか、小さく並べる。", "系列が 5 つ以上のとき", "小さく並べるときは、目盛りをそろえる", "—", (host, ctrl) => {
+      const r = rng(8), names = ["穴あけ", "面取り", "曲げ", "図面", "組立", "押し出し"];
+      const ser = names.map(() => { let v = 40 + r() * 30; return Array.from({ length: 10 }, () => (v = Math.max(5, Math.min(95, v + (r() - 0.5) * 22)))); });
+      let mode = 0, hi = 0;
+      function draw() {
+        const s = mk(host, 320, 190);
+        const pl = (vals, x0, y0, w, h) => vals.map((v, i) => (x0 + (i * w) / 9).toFixed(1) + "," + (y0 + h - (v / 100) * h).toFixed(1)).join(" ");
+        if (mode < 2) {
+          ser.forEach((v, i) => { if (mode === 1 && i === hi) return; el("polyline", { points: pl(v, 20, 14, 230, 160), fill: "none", stroke: mode === 0 ? C[i] : "var(--mute)", "stroke-width": mode === 0 ? 1.8 : 1.4 }, s); });
+          if (mode === 1) { el("polyline", { points: pl(ser[hi], 20, 14, 230, 160), fill: "none", stroke: "var(--accent)", "stroke-width": 3 }, s); const lp = pl(ser[hi], 20, 14, 230, 160).split(" ").pop().split(","); el("text", { x: Number(lp[0]) + 6, y: Number(lp[1]) + 3, class: "t-strong" }, s, names[hi]); }
+          if (mode === 0) el("text", { x: 260, y: 96, class: "t-strong", style: "font-size:20px;fill:var(--bad)" }, s, "？");
+        } else {
+          ser.forEach((v, i) => {
+            const gx = 8 + (i % 3) * 104, gy = 8 + Math.floor(i / 3) * 90;
+            el("rect", { x: gx, y: gy, width: 98, height: 82, rx: 6, fill: "var(--surface-soft)" }, s);
+            ser.forEach((w, j) => { if (j !== i) el("polyline", { points: pl(w, gx + 6, gy + 18, 86, 58), fill: "none", stroke: "var(--grid)", "stroke-width": 1 }, s); });
+            el("polyline", { points: pl(v, gx + 6, gy + 18, 86, 58), fill: "none", stroke: C[i], "stroke-width": 2 }, s);
+            el("text", { x: gx + 6, y: gy + 13, class: "t-strong" }, s, names[i]);
+          });
+        }
+      }
+      toggles(ctrl, ["全部を重ねる", "1 本を強調", "小さく並べる"], (i) => { mode = i; draw(); });
+      btn(ctrl, "次の線", () => { hi = (hi + 1) % ser.length; if (mode === 1) draw(); });
+      draw();
+    }, "スモールマルチプル 小さく並べる 強調 線が多い");
+
+    add("L", "連動ビュー", "1 つの図で選ぶと、ほかの図もその条件に絞られる。", "内訳を選んで、推移や明細を掘り下げる", "何が選ばれているかを、いつも見えるようにする", "—", (host) => {
+      const cats = [["面の参照", 0], ["単位", 1], ["時間切れ", 2]];
+      const r = rng(13);
+      const pts = Array.from({ length: 36 }, (_, i) => ({ c: i % 3, x: 2 + r() * 13, y: 20 + r() * 60 + (i % 3) * 8 }));
+      let sel = -1;
+      function draw() {
+        const s = mk(host, 320, 180);
+        el("text", { x: 10, y: 16, class: "t-strong" }, s, "① 種類を選ぶ"); el("text", { x: 150, y: 16, class: "t-strong" }, s, "② ほかの図が絞られる");
+        cats.forEach(([n], i) => {
+          const v = pts.filter((p) => p.c === i).length, on = sel === i || sel < 0;
+          el("text", { x: 70, y: 44 + i * 40, "text-anchor": "end" }, s, n);
+          const b = el("path", { d: hbar(76, 32 + i * 40, v * 4.5, 18), fill: on ? C[i] : "var(--mute)" }, s);
+          b.classList.add("hit"); b.setAttribute("tabindex", "0");
+          b.addEventListener("click", () => { sel = sel === i ? -1 : i; draw(); });
+          tipOn(b, () => TT(v + " 件", n + "（クリックで絞る）", C[i]));
+        });
+        const x = lin(0, 16, 156, 310), y = lin(0, 110, 168, 24);
+        el("line", { x1: 156, x2: 310, y1: 168, y2: 168, stroke: "var(--axis)" }, s); el("line", { x1: 156, x2: 156, y1: 24, y2: 168, stroke: "var(--axis)" }, s);
+        pts.forEach((p) => { const on = sel < 0 || sel === p.c; el("circle", { cx: x(p.x), cy: y(p.y), r: on ? 4.5 : 3, fill: on ? C[p.c] : "var(--mute)", opacity: on ? 1 : 0.5 }, s); });
+        el("text", { x: 300, y: 178, "text-anchor": "end" }, s, "手順の数 × 時間");
+      }
+      draw();
+      legend(host, cats.map(([n], i) => [C[i], n]));
+    }, "連動 ブラッシング リンキング 絞り込み クロスフィルタ");
+    /* =====================================================================
+       カタログを組み立てる（分類を開いたときに中の図を動かし始める）
+    ===================================================================== */
+    const catalog = document.getElementById("catalog");
+    const mdChip = (md) => {
+      if (md === "—") return "—（専用の図なし）";
+      const m = md.match(/^([a-z][A-Za-z0-9-]*)(.*)$/);
+      return m ? '<code class="md-chip">' + m[1] + "</code>" + m[2] : md;
+    };
+    function renderCat(id) {
+      ENTRIES.filter((e) => e.cat === id && !e.done).forEach((e) => {
+        e.done = true;
+        try { e.demo(e.card.querySelector(".demo"), e.card.querySelector(".demo-ctrl")); }
+        catch (err) { console.error("demo failed: " + e.name, err); }
+      });
+    }
+    CATS.forEach((c) => {
+      const items = ENTRIES.filter((e) => e.cat === c.id);
+      const d = document.createElement("details");
+      d.className = "cat"; d.id = "cat-" + c.id;
+      d.innerHTML = '<summary><svg class="cat-glyph" viewBox="0 0 70 40" aria-hidden="true">' + c.g + '</svg><span class="cat-title">' + c.id + ". " + c.name + "<small>" + c.sub + '</small></span><span class="cat-count">' + items.length + ' 種</span></summary><div class="cat-grid"></div>';
+      const grid = d.querySelector(".cat-grid");
+      items.forEach((e, k) => {
+        const card = document.createElement("div");
+        card.className = "vcard";
+        card.dataset.search = (e.name + " " + e.one + " " + e.kw + " " + e.good + " " + c.name + " " + e.md).toLowerCase();
+        card.innerHTML = "<h4><span>" + e.name + '</span><span class="vid">' + c.id + (k + 1) + '</span></h4><p class="vone">' + e.one + '</p><div class="demo"></div><div class="demo-ctrl"></div>' +
+          '<div class="vmeta"><span>◯ <b>向く：</b>' + e.good + '</span><span class="ng">△ <b>気をつける：</b>' + e.caution + "</span><span>✎ <b>Markdown で描くなら：</b>" + mdChip(e.md) + "</span></div>";
+        grid.appendChild(card);
+        e.card = card;
+      });
+      d.addEventListener("toggle", () => { if (d.open) renderCat(c.id); });
+      catalog.appendChild(d);
+    });
+    document.getElementById("cat-A").open = true;
+    const search = document.getElementById("catSearch"), emptyNote = document.getElementById("emptyNote");
+    search.addEventListener("input", () => {
+      const q = search.value.trim().toLowerCase();
+      let any = false;
+      CATS.forEach((c) => {
+        const d = document.getElementById("cat-" + c.id);
+        let n = 0;
+        ENTRIES.filter((e) => e.cat === c.id).forEach((e) => { const hit = !q || e.card.dataset.search.includes(q); e.card.classList.toggle("hidden", !hit); if (hit) n++; });
+        d.style.display = n ? "" : "none";
+        d.querySelector(".cat-count").textContent = (q ? n + " / " : "") + ENTRIES.filter((e) => e.cat === c.id).length + " 種";
+        if (q && n) d.open = true;
+        if (n) any = true;
+      });
+      emptyNote.style.display = any ? "none" : "block";
+    });
+    document.getElementById("openAll").addEventListener("click", () => CATS.forEach((c) => { document.getElementById("cat-" + c.id).open = true; }));
+    document.getElementById("closeAll").addEventListener("click", () => CATS.forEach((c) => { document.getElementById("cat-" + c.id).open = false; }));
+
+    /* 目的から選ぶ */
+    const pg = document.getElementById("purposeGrid");
+    CATS.forEach((c) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "purpose-btn";
+      b.innerHTML = '<svg viewBox="0 0 70 40" aria-hidden="true">' + c.g + "</svg>" + c.name.replace(/（.*）/, "") + '<span class="pq">' + c.q + "</span>";
+      b.addEventListener("click", () => { const d = document.getElementById("cat-" + c.id); d.open = true; d.scrollIntoView({ behavior: "smooth" }); });
+      pg.appendChild(b);
+    });
+
+    /* 読み取りやすさの体験（同じ 3 つの数を 5 つの見た目で） */
+    const percHost = document.getElementById("percDemo");
+    function drawPerc(B) {
+      const vals = [["A", 40], ["B", B], ["C", 25]];
+      const s = mk(percHost, 900, 220);
+      const names = ["位置（そろった目盛り）", "長さ（棒）", "角度（円グラフ）", "面積（円の大きさ）", "色の濃さ"];
+      names.forEach((n, i) => {
+        const x0 = 6 + i * 178;
+        el("rect", { x: x0, y: 6, width: 172, height: 186, rx: 10, fill: "var(--surface-soft)" }, s);
+        el("text", { x: x0 + 86, y: 210, "text-anchor": "middle", class: "t-strong", style: "font-size:12px" }, s, n);
+      });
+      const y = lin(0, 60, 176, 20), xs = [40, 86, 132];
+      [0, 20, 40, 60].forEach((t) => el("line", { x1: 18, x2: 172, y1: y(t), y2: y(t), stroke: "var(--grid)" }, s));
+      vals.forEach(([k, v], j) => { el("circle", { cx: xs[j], cy: y(v), r: 6, fill: "var(--c1)", stroke: "var(--chart-bg)", "stroke-width": 2 }, s); el("text", { x: xs[j], y: 188, "text-anchor": "middle" }, s, k); });
+      vals.forEach(([k, v], j) => { el("path", { d: vbar(184 + xs[j] - 12, y(v), 24, 176 - y(v)), fill: "var(--c1)" }, s); el("text", { x: 184 + xs[j], y: 188, "text-anchor": "middle" }, s, k); });
+      const tot = vals.reduce((a, b) => a + b[1], 0);
+      let a0 = -Math.PI / 2;
+      vals.forEach(([k, v], j) => {
+        const a1 = a0 + (v / tot) * Math.PI * 2;
+        el("path", { d: arcPath(362 + 86, 96, 0, 66, a0, a1), fill: ["var(--s3)", "var(--s5)", "var(--s7)"][j], stroke: "var(--chart-bg)", "stroke-width": 2 }, s);
+        const am = (a0 + a1) / 2;
+        el("text", { x: 448 + Math.cos(am) * 40, y: 100 + Math.sin(am) * 40, "text-anchor": "middle", class: "t-inv" }, s, k);
+        a0 = a1;
+      });
+      vals.forEach(([k, v], j) => { el("circle", { cx: 540 + xs[j], cy: 96, r: Math.sqrt(v) * 3.3, fill: "var(--c1)", "fill-opacity": 0.85 }, s); el("text", { x: 540 + xs[j], y: 188, "text-anchor": "middle" }, s, k); });
+      vals.forEach(([k, v], j) => { el("rect", { x: 718 + xs[j] - 18, y: 78, width: 36, height: 36, rx: 6, fill: "var(--c1)", "fill-opacity": (v / 60).toFixed(2) }, s); el("text", { x: 718 + xs[j], y: 188, "text-anchor": "middle" }, s, k); });
+    }
+    const percB = document.getElementById("percB");
+    percB.addEventListener("input", () => { document.getElementById("percOut").textContent = percB.value; drawPerc(Number(percB.value)); });
+    drawPerc(45);
+
+    /* =====================================================================
+       応用①：部品展開グラフ
+    ===================================================================== */
+    const BN = {
+      arm: ["ロボットアーム", "製品"], base: ["ベース", "組み立て"], turn: ["旋回部", "組み立て"], armA: ["アーム", "組み立て"], wrist: ["手首", "組み立て"], hand: ["ハンド", "組み立て"],
+      upper: ["上腕", "組み立て"], fore: ["前腕", "組み立て"], plate: ["台座", "部品"], leg: ["脚", "部品"], m1: ["モーター M1", "部品"], m2: ["モーター M2", "部品"], m3: ["モーター M3", "部品"],
+      gear: ["減速機", "部品"], bear: ["ベアリング", "部品"], b6: ["ボルト M6", "部品"], b4: ["ボルト M4", "部品"], cable: ["ケーブル", "部品"], linkA: ["リンク A", "部品"], linkB: ["リンク B", "部品"], finger: ["指", "部品"], sensor: ["センサー", "部品"]
+    };
+    const BE = [["arm", "base", 1], ["arm", "turn", 1], ["arm", "armA", 1], ["arm", "wrist", 1], ["arm", "hand", 1], ["armA", "upper", 1], ["armA", "fore", 1],
+      ["base", "plate", 1], ["base", "leg", 4], ["base", "m1", 1], ["base", "b6", 8], ["base", "cable", 1],
+      ["turn", "m1", 1], ["turn", "gear", 1], ["turn", "bear", 1], ["turn", "b6", 6],
+      ["upper", "linkA", 1], ["upper", "m2", 1], ["upper", "gear", 1], ["upper", "b6", 4], ["upper", "cable", 1],
+      ["fore", "linkB", 1], ["fore", "m2", 1], ["fore", "bear", 1], ["fore", "b4", 6],
+      ["wrist", "m3", 1], ["wrist", "bear", 1], ["wrist", "b4", 4], ["wrist", "cable", 1],
+      ["hand", "finger", 2], ["hand", "sensor", 1], ["hand", "b4", 2], ["hand", "cable", 1]];
+    const kidsOf = (id) => BE.filter((e) => e[0] === id).map((e) => e[1]);
+    const parentsOf = (id) => BE.filter((e) => e[1] === id).map((e) => e[0]);
+    function whereUsed(id, seen) { seen = seen || new Set(); parentsOf(id).forEach((p) => { if (!seen.has(p)) { seen.add(p); whereUsed(p, seen); } }); return seen; }
+    function totalQty(root, part) { return BE.filter((e) => e[0] === root).reduce((sum, e) => sum + e[2] * (e[1] === part ? 1 : totalQty(e[1], part)), 0); }
+    const isShared = (id) => parentsOf(id).length >= 2;
+    const BW = 700, BH = 480;
+    const bomStage = document.getElementById("bomStage"), bomDetail = document.getElementById("bomDetail");
+    const bs = el("svg", { viewBox: "0 0 " + BW + " " + BH, class: "demo-svg", role: "img", "aria-label": "部品展開グラフ" }, bomStage);
+    const bLinks = el("g", {}, bs), bNodes = el("g", {}, bs);
+    const P = {};
+    let expanded = new Set(), shown = new Set(["arm"]), selected = null, sharedOn = true, treeMode = false;
+    P.arm = { id: "arm", x: BW / 2, y: BH / 2, vx: 0, vy: 0, fixed: false };
+    function reach() {
+      const r = new Set(["arm"]), q = ["arm"];
+      while (q.length) { const u = q.shift(); if (!expanded.has(u)) continue; kidsOf(u).forEach((k) => { if (!r.has(k)) { r.add(k); q.push(k); } }); }
+      return r;
+    }
+    function expand(id) {
+      expanded.add(id);
+      const p = P[id], ks = kidsOf(id);
+      ks.forEach((k, i) => { if (!P[k]) { const a = (i / ks.length) * Math.PI * 2 + Math.random(); P[k] = { id: k, x: p.x + Math.cos(a) * 40, y: p.y + Math.sin(a) * 40, vx: 0, vy: 0 }; } });
+      shown = reach();
+    }
+    function collapse(id) {
+      const stack = [id];
+      while (stack.length) { const u = stack.pop(); if (expanded.delete(u) || u === id) kidsOf(u).forEach((k) => stack.push(k)); }
+      shown = reach();
+    }
+    const nodeEls = {};
+    function linkList() { return BE.filter(([a, b]) => expanded.has(a) && shown.has(a) && shown.has(b)); }
+    function rebuild() {
+      bLinks.textContent = ""; bNodes.textContent = "";
+      if (treeMode) { drawTree(); return; }
+      const used = selected ? whereUsed(selected) : null;
+      const pathSet = used ? new Set([selected, ...used]) : null;
+      linkList().forEach(([a, b, q]) => {
+        const on = pathSet && pathSet.has(a) && pathSet.has(b);
+        const shared = sharedOn && isShared(b);
+        el("line", { "data-a": a, "data-b": b, stroke: on ? "var(--accent)" : shared ? "var(--c2)" : "var(--mute)", "stroke-width": on ? 3.5 : shared ? 2.2 : 1.5, opacity: pathSet && !on ? 0.35 : 1 }, bLinks);
+      });
+      shown.forEach((id) => {
+        const [name, kind] = BN[id];
+        const hasKids = kidsOf(id).length > 0, open = expanded.has(id), shared = sharedOn && isShared(id);
+        const r = kind === "製品" ? 18 : kind === "組み立て" ? 12 : shared ? 11 : 8;
+        const g = el("g", { class: "hit", tabindex: 0 }, bNodes);
+        const dim = pathSet && !pathSet.has(id);
+        if (id === selected) el("circle", { r: r + 6, fill: "none", stroke: "var(--accent)", "stroke-width": 3 }, g);
+        el("circle", { r, fill: kind === "製品" ? "var(--accent)" : shared ? "var(--c2)" : hasKids ? (open ? "var(--accent-soft)" : "var(--accent)") : "var(--chart-bg)", stroke: shared ? "var(--chart-bg)" : "var(--accent)", "stroke-width": 2.4, opacity: dim ? 0.35 : 1 }, g);
+        if (hasKids && kind !== "製品") el("text", { y: 4, "text-anchor": "middle", class: open ? "t-strong" : "t-inv", style: "font-size:12px" }, g, open ? "−" : "＋");
+        el("text", { y: r + 14, "text-anchor": "middle", class: "t-strong", style: "font-size:11.5px", opacity: dim ? 0.4 : 1 }, g, name);
+        g.addEventListener("click", (e) => {
+          if (g.dataset.dragged === "1") { g.dataset.dragged = ""; return; }
+          if (hasKids) { open ? collapse(id) : expand(id); }
+          selected = id; rebuild(); detail();
+        });
+        g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); g.dispatchEvent(new Event("click")); } });
+        tipOn(g, () => "<b>" + name + "</b>（" + kind + "）" + (hasKids ? "<br>クリックで" + (open ? "たたむ" : "広げる") : "<br>クリックで使われ先を見る"));
+        let moved = false;
+        g.addEventListener("pointerdown", (e) => {
+          const n = P[id]; n.fixed = true; moved = false;
+          g.setPointerCapture(e.pointerId);
+          const mv = (ev) => { const p = svgPoint(bs, ev); if (Math.hypot(p.x - n.x, p.y - n.y) > 2) moved = true; n.x = p.x; n.y = p.y; };
+          const up = () => { n.fixed = false; if (moved) g.dataset.dragged = "1"; g.removeEventListener("pointermove", mv); g.removeEventListener("pointerup", up); };
+          g.addEventListener("pointermove", mv); g.addEventListener("pointerup", up);
+        });
+        nodeEls[id] = g;
+      });
+      document.getElementById("bomShown").textContent = shown.size;
+      document.getElementById("bomSharedN").textContent = [...shown].filter(isShared).length;
+    }
+    function detail() {
+      if (!selected) { bomDetail.innerHTML = "<h4>使い方</h4>・丸をクリック：広げる／たたむ<br>・部品をクリック：使っている先が光る<br>・ドラッグ：丸を動かす<br>・オレンジ：2 か所以上で使う共通の部品"; return; }
+      const [name, kind] = BN[selected], ps = parentsOf(selected);
+      const rows = BE.filter((e) => e[1] === selected).map((e) => "<li>" + BN[e[0]][0] + " に " + e[2] + " 個</li>").join("");
+      bomDetail.innerHTML = "<h4>" + name + "</h4>種類：" + kind + (isShared(selected) ? '　<b style="color:var(--c2);">共通の部品</b>' : "") +
+        (ps.length ? "<br>使っている先（" + ps.length + "）：<ul class='used-list'>" + rows + "</ul>" : "<br>いちばん上の製品です") +
+        (kind === "部品" ? "ロボットアーム 1 台あたり：<b style='font-size:1.1rem;color:var(--ink);'>" + totalQty("arm", selected) + " 個</b>" : "") +
+        (kind !== "部品" && kidsOf(selected).length ? "<br>子：" + kidsOf(selected).length + " 個" : "");
+    }
+    function drawTree() {
+      const rows = [];
+      (function walk(id, d, mult) { rows.push({ id, d, mult }); kidsOf(id).forEach((k) => walk(k, d + 1, mult * BE.find((e) => e[0] === id && e[1] === k)[2])); })("arm", 0, 1);
+      const counts = {};
+      rows.forEach((r) => { counts[r.id] = (counts[r.id] || 0) + 1; });
+      const colX = (d) => 20 + d * 170, rowH = (BH - 20) / rows.filter((r) => !kidsOf(r.id).length).length;
+      let leaf = 0;
+      const pos = new Map();
+      (function lay(i) {
+        const r = rows[i], kids = [];
+        let j = i + 1;
+        while (j < rows.length && rows[j].d > r.d) { if (rows[j].d === r.d + 1) kids.push(j); j++; }
+        let y;
+        if (kids.length) { const ys = kids.map((k) => lay(k)); y = (ys[0] + ys[ys.length - 1]) / 2; } else { y = 14 + leaf * rowH; leaf++; }
+        pos.set(i, y);
+        return y;
+      })(0);
+      rows.forEach((r, i) => { let j = i + 1; while (j < rows.length && rows[j].d > r.d) { if (rows[j].d === r.d + 1) el("path", { d: "M" + colX(r.d) + "," + pos.get(i) + " C" + (colX(r.d) + 80) + "," + pos.get(i) + " " + (colX(rows[j].d) - 80) + "," + pos.get(j) + " " + colX(rows[j].d) + "," + pos.get(j), fill: "none", stroke: "var(--mute)", "stroke-width": 1.2 }, bLinks); j++; } });
+      rows.forEach((r, i) => {
+        const dup = counts[r.id] > 1;
+        el("circle", { cx: colX(r.d), cy: pos.get(i), r: dup ? 5.5 : 4.5, fill: dup ? "var(--c2)" : "var(--accent)" }, bNodes);
+        el("text", { x: colX(r.d) + 8, y: pos.get(i) + 4, class: dup ? "t-strong" : "", style: "font-size:10.5px" }, bNodes, BN[r.id][0] + (dup ? "（" + counts[r.id] + " か所に出る）" : ""));
+      });
+      document.getElementById("bomShown").textContent = rows.length;
+      document.getElementById("bomSharedN").textContent = Object.values(counts).filter((v) => v > 1).length;
+    }
+    loop(bomStage, () => {
+      if (treeMode) return;
+      const nodes = [...shown].map((id) => P[id]);
+      const links = linkList().map(([a, b]) => ({ a: P[a], b: P[b], len: a === "arm" ? 120 : 78 }));
+      forceStep(nodes, links, { repel: 4200, len: 78, spring: 0.04, gravity: 0.005, cx: BW / 2, cy: BH / 2, w: BW, h: BH, pad: 30 });
+      bLinks.querySelectorAll("line").forEach((l) => { const a = P[l.dataset.a], b = P[l.dataset.b]; l.setAttribute("x1", a.x); l.setAttribute("y1", a.y); l.setAttribute("x2", b.x); l.setAttribute("y2", b.y); });
+      shown.forEach((id) => { const g = nodeEls[id]; if (g) g.setAttribute("transform", "translate(" + P[id].x.toFixed(1) + " " + P[id].y.toFixed(1) + ")"); });
+    });
+    document.getElementById("bomStep").addEventListener("click", () => { treeMode = false; document.getElementById("bomTree").classList.remove("on"); [...shown].filter((id) => kidsOf(id).length && !expanded.has(id)).forEach(expand); rebuild(); });
+    document.getElementById("bomAll").addEventListener("click", () => { treeMode = false; document.getElementById("bomTree").classList.remove("on"); for (let k = 0; k < 4; k++) [...shown].filter((id) => kidsOf(id).length && !expanded.has(id)).forEach(expand); rebuild(); });
+    document.getElementById("bomReset").addEventListener("click", () => { expanded = new Set(); shown = new Set(["arm"]); selected = null; P.arm.x = BW / 2; P.arm.y = BH / 2; rebuild(); detail(); });
+    document.getElementById("bomShared").addEventListener("click", (e) => { sharedOn = !sharedOn; e.currentTarget.classList.toggle("on", sharedOn); rebuild(); });
+    document.getElementById("bomTree").addEventListener("click", (e) => { treeMode = !treeMode; e.currentTarget.classList.toggle("on", treeMode); rebuild(); });
+    rebuild(); detail();
+
+    /* =====================================================================
+       応用②：連動ダッシュボード（架空のデータ）
+    ===================================================================== */
+    const CUST = ["A 社", "B 社", "C 社"], FTYPES = ["面の参照", "単位", "寸法", "時間切れ", "その他"], SKILLS = ["穴あけ", "面取り", "曲げ", "図面"];
+    const dr = rng(42), runsData = [], fails = [];
+    let fid = 0;
+    for (let w = 1; w <= 8; w++) CUST.forEach((cn, ci) => {
+      const runs = Math.round(16 + dr() * 14 + ci * 4), rate = Math.min(0.97, 0.72 + w * 0.025 + ci * 0.02 - (ci === 2 ? 0.06 : 0) + (dr() - 0.5) * 0.05);
+      const nf = Math.round(runs * (1 - rate)), sec = Math.round(58 - w * 1.6 + ci * 3 + dr() * 6);
+      runsData.push({ w, ci, runs, nf, sec });
+      const weights = [[5, 3, 2, 1, 1], [2, 5, 2, 1, 1], [3, 1, 2, 4, 1]][ci];
+      for (let k = 0; k < nf; k++) {
+        let t = dr() * 12, ti = 0;
+        while (t > weights[ti]) { t -= weights[ti]; ti++; }
+        fails.push({ id: ++fid, w, ci, t: Math.min(ti, 4), sk: SKILLS[Math.floor(dr() * 4)] });
+      }
+    });
+    const ds = { cust: -1, type: -1 };
+    function dashRender() {
+      const fil = (r) => ds.cust < 0 || r.ci === ds.cust;
+      const rd = runsData.filter(fil), fl = fails.filter(fil).filter((f) => ds.type < 0 || f.t === ds.type);
+      const wk = (w) => rd.filter((r) => r.w === w), sum = (a, k) => a.reduce((x, y) => x + y[k], 0);
+      const runs8 = sum(wk(8), "runs"), runs7 = sum(wk(7), "runs");
+      const nf8 = ds.type < 0 ? sum(wk(8), "nf") : fl.filter((f) => f.w === 8).length, nf7 = ds.type < 0 ? sum(wk(7), "nf") : fl.filter((f) => f.w === 7).length;
+      const rate = (w) => { const a = wk(w); return (1 - sum(a, "nf") / sum(a, "runs")) * 100; };
+      const sec = (w) => { const a = wk(w); return a.reduce((x, y) => x + y.sec * y.runs, 0) / sum(a, "runs"); };
+      const kp = [["実行（8 週目）", runs8 + " 回", runs8 - runs7, " 回", 0], ["成功率", rate(8).toFixed(1) + "%", rate(8) - rate(7), " pt", 1], [ds.type < 0 ? "失敗" : FTYPES[ds.type] + " の失敗", nf8 + " 件", nf8 - nf7, " 件", -1], ["平均時間", sec(8).toFixed(0) + " 秒", sec(8) - sec(7), " 秒", -1]];
+      document.getElementById("dashKpi").innerHTML = kp.map(([l, v, d, u, good]) => {
+        const cls = Math.abs(d) < 0.05 || good === 0 ? "flat" : (d > 0) === (good > 0) ? "up" : "down";
+        return '<div class="kpi"><div class="kl">' + l + '</div><div class="kv">' + v + '</div><div class="kd ' + cls + '">' + (d > 0 ? "▲ +" : d < 0 ? "▼ " : "± ") + (Math.round(d * 10) / 10) + u + "（前の週より）</div></div>";
+      }).join("");
+      // 推移：種類を選んでいなければ成功率、選んでいればその失敗の件数
+      const host = document.getElementById("dashLine");
+      const s = mk(host, 420, 200);
+      const custs = ds.cust < 0 ? [0, 1, 2] : [ds.cust];
+      const series = custs.map((ci) => ({ ci, v: [1, 2, 3, 4, 5, 6, 7, 8].map((w) => { if (ds.type < 0) { const r = runsData.find((z) => z.w === w && z.ci === ci); return (1 - r.nf / r.runs) * 100; } return fails.filter((f) => f.w === w && f.ci === ci && f.t === ds.type).length; }) }));
+      const all = series.flatMap((x) => x.v), lo = ds.type < 0 ? 60 : 0, hi = ds.type < 0 ? 100 : Math.max(4, Math.ceil(Math.max(...all) / 2) * 2);
+      const x = lin(1, 8, 44, 372), y = lin(lo, hi, 176, 14);
+      gridY(s, 44, 400, y, ds.type < 0 ? [60, 70, 80, 90, 100] : [0, hi / 2, hi], (t) => (ds.type < 0 ? t + "%" : t + " 件"));
+      for (let w = 1; w <= 8; w++) el("text", { x: x(w), y: 192, "text-anchor": "middle" }, s, w + "週");
+      series.forEach(({ ci, v }) => {
+        el("polyline", { points: v.map((val, i) => x(i + 1) + "," + y(val)).join(" "), fill: "none", stroke: C[ci], "stroke-width": 2, "stroke-linejoin": "round" }, s);
+        el("circle", { cx: x(8), cy: y(v[7]), r: 4, fill: C[ci], stroke: "var(--chart-bg)", "stroke-width": 2 }, s);
+        el("text", { x: x(8) + 7, y: y(v[7]) + 3, class: "t-strong" }, s, CUST[ci]);
+      });
+      const cross = el("line", { y1: 14, y2: 176, stroke: "var(--ink-muted)", opacity: 0 }, s);
+      const hit = el("rect", { x: 40, y: 10, width: 340, height: 168, fill: "transparent" }, s);
+      let idx = 0;
+      const tipText = () => (idx + 1) + " 週目<br>" + series.map(({ ci, v }) => TT(ds.type < 0 ? v[idx].toFixed(1) + "%" : v[idx] + " 件", CUST[ci], C[ci])).join("<br>");
+      tipOn(hit, tipText, null, () => cross.setAttribute("opacity", 0));
+      hit.addEventListener("pointermove", (e) => { const p = svgPoint(s, e); idx = Math.max(0, Math.min(7, Math.round((p.x - 44) / (328 / 7)))); cross.setAttribute("x1", x(idx + 1)); cross.setAttribute("x2", x(idx + 1)); cross.setAttribute("opacity", 0.5); tipEl.innerHTML = tipText(); });
+      document.getElementById("dashLegend").innerHTML = custs.map((ci) => '<span><i class="line" style="background:' + C[ci] + '"></i>' + CUST[ci] + "</span>").join("");
+      host.previousElementSibling.firstElementChild.textContent = ds.type < 0 ? "週ごとの成功率" : "週ごとの「" + FTYPES[ds.type] + "」の件数";
+      document.getElementById("dashLineTable").innerHTML = "<tr><th>週</th>" + custs.map((ci) => "<th>" + CUST[ci] + "</th>").join("") + "</tr>" + [0, 1, 2, 3, 4, 5, 6, 7].map((i) => "<tr><td>" + (i + 1) + "</td>" + series.map(({ v }) => "<td>" + (ds.type < 0 ? v[i].toFixed(1) + "%" : v[i]) + "</td>").join("") + "</tr>").join("");
+      // 内訳（多い順）。クリックで種類を絞る
+      const bh = document.getElementById("dashBars"), bsv = mk(bh, 320, 200);
+      const tot = FTYPES.map((n, t) => ({ n, t, v: fails.filter(fil).filter((f) => f.t === t).length })).sort((a, b) => b.v - a.v);
+      const bx = lin(0, Math.max(...tot.map((z) => z.v)) * 1.15, 84, 300);
+      tot.forEach(({ n, t, v }, i) => {
+        const yy = 14 + i * 36, on = ds.type < 0 || ds.type === t;
+        el("text", { x: 78, y: yy + 15, "text-anchor": "end", class: ds.type === t ? "t-strong" : "" }, bsv, n);
+        const p = el("path", { d: hbar(84, yy + 3, bx(v) - 84, 18), fill: on ? "var(--c1)" : "var(--mute)" }, bsv);
+        el("text", { x: bx(v) + 5, y: yy + 16, class: "t-strong" }, bsv, String(v));
+        const h = el("rect", { x: 0, y: yy, width: 320, height: 32, fill: "transparent" }, bsv);
+        tipOn(h, () => TT(v + " 件", n + "（クリックで" + (ds.type === t ? "解除" : "絞る") + "）", "var(--c1)"));
+        h.addEventListener("click", () => { ds.type = ds.type === t ? -1 : t; dashRender(); });
+      });
+      el("line", { x1: 84, x2: 84, y1: 12, y2: 192, stroke: "var(--axis)" }, bsv);
+      document.getElementById("dashBarTable").innerHTML = "<tr><th>種類</th><th>件数</th></tr>" + tot.map((z) => "<tr><td>" + z.n + "</td><td>" + z.v + "</td></tr>").join("");
+      // 明細
+      const latest = [...fl].sort((a, b) => b.w - a.w || b.id - a.id).slice(0, 6);
+      document.getElementById("dashTable").innerHTML = "<tr><th>週</th><th>顧客</th><th>失敗の種類</th><th>スキル</th><th>記録</th></tr>" + latest.map((f) => '<tr><td>' + f.w + '</td><td><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:' + C[f.ci] + ';margin-right:5px;"></i>' + CUST[f.ci] + "</td><td>" + FTYPES[f.t] + "</td><td>" + f.sk + '</td><td style="font-family:var(--font-mono);">run-' + String(f.id).padStart(4, "0") + "</td></tr>").join("");
+      document.getElementById("dashCount").textContent = "該当 " + fl.length + " 件" + (ds.type >= 0 ? "（" + FTYPES[ds.type] + " で絞り込み中）" : "");
+    }
+    const dfil = document.getElementById("dashFilter");
+    dfil.append("絞り込み：");
+    toggles(dfil, ["全部", ...CUST], (i) => { ds.cust = i - 1; dashRender(); });
+    const clr = btn(dfil, "種類の絞り込みを解除", () => { ds.type = -1; dashRender(); });
+    clr.style.marginLeft = "auto";
+    dashRender();
+
+    /* =====================================================================
+       よくある失敗と代わり
+    ===================================================================== */
+    const AP = [
+      { t: "近い値を円グラフで比べる", notes: ["<b>✕</b> 23・21・20・19・17。角度ではどれが大きいか、ほとんど分かりません。", "<b>◯</b> 多い順の横棒なら、1 本の基準線にそろうので、差がすぐ分かります。"], draw(s, good) {
+        const d = [["面の参照", 23], ["単位", 21], ["寸法", 20], ["時間切れ", 19], ["その他", 17]];
+        if (!good) { let a0 = -Math.PI / 2; d.forEach(([n, v], i) => { const a1 = a0 + (v / 100) * Math.PI * 2; el("path", { d: arcPath(110, 90, 0, 72, a0, a1), fill: C[i], stroke: "var(--chart-bg)", "stroke-width": 2 }, s); a0 = a1; }); d.forEach(([n], i) => { el("rect", { x: 210, y: 40 + i * 20, width: 10, height: 10, rx: 2, fill: C[i] }, s); el("text", { x: 226, y: 49 + i * 20 }, s, n); }); }
+        else { const x = lin(0, 25, 80, 290); d.forEach(([n, v], i) => { el("text", { x: 74, y: 34 + i * 28, "text-anchor": "end" }, s, n); el("path", { d: hbar(80, 22 + i * 28, x(v) - 80, 16), fill: "var(--c1)" }, s); el("text", { x: x(v) + 4, y: 35 + i * 28, class: "t-strong" }, s, v + "%"); }); }
+      } },
+      { t: "目盛りが 2 つある二軸グラフ", notes: ["<b>✕</b> 左右の目盛りの合わせ方しだいで、2 本の線が「一緒に動いている」ように見えてしまいます。", "<b>◯</b> 2 つのグラフに分け、時間の軸だけそろえます。それぞれの変化を正しく読めます。"], draw(s, good) {
+        const runs = [120, 150, 170, 210, 260, 300, 340, 390], rate = [84, 85, 84, 86, 85, 87, 86, 88];
+        const x = lin(0, 7, 40, 280);
+        if (!good) {
+          const yl = lin(0, 400, 160, 16), yr = lin(83, 89, 160, 16);
+          gridY(s, 40, 280, yl, [0, 200, 400]);
+          [83, 86, 89].forEach((t) => el("text", { x: 286, y: yr(t) + 3 }, s, t + "%"));
+          el("polyline", { points: runs.map((v, i) => x(i) + "," + yl(v)).join(" "), fill: "none", stroke: C[0], "stroke-width": 2 }, s);
+          el("polyline", { points: rate.map((v, i) => x(i) + "," + yr(v)).join(" "), fill: "none", stroke: C[1], "stroke-width": 2 }, s);
+          el("text", { x: 44, y: 14, class: "t-strong" }, s, "実行回数（左）と成功率（右）");
+        } else {
+          const y1 = lin(0, 400, 80, 14), y2 = lin(80, 90, 168, 104);
+          el("text", { x: 44, y: 12, class: "t-strong" }, s, "実行回数"); el("polyline", { points: runs.map((v, i) => x(i) + "," + y1(v)).join(" "), fill: "none", stroke: C[0], "stroke-width": 2 }, s); el("line", { x1: 40, x2: 280, y1: 80, y2: 80, stroke: "var(--axis)" }, s);
+          el("text", { x: 44, y: 100, class: "t-strong" }, s, "成功率（ほぼ横ばい）"); el("polyline", { points: rate.map((v, i) => x(i) + "," + y2(v)).join(" "), fill: "none", stroke: C[1], "stroke-width": 2 }, s); el("line", { x1: 40, x2: 280, y1: 168, y2: 168, stroke: "var(--axis)" }, s);
+          el("text", { x: 286, y: 107 }, s, "90%"); el("text", { x: 286, y: 170 }, s, "80%");
+        }
+      } },
+      { t: "量の多さを虹色の濃淡で", notes: ["<b>✕</b> 虹色では、赤と青のどちらが多いのか分かりません。色が変わるところに、ない境目が見えてしまいます。", "<b>◯</b> 1 つの色の「薄い → 濃い」なら、濃いほど多いと迷わず読めます。"], draw(s, good) {
+        const r = rng(17);
+        for (let i = 0; i < 6; i++) for (let j = 0; j < 9; j++) {
+          const v = Math.min(1, Math.max(0, (j / 8) * 0.7 + r() * 0.35));
+          el("rect", { x: 20 + j * 30, y: 14 + i * 26, width: 27, height: 23, rx: 3, fill: good ? SEQ[Math.min(6, Math.floor(v * 7))] : "hsl(" + Math.round(260 - v * 260) + ",80%,55%)" }, s);
+        }
+      } },
+      { t: "3D の円グラフ", notes: ["<b>✕</b> 手前の部分は厚みが見えて大きく、奥の部分は小さく見えます。同じ 25% でも違って見えます。", "<b>◯</b> 平らな横棒にすれば、ゆがみはありません。"], draw(s, good) {
+        const d = [["手前", 25], ["右", 25], ["奥", 25], ["左", 25]];
+        if (!good) {
+          let a0 = Math.PI / 4;
+          d.forEach((_, i) => { const a1 = a0 + Math.PI / 2; const pts = []; for (let k = 0; k <= 12; k++) { const a = a0 + ((a1 - a0) * k) / 12; pts.push((150 + Math.cos(a) * 110).toFixed(1) + "," + (78 + Math.sin(a) * 46).toFixed(1)); } if (Math.sin((a0 + a1) / 2) > 0) el("path", { d: "M" + pts[0] + " L" + pts.join(" L") + " L" + pts[pts.length - 1].split(",")[0] + "," + (Number(pts[pts.length - 1].split(",")[1]) + 34) + " L" + pts[0].split(",")[0] + "," + (Number(pts[0].split(",")[1]) + 34) + " Z", fill: C[i], "fill-opacity": 0.6 }, s); el("path", { d: "M150,78 L" + pts.join(" L") + " Z", fill: C[i], stroke: "var(--chart-bg)", "stroke-width": 1.5 }, s); a0 = a1; });
+          el("text", { x: 150, y: 172, "text-anchor": "middle" }, s, "どれも 25%");
+        } else { const x = lin(0, 30, 70, 290); d.forEach(([n, v], i) => { el("text", { x: 64, y: 38 + i * 30, "text-anchor": "end" }, s, n); el("path", { d: hbar(70, 26 + i * 30, x(v) - 70, 16), fill: "var(--c1)" }, s); el("text", { x: x(v) + 4, y: 39 + i * 30, class: "t-strong" }, s, v + "%"); }); }
+      } }
+    ];
+    const apGrid = document.getElementById("apGrid");
+    AP.forEach((a) => {
+      const card = document.createElement("div");
+      card.className = "ap-card";
+      card.innerHTML = "<h4>" + a.t + '</h4><div class="demo-ctrl"></div><div class="demo"></div><div class="ap-note"></div>';
+      apGrid.appendChild(card);
+      const demo = card.querySelector(".demo"), note = card.querySelector(".ap-note");
+      const show = (good) => { const s = mk(demo, 320, 180); a.draw(s, good); note.innerHTML = a.notes[good ? 1 : 0]; };
+      toggles(card.querySelector(".demo-ctrl"), ["✕ 失敗", "◯ 代わり"], (i) => show(i === 1));
+      show(false);
+    });
+
+    /* =====================================================================
+       Mermaid の雛形
+    ===================================================================== */
+    const MM = [
+      ["フローチャート", "手順と分かれ道（H1）", "flowchart LR\n  A[依頼] --> B[計画]\n  B --> C{検査}\n  C -- NG --> B\n  C -- OK --> D[実行] --> E[完了]"],
+      ["部品展開（共通部品）", "共通の部品は 1 つの名前で何度もつなぐ（L1）", "flowchart TD\n  arm[ロボットアーム] --> base[ベース] & armA[アーム] & hand[ハンド]\n  base --> motor((モーター)) & bolt((ボルト M6))\n  armA --> motor & bolt & link[リンク]\n  hand --> bolt & finger[指]"],
+      ["シーケンス図", "AI・ツール・人のやり取り（H4）", "sequenceDiagram\n  participant U as 人\n  participant A as AI アプリ\n  participant C as CAD ツール\n  U->>A: 穴をあけて\n  A->>C: list_faces()\n  C-->>A: 面の一覧\n  A->>C: create_hole(F3)\n  C-->>A: 成功\n  A-->>U: できました"],
+      ["状態遷移図", "状態ときっかけ（H3）", "stateDiagram-v2\n  [*] --> 未着手\n  未着手 --> 作業中: 着手\n  作業中 --> レビュー中: PR を出す\n  レビュー中 --> 作業中: 差し戻す\n  レビュー中 --> 完了: 承認\n  完了 --> [*]"],
+      ["ガント", "予定と重なり（I3）", "gantt\n  title 改善の予定\n  dateFormat YYYY-MM-DD\n  section 準備\n  設計 :a1, 2026-12-07, 14d\n  スキル :a2, after a1, 10d\n  section 確認\n  検査 :b1, after a2, 7d\n  テスト :b2, after b1, 10d"],
+      ["Git グラフ", "分かれて合流した履歴（I2）", "gitGraph\n  commit id: \"板の形を作る\"\n  branch feature-hole\n  checkout feature-hole\n  commit id: \"穴あけを追加\"\n  commit id: \"面を取り直す\"\n  checkout main\n  commit id: \"単位を mm に\"\n  merge feature-hole\n  commit id: \"図面を出力\" tag: \"v1.0\""],
+      ["マインドマップ", "テーマから広げる（J1）", "mindmap\n  root((AI アプリ))\n    ルール\n      絶対\n      顧客別\n      職場\n    記録\n      run.json\n      steps.jsonl\n    テスト\n      回帰\n      評価ケース"],
+      ["タイムライン", "いつ何があったか（I1）", "timeline\n  title AI アプリの歩み\n  2026-01 : 試作\n  2026-03 : スキル導入\n  2026-07 : 単位の事故\n  2026-08 : 検査を追加\n  2026-10 : フィードバックループ開始"],
+      ["円グラフ", "ざっくりの割合だけ（C4）", "pie title 失敗の内訳（ざっくり）\n  \"面の参照\" : 38\n  \"単位\" : 27\n  \"寸法\" : 18\n  \"その他\" : 17"],
+      ["象限（2×2）", "効果 × 手間（J4）", "quadrantChart\n  title 効果と手間\n  x-axis 手間が小さい --> 手間が大きい\n  y-axis 効果が小さい --> 効果が大きい\n  quadrant-1 計画してやる\n  quadrant-2 まずやる\n  quadrant-3 すきまで\n  quadrant-4 やらない\n  単位の検査: [0.25, 0.85]\n  面の取り直し: [0.7, 0.8]\n  画面の色: [0.55, 0.15]"],
+      ["カンバン", "状態ごとの仕事（I4）", "kanban\n  todo[未着手]\n    t1[単位の検査]\n    t2[面の取り直し]\n  doing[作業中]\n    t3[図面の英語化]\n  done[完了]\n    t4[スキル v1.4]"]
+    ];
+    const mmTabs = document.getElementById("mmTabs"), mmPre = document.getElementById("mmPre"), mmWhere = document.getElementById("mmWhere"), mmCopy = document.getElementById("mmCopy");
+    let mmCur = 0;
+    const fence = (i) => "```mermaid\n" + MM[i][2] + "\n```";
+    function mmShow(i) { mmCur = i; mmPre.textContent = fence(i); mmWhere.textContent = "📍 " + MM[i][1] + "　— 表示されないときは、Mermaid の公式ドキュメントで書き方と版を確認"; }
+    MM.forEach((m, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "prompt-tab" + (i === 0 ? " active" : ""); b.textContent = m[0];
+      b.addEventListener("click", () => { mmTabs.querySelectorAll(".prompt-tab").forEach((x) => x.classList.remove("active")); b.classList.add("active"); mmShow(i); });
+      mmTabs.appendChild(b);
+    });
+    mmCopy.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(fence(mmCur)); mmCopy.textContent = "✅ コピーしました！"; }
+      catch { mmCopy.textContent = "⚠️ 手動で選択コピーしてください"; }
+      setTimeout(() => { mmCopy.textContent = "📋 コピー"; }, 1800);
+    });
+    mmShow(0);
+  })();
+  </script>
+</body>
+</html>

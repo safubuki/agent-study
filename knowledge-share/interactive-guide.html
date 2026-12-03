@@ -371,6 +371,41 @@
     .diag-chip.c-two { border-color: var(--accent); color: var(--accent); }
     .diag-result p { margin: 0 0 8px; font-size: 0.88rem; color: var(--ink-sub); }
 
+    /* STEP 3：大きなファイルの置き場（Q5・Q6） */
+    .diag-row.is-off { opacity: 0.45; }
+    .diag-row.is-off .yn-btn { pointer-events: none; }
+    .diag-sub-note { font-size: 0.76rem; font-weight: 700; color: var(--ink-muted); }
+    .diag-divider { margin: 6px 0 2px; font-size: 0.8rem; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }
+    .store-result {
+      margin-top: 14px; padding: 18px 20px; border-radius: 14px; border: 2px solid var(--border-strong);
+      background: var(--surface); transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .store-result.is-text { border-color: var(--emerald); background: var(--emerald-soft); }
+    .store-result.is-box { border-color: var(--accent-border); background: var(--accent-soft); }
+    .store-result.is-none { border-color: var(--violet); background: var(--violet-soft); }
+    .store-result h4 { margin: 0 0 8px; font-size: 1.02rem; color: var(--ink); }
+    .store-result p { margin: 0 0 8px; font-size: 0.88rem; color: var(--ink-sub); }
+    .store-result code { font-size: 0.8em; }
+    .store-split { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin: 10px 0 12px; }
+    .store-pane {
+      padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1.5px solid var(--border-strong);
+      font-size: 0.82rem; color: var(--ink-sub); line-height: 1.6;
+    }
+    .store-pane strong { display: block; font-size: 0.92rem; color: var(--ink); }
+    .store-pane.gh { border-color: var(--blue); }
+    .store-pane.bx { border-color: var(--teal); }
+    .store-link { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 800; color: var(--accent); text-align: center; line-height: 1.4; }
+    .store-steps { margin: 6px 0 8px; padding-left: 1.4em; font-size: 0.86rem; color: var(--ink-sub); }
+    .store-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0; }
+    .store-opt {
+      padding: 12px 13px; border-radius: 10px; background: var(--surface); border: 1.5px solid var(--border-strong);
+      font-size: 0.82rem; color: var(--ink-sub); line-height: 1.6;
+    }
+    .store-opt strong { display: block; color: var(--ink); font-size: 0.94rem; margin-bottom: 4px; }
+    .store-opt .when { display: block; font-weight: 800; color: var(--violet); margin-bottom: 4px; }
+    .store-fig { margin: 12px 0 0; background: #fff; border-radius: 10px; padding: 6px; border: 1px solid var(--border); }
+    .store-fig img { width: 100%; display: block; }
+
     /* STEP 4：還元ステップ＆ガードレール */
     .step-detail {
       padding: 18px 20px; border-radius: 14px; background: var(--surface-soft); border: 1.5px solid var(--border);
@@ -413,7 +448,7 @@
 
     @media (max-width: 820px) {
       .pillars, .toc-grid, .select-grid, .select-grid.five, .select-grid.four, .select-grid.two,
-      .metric-row, .opt-cols, .sim-body, .guard-grid, .yn-group {
+      .metric-row, .opt-cols, .sim-body, .guard-grid, .yn-group, .store-split, .store-opts {
         grid-template-columns: 1fr;
       }
       .hero { padding: 24px 20px; }
@@ -456,6 +491,9 @@
         <a href="../github-prj/interactive-guide.html">10. GitHub管理</a>
         <a href="../parallel-ai-dev/interactive-guide.html">11. パラレルAI開発</a>
         <a href="../work-tree/interactive-guide.html">12. Worktree解説</a>
+        <a href="../feedback-loop/interactive-guide.html">13. フィードバックループ</a>
+        <a href="../knowledge-input/interactive-guide.html">14. ナレッジインプット</a>
+        <a href="../info-visualize/interactive-guide.html">15. 情報の可視化</a>
       </nav>
     </div>
   </header>
@@ -495,7 +533,7 @@
       <div class="toc-grid">
         <a class="toc-item" href="#step1"><span class="toc-no">1</span>ライトな蓄積方法 5 選を比較</a>
         <a class="toc-item" href="#step2"><span class="toc-no">2</span>記録の形と共有ボタンの動き</a>
-        <a class="toc-item" href="#step3"><span class="toc-no">3</span>1リポ vs 2リポ かんたん診断</a>
+        <a class="toc-item" href="#step3"><span class="toc-no">3</span>リポ構成＆大きなファイルの置き場 診断</a>
         <a class="toc-item" href="#step4"><span class="toc-no">4</span>数えて直す 4 ステップ＆安全策</a>
         <a class="toc-item" href="#step5"><span class="toc-no">5</span>すぐ使える雛形 6 種</a>
         <a class="toc-item" href="#step6"><span class="toc-no">6</span>この先の発展：DB・クラウドへ</a>
@@ -659,10 +697,14 @@
     ================================================================ -->
     <section class="lesson" id="step3">
       <span class="lesson-kicker">STEP 3 — GitHub のリポジトリ構成を決める</span>
-      <h2>1 リポジトリ（同居）か、2 リポジトリ（分離）か？ かんたん診断</h2>
+      <h2>リポジトリは 1 つか 2 つか？ 大きなファイルはどこへ？ かんたん診断</h2>
       <div class="story-box">
         <strong>権限と履歴のキレイさで選ぶ：</strong>
-        アプリ本体と同じリポジトリに置く「1 リポ」は管理が 1 か所で手軽ですが、ファイルで自動保存すると開発の履歴に混ざり、送る人にアプリのコードの書き込み権限が要ります。下の 4 つの条件を切り替えて、今の状況に合う構成と理由を確かめてみましょう。
+        アプリ本体と同じリポジトリに置く「1 リポ」は管理が 1 か所で手軽ですが、ファイルで自動保存すると開発の履歴に混ざり、送る人にアプリのコードの書き込み権限が要ります。下の Q1〜Q4 を切り替えて、今の状況に合う構成と理由を確かめてみましょう。
+      </div>
+      <div class="story-box">
+        <strong>大きなファイルは GitHub に入れない：</strong>
+        CAD の実体・画像・動画・測定データは、GitHub に入れると重くなり、履歴から消すのも大変です。Git LFS は費用と全員の PC への導入が要り、引き継ぐ人の負担にもなります。<strong>社員なら誰でも使えるストレージ（Box など）があれば、重い実体はそこへ置き、GitHub の <code>run.json</code> には参照だけ</strong>を書きます。Q5・Q6 で、あなたの環境に合う置き場を確かめてみましょう。
       </div>
 
       <div class="figure-frame">
@@ -704,11 +746,31 @@
           </div>
 
           <div class="diag-result" id="diagResult"></div>
+
+          <div class="diag-list" id="storeList" style="margin-top:22px;">
+            <div class="diag-divider">🗄️ 大きなファイル（バイナリ）の置き場</div>
+            <div class="diag-row" data-q="q5">
+              <span class="diag-q">Q5. CAD の実体・画像・動画・測定データなど、大きなファイルも残しますか？</span>
+              <div class="yn-group">
+                <button type="button" class="yn-btn active" data-val="text">テキストの記録だけ（<code>run.json</code>・途中ログ）</button>
+                <button type="button" class="yn-btn" data-val="big">大きなファイルも残したい</button>
+              </div>
+            </div>
+            <div class="diag-row is-off" data-q="q6" id="diagRowQ6">
+              <span class="diag-q">Q6. 社員なら誰でも使えるストレージ（Box・OneDrive・社内 NAS など）はありますか？ <span class="diag-sub-note" id="diagQ6Note">（Q5 で「大きなファイルも」を選ぶと答えられます）</span></span>
+              <div class="yn-group">
+                <button type="button" class="yn-btn active" data-val="yes">ある（アプリを入れるだけで使える）</button>
+                <button type="button" class="yn-btn" data-val="no">ない（GitHub しかない）</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="store-result" id="storeResult"></div>
         </div>
 
         <div class="takeaway">
           <span class="takeaway-head">💡 STEP 3 の要点</span>
-          迷ったら<strong>「ファイルで自動保存するなら 2 リポ。Issue だけ・開発メンバーだけなら 1 リポでも可」</strong>です。2 リポにするときは、<code>run.json</code> に <strong><code>app_version</code>（アプリの版）と <code>skill</code>（スキルの版）</strong>を必ず入れておくと、どの版で失敗したか、直した後に失敗率が下がったかを追えます。
+          迷ったら<strong>「ファイルで自動保存するなら 2 リポ。Issue だけ・開発メンバーだけなら 1 リポでも可」</strong>です。2 リポにするときは、<code>run.json</code> に <strong><code>app_version</code>（アプリの版）と <code>skill</code>（スキルの版）</strong>を必ず入れておくと、どの版で失敗したか、直した後に失敗率が下がったかを追えます。大きなファイルは<strong>「重い実体は Box など、GitHub には参照だけ」</strong>が基本です（詳しくは <a href="02_github-architecture.md#5-大きなファイルバイナリはどこに置くか" style="color:var(--accent);font-weight:800;">02 章 5 節</a>）。
         </div>
       </div>
     </section>
@@ -762,7 +824,7 @@
             </div>
             <div class="guard-card">
               <h4>③ テキストだけ送る（CAD 実体は Box へ）</h4>
-              <p>GitHub は <strong>50 MiB で警告・100 MiB で拒否</strong>、リポジトリは 1 GB 未満が理想です。CAD 実体や画像は Box などに置き、<code>run.json</code> には保存先とハッシュ値だけを書きます。</p>
+              <p>GitHub は <strong>50 MiB で警告・100 MiB で拒否</strong>、リポジトリは 1 GB 未満が理想です。CAD 実体や画像は Box などに置き、<code>run.json</code> には保存先とハッシュ値だけを書きます（置き場は STEP 3 の Q5・Q6 で診断できます）。</p>
             </div>
             <div class="guard-card">
               <h4>④ Actions を使うなら <code>queue: max</code></h4>
@@ -934,8 +996,8 @@ export function startRun({ request, taskCategory, skill, appVersion, model }) {
       steps.push(s);
       appendFileSync(path.join(dir, "steps.jsonl"), JSON.stringify(s) + "\n");
     },
-    // outcome は "success" / "failure" / "partial" のどれか
-    finish(outcome) {
+    // outcome は "success" / "failure" / "partial" のどれか。artifacts は Box などに置いた大きなファイルの参照（02 章 5 節）
+    finish(outcome, artifacts = []) {
       const failed = outcome === "success" ? null : steps.findLast((s) => s.ok === false);
       const run = {
         schema_version: 1,
@@ -952,6 +1014,7 @@ export function startRun({ request, taskCategory, skill, appVersion, model }) {
         failed_step: failed ? { index: failed.i, tool: failed.tool } : null,
         error: failed ? { type: failed.error_type ?? "unknown", message: failed.error } : null,
         retries: steps.filter((s) => s.retry_of).length,
+        ...(artifacts.length ? { artifacts } : {}),
       };
       writeFileSync(path.join(dir, "run.json"), JSON.stringify(run, null, 2) + "\n");
       return run;
@@ -1401,7 +1464,7 @@ jobs:
       });
 
       /* STEP 3：1リポ vs 2リポ診断（4 条件・16 通り） */
-      const diagState = { q1: "auto", q2: "dev", q3: "single", q4: "fast" };
+      const diagState = { q1: "auto", q2: "dev", q3: "single", q4: "fast", q5: "text", q6: "yes" };
       const diagResult = document.getElementById("diagResult");
 
       function renderDiag() {
@@ -1477,7 +1540,62 @@ jobs:
           '<p style="margin:0;font-weight:700;color:var(--ink);">✅ ' + point + '</p>';
       }
 
-      document.querySelectorAll("#diagList .diag-row").forEach(row => {
+      /* STEP 3：大きなファイルの置き場（Q5・Q6） */
+      const storeResult = document.getElementById("storeResult");
+      const rowQ6 = document.getElementById("diagRowQ6");
+      const q6Note = document.getElementById("diagQ6Note");
+      const BIG_DOC = '<a href="02_github-architecture.md#5-大きなファイルバイナリはどこに置くか" style="color:var(--accent);font-weight:800;">02 章 5 節</a>';
+
+      function renderStore() {
+        const isBig = diagState.q5 === "big";
+        rowQ6.classList.toggle("is-off", !isBig);
+        q6Note.style.display = isBig ? "none" : "";
+
+        if (!isBig) {
+          storeResult.className = "store-result is-text";
+          storeResult.innerHTML =
+            '<h4>📄 GitHub だけで完結（追加の置き場は不要）</h4>' +
+            '<p>テキストの記録だけなら 1 件あたり数十 KB 程度なので、数千件たまっても GitHub で十分です。失敗したときのスクショ 1 枚くらいなら一緒に入れてもかまいません。</p>' +
+            '<p style="margin:0;font-weight:700;color:var(--ink);">✅ 実践ポイント：あとで CAD の実体や動画も残したくなったら、Q5 を切り替えて置き場を決めます。記録の形（<code>run.json</code>）はそのままで、<code>artifacts</code> に参照を足すだけです。</p>' +
+            '<div class="store-fig"><img src="assets/ks-15-file-size-meter.svg" alt="重さメーター：テキストは数KBでGitHubへ。CAD・動画・測定データは50MiBの警告や100MiBの拒否に近づく。1つ10MBでも100回足すと1GBに積み上がる" /></div>';
+          return;
+        }
+
+        if (diagState.q6 === "yes") {
+          storeResult.className = "store-result is-box";
+          storeResult.innerHTML =
+            '<h4>🗄️ おすすめ：重い実体は Box など、GitHub には参照だけ</h4>' +
+            '<div class="store-split">' +
+              '<div class="store-pane gh"><strong>GitHub（ナレッジ専用リポ）</strong><code>run.json</code>・<code>steps.jsonl</code>・エラーの原文<br>＝ 数える・探すもの</div>' +
+              '<div class="store-link">🔗<br>path<br>＋ sha256</div>' +
+              '<div class="store-pane bx"><strong>Box など（社内ストレージ）</strong><code>.step</code>・画像・動画・測定データ<br>＝ 必要なときに開くもの</div>' +
+            '</div>' +
+            '<p><strong>理由：</strong>社員なら誰でも、アプリ（Box Drive など）を入れるだけで使えます。権限も社内のルールのまま。Git LFS のような追加の費用や、全員の PC への設定、引き継ぐ人が仕組みを覚える手間がかかりません。</p>' +
+            '<ol class="store-steps">' +
+              '<li>各自の PC に Box Drive を入れる（Box のフォルダが普段のフォルダのように見える）</li>' +
+              '<li>チームの置き場を決める（例：<code>Box/cad-ai-knowledge/artifacts/</code>）</li>' +
+              '<li>アプリは実行後、大きなファイルをそこへコピーする（アップロードは Box Drive が裏で行う）</li>' +
+              '<li><code>run.json</code> の <code>artifacts</code> に置き場所・大きさ・ハッシュを書く。GitHub に送るのは <code>run.json</code> だけ</li>' +
+            '</ol>' +
+            '<p style="margin:0;font-weight:700;color:var(--ink);">✅ コード（<code>saveArtifact</code>）と細かい注意は ' + BIG_DOC + ' にあります。Box がない職場でも、OneDrive・SharePoint・社内 NAS などで同じ形に組めます。</p>' +
+            '<div class="store-fig"><img src="assets/ks-14-big-files-split.svg" alt="軽い記録はGitHubへ毎回、重い実体はBoxなどへ。run.jsonの参照（パスとハッシュ）で2つをつなぐ" /></div>';
+          return;
+        }
+
+        storeResult.className = "store-result is-none";
+        storeResult.innerHTML =
+          '<h4>🧭 社内ストレージがないなら、目的で選ぶ</h4>' +
+          '<p><strong>その前に：</strong>分析に要るのが寸法の数値や形の要約なら、実体ではなく<strong>数値や縮小版を <code>run.json</code> に書く</strong>だけで、GitHub だけで完結します。</p>' +
+          '<div class="store-opts">' +
+            '<div class="store-opt"><strong>Git LFS</strong><span class="when">少数・PR で差分を見たい</span>無料枠は保存・転送それぞれ月 10 GiB（Free・Pro）。全員の PC に Git LFS を入れ、対象のファイルを設定する。予算を $0 にしておけば、超えても課金されずその月は止まるだけ</div>' +
+            '<div class="store-opt"><strong>GitHub Releases</strong><span class="when">版ごとに配る</span>v1.2 のサンプル一式のように、版ごとに添付する。1 ファイル 2 GiB 未満。追加の費用なし</div>' +
+            '<div class="store-opt"><strong>クラウドのストレージ</strong><span class="when">大量・サービス化</span>実体を自動で大量に出し入れするとき。使った分だけの費用と、権限・鍵の管理が要る（04 章の段階 4）</div>' +
+          '</div>' +
+          '<p style="margin:0;font-weight:700;color:var(--ink);">✅ 実践ポイント：初めての人が後から引き継ぐなら、仕組みが少ないものほど安全です。会社で使えるストレージが見つかったら、Q6 を「ある」にして Box 型に切り替えます（' + BIG_DOC + '）。</p>' +
+          '<div class="store-fig"><img src="assets/ks-16-big-file-decision.svg" alt="大きなファイルの置き場を選ぶ分岐：なければGitHubだけ。社内ストレージがあればBoxなど＋参照。なければGit LFS・Releases・クラウドを目的で選ぶ" /></div>';
+      }
+
+      document.querySelectorAll("#diagList .diag-row, #storeList .diag-row").forEach(row => {
         const qKey = row.dataset.q;
         row.querySelectorAll(".yn-btn").forEach(btn => {
           btn.addEventListener("click", () => {
@@ -1485,10 +1603,12 @@ jobs:
             btn.classList.add("active");
             diagState[qKey] = btn.dataset.val;
             renderDiag();
+            renderStore();
           });
         });
       });
       renderDiag();
+      renderStore();
 
       /* STEP 4：分析 → スキル還元 4 ステップ */
       const LOOP_STEPS = [

@@ -1,11 +1,12 @@
 # 02. GitHub で作る実践構成 — 記録の形・送り方・置き場所
 
 この章では、**「共有」ボタンを押すと、その実行の結果と途中経過のログが GitHub に溜まっていく**仕組みを組み立てます。  
-決めることは 3 つだけです。
+決めることは 3 つです。CAD の実体のような大きなファイルも残すなら、4 つ目も決めます。
 
 1. **何を残すか**：1 回の実行を 1 フォルダにまとめる（→ 1 章）
 2. **どう送るか**：基本は「アプリが API で直接書き込む」（clone 不要、→ 2 章）
 3. **どこに置くか**：ナレッジ専用のリポジトリを 1 つ作る（→ 3 章）
+4. **大きなファイルはどこか**：重い実体は Box などの社内ストレージ、GitHub には参照だけ（→ 5 章）
 
 ---
 
@@ -149,14 +150,95 @@ runs/2026-11/20261128-091522_a1b2/
 3. **テキストだけ送る**：CAD の実体（`.step` 等）や画像は Git に入れず、Box などへ置きます。`run.json` には保存先とハッシュ値だけを書きます。
    - GitHub は 1 ファイル **50 MiB で警告・100 MiB で拒否**、リポジトリは **1 GB 未満が理想**です。
    - テキストだけなら 1 件あたり数十 KB 程度（目安）なので、数千件たまっても届きにくい大きさです。
-   - 詳しい運用は [大容量データは Git の外に置く](../agent-skill/05_large-files-outside-git.md) を参照してください。
+   - 置き場の選び方と、Box に置いて参照を書く手順は [5 章](#5-大きなファイルバイナリはどこに置くか) にあります。
 4. **Actions を使うなら `queue: max`**：`concurrency` の既定（`queue: single`）では、待っている実行が新しい実行に置き換えられて消えてしまいます。`queue: max` なら最大 100 件まで待てます。
    - 待機の順番は厳密には保証されませんが、1 実行 1 フォルダなら問題ありません。
    - Actions 標準の `GITHUB_TOKEN` で push しても別のワークフローは起動しないので、無限ループにもなりません。
 
 ---
 
-## 5. 機密情報の扱い
+## 5. 大きなファイル（バイナリ）はどこに置くか
+
+CAD の実体・画像・動画・測定データのような**大きなファイル**は、GitHub に入れるとリポジトリが重くなり、一度入れると履歴から消すのも大変です。  
+かといって **Git LFS**（Git で大きなファイルを扱う仕組み）は、容量に応じた費用がかかるうえ、全員の PC への導入が要り、**後から引き継ぐ人が仕組みを知らないと保守しにくい**という難点があります。
+
+そこで本ガイドのおすすめは、**重い実体は会社のストレージ（Box など）に置き、GitHub には軽い記録と「参照」だけを置く**分け方です。Box Drive のようなアプリは、社員なら入れるだけで使え、普段のフォルダと同じ感覚で扱えます。
+
+![軽い記録はGitHub、重い実体はBox。run.jsonの参照（パスとハッシュ）でつなぐ](assets/ks-14-big-files-split.svg)
+
+> [!NOTE]
+> **環境しだいで読み替えてください。** Box がない職場なら、OneDrive・SharePoint・Google ドライブ・社内 NAS など、**「社員なら誰でも、入れるだけで使えるストレージ」** を選べば同じ形で組めます。
+
+### 何をどちらに置くか
+
+| 置き場 | 置くもの | 理由 |
+|---|---|---|
+| **GitHub**（ナレッジ専用リポ） | `run.json`・`steps.jsonl`・`notes.md`、エラーの原文、再現に要る小さなテキスト（入力した寸法・パラメータなど） | 毎回残して、**数える・探す・差分を見る**もの。テキストなら 1 件あたり数十 KB 程度 |
+| **Box など**（社内ストレージ） | CAD の実体（`.step` など）、画像・スクショ、動画、測定データ、大きな入力ファイル | 重いもの。数えるのではなく、**必要なときに開いて見る**もの |
+
+迷ったら **「集計や検索に使うか？」** で分けます。使うならテキストにして GitHub へ、見るだけなら Box へ置きます。
+
+### どのくらいの重さから外に出すか
+
+![重さメーター：テキストは数KBでGitHubへ。CAD・動画・測定データは50MiBの警告や100MiBの拒否に近づく。1つ10MBでも100回足すと1GBに積み上がる](assets/ks-15-file-size-meter.svg)
+
+- GitHub は 1 ファイル **50 MiB で警告・100 MiB で拒否**、リポジトリ全体は **1 GB 未満が理想**です。
+- 本当に気をつけたいのは「1 つは小さいが、毎回足すもの」です。Git は履歴を消さないので、**10 MB の CAD を 100 回足すと 1 GB** に積み上がります。
+- 失敗したときのスクショ 1 枚（数百 KB）くらいなら GitHub に入れてもかまいません。毎回付けるなら Box に置きます。
+
+### 置き場の選び方
+
+![大きなファイルの置き場を選ぶ分岐：なければGitHubだけ。社内ストレージがあればBoxなど＋参照。なければGit LFS・Releases・クラウドを目的で選ぶ](assets/ks-16-big-file-decision.svg)
+
+| 置き場 | 向いている場面 | 費用 | 初めての人・引き継ぐ人の手間 |
+|---|---|---|---|
+| **社内ストレージ＋参照**（Box・OneDrive・社内 NAS など。**おすすめ**） | 会社にすでにあり、社員なら誰でも使える | 追加なし（今の契約のまま） | ◎ アプリ（Box Drive など）を入れるだけ。権限も社内のルールのまま |
+| **Git LFS** | ファイルの数が少なく、コードと同じ PR で差し替えを見たい | 無料枠は保存・転送それぞれ月 10 GiB（Free・Pro）／250 GiB（Team）。超えた分は課金か、その月は停止 | △ 全員の PC に Git LFS を入れ、どのファイルを LFS にするかの設定が要る。知らない人には中身の代わりの小さな目印（ポインタ）に見えて戸惑いやすい |
+| **GitHub Releases** | 版ごとに配る成果物（例：v1.2 のサンプル CAD 一式） | 追加なし | ○ 画面から添付するだけ。1 ファイル 2 GiB 未満 |
+| **クラウドのストレージ** | 大量の実体を自動で出し入れする。サービスにする（[04 章](04_evolution-db-cloud.md) の段階 4） | 使った分だけ | △ 権限や鍵の管理が要る |
+
+> [!TIP]
+> **その前に「縮められないか」を考えます。** 分析に要るのが寸法の数値や形の要約なら、実体ではなく**数値や縮小版を `run.json` に書く**だけで済み、GitHub だけで完結します。
+>
+> **Git LFS を試すなら**、GitHub の予算（Budget）を $0 にしておくと、無料枠を超えても課金されず、その月は使えなくなるだけです。
+
+### Box に置いて、`run.json` に参照を書く手順
+
+1. **各自の PC に Box Drive を入れる**：Box のフォルダが、普段のフォルダのように見えるようになります。
+2. **チームの置き場を決める**：例 `Box/cad-ai-knowledge/artifacts/`。メンバーに編集権限を付けます。
+3. **アプリは実行後、大きなファイルをそこへコピーする**：アップロードは Box Drive が裏で行います（下のコード）。
+4. **`run.json` の `artifacts` に、置き場所・大きさ・ハッシュを書く**：GitHub に送るのは `run.json` だけです（[03 章の雛形①](03_analyze-to-skills.md)）。ハッシュ（`sha256`）は中身の“指紋”で、後で開いたファイルがその実行のものと同じかを確かめられます。
+
+```js
+// knowledge-log.mjs に足す：大きなファイルを Box Drive の同期フォルダへコピーし、run.json に書く参照を返す
+import { copyFileSync, createReadStream, mkdirSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
+import path from "node:path";
+
+const BOX_ROOT = process.env.KNOWLEDGE_BOX_ROOT;   // 例：C:\Users\<you>\Box（PC ごとに違うので環境変数で受け取る）
+const BOX_DIR = "cad-ai-knowledge/artifacts";
+
+export async function saveArtifact(runId, file, kind) {
+  const rel = [BOX_DIR, runId.slice(0, 4) + "-" + runId.slice(4, 6), runId, path.basename(file)].join("/");
+  mkdirSync(path.dirname(path.join(BOX_ROOT, rel)), { recursive: true });
+  copyFileSync(file, path.join(BOX_ROOT, rel));            // アップロードは Box Drive が裏で行う
+  const hash = createHash("sha256");
+  for await (const chunk of createReadStream(file)) hash.update(chunk);   // 大きなファイルも少しずつ読む
+  return { kind, storage: "box", path: rel, bytes: statSync(file).size, sha256: hash.digest("hex") };
+}
+
+// 使い方：実行が終わったら、参照を finish に渡す（run.json の artifacts に入る）
+// const art = await saveArtifact(run.runId, "out/part.step", "step");
+// run.finish("failure", [art]);
+```
+
+- 共有ボタン（雛形②の `shareRun`）は、もともと `.json`・`.jsonl`・`.md` しか送りません。大きなファイルが GitHub に紛れ込むことはありません。
+- 分析する人は、`run.json` の `path` から Box のファイルを開きます。Box の権限で守られるので、GitHub しか見られない人には実体は見えません。
+- 「どのファイルが正か」を目録で管理したり、AI から Box に届かせたりする方法は、[大容量データは Git の外に置く](../agent-skill/05_large-files-outside-git.md) にまとめています。
+
+---
+
+## 6. 機密情報の扱い
 
 1. **送り先を絞る**：送り先は Private のナレッジ専用リポだけにし、メンバーも絞ります。
 2. **伏せ字とプレビューを必ず通す**：このガイドは原因を調べるために依頼文も途中ログも残す方針なので、そのぶん送る前の確認を省かないでください。

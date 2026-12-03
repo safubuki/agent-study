@@ -41,7 +41,7 @@
 
 - トークンを渡せる人は経路 A のまま。渡したくない人は Issue 経由（経路 B＋C）か、dispatch 経由（経路 D）で送る（[02 章](02_github-architecture.md)）
 - どの経路で届いても、Actions が同じ `runs/` の形にそろえるので、集計はそのまま使える
-- CAD の `.step` など大きな成果物は Box などに置き（案④）、`run.json` には参照先だけを書く（[大容量データは Git の外に置く](../agent-skill/05_large-files-outside-git.md)）
+- CAD の `.step` など大きな成果物は Box などに置き（案④）、`run.json` には参照先だけを書く（[02 章 5 節：大きなファイルの置き場](02_github-architecture.md#5-大きなファイルバイナリはどこに置くか)）。Box がない職場なら OneDrive・社内 NAS などでも同じ形で組めます
 
 **次へ進む合図**：1 日数百件を超える、スクリプトでの集計が重い、検索画面がほしい
 

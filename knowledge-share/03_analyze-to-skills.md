@@ -73,7 +73,7 @@
 
 - `outcome` は `success`・`failure`・`partial`（部分的に成功）の 3 つに固定します。
 - 成功のときは `failed_step` と `error` を `null` にします。
-- `artifacts`（CAD 実体の置き場所）は、Box などに保存したときだけ書きます。
+- `artifacts`（CAD 実体の置き場所）は、Box などに保存したときだけ書きます。置き場の選び方とコードは [02 章 5 節](02_github-architecture.md#5-大きなファイルバイナリはどこに置くか) にあります。
 
 **`steps.jsonl`**（途中経過の生ログ。1 行 1 手順）
 
@@ -132,8 +132,8 @@ export function startRun({ request, taskCategory, skill, appVersion, model }) {
       steps.push(s);
       appendFileSync(path.join(dir, "steps.jsonl"), JSON.stringify(s) + "\n");
     },
-    // outcome は "success" / "failure" / "partial" のどれか
-    finish(outcome) {
+    // outcome は "success" / "failure" / "partial" のどれか。artifacts は Box などに置いた大きなファイルの参照（02 章 5 節）
+    finish(outcome, artifacts = []) {
       const failed = outcome === "success" ? null : steps.findLast((s) => s.ok === false);
       const run = {
         schema_version: 1,
@@ -150,6 +150,7 @@ export function startRun({ request, taskCategory, skill, appVersion, model }) {
         failed_step: failed ? { index: failed.i, tool: failed.tool } : null,
         error: failed ? { type: failed.error_type ?? "unknown", message: failed.error } : null,
         retries: steps.filter((s) => s.retry_of).length,
+        ...(artifacts.length ? { artifacts } : {}),
       };
       writeFileSync(path.join(dir, "run.json"), JSON.stringify(run, null, 2) + "\n");
       return run;

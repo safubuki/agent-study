@@ -1,8 +1,8 @@
 # sources.md — 出典一覧（knowledge-share）
 
-`knowledge-share/` のガイド（`README.md`、`00`〜`04` 章、`interactive-guide.html`、SVG 図 13 枚）で根拠にした資料の一覧です。
+`knowledge-share/` のガイド（`README.md`、`00`〜`04` 章、`interactive-guide.html`、SVG 図 16 枚）で根拠にした資料の一覧です。
 
-- **確認日**：2026-11-28
+- **確認日**：2026-11-28（G15〜G17 は 2026-12-03）
 - **方針**：公式ドキュメント・本人の記事・公式 README は、URL の本文で該当箇所を確かめてから使っています。
 - **注意**：GitHub の上限や料金などの数字は変わることがあります。使う前に公式ページで最新の値を確認してください。
 
@@ -21,11 +21,14 @@
 | **G7** | **GitHub Docs：Syntax for GitHub's form schema**<br/>https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-githubs-form-schema | ・各要素の `id` が、URL で事前入力するときのキーになる。<br/>・`textarea` に `render` を指定すると、送信した内容が本文の中でコードブロックになる。 | 02, 03 |
 | **G8** | **GitHub Docs：REST API endpoints for Git database（trees / commits / refs）**<br/>https://docs.github.com/en/rest/git/trees<br/>https://docs.github.com/en/rest/git/commits<br/>https://docs.github.com/en/rest/git/refs | ・ツリーを作るとき、各ファイルに `content`（中身の文字列）を渡すと GitHub がファイルを作る。`base_tree` を指定すると既存のファイルを残したまま足せる。<br/>・作ったツリーからコミットを作り、`main` の参照を更新する。参照の更新は `force` が既定で false で、他の人の作業を上書きしない。 | 02, 03 |
 | **G9** | **GitHub Docs：Managing your personal access tokens**<br/>https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens | ・GitHub は Classic PAT より Fine-grained PAT を推奨。特定のリポジトリ・最小限の権限に絞れる。 | 02, 03 |
-| **G10** | **GitHub Docs：About large files on GitHub**<br/>https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github | ・1 ファイル 50 MiB で警告、100 MiB で拒否。<br/>・リポジトリは 1 GB 未満が理想、5 GB 未満を強く推奨。 | 02, HTML, ks-05 |
+| **G10** | **GitHub Docs：About large files on GitHub**<br/>https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github | ・1 ファイル 50 MiB で警告、100 MiB で拒否。<br/>・リポジトリは 1 GB 未満が理想、5 GB 未満を強く推奨。 | 02, HTML, ks-05, ks-15 |
 | **G11** | **GitHub Docs：GitHub Actions billing**<br/>https://docs.github.com/en/billing/concepts/product-billing/github-actions | ・無料枠は分数ではなく金額（`included compute usage`）。GitHub Free / Free for organizations は月 $12 USD・Artifact 保存 500 MB、GitHub Team は月 $18 USD・2 GB。標準 Linux ランナーは $0.006/分。<br/>・パブリックリポジトリの標準ランナーは無料。 | 00 |
 | **G12** | **GitHub CLI 公式マニュアル：`gh issue list`**<br/>https://cli.github.com/manual/gh_issue_list | ・`--json` で Issue の一覧を JSON で取り出せる（`--label` で絞り込み可）。 | 01 |
 | **G13** | **GitHub Docs：Repository roles for an organization**<br/>https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization | ・ロールは Read／Triage／Moderate／Write／Maintain／Admin。どのロールでも読む（pull）ことができ、push できるのは Write 以上。書き込みだけのロールはない。 | 02, ks-08, ks-09 |
 | **G14** | **GitHub Docs：Rate limits for the REST API**<br/>https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api | ・認証したユーザーの通常の上限は 1 時間 5,000 リクエスト。<br/>・別枠の上限として、書き込み系（content-generating）のリクエストは、おおむね 1 分 80 回・1 時間 500 回まで。 | 04, ks-10 |
+| **G15** | **GitHub Docs：Git Large File Storage billing**<br/>https://docs.github.com/en/billing/concepts/product-billing/git-lfs | ・無料で使える量（保存・転送それぞれ月あたり）：GitHub Free・Pro・Free for organizations は 10 GiB、Team・Enterprise Cloud は 250 GiB。<br/>・超えた分は転送が GiB ごと、保存が時間あたりで課金される。予算を $0 にすると課金されず、その月の残りは Git LFS が止まる。 | 02, HTML, ks-16 |
+| **G16** | **GitHub Docs：About Git Large File Storage**<br/>https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage | ・Git LFS で扱える 1 ファイルの上限は Free・Pro 2 GB、Team 4 GB、Enterprise Cloud 5 GB。<br/>・リポジトリにはファイルの代わりにポインタ（`version`・`oid`・`size` の小さなテキスト）が入る。 | 02, ks-15 |
+| **G17** | **GitHub Docs：About releases**<br/>https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases | ・リリースに添付するファイルは 1 つ 2 GiB 未満。1 リリースに 1000 個まで。<br/>・リリース全体の大きさと転送量には上限がない。 | 02, HTML, ks-16 |
 
 ---
 
@@ -68,5 +71,6 @@
 - スキルへの採用を人が PR で決める運用（研究から直接導かれる結論ではなく、小さいチームで責任と品質を保つための判断）
 - 20〜50 件で傾向が見え始める、週 1 回 30 分、という目安
 - テキストだけなら 1 件あたり数十 KB 程度、という容量の見積もり
+- 大きなファイルは「社員なら誰でも使えるストレージ（Box など）＋ `run.json` に参照」をおすすめとし、Git LFS をその次の選択肢とする判断（初めての人や引き継ぐ人の保守のしやすさを優先した、本ガイドの提案）
 - 立ち上げ初期の規模感（2〜3 人〜少数の試用メンバー）と、成長ステップ（Step A → B → C）
 - GitHub → 集計用 DB → 社内 DB → クラウドの 4 段階と、それぞれの「進む合図」、DB の表の例、クラウドのサービスの対応表（例として挙げたサービス名は、役割の目安）

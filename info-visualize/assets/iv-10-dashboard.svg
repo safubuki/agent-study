@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="ダッシュボードの組み立て。上に絞り込み、その下に数字のタイル、真ん中に推移の折れ線と内訳の横棒、いちばん下に明細の表。絞り込みを切り替えると、全部が同じ条件で変わる" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">
+<defs><linearGradient id="v10bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#fdf4ff"/></linearGradient></defs>
+<rect width="960" height="440" rx="18" fill="url(#v10bg)" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="480" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">ダッシュボード：上から、絞る → 数字 → 推移と内訳 → 明細</text>
+<rect x="40" y="58" width="880" height="366" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<rect x="60" y="72" width="78" height="28" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="99" y="91" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155">全部</text>
+<rect x="148" y="72" width="78" height="28" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="187" y="91" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155">A 社</text>
+<rect x="236" y="72" width="78" height="28" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="275" y="91" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155">B 社</text>
+<rect x="60" y="72" width="78" height="28" rx="14" fill="none" stroke="#a21caf" stroke-width="3"><animate attributeName="x" values="60;60;148;148;236;236;60" keyTimes="0;0.3;0.33;0.63;0.66;0.96;1" dur="9s" repeatCount="indefinite"/></rect>
+<text x="900" y="91" text-anchor="end" font-size="12" font-weight="800" fill="#a21caf">① 絞り込み（全部に効く）</text>
+<rect x="60" y="112" width="200" height="64" rx="10" fill="#f8fafc" stroke="#e2e8f0"/><text x="74" y="134" font-size="12" font-weight="700" fill="#64748b">実行</text>
+<text x="74" y="164" font-size="24" font-weight="800" fill="#0f172a" opacity="1">128<animate attributeName="opacity" values="1;1;0;0;0;0;0;1" keyTimes="0;0.31;0.32;0.64;0.65;0.97;0.98;1" dur="9s" repeatCount="indefinite"/></text>
+<text x="74" y="164" font-size="24" font-weight="800" fill="#0f172a" opacity="0">74<animate attributeName="opacity" values="0;0;1;1;0;0;0;0" keyTimes="0;0.31;0.32;0.64;0.65;0.97;0.98;1" dur="9s" repeatCount="indefinite"/></text>
+<text x="74" y="164" font-size="24" font-weight="800" fill="#0f172a" opacity="0">54<animate attributeName="opacity" values="0;0;0;0;1;1;0;0" keyTimes="0;0.31;0.32;0.64;0.65;0.97;0.98;1" dur="9s" repeatCount="indefinite"/></text>
+<rect x="274" y="112" width="200" height="64" rx="10" fill="#f8fafc" stroke="#e2e8f0"/><text x="288" y="134" font-size="12" font-weight="700" fill="#64748b">成功</text>
+<text x="288" y="164" font-size="24" font-weight="800" fill="#0f172a" opacity="1">86%<animate attributeName="opacity" values="1;1;0;0;0;0;0;1" keyTimes="0;0.31;0.32;0.64;0.65;0.97;0.98;1" dur="9s" repeatCount="indefinite"/></text>
+<text x="288" y="164" font-size="24" font-weight="800" fill="#0f172a" opacity="0">91%<animate attributeName="opacity" values="0;0;1;1;0;0;0;0" keyTimes="0;0.31;0.32;0.64;0.65;0.97;0.98;1" dur="9s" repeatCount="indefinite"/></text>
+<text x="288" y="164" font-size="24" font-weight="800" fill="#0f172a" opacity="0">79%<animate attributeName="opacity" values="0;0;0;0;1;1;0;0" keyTimes="0;0.31;0.32;0.64;0.65;0.97;0.98;1" dur="9s" repeatCount="indefinite"/></text>
+<rect x="488" y="112" width="200" height="64" rx="10" fill="#f8fafc" stroke="#e2e8f0"/><text x="502" y="134" font-size="12" font-weight="700" fill="#64748b">失敗</text>
+<text x="502" y="164" font-size="24" font-weight="800" fill="#0f172a" opacity="1">18<animate attributeName="opacity" values="1;1;0;0;0;0;0;1" keyTimes="0;0.31;0.32;0.64;0.65;0.97;0.98;1" dur="9s" repeatCount="indefinite"/></text>
+<text x="502" y="164" font-size="24" font-weight="800" fill="#0f172a" opacity="0">7<animate attributeName="opacity" values="0;0;1;1;0;0;0;0" keyTimes="0;0.31;0.32;0.64;0.65;0.97;0.98;1" dur="9s" repeatCount="indefinite"/></text>
+<text x="502" y="164" font-size="24" font-weight="800" fill="#0f172a" opacity="0">11<animate attributeName="opacity" values="0;0;0;0;1;1;0;0" keyTimes="0;0.31;0.32;0.64;0.65;0.97;0.98;1" dur="9s" repeatCount="indefinite"/></text>
+<rect x="702" y="112" width="200" height="64" rx="10" fill="#f8fafc" stroke="#e2e8f0"/><text x="716" y="134" font-size="12" font-weight="700" fill="#64748b">平均</text>
+<text x="716" y="164" font-size="24" font-weight="800" fill="#0f172a" opacity="1">48 秒<animate attributeName="opacity" values="1;1;0;0;0;0;0;1" keyTimes="0;0.31;0.32;0.64;0.65;0.97;0.98;1" dur="9s" repeatCount="indefinite"/></text>
+<text x="716" y="164" font-size="24" font-weight="800" fill="#0f172a" opacity="0">41 秒<animate attributeName="opacity" values="0;0;1;1;0;0;0;0" keyTimes="0;0.31;0.32;0.64;0.65;0.97;0.98;1" dur="9s" repeatCount="indefinite"/></text>
+<text x="716" y="164" font-size="24" font-weight="800" fill="#0f172a" opacity="0">57 秒<animate attributeName="opacity" values="0;0;0;0;1;1;0;0" keyTimes="0;0.31;0.32;0.64;0.65;0.97;0.98;1" dur="9s" repeatCount="indefinite"/></text>
+<rect x="60" y="188" width="510" height="160" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<path d="M70 220 H560" stroke="#e7e7e7" stroke-width="1"/>
+<path d="M70 260 H560" stroke="#e7e7e7" stroke-width="1"/>
+<path d="M70 300 H560" stroke="#e7e7e7" stroke-width="1"/>
+<path d="M70 340 H560" stroke="#e7e7e7" stroke-width="1"/>
+<path d="M70 330 L130 300 L190 310 L250 270 L310 280 L370 240 L430 250 L490 220 L550 230" fill="none" stroke="#257de0" stroke-width="2.6" stroke-linejoin="round"><animate attributeName="d" values="M70 330 L130 300 L190 310 L250 270 L310 280 L370 240 L430 250 L490 220 L550 230;M70 330 L130 300 L190 310 L250 270 L310 280 L370 240 L430 250 L490 220 L550 230;M70 300 L130 290 L190 260 L250 262 L310 240 L370 236 L430 214 L490 210 L550 200;M70 300 L130 290 L190 260 L250 262 L310 240 L370 236 L430 214 L490 210 L550 200;M70 340 L130 330 L190 336 L250 300 L310 318 L370 290 L430 300 L490 270 L550 276;M70 340 L130 330 L190 336 L250 300 L310 318 L370 290 L430 300 L490 270 L550 276;M70 330 L130 300 L190 310 L250 270 L310 280 L370 240 L430 250 L490 220 L550 230" keyTimes="0;0.3;0.33;0.63;0.66;0.96;1" dur="9s" repeatCount="indefinite"/></path>
+<text x="72" y="206" font-size="12" font-weight="800" fill="#64748b">推移</text>
+<rect x="584" y="188" width="316" height="160" rx="10" fill="#f8fafc" stroke="#e2e8f0"/><text x="598" y="206" font-size="12" font-weight="800" fill="#64748b">内訳（多い順）</text>
+<rect x="640" y="220" width="200" height="16" rx="3" fill="#257de0"><animate attributeName="width" values="200;200;170;170;210;210;200" keyTimes="0;0.3;0.33;0.63;0.66;0.96;1" dur="9s" repeatCount="indefinite"/></rect>
+<rect x="598" y="222" width="32" height="12" rx="3" fill="#e2e8f0"/>
+<rect x="640" y="250" width="150" height="16" rx="3" fill="#257de0"><animate attributeName="width" values="150;150;160;160;110;110;150" keyTimes="0;0.3;0.33;0.63;0.66;0.96;1" dur="9s" repeatCount="indefinite"/></rect>
+<rect x="598" y="252" width="32" height="12" rx="3" fill="#e2e8f0"/>
+<rect x="640" y="280" width="90" height="16" rx="3" fill="#257de0"><animate attributeName="width" values="90;90;70;70;100;100;90" keyTimes="0;0.3;0.33;0.63;0.66;0.96;1" dur="9s" repeatCount="indefinite"/></rect>
+<rect x="598" y="282" width="32" height="12" rx="3" fill="#e2e8f0"/>
+<rect x="640" y="310" width="50" height="16" rx="3" fill="#257de0"><animate attributeName="width" values="50;50;40;40;60;60;50" keyTimes="0;0.3;0.33;0.63;0.66;0.96;1" dur="9s" repeatCount="indefinite"/></rect>
+<rect x="598" y="312" width="32" height="12" rx="3" fill="#e2e8f0"/>
+<rect x="60" y="360" width="840" height="52" rx="10" fill="#f8fafc" stroke="#e2e8f0"/><text x="72" y="380" font-size="12" font-weight="800" fill="#64748b">明細</text>
+<rect x="120" y="372" width="110" height="9" rx="4" fill="#e2e8f0"/>
+<rect x="270" y="372" width="97" height="9" rx="4" fill="#e2e8f0"/>
+<rect x="420" y="372" width="84" height="9" rx="4" fill="#e2e8f0"/>
+<rect x="570" y="372" width="71" height="9" rx="4" fill="#e2e8f0"/>
+<rect x="720" y="372" width="98" height="9" rx="4" fill="#e2e8f0"/>
+<rect x="120" y="390" width="103" height="9" rx="4" fill="#e2e8f0"/>
+<rect x="270" y="390" width="90" height="9" rx="4" fill="#e2e8f0"/>
+<rect x="420" y="390" width="77" height="9" rx="4" fill="#e2e8f0"/>
+<rect x="570" y="390" width="104" height="9" rx="4" fill="#e2e8f0"/>
+<rect x="720" y="390" width="91" height="9" rx="4" fill="#e2e8f0"/>
+</svg>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="1枚の知識カードの中身。人が書いたカードには、ID、種類、強さ、対象（顧客Aと穴あけ）、検査の名前、根拠、担当がある。対象はアプリが選ぶ鍵に、強さと検査はコードの検査に、根拠はどこから来たかに、担当は誰が直すかにつながる" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">
+  <defs>
+    <linearGradient id="k6bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#f7fee7"/>
+    </linearGradient>
+    <marker id="k6arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4d7c0f"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="440" rx="18" fill="url(#k6bg)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">1 枚のカード：書く欄と、それを使う仕組み</text>
+
+  <!-- 人が書く -->
+  <g transform="translate(108 220)">
+    <circle cx="0" cy="-26" r="15" fill="#ffffff" stroke="#334155" stroke-width="2.6"/>
+    <path d="M-28 22 C-28 -2 -14 -8 0 -8 C14 -8 28 -2 28 22 Z" fill="#ffffff" stroke="#334155" stroke-width="2.6"/>
+    <g transform="translate(30 4) rotate(35)">
+      <g>
+        <rect x="-4" y="-22" width="8" height="34" rx="2" fill="#fde68a" stroke="#a16207" stroke-width="1.8"/>
+        <path d="M -4 12 L 0 20 L 4 12 Z" fill="#334155"/>
+        <animateTransform attributeName="transform" type="translate" values="0 0; 0 -6; 0 0" dur="1.4s" repeatCount="indefinite"/>
+      </g>
+    </g>
+  </g>
+  <text x="108" y="272" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">人が書く</text>
+  <path d="M 160 220 H 262" stroke="#4d7c0f" stroke-width="2.6" stroke-dasharray="6 5" marker-end="url(#k6arr)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- カード本体 -->
+  <rect x="276" y="62" width="330" height="352" rx="16" fill="#ffffff" stroke="#b45309" stroke-width="2.6"/>
+  <path d="M 276 96 V 78 A 16 16 0 0 1 292 62 H 590 A 16 16 0 0 1 606 78 V 96 Z" fill="#b45309"/>
+  <text x="296" y="85" font-size="13" font-weight="800" fill="#ffffff" font-family="Consolas, monospace">customers/a-corp/C-A-003.md</text>
+
+  <g font-family="Consolas, monospace" font-size="13" fill="#475569">
+    <text x="296" y="126">id</text>
+    <text x="296" y="164">kind</text>
+    <text x="296" y="202">strength</text>
+    <text x="296" y="240">applies_to</text>
+    <text x="296" y="278">check</text>
+    <text x="296" y="316">source</text>
+    <text x="296" y="354">owner</text>
+  </g>
+  <g font-size="13" font-weight="800">
+    <text x="400" y="126" fill="#0f172a" font-family="Consolas, monospace">C-A-003</text>
+    <rect x="398" y="148" width="74" height="24" rx="12" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+    <text x="435" y="165" text-anchor="middle" fill="#92400e">顧客別</text>
+    <g fill="#be123c"><circle cx="408" cy="197" r="6.5"/><circle cx="428" cy="197" r="6.5"/><circle cx="448" cy="197" r="6.5"/></g>
+    <text x="464" y="202" fill="#9f1239" font-family="Consolas, monospace">must</text>
+    <rect x="398" y="224" width="70" height="24" rx="12" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+    <text x="433" y="241" text-anchor="middle" fill="#92400e">顧客 A</text>
+    <rect x="476" y="224" width="70" height="24" rx="12" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.8"/>
+    <text x="511" y="241" text-anchor="middle" fill="#5b21b6">穴あけ</text>
+    <text x="400" y="278" fill="#9f1239" font-family="Consolas, monospace">min_hole_pitch</text>
+    <text x="400" y="316" fill="#0f172a" font-family="Consolas, monospace">L-012</text>
+    <rect x="398" y="338" width="90" height="24" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+    <text x="443" y="355" text-anchor="middle" fill="#334155">営業担当</text>
+  </g>
+  <line x1="292" y1="374" x2="590" y2="374" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="296" y="398" font-size="12.5" fill="#64748b">本文：ルール ・ なぜ ・ 良い例と悪い例</text>
+
+  <!-- 欄 → 使う仕組み -->
+  <g fill="none" stroke-width="2.2" stroke-dasharray="5 5">
+    <path d="M 552 236 C 620 236, 640 152, 702 152" stroke="#4d7c0f"/>
+    <path d="M 506 198 C 610 198, 640 236, 702 236" stroke="#be123c"/>
+    <path d="M 520 274 C 610 274, 640 240, 702 240" stroke="#be123c"/>
+    <path d="M 450 312 C 600 312, 640 316, 702 316" stroke="#475569"/>
+    <path d="M 494 350 C 600 350, 640 392, 702 392" stroke="#475569"/>
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- 選ぶ（鍵＋歯車） -->
+  <g transform="translate(736 152)">
+    <circle r="26" fill="none" stroke="#a3e635" stroke-width="9" stroke-dasharray="6.5 5.6">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="19" fill="#ffffff" stroke="#4d7c0f" stroke-width="2.2"/>
+    <circle cx="-5" cy="0" r="5" fill="none" stroke="#b45309" stroke-width="2.6"/>
+    <path d="M 0 0 H 11 M 7 0 V 5" stroke="#b45309" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <text x="776" y="148" font-size="14" font-weight="800" fill="#4d7c0f">選ぶ</text>
+  <text x="776" y="166" font-size="11.5" fill="#64748b">どの依頼で渡すか</text>
+
+  <!-- 検査 -->
+  <g transform="translate(736 238)">
+    <path d="M0 -26 L21 -17 V0 C21 14 11 22 0 27 C-11 22 -21 14 -21 0 V-17 Z" fill="#fff1f2" stroke="#be123c" stroke-width="2.4"/>
+    <path d="M -9 0 L -3 6 L 10 -7" stroke="#15803d" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <animate attributeName="opacity" values="0.25;1;1;0.25" keyTimes="0;0.3;0.8;1" dur="2.2s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <text x="776" y="234" font-size="14" font-weight="800" fill="#be123c">検査</text>
+  <text x="776" y="252" font-size="11.5" fill="#64748b">コードで止める</text>
+
+  <!-- どこから来たか（ループ） -->
+  <g transform="translate(736 316)">
+    <circle r="18" fill="none" stroke="#0e7490" stroke-width="3.2" stroke-dasharray="84 30" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="5" fill="#0e7490"/>
+  </g>
+  <text x="776" y="312" font-size="14" font-weight="800" fill="#0e7490">根拠</text>
+  <text x="776" y="330" font-size="11.5" fill="#64748b">どの失敗・教訓から</text>
+
+  <!-- 誰が直すか -->
+  <g transform="translate(736 392)">
+    <circle cx="0" cy="-9" r="8" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+    <path d="M-15 16 C-15 3 -7 0 0 0 C7 0 15 3 15 16 Z" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+  </g>
+  <text x="776" y="390" font-size="14" font-weight="800" fill="#334155">担当</text>
+  <text x="776" y="408" font-size="11.5" fill="#64748b">誰が見直すか</text>
+</svg>

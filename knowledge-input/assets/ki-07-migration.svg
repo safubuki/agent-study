@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="フェーズ2への移し方。混ざったスキルのフォルダから、カードを1枚ずつ仕分ける。手順はskillsに残し、絶対ルール・職場のルール・顧客別ルール・ノウハウはknowledgeの4つの引き出しに入れる。棚卸し、仕分け、カード化、選んで渡すの4ステップ" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">
+  <defs>
+    <linearGradient id="k7bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#f7fee7"/>
+    </linearGradient>
+    <g id="k7R"><rect width="30" height="38" rx="5" fill="#ffffff" stroke="#be123c" stroke-width="2"/><path d="M0 8 V5 A5 5 0 0 1 5 0 H25 A5 5 0 0 1 30 5 V8 Z" fill="#be123c"/><g stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"><path d="M6 17 H24"/><path d="M6 24 H20"/><path d="M6 31 H22"/></g></g>
+    <g id="k7B"><rect width="30" height="38" rx="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/><path d="M0 8 V5 A5 5 0 0 1 5 0 H25 A5 5 0 0 1 30 5 V8 Z" fill="#1d4ed8"/><g stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"><path d="M6 17 H24"/><path d="M6 24 H20"/><path d="M6 31 H22"/></g></g>
+    <g id="k7A"><rect width="30" height="38" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="2"/><path d="M0 8 V5 A5 5 0 0 1 5 0 H25 A5 5 0 0 1 30 5 V8 Z" fill="#b45309"/><g stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"><path d="M6 17 H24"/><path d="M6 24 H20"/><path d="M6 31 H22"/></g></g>
+    <g id="k7V"><rect width="30" height="38" rx="5" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/><path d="M0 8 V5 A5 5 0 0 1 5 0 H25 A5 5 0 0 1 30 5 V8 Z" fill="#6d28d9"/><g stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"><path d="M6 17 H24"/><path d="M6 24 H20"/><path d="M6 31 H22"/></g></g>
+    <g id="k7S"><rect width="30" height="38" rx="5" fill="#ffffff" stroke="#475569" stroke-width="2"/><path d="M0 8 V5 A5 5 0 0 1 5 0 H25 A5 5 0 0 1 30 5 V8 Z" fill="#475569"/><g fill="#475569"><circle cx="8" cy="17" r="2.4"/><circle cx="8" cy="24" r="2.4"/><circle cx="8" cy="31" r="2.4"/></g><g stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"><path d="M13 17 H24"/><path d="M13 24 H22"/><path d="M13 31 H23"/></g></g>
+    <marker id="k7arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4d7c0f"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="440" rx="18" fill="url(#k7bg)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">仕分けて、構造にする</text>
+
+  <!-- 前：混ざったフォルダ -->
+  <path d="M 40 74 H 140 L 158 92 H 320 V 360 H 40 Z" fill="#fefce8" stroke="#a16207" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="56" y="90" font-size="13" font-weight="800" fill="#713f12" font-family="Consolas, monospace">skills/</text>
+  <g opacity="0.9">
+    <use href="#k7B" transform="translate(62 112) rotate(-8)"/>
+    <use href="#k7V" transform="translate(110 118) rotate(6)"/>
+    <use href="#k7S" transform="translate(160 108) rotate(-4)"/>
+    <use href="#k7A" transform="translate(212 120) rotate(8)"/>
+    <use href="#k7R" transform="translate(262 110) rotate(-6)"/>
+    <use href="#k7V" transform="translate(70 190) rotate(5)"/>
+    <use href="#k7A" transform="translate(124 196) rotate(-9)"/>
+    <use href="#k7S" transform="translate(180 186) rotate(4)"/>
+    <use href="#k7B" transform="translate(240 196) rotate(-3)"/>
+    <use href="#k7V" transform="translate(64 272) rotate(-4)"/>
+    <use href="#k7R" transform="translate(118 278) rotate(7)"/>
+    <use href="#k7V" transform="translate(178 268) rotate(-6)"/>
+    <use href="#k7A" transform="translate(240 280) rotate(5)"/>
+  </g>
+
+  <!-- 仕分け機 -->
+  <g transform="translate(410 220)">
+    <path d="M -44 -60 H 44 L 16 4 V 40 H -16 V 4 Z" fill="#ffffff" stroke="#4d7c0f" stroke-width="2.6" stroke-linejoin="round"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite"/>
+      <path d="M -14 0 H 14 M 0 -14 V 14" stroke="#a3e635" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <circle r="4" fill="#4d7c0f" cy="0"/>
+  </g>
+  <path d="M 326 220 H 356" stroke="#4d7c0f" stroke-width="2.6" marker-end="url(#k7arr)"/>
+
+  <!-- 後：skills/（手順だけ） -->
+  <path d="M 560 66 H 650 L 666 82 H 912 V 170 H 560 Z" fill="#ffffff" stroke="#475569" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="574" y="81" font-size="12.5" font-weight="800" fill="#334155" font-family="Consolas, monospace">skills/</text>
+  <text x="690" y="126" font-size="12.5" font-weight="800" fill="#64748b">← 手順だけ残す</text>
+  <use href="#k7S" x="590" y="104"/>
+  <use href="#k7S" x="632" y="104"/>
+
+  <!-- 後：knowledge/ の 4 つの引き出し -->
+  <rect x="560" y="196" width="352" height="216" rx="14" fill="#ffffff" stroke="#4d7c0f" stroke-width="2.4"/>
+  <text x="574" y="216" font-size="12.5" font-weight="800" fill="#3f6212" font-family="Consolas, monospace">knowledge/</text>
+  <g>
+    <rect x="572" y="226" width="328" height="40" rx="9" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+    <rect x="572" y="272" width="328" height="40" rx="9" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="572" y="318" width="328" height="40" rx="9" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+    <rect x="572" y="364" width="328" height="40" rx="9" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+  </g>
+  <g font-size="12.5" font-weight="800" font-family="Consolas, monospace">
+    <text x="588" y="251" fill="#9f1239">rules/</text>
+    <text x="588" y="297" fill="#1e3a8a">workplace/</text>
+    <text x="588" y="343" fill="#92400e">customers/</text>
+    <text x="588" y="389" fill="#4c1d95">knowhow/</text>
+  </g>
+  <g fill="#b45309" font-size="11" font-weight="800" text-anchor="middle">
+    <rect x="700" y="327" width="22" height="22" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/><text x="711" y="342">A</text>
+    <rect x="728" y="327" width="22" height="22" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/><text x="739" y="342">B</text>
+    <rect x="756" y="327" width="22" height="22" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/><text x="767" y="342">C</text>
+  </g>
+
+  <!-- 飛んで仕分けられるカード（順番に） -->
+  <g>
+    <use href="#k7R" x="-15" y="-19"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.16;1" path="M 277 129 C 360 120, 400 180, 410 230 C 430 300, 600 246, 850 246"/>
+    <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.16;0.19;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <g>
+    <use href="#k7B" x="-15" y="-19"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.2;0.36;1" path="M 255 215 C 340 215, 400 190, 410 230 C 430 300, 600 292, 850 292"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.19;0.2;0.36;0.39;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <g>
+    <use href="#k7A" x="-15" y="-19"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.4;0.56;1" path="M 139 215 C 300 240, 390 200, 410 230 C 430 300, 600 338, 850 338"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.39;0.4;0.56;0.59;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <g>
+    <use href="#k7V" x="-15" y="-19"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.6;0.76;1" path="M 193 287 C 320 300, 390 260, 410 230 C 430 300, 600 384, 850 384"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.59;0.6;0.76;0.79;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <g>
+    <use href="#k7S" x="-15" y="-19"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.8;0.96;1" path="M 195 205 C 320 180, 390 190, 410 230 C 440 160, 600 123, 690 123"/>
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.79;0.8;0.96;0.99" dur="8s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- 4 ステップ -->
+  <g font-size="12.5" font-weight="800" fill="#334155">
+    <circle cx="58" cy="398" r="12" fill="#4d7c0f"/><text x="58" y="403" text-anchor="middle" fill="#ffffff">1</text><text x="76" y="403">棚卸し</text>
+    <circle cx="160" cy="398" r="12" fill="#4d7c0f"/><text x="160" y="403" text-anchor="middle" fill="#ffffff">2</text><text x="178" y="403">仕分け</text>
+    <circle cx="262" cy="398" r="12" fill="#4d7c0f"/><text x="262" y="403" text-anchor="middle" fill="#ffffff">3</text><text x="280" y="403">カード化</text>
+    <circle cx="378" cy="398" r="12" fill="#4d7c0f"/><text x="378" y="403" text-anchor="middle" fill="#ffffff">4</text><text x="396" y="403">選んで渡す</text>
+  </g>
+</svg>

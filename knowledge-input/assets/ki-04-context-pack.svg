@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-label="アプリが選んで1束にして渡す仕組み。依頼の顧客Aと穴あけを鍵にして、知識の中から絶対ルール全部・職場のルール全部・A社のルール・穴あけのノウハウだけを選び、強い順に重ねてAIに渡す。B社やほかの作業のカードは選ばれない。AIの出力はコードが検査する" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif">
+  <defs>
+    <linearGradient id="k4bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#f7fee7"/>
+    </linearGradient>
+    <marker id="k4arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4d7c0f"/>
+    </marker>
+    <marker id="k4arrS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <g id="k4lines"><g stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"><path d="M8 22 H34"/><path d="M8 30 H28"/><path d="M8 38 H31"/></g></g>
+  </defs>
+
+  <rect width="960" height="460" rx="18" fill="url(#k4bg)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">アプリが選んで、1 束にして渡す</text>
+
+  <!-- 知識（カードの棚） -->
+  <rect x="36" y="72" width="300" height="360" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="54" y="96" font-size="13" font-weight="800" fill="#475569" font-family="Consolas, monospace">knowledge/</text>
+
+  <!-- 絶対ルール：全部選ばれる -->
+  <g transform="translate(58 110)"><rect width="42" height="52" rx="6" fill="#fff1f2" stroke="#be123c" stroke-width="2.4"/><rect width="42" height="10" rx="5" fill="#be123c"/><use href="#k4lines"/></g>
+  <g transform="translate(112 110)"><rect width="42" height="52" rx="6" fill="#fff1f2" stroke="#be123c" stroke-width="2.4"/><rect width="42" height="10" rx="5" fill="#be123c"/><use href="#k4lines"/></g>
+
+  <!-- 職場のルール：全部選ばれる -->
+  <g transform="translate(58 188)"><rect width="42" height="52" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.4"/><rect width="42" height="10" rx="5" fill="#1d4ed8"/><use href="#k4lines"/></g>
+  <g transform="translate(112 188)"><rect width="42" height="52" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.4"/><rect width="42" height="10" rx="5" fill="#1d4ed8"/><use href="#k4lines"/></g>
+  <g transform="translate(166 188)"><rect width="42" height="52" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.4"/><rect width="42" height="10" rx="5" fill="#1d4ed8"/><use href="#k4lines"/></g>
+
+  <!-- 顧客別：A だけ選ばれる -->
+  <g font-size="18" font-weight="800" text-anchor="middle">
+    <g transform="translate(58 266)"><rect width="42" height="52" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="2.4"/><rect width="42" height="10" rx="5" fill="#b45309"/><text x="21" y="41" fill="#b45309">A</text></g>
+    <g transform="translate(112 266)"><rect width="42" height="52" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="2.4"/><rect width="42" height="10" rx="5" fill="#b45309"/><text x="21" y="41" fill="#b45309">A</text></g>
+    <g transform="translate(166 266)" opacity="0.28"><rect width="42" height="52" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/><rect width="42" height="10" rx="5" fill="#b45309"/><text x="21" y="41" fill="#b45309">B</text></g>
+    <g transform="translate(220 266)" opacity="0.28"><rect width="42" height="52" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/><rect width="42" height="10" rx="5" fill="#b45309"/><text x="21" y="41" fill="#b45309">B</text></g>
+    <g transform="translate(274 266)" opacity="0.28"><rect width="42" height="52" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/><rect width="42" height="10" rx="5" fill="#b45309"/><text x="21" y="41" fill="#b45309">C</text></g>
+  </g>
+
+  <!-- ノウハウ：穴あけの場面だけ選ばれる -->
+  <g font-size="16" font-weight="800" text-anchor="middle">
+    <g transform="translate(58 344)"><rect width="42" height="52" rx="6" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.4"/><rect width="42" height="10" rx="5" fill="#6d28d9"/><circle cx="21" cy="33" r="9" fill="none" stroke="#6d28d9" stroke-width="3"/></g>
+    <g transform="translate(112 344)" opacity="0.28"><rect width="42" height="52" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/><rect width="42" height="10" rx="5" fill="#6d28d9"/><path d="M10 40 H22 L32 24" fill="none" stroke="#6d28d9" stroke-width="3" stroke-linejoin="round"/></g>
+    <g transform="translate(166 344)"><rect width="42" height="52" rx="6" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.4"/><rect width="42" height="10" rx="5" fill="#6d28d9"/><circle cx="21" cy="33" r="9" fill="none" stroke="#6d28d9" stroke-width="3"/></g>
+    <g transform="translate(220 344)" opacity="0.28"><rect width="42" height="52" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/><rect width="42" height="10" rx="5" fill="#6d28d9"/><rect x="11" y="22" width="20" height="20" fill="none" stroke="#6d28d9" stroke-width="3"/></g>
+    <g transform="translate(274 344)" opacity="0.28"><rect width="42" height="52" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/><rect width="42" height="10" rx="5" fill="#6d28d9"/><path d="M11 42 L21 22 L31 42 Z" fill="none" stroke="#6d28d9" stroke-width="3" stroke-linejoin="round"/></g>
+  </g>
+
+  <!-- 依頼（鍵になる 2 つの情報） -->
+  <rect x="384" y="64" width="190" height="86" rx="14" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="400" y="88" font-size="13" font-weight="800" fill="#334155">依頼</text>
+  <rect x="398" y="102" width="76" height="30" rx="15" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <text x="436" y="122" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">顧客 A</text>
+  <rect x="482" y="102" width="80" height="30" rx="15" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+  <circle cx="500" cy="117" r="6" fill="none" stroke="#6d28d9" stroke-width="2.4"/>
+  <text x="532" y="122" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">穴あけ</text>
+
+  <!-- 鍵が選ぶ係へ降りる -->
+  <path d="M 479 150 V 222" stroke="#b45309" stroke-width="2.4" stroke-dasharray="5 5" fill="none" marker-end="url(#k4arr)"/>
+  <g transform="translate(479 186)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-14;14;-14" dur="2.4s" repeatCount="indefinite"/>
+      <circle cx="-9" cy="0" r="7" fill="#ffffff" stroke="#b45309" stroke-width="3"/>
+      <path d="M -2 0 H 15 M 9 0 V 6 M 14 0 V 5" stroke="#b45309" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </g>
+  </g>
+
+  <!-- 選ぶ係（アプリのコード） -->
+  <g transform="translate(479 262)">
+    <circle r="34" fill="none" stroke="#a3e635" stroke-width="12" stroke-dasharray="9 7.8">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="7s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="25" fill="#ffffff" stroke="#4d7c0f" stroke-width="2.4"/>
+    <path d="M -12 -8 H 12 L 4 3 V 12 L -4 9 V 3 Z" fill="#f7fee7" stroke="#4d7c0f" stroke-width="2.4" stroke-linejoin="round"/>
+  </g>
+  <text x="479" y="318" text-anchor="middle" font-size="13" font-weight="800" fill="#4d7c0f">選ぶ</text>
+
+  <!-- 選ばれたカードが選ぶ係に集まる線 -->
+  <g fill="none" stroke-width="2" opacity="0.7">
+    <path d="M 154 136 C 300 136, 380 220, 446 250" stroke="#be123c"/>
+    <path d="M 208 214 C 320 214, 380 248, 444 258" stroke="#1d4ed8"/>
+    <path d="M 154 292 C 300 292, 380 276, 444 268" stroke="#b45309"/>
+    <path d="M 208 370 C 330 370, 390 300, 448 278" stroke="#6d28d9"/>
+  </g>
+
+  <!-- 1 束（強い順に重ねる） -->
+  <path d="M 515 262 H 582" stroke="#4d7c0f" stroke-width="3" marker-end="url(#k4arr)"/>
+  <text x="660" y="146" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">AI に渡す 1 束</text>
+  <rect x="592" y="156" width="136" height="214" rx="14" fill="#ffffff" stroke="#4d7c0f" stroke-width="2.6"/>
+  <g>
+    <rect x="604" y="168" width="112" height="32" rx="7" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+    <rect x="604" y="206" width="112" height="32" rx="7" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+    <rect x="604" y="244" width="112" height="32" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="604" y="282" width="112" height="32" rx="7" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+    <rect x="604" y="320" width="112" height="38" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+    <g fill="#be123c"><circle cx="622" cy="184" r="5"/><circle cx="638" cy="184" r="5"/></g>
+    <g fill="#b45309"><circle cx="622" cy="222" r="5"/><circle cx="638" cy="222" r="5"/></g>
+    <g fill="#1d4ed8"><circle cx="622" cy="260" r="5"/><circle cx="638" cy="260" r="5"/><circle cx="654" cy="260" r="5"/></g>
+    <g fill="#6d28d9"><circle cx="622" cy="298" r="5"/><circle cx="638" cy="298" r="5"/></g>
+    <text x="660" y="344" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155">依頼</text>
+  </g>
+  <!-- 強い順の矢印 -->
+  <path d="M 742 362 V 262" stroke="#94a3b8" stroke-width="2" marker-end="url(#k4arrS)"/>
+  <text x="754" y="312" font-size="11.5" fill="#64748b" transform="rotate(90 754 312)" text-anchor="middle">強い順</text>
+
+  <!-- 束がとぶ -->
+  <g>
+    <rect x="-14" y="-17" width="28" height="34" rx="5" fill="#ffffff" stroke="#be123c" stroke-width="2.2"/>
+    <rect x="-14" y="-17" width="28" height="8" rx="4" fill="#be123c"/>
+    <animateMotion dur="5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.4;1" path="M 133 136 C 300 136, 380 220, 479 262 L 660 184"/>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.04;0.38;0.42;1" dur="5s" repeatCount="indefinite"/>
+  </g>
+  <g>
+    <rect x="-14" y="-17" width="28" height="34" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="2.2"/>
+    <rect x="-14" y="-17" width="28" height="8" rx="4" fill="#b45309"/>
+    <animateMotion dur="5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.2;0.6;1" path="M 133 292 C 300 292, 380 276, 479 262 L 660 222"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2;0.24;0.58;0.62;1" dur="5s" repeatCount="indefinite"/>
+  </g>
+  <g>
+    <rect x="-14" y="-17" width="28" height="34" rx="5" fill="#ffffff" stroke="#6d28d9" stroke-width="2.2"/>
+    <rect x="-14" y="-17" width="28" height="8" rx="4" fill="#6d28d9"/>
+    <animateMotion dur="5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.4;0.8;1" path="M 187 370 C 330 370, 390 300, 479 262 L 660 298"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4;0.44;0.78;0.82;1" dur="5s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- AI -->
+  <path d="M 730 230 H 798" stroke="#4d7c0f" stroke-width="3" marker-end="url(#k4arr)"/>
+  <g transform="translate(856 226)">
+    <rect x="-40" y="-32" width="80" height="62" rx="14" fill="#ffffff" stroke="#334155" stroke-width="2.6"/>
+    <circle cx="-15" cy="-6" r="6" fill="#334155"/>
+    <circle cx="15" cy="-6" r="6" fill="#334155"/>
+    <rect x="-12" y="10" width="24" height="4.5" rx="2.2" fill="#334155"/>
+    <path d="M0 -32 V-43" stroke="#334155" stroke-width="2.6"/>
+    <circle cx="0" cy="-46" r="5" fill="#4d7c0f"/>
+  </g>
+  <text x="856" y="282" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">AI</text>
+
+  <!-- 検査 -->
+  <path d="M 856 292 V 334" stroke="#334155" stroke-width="2.4" marker-end="url(#k4arrS)"/>
+  <g transform="translate(856 374)">
+    <path d="M0 -30 L24 -20 V0 C24 16 13 25 0 31 C-13 25 -24 16 -24 0 V-20 Z" fill="#fff1f2" stroke="#be123c" stroke-width="2.6"/>
+    <path d="M -10 0 L -3 7 L 11 -8" stroke="#15803d" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <animate attributeName="opacity" values="0.2;1;1;0.2" keyTimes="0;0.3;0.8;1" dur="2.5s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <text x="856" y="426" text-anchor="middle" font-size="13" font-weight="800" fill="#be123c">検査</text>
+</svg>

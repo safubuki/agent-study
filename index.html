@@ -269,13 +269,16 @@
         <a href="github-prj/interactive-guide.html">10. GitHub管理</a>
         <a href="parallel-ai-dev/interactive-guide.html">11. パラレルAI開発</a>
         <a href="work-tree/interactive-guide.html">12. Worktree解説</a>
+        <a href="feedback-loop/interactive-guide.html">13. フィードバックループ</a>
+        <a href="knowledge-input/interactive-guide.html">14. ナレッジインプット</a>
+        <a href="info-visualize/interactive-guide.html">15. 情報の可視化</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <span class="hero-badge">ブラウザで開くだけ・外部通信ゼロで学べる 12 の体験ガイド</span>
+      <span class="hero-badge">ブラウザで開くだけ・外部通信ゼロで学べる 15 の体験ガイド</span>
       <h1>絵と動きでわかる、AI エージェント＆UI 設計の学び場</h1>
       <p class="lead">
         難しい専門用語やプログラムをいきなり読む必要はありません。
@@ -289,17 +292,17 @@
       <div class="filter-box">
         <span class="filter-label">🔎 いま知りたいテーマで絞り込む（どの順番から読んでも大丈夫です）</span>
         <div class="filter-row" id="filterRow">
-          <button type="button" class="filter-btn active" data-cat="all">🌈 すべて見る（12こ）</button>
+          <button type="button" class="filter-btn active" data-cat="all">🌈 すべて見る（15こ）</button>
           <button type="button" class="filter-btn" data-cat="run">🤖 ① AI を賢く動かす（4つ）</button>
-          <button type="button" class="filter-btn" data-cat="ops">🛡️ ② 守る・つなぐ・育てる（5つ）</button>
-          <button type="button" class="filter-btn" data-cat="design">🎨 ③ 人に伝わる設計・試作（3つ）</button>
+          <button type="button" class="filter-btn" data-cat="ops">🛡️ ② 守る・つなぐ・育てる（7つ）</button>
+          <button type="button" class="filter-btn" data-cat="design">🎨 ③ 人に伝わる設計・試作（4つ）</button>
         </div>
       </div>
     </section>
 
     <div class="section-head">
-      <h2>📚 12 のインタラクティブ学習ガイド</h2>
-      <span class="section-count" id="shownCount">全 12 ガイドを表示中</span>
+      <h2>📚 15 のインタラクティブ学習ガイド</h2>
+      <span class="section-count" id="shownCount">全 15 ガイドを表示中</span>
     </div>
 
     <section class="card-grid" id="cardGrid" aria-label="学習ガイド一覧">
@@ -601,6 +604,81 @@
           </div>
         </div>
       </article>
+
+      <article class="guide-card" data-cat="ops" style="--card-color:#0e7490;">
+        <a class="card-illus" href="feedback-loop/interactive-guide.html">
+          <img src="feedback-loop/assets/fl-01-loop-anatomy.svg" alt="気づく・記録する・直す・確かめる・仕組みにするの5つの部品で回るフィードバックループの図" />
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-no">ガイド 13</span>
+            <span class="card-cat">守る・つなぐ・育てる</span>
+          </div>
+          <h3 class="card-title">フィードバックループ（同じミスを二度と起こさない自己改善）</h3>
+          <p class="card-desc">
+            貯めた気づきを、<strong>次に AI が読む場所と、次に確かめる場所に戻す</strong>。再発防止のはしご・レビュー指摘ループ・GitHub Actions での自動化まで、今ある道具から小さく回します。
+          </p>
+          <ul class="learn-list">
+            <li>対策の強さで「同じミス」が減るかを試すシミュレーター</li>
+            <li>レビュー指摘が「次の AI」に効くまでのコマ送り（登場人物と実データつき）</li>
+            <li>手 → 手元 → GitHub → クラウドで人の出番が減る様子と、雛形 11 種</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn-primary" href="feedback-loop/interactive-guide.html">▶ 動かして学ぶ</a>
+            <a class="btn-secondary" href="feedback-loop/README.md">📖 Markdown 資料</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="guide-card" data-cat="ops" style="--card-color:#4d7c0f;">
+        <a class="card-illus" href="knowledge-input/interactive-guide.html">
+          <img src="knowledge-input/assets/ki-01-four-kinds.svg" alt="絶対ルール・職場のルール・顧客別ルール・ノウハウの4種類の情報を、強さと効く範囲で分けた地図" />
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-no">ガイド 14</span>
+            <span class="card-cat">守る・つなぐ・育てる</span>
+          </div>
+          <h3 class="card-title">ナレッジインプット（ルール・顧客別ルール・ノウハウの入れ方）</h3>
+          <p class="card-desc">
+            全部をスキルのフォルダに入れる、の次の一歩。情報を<strong>4 種類に仕分け、カードにそろえ、アプリが選んで AI に渡し、必ず守るものはコードで検査</strong>する仕組みを、手元の Git から作ります。
+          </p>
+          <ul class="learn-list">
+            <li>4 種類の仕分けクイズと、スキル・参照・ツール・注入・検査の違い</li>
+            <li>顧客と作業を選んで「AI に渡す 1 束」を組み立て、検査で止める体験</li>
+            <li>営業が入れた 1 枚が次の実行で効くまでのコマ送りと、テスト済みの雛形</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn-primary" href="knowledge-input/interactive-guide.html">▶ 動かして学ぶ</a>
+            <a class="btn-secondary" href="knowledge-input/README.md">📖 Markdown 資料</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="guide-card" data-cat="design" style="--card-color:#a21caf;">
+        <a class="card-illus" href="info-visualize/interactive-guide.html">
+          <img src="info-visualize/assets/iv-01-purpose-compass.svg" alt="見せたいものから選ぶ12の分類（比べる・時間・内訳・ばらつき・関係・階層・つながり・流れ・出来事・考え・空間・組み合わせ）の図" />
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-no">ガイド 15</span>
+            <span class="card-cat">人に伝わる設計・試作</span>
+          </div>
+          <h3 class="card-title">情報の可視化カタログ（12 分類・56 種を触って選ぶ）</h3>
+          <p class="card-desc">
+            棒・折れ線からツリー図・Obsidian 風グラフビュー・Git のブランチグラフ・マインドマップ・分解図まで。<strong>何を見せたいかで選ぶ</strong>ための、すべて手で動くカタログです。
+          </p>
+          <ul class="learn-list">
+            <li>12 分類・56 種の実物を、並べ替え・切り替え・ドラッグで体験</li>
+            <li>CAD の発想の「部品展開グラフ」：クリックで広げ、共通部品と使われ先が光る</li>
+            <li>連動ダッシュボード・よくある失敗と代わり・Mermaid の雛形 11 種</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn-primary" href="info-visualize/interactive-guide.html">▶ 動かして学ぶ</a>
+            <a class="btn-secondary" href="info-visualize/README.md">📖 Markdown 資料</a>
+          </div>
+        </div>
+      </article>
     </section>
 
     <div class="section-head" style="margin-top:52px;">
@@ -664,6 +742,22 @@
           Issue と Projects で仕事を整理し、複数の機能を AI に同時に任せて PR で安全にまとめるまでを、裏側の Git Worktree の仕組みとあわせて学ぶルートです。
         </p>
       </div>
+
+      <div class="course-card">
+        <h3>🌀 AI を育て続けるコース</h3>
+        <div class="course-flow">
+          <a class="course-pill" href="knowledge-share/interactive-guide.html">9. ナレッジシェア</a>
+          <span class="course-arrow">→</span>
+          <a class="course-pill" href="feedback-loop/interactive-guide.html">13. フィードバックループ</a>
+          <span class="course-arrow">→</span>
+          <a class="course-pill" href="knowledge-input/interactive-guide.html">14. ナレッジインプット</a>
+          <span class="course-arrow">→</span>
+          <a class="course-pill" href="info-visualize/interactive-guide.html">15. 情報の可視化</a>
+        </div>
+        <p style="margin:0;font-size:0.88rem;color:var(--ink-sub);">
+          実行記録を貯め、気づきを AI に戻して同じミスをなくし、ルールやノウハウを整理して入れ、結果を見える化する——AI アプリを育て続ける一連の流れを学ぶルートです。
+        </p>
+      </div>
     </section>
 
     <footer class="foot">
@@ -696,7 +790,7 @@
             if (match) count++;
           });
           shownCount.textContent = cat === "all"
-            ? "全 12 ガイドを表示中"
+            ? "全 15 ガイドを表示中"
             : count + " 件のおすすめガイドを表示中";
         });
       });

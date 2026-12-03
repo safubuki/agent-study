@@ -5,11 +5,11 @@ AI コーディングエージェント（Claude Code や GitHub Copilot）を�
 ![3つの仕組みの全体像](assets/three-pillars-overview.svg)
 
 > [!TIP]
-> **まずはここから！絵でわかる学習ポータル（全 12 ガイドへ簡単ジャンプ）**
+> **まずはここから！絵でわかる学習ポータル（全 15 ガイドへ簡単ジャンプ）**
 > - **[🏠 学習ポータル（index.html）](index.html)**（ブラウザで開くだけ・外部依存なし。各テーマで何が学べるかを優しいベクターイラストで紹介し、動的ガイド・Markdown資料へ 1 クリックで移動できます）
 >
-> **動かしてすぐ分かる！ブラウザで開く動的インタラクティブガイド（全 12 本・HTML 単一ファイル・外部依存なし）**
-> - [1. エージェント](agent-guide/interactive-guide.html) ／ [2. Copilot Fusion](copilot-fusion/interactive-guide.html) ／ [3. フック](hook-guide/interactive-guide.html) ／ [4. MCP](mcp-guide/interactive-guide.html) ／ [5. UML・要求図](uml-guide/interactive-guide.html) ／ [6. エージェントスキル](agent-skill/interactive-guide.html) ／ [7. AI・UI設計](ui-guide/interactive-guide.html) ／ [8. リアルライトモック](real-lite-mock/interactive-guide.html) ／ [9. ナレッジシェア](knowledge-share/interactive-guide.html) ／ [10. GitHub プロジェクト管理](github-prj/interactive-guide.html) ／ [11. パラレル AI 開発](parallel-ai-dev/interactive-guide.html) ／ [12. Git Worktree 解説](work-tree/interactive-guide.html)
+> **動かしてすぐ分かる！ブラウザで開く動的インタラクティブガイド（全 15 本・HTML 単一ファイル・外部依存なし）**
+> - [1. エージェント](agent-guide/interactive-guide.html) ／ [2. Copilot Fusion](copilot-fusion/interactive-guide.html) ／ [3. フック](hook-guide/interactive-guide.html) ／ [4. MCP](mcp-guide/interactive-guide.html) ／ [5. UML・要求図](uml-guide/interactive-guide.html) ／ [6. エージェントスキル](agent-skill/interactive-guide.html) ／ [7. AI・UI設計](ui-guide/interactive-guide.html) ／ [8. リアルライトモック](real-lite-mock/interactive-guide.html) ／ [9. ナレッジシェア](knowledge-share/interactive-guide.html) ／ [10. GitHub プロジェクト管理](github-prj/interactive-guide.html) ／ [11. パラレル AI 開発](parallel-ai-dev/interactive-guide.html) ／ [12. Git Worktree 解説](work-tree/interactive-guide.html) ／ [13. フィードバックループ](feedback-loop/interactive-guide.html) ／ [14. ナレッジインプット](knowledge-input/interactive-guide.html) ／ [15. 情報の可視化](info-visualize/interactive-guide.html)
 >
 > **AI の契約や外部パッケージなしでも、今すぐ手元で試せます（Node.js のみ・約1秒）**
 > - **フックの動きを試す**：`node hook-guide/scripts/test-hooks-locally.js`（模擬入力で各イベントのブロック／自動整形／差し戻しを一括検証）
@@ -33,6 +33,9 @@ AI コーディングエージェント（Claude Code や GitHub Copilot）を�
 | **⑩ GitHub だけでプロジェクト管理と AI 開発を完結させる** | [github-prj/](github-prj/README.md) ／ [動的版（3 軸分類・WIP 上限ボード・自動クローズ連動）](github-prj/interactive-guide.html) | Issue Type ×「誰の声か」ラベル × Projects 5 ビュー・WIP 制限・`Closes #番号` 自動連動・Insights（バーンアップ）・AI 連携 |
 | **⑪ AI で複数機能を同時並行開発する** | [parallel-ai-dev/](parallel-ai-dev/README.md) ／ [動的版（4 方式比較・現場診断・並列＆競合解消デモ）](parallel-ai-dev/interactive-guide.html) | GitHub Copilot 主体（クラウド Coding Agent ＋ VS Code 自動隔離 ＋ Codespaces）で機能 A・B・C を安全に並列開発＆コンフリクト解消する手法 |
 | **⑫ Git Worktree をスッキリ理解・復旧する** | [work-tree/](work-tree/README.md) ／ [動的版（一言まとめ・5 大トラブル図解・4 ステップ動作フロー・AI プロンプト）](work-tree/interactive-guide.html) | 人に一言で説明できる仕組み・AI 時代の現在地・以前ごちゃごちゃになった 5 原因の現場図解・AI への自然言語プロンプトと裏コマンド解説 |
+| **⑬ 同じミスを二度と起こさない仕組みを回す** | [feedback-loop/](feedback-loop/README.md) ／ [動的版（同じミスのシミュレーター・はしご診断・レビュー指摘ループのコマ送り）](feedback-loop/interactive-guide.html) | 実行の失敗・レビューの指摘・不具合・利用者の声を、再発防止のはしごで AI と確かめる場所に戻し、GitHub Actions で意識せずに回す方法 |
+| **⑭ ルール・顧客別ルール・ノウハウを AI アプリに入れる** | [knowledge-input/](knowledge-input/README.md) ／ [動的版（仕分けクイズ・1 束の組み立てと検査・入れ方のコマ送り）](knowledge-input/interactive-guide.html) | 4 種類に仕分け、カードにそろえ、アプリが選んで注入し、必ず守るものはコードで検査する仕組みと、DB・クラウドへの育て方 |
+| **⑮ 情報の見せ方を選ぶ** | [info-visualize/](info-visualize/README.md) ／ [動的カタログ（12 分類・56 種・部品展開グラフ・連動ダッシュボード）](info-visualize/interactive-guide.html) | 何を見せたいかで選ぶ分類、読み取りやすさの順、木とグラフの使い分け、CAD の部品構成から発想した部品展開グラフ |
 
 > [!NOTE]
 > **このリポジトリの設計方針**
@@ -58,6 +61,9 @@ AI コーディングエージェント（Claude Code や GitHub Copilot）を�
 | **[github-prj/](github-prj/README.md)** | **GitHub プロジェクト管理**<br/>（Issue Type・声ラベル・多面ビュー・WIP 制限・Insights・AI 連携） | [00 全体像](github-prj/00_why-github-projects.md) ／ [01 Issue 設計](github-prj/01_issue-design-and-taxonomy.md) ／ [02 可視化・自動化・Insights](github-prj/02_views-workflows-and-insights.md) | — | [03 AI 連携と雛形](github-prj/03_ai-driven-project-loop.md) | [ボード・WIP＆自動クローズ体験](github-prj/interactive-guide.html) | [README](github-prj/README.md) |
 | **[parallel-ai-dev/](parallel-ai-dev/README.md)** | **パラレル AI 開発**<br/>（Copilot クラウド・VS Code 隔離・競合ゼロ分割・AI 解消・他ツール比較） | [00 隔離 4 方式](parallel-ai-dev/00_why-serial-fails-and-isolation.md) ／ [02 分割＆競合解消](parallel-ai-dev/02_conflict-free-split-and-merge.md) | [01 Copilot 実践](parallel-ai-dev/01_github-copilot-parallel-playbook.md) | [03 他ツール比較＆雛形](parallel-ai-dev/03_cross-tool-comparison-and-templates.md) | [現場診断＆並列マージ体験](parallel-ai-dev/interactive-guide.html) | [README](parallel-ai-dev/README.md) |
 | **[work-tree/](work-tree/README.md)** | **Git Worktree 徹底解説**<br/>（一言まとめ・5 大トラブル現場図解・AI 自然言語プロンプト・救急復旧） | [00 仕組みと現在地](work-tree/00_what-is-worktree-and-status.md) ／ [01 5 大トラブル図解](work-tree/01_why-it-gets-messy-five-traps.md) | — | [02 AI プロンプト＆復旧](work-tree/02_safe-lifecycle-and-recovery.md) | [5 大トラブル図解＆動作フロー](work-tree/interactive-guide.html) | [README](work-tree/README.md) |
+| **[feedback-loop/](feedback-loop/README.md)** | **フィードバックループ**<br/>（5 つの部品・再発防止のはしご・4 つのループ・GitHub での自動化・クラウド） | [00 全体像](feedback-loop/00_what-is-a-feedback-loop.md) ／ [01 再発防止のはしご](feedback-loop/01_recurrence-prevention.md) ／ [02 4 つのループ](feedback-loop/02_four-loops.md) ／ [04 クラウドへ](feedback-loop/04_grow-to-cloud.md) | — | [03 手元と GitHub の雛形](feedback-loop/03_github-automation.md) | [シミュレーター・コマ送り・雛形コピー](feedback-loop/interactive-guide.html) | [README](feedback-loop/README.md) |
+| **[knowledge-input/](knowledge-input/README.md)** | **ナレッジインプット**<br/>（4 種類の情報・渡し方・カードと注入・検査・入れ方の流れ・DB へ） | [00 全体像](knowledge-input/00_four-kinds-of-knowledge.md) ／ [01 4 つの渡し方](knowledge-input/01_four-ways-to-deliver.md) ／ [04 DB・クラウドへ](knowledge-input/04_grow-to-db.md) | — | [02 構造とコード](knowledge-input/02_structure-the-knowledge.md) ／ [03 入れ方の流れ](knowledge-input/03_input-workflow.md) | [仕分け・1 束の組み立て・雛形コピー](knowledge-input/interactive-guide.html) | [README](knowledge-input/README.md) |
+| **[info-visualize/](info-visualize/README.md)** | **情報の可視化カタログ**<br/>（12 分類・読み取りやすさ・木とグラフ・部品展開グラフ・ダッシュボード） | [00 選び方](info-visualize/00_how-to-choose.md) ／ [01 数](info-visualize/01_numbers.md) ／ [02 構造](info-visualize/02_structures.md) ／ [03 出来事と考え](info-visualize/03_events-and-ideas.md) | — | [04 応用](info-visualize/04_applied.md) | [56 種の動くカタログ](info-visualize/interactive-guide.html) | [README](info-visualize/README.md) |
 
 ---
 
@@ -65,7 +71,7 @@ AI コーディングエージェント（Claude Code や GitHub Copilot）を�
 
 ```text
 agent-study/
-├─ index.html                ← 🏠 学習ポータル（絵でわかる全体案内＆全7ガイドへジャンプ）
+├─ index.html                ← 🏠 学習ポータル（絵でわかる全体案内＆全 15 ガイドへジャンプ）
 ├─ README.md                 ← この全体案内
 ├─ assets/                   ← 全体像のベクター図＆ポータル用イラスト（assets/portal/）
 ├─ agent-guide/              ← ① サブエージェント（AI の分担・親子構成）
@@ -116,9 +122,9 @@ agent-study/
 │   └─ interactive-guide.html         … 3 パターン並行試作×▶自動再生デモ体験＆コピペ用プロンプト
 │
 ├─ knowledge-share/          ← ⑨ ナレッジシェア（実行記録を GitHub に溜めて AI を育てる＋動的版）
-│   ├─ 00〜04 *.md                    … 全体像・蓄積方法・GitHub 実践構成・分析と雛形・DB/クラウドへの発展
-│   ├─ assets/                        … SVG ベクター図解（13 枚）
-│   └─ interactive-guide.html         … 5 案比較・共有の動き・1/2 リポ診断・雛形コピー・発展の切り替え
+│   ├─ 00〜04 *.md                    … 全体像・蓄積方法・GitHub 実践構成（大きなファイルの置き場を含む）・分析と雛形・DB/クラウドへの発展
+│   ├─ assets/                        … SVG ベクター図解（16 枚）
+│   └─ interactive-guide.html         … 5 案比較・共有の動き・1/2 リポ＆大きなファイルの置き場の診断・雛形コピー・発展の切り替え
 │
 ├─ github-prj/               ← ⑩ GitHub プロジェクト管理（Issues × Projects × Insights × AI＋動的版）
 │   ├─ 00〜03 *.md / sources.md       … 全体像・3 軸分類・多面ビュー＆WIP制限・自動クローズ・AI 連携＆認証解説
@@ -134,6 +140,21 @@ agent-study/
 │   ├─ 00〜02 *.md / sources.md       … 一言まとめと現在地・5 大トラブル現場図解・AI 指示プロンプト＆裏コマンド解説
 │   ├─ assets/                        … SVG ベクター図解（9 枚）
 │   └─ interactive-guide.html         … 一言まとめ・5 大トラブル図解・4 ステップ動作フロー・AI プロンプト 4 選
+│
+├─ feedback-loop/            ← ⑬ フィードバックループ（同じミスを二度と起こさない自己改善＋動的版）
+│   ├─ 00〜04 *.md / sources.md       … 5 つの部品・再発防止のはしご・4 つのループ・手元と GitHub の自動化・クラウドへ
+│   ├─ assets/                        … SVG ベクター図解（10 枚）
+│   └─ interactive-guide.html         … 同じミスのシミュレーター・はしご診断・コマ送り・段階の切り替え・雛形 11 種
+│
+├─ knowledge-input/          ← ⑭ ナレッジインプット（ルール・顧客別ルール・ノウハウの入れ方＋動的版）
+│   ├─ 00〜04 *.md / sources.md       … 4 種類の情報・4 つの渡し方・構造とコード・入れ方の流れ・DB/クラウドへ
+│   ├─ assets/                        … SVG ベクター図解（10 枚）
+│   └─ interactive-guide.html         … 仕分けクイズ・1 束の組み立てと検査・優先順・コマ送り・雛形 14 種
+│
+├─ info-visualize/           ← ⑮ 情報の可視化カタログ（12 分類・56 種を触って選ぶ＋動的版）
+│   ├─ 00〜04 *.md / sources.md       … 選び方・数・構造・出来事と考え・応用（部品展開グラフ・ダッシュボード）
+│   ├─ assets/                        … SVG ベクター図解（10 枚）
+│   └─ interactive-guide.html         … 56 種の動くカタログ・部品展開グラフ・連動ダッシュボード・失敗と代わり・Mermaid
 │
 └─ scripts/                  ← 一括検証（npm test）と SVG 図の共通描画キット
 ```

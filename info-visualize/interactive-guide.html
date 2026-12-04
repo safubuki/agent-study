@@ -13,6 +13,8 @@
       --c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600; --c5: #ee7fac; --c6: #008a17; --c7: #6a4ce2; --c8: #ec4647;
       --s1: #cce3fd; --s2: #9dc8f7; --s3: #6aabf1; --s4: #338ced; --s5: #2370cd; --s6: #1757ac; --s7: #0e3d7e;
       --mute: #c2c2c2; --grid: #e7e7e7; --axis: #c2c2c2; --bad: #dc3c3d; --good: #0aac23;
+      --good-bg: #f0fdf4; --good-bd: #bbf7d0; --good-fg: #15803d;
+      --caut-bg: #fef2f2; --caut-bd: #fecaca; --caut-fg: #b91c1c;
       --chart-bg: #ffffff;
       --card-shadow: 0 4px 24px -8px rgba(15, 23, 42, 0.08);
       --btn-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
@@ -28,6 +30,8 @@
       --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23; --c7: #9887ef; --c8: #eb6263;
       --s1: #10294f; --s2: #0f4a96; --s3: #1757ac; --s4: #2370cd; --s5: #338ced; --s6: #6aabf1; --s7: #b6d5f8;
       --mute: #4b5563; --grid: #263244; --axis: #475569; --bad: #f87171; --good: #4ade80;
+      --good-bg: rgba(16, 185, 129, 0.12); --good-bd: rgba(52, 211, 153, 0.34); --good-fg: #34d399;
+      --caut-bg: rgba(239, 68, 68, 0.12); --caut-bd: rgba(248, 113, 113, 0.34); --caut-fg: #f87171;
       --chart-bg: #111827;
       --card-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.5);
       --btn-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
@@ -60,7 +64,95 @@
     header.topbar .guide-nav { gap: 4px !important; min-height: 42px; box-sizing: border-box; }
     header.topbar .guide-nav a { font-size: 13px !important; line-height: 1.4 !important; padding: 5px 11px !important; font-weight: 700 !important; }
 
-    main { max-width: 1040px; margin: 0 auto; padding: 34px 20px 96px; }
+    /* ページ全体シェル（左スティッキー常設カタログナビ ＋ 右メイン） */
+    .page-shell {
+      max-width: 1320px; margin: 0 auto; padding: 28px 20px 96px;
+      display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 24px; align-items: start;
+    }
+    aside.cat-rail {
+      position: sticky; top: 104px;
+      max-height: calc(100vh - 122px); overflow-y: auto; scrollbar-width: thin;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 14px 12px; box-shadow: var(--card-shadow);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .rail-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 0 4px 6px; border-bottom: 1px solid var(--border);
+    }
+    .rail-title { font-size: 0.78rem; font-weight: 800; color: var(--accent); letter-spacing: 0.02em; }
+    .rail-top-link {
+      font-size: 0.72rem; font-weight: 800; color: var(--ink-muted); text-decoration: none;
+      padding: 2px 7px; border-radius: 6px; background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .rail-top-link:hover { border-color: var(--accent); color: var(--accent); }
+    .rail-list { display: grid; gap: 3px; }
+    .rail-btn {
+      display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 7px;
+      width: 100%; padding: 6px 8px; border-radius: 10px; border: 1.5px solid transparent;
+      background: transparent; color: var(--ink-sub); font-family: inherit;
+      font-size: 0.78rem; font-weight: 700; text-align: left; cursor: pointer;
+      transition: all 0.16s var(--ease);
+    }
+    .rail-btn:hover { background: var(--surface-soft); color: var(--ink); border-color: var(--border); }
+    .rail-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); font-weight: 800; }
+    .rail-btn svg { width: 28px; height: 16px; display: block; }
+    .rail-btn .rn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rail-btn .rc { font-size: 0.68rem; color: var(--ink-muted); font-family: var(--font-mono); }
+    .rail-btn.active .rc { color: var(--accent); }
+    .rail-actions {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      padding-top: 8px; border-top: 1px solid var(--border);
+    }
+    .rail-act-btn {
+      padding: 5px 6px; border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--surface-soft); color: var(--ink-sub); font-family: inherit;
+      font-size: 0.71rem; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none;
+    }
+    .rail-act-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--surface); }
+    .rail-steps {
+      display: flex; flex-wrap: wrap; gap: 4px; padding-top: 6px; border-top: 1px solid var(--border);
+    }
+    .rail-steps a {
+      font-size: 0.7rem; font-weight: 700; color: var(--ink-muted); text-decoration: none;
+      padding: 3px 7px; border-radius: 6px; background: var(--surface-soft);
+    }
+    .rail-steps a:hover { color: var(--accent); background: var(--accent-soft); }
+
+    /* 狭い画面用スティッキー横チップバー */
+    .mobile-cat-bar {
+      display: none; position: sticky; top: 94px; z-index: 90;
+      background: color-mix(in srgb, var(--surface) 95%, transparent);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+      padding: 7px 14px; gap: 6px; overflow-x: auto; scrollbar-width: thin;
+    }
+    .mobile-cat-chip {
+      flex-shrink: 0; padding: 5px 10px; border-radius: 99px;
+      border: 1.5px solid var(--border-strong); background: var(--surface);
+      color: var(--ink-sub); font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .mobile-cat-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    [data-theme="dark"] .mobile-cat-chip.active { color: #0b1120; }
+
+    /* フローティング戻るボタン */
+    .float-nav {
+      position: fixed; right: 20px; bottom: 20px; z-index: 150;
+      display: flex; flex-direction: column; gap: 6px;
+      opacity: 0; pointer-events: none; transform: translateY(8px);
+      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+    .float-nav.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .float-btn {
+      padding: 8px 13px; border-radius: 99px; border: 1.5px solid var(--accent-border);
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(8px); color: var(--accent);
+      font-family: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.25); text-decoration: none; text-align: center;
+    }
+    .float-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    [data-theme="dark"] .float-btn:hover { color: #0b1120; }
+
+    main { min-width: 0; }
     .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 34px 32px; margin-bottom: 52px; box-shadow: var(--card-shadow); }
     .eyebrow { display: inline-block; font-size: 0.82rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
     .hero h1 { margin: 0 0 14px; font-size: clamp(1.55rem, 3vw, 2.08rem); line-height: 1.38; }
@@ -108,6 +200,8 @@
     /* 読み取りやすさの体験 */
     .perc-ctrl { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; font-size: 0.86rem; font-weight: 700; color: var(--ink-sub); }
     .perc-ctrl input[type="range"] { width: 220px; accent-color: var(--accent); }
+    #percDemo.demo { height: auto; padding: 8px; }
+    #percDemo .demo-svg { height: auto; }
 
     /* カタログ */
     .cat-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
@@ -124,26 +218,84 @@
     .cat-count { font-size: 0.78rem; font-weight: 800; color: var(--accent); white-space: nowrap; }
     .cat-count::after { content: " ▾"; }
     .cat[open] .cat-count::after { content: " ▴"; }
-    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 4px 18px 18px; }
-    .vcard { border: 1px solid var(--border); border-radius: 14px; background: var(--surface-soft); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 6px 18px 14px; align-items: stretch; }
+    .cat-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 18px 14px; border-top: 1px dashed var(--border);
+      font-size: 0.78rem; color: var(--ink-muted);
+    }
+    .cat-back-btn {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 8px;
+      border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink-sub);
+      font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .cat-back-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .vcard {
+      border: 1px solid var(--border); border-radius: 15px; background: var(--surface-soft);
+      padding: 14px 15px; display: flex; flex-direction: column; gap: 9px; min-width: 0; height: 100%;
+    }
     .vcard.hidden { display: none; }
-    .vcard h4 { margin: 0; font-size: 0.98rem; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-    .vcard h4 .vid { font-size: 0.7rem; font-weight: 800; color: var(--accent); font-family: var(--font-mono); }
-    .vone { font-size: 0.8rem; color: var(--ink-sub); line-height: 1.55; margin: -2px 0 0; }
-    .demo { background: var(--chart-bg); border-radius: 10px; border: 1px solid var(--border); position: relative; overflow: hidden; }
-    .demo-svg { width: 100%; height: auto; display: block; user-select: none; -webkit-user-select: none; }
+    .vhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-height: 44px; }
+    .vhead-titles { min-width: 0; }
+    .vcard h4 { margin: 0; font-size: 0.98rem; line-height: 1.35; color: var(--ink); }
+    .v-en { display: block; font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); font-family: var(--font-mono); line-height: 1.35; margin-top: 2px; }
+    .vid {
+      flex-shrink: 0; font-size: 0.7rem; font-weight: 800; color: var(--accent); font-family: var(--font-mono);
+      padding: 2px 7px; border-radius: 6px; background: var(--accent-soft); border: 1px solid var(--accent-border);
+    }
+    .vone { font-size: 0.81rem; color: var(--ink-sub); line-height: 1.58; margin: 0; min-height: 3.16em; }
+    .demo {
+      background: var(--chart-bg); border-radius: 12px; border: 1px solid var(--border);
+      position: relative; overflow: hidden;
+      height: 234px; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 6px 6px 4px;
+    }
+    .demo-svg { width: 100%; flex: 1; min-height: 0; height: 100%; display: block; user-select: none; -webkit-user-select: none; }
+    .demo > img { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; border-radius: 6px; }
+    .demo > div:not(.legend) { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; justify-content: center; }
+    .demo > pre { flex-shrink: 0; }
     .demo-svg text { font-family: var(--font-sans); font-size: 10px; fill: var(--ink-muted); }
     .demo-svg .t-strong { fill: var(--ink); font-weight: 700; }
     .demo-svg .t-inv { fill: #ffffff; font-weight: 700; }
     .demo-svg .t-onseq { fill: #ffffff; font-weight: 700; }
     [data-theme="dark"] .demo-svg .t-onseq { fill: #0b1120; }
-    .demo-ctrl { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; min-height: 26px; font-size: 0.74rem; color: var(--ink-muted); font-weight: 700; }
+    .demo-ctrl {
+      display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+      min-height: 32px; font-size: 0.74rem; color: var(--ink-muted); font-weight: 700;
+    }
+    .ctrl-hint { font-size: 0.72rem; font-weight: 600; color: var(--ink-muted); opacity: 0.85; }
     .demo-ctrl input[type="range"] { width: 120px; accent-color: var(--accent); }
-    .vmeta { font-size: 0.76rem; color: var(--ink-sub); display: grid; gap: 2px; line-height: 1.5; }
-    .vmeta b { color: var(--ink); }
-    .vmeta .ng b { color: var(--bad); }
-    .md-chip { font-family: var(--font-mono); font-size: 0.72rem; padding: 0 6px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border); color: var(--ink); }
-    .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.72rem; color: var(--ink-muted); padding: 6px 10px 0; }
+    .vmeta { margin-top: auto; display: grid; gap: 6px; font-size: 0.76rem; line-height: 1.52; }
+    .meta-box {
+      padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+      min-height: 54px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .meta-box.meta-good {
+      background: var(--good-bg); border-color: var(--good-bd); border-left: 3.5px solid var(--good-fg);
+      color: var(--ink-sub);
+    }
+    .meta-box.meta-good .meta-lbl { color: var(--good-fg); }
+    .meta-box.meta-caution {
+      background: var(--caut-bg); border-color: var(--caut-bd); border-left: 3.5px solid var(--caut-fg);
+      color: var(--ink-sub);
+    }
+    .meta-box.meta-caution .meta-lbl { color: var(--caut-fg); }
+    .meta-lbl { display: block; font-size: 0.7rem; font-weight: 800; margin-bottom: 2px; letter-spacing: 0.02em; }
+    .meta-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 6px 10px; border-radius: 9px; background: var(--surface); border: 1px solid var(--border);
+      font-size: 0.73rem; color: var(--ink-muted);
+    }
+    .meta-md { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .meta-md b { color: var(--ink-sub); }
+    .ai-copy-btn {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px;
+      border: 1px solid var(--border-strong); background: var(--surface-soft); color: var(--ink-sub);
+      font-family: inherit; font-size: 0.7rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .ai-copy-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .md-chip { font-family: var(--font-mono); font-size: 0.71rem; padding: 0 6px; border-radius: 5px; background: var(--surface-soft); border: 1px solid var(--border); color: var(--ink); }
+    .legend { display: flex; flex-wrap: wrap; gap: 3px 10px; font-size: 0.7rem; color: var(--ink-muted); padding: 4px 8px 2px; border-top: 1px dashed var(--border); flex-shrink: 0; }
     .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
     .legend i.line { height: 3px; border-radius: 2px; vertical-align: 2px; }
     .hit { cursor: pointer; outline: none; }
@@ -204,6 +356,11 @@
     footer.foot { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; font-size: 0.86rem; color: var(--ink-muted); }
     footer.foot a { color: var(--accent); font-weight: 700; text-decoration: none; }
 
+    @media (max-width: 1160px) {
+      .page-shell { grid-template-columns: 1fr; max-width: 1040px; padding-top: 18px; }
+      aside.cat-rail { display: none; }
+      .mobile-cat-bar { display: flex; }
+    }
     @media (max-width: 860px) {
       .pillars, .toc-grid, .cat-grid, .bom-layout, .dash-grid, .ap-grid { grid-template-columns: 1fr; }
       .purpose-grid { grid-template-columns: repeat(3, 1fr); }
@@ -212,6 +369,7 @@
       .cat-count { grid-column: 2; }
       .hero { padding: 24px 20px; }
       .stage { padding: 16px; }
+      .vone, .meta-box { min-height: 0; }
     }
   </style>
 </head>
@@ -226,8 +384,8 @@
         <span class="page-chip">📊 情報の可視化</span>
       </div>
       <div class="util-btns">
-        <a href="README.md" class="util-btn">📖 README</a>
-        <a href="sources.md" class="util-btn">🔎 出典一覧</a>
+        <a href="../md-viewer.html?doc=info-visualize%2FREADME.md" class="util-btn">📖 README</a>
+        <a href="../md-viewer.html?doc=info-visualize%2Fsources.md" class="util-btn">🔎 出典一覧</a>
         <button type="button" class="util-btn" id="themeToggle">🌙 ダーク</button>
       </div>
     </div>
@@ -253,115 +411,143 @@
     </div>
   </header>
 
+  <!-- 狭い画面用の常設スティッキー分類バー -->
+  <nav class="mobile-cat-bar" id="mobileCatBar" aria-label="12分類クイック移動"></nav>
+
+  <!-- ページ全体シェル（左：常設スティッキーカタログナビ ／ 右：メインコンテンツ） -->
+  <div class="page-shell">
+    <aside class="cat-rail" aria-label="目的別カタログナビゲーション">
+      <div class="rail-head">
+        <span class="rail-title">🎯 目的別カタログ</span>
+        <a href="#top" class="rail-top-link">↑ 先頭</a>
+      </div>
+      <div class="rail-list" id="railList"></div>
+      <div class="rail-actions">
+        <button type="button" class="rail-act-btn" id="railOpenAll">すべて開く</button>
+        <button type="button" class="rail-act-btn" id="railCloseAll">すべて閉じる</button>
+        <a href="#step1" class="rail-act-btn" style="grid-column:span 2;">🎯 STEP 1：目的選択へ</a>
+        <a href="#catSearch" class="rail-act-btn" style="grid-column:span 2;" id="railSearchBtn">🔍 キーワードで探す</a>
+      </div>
+      <div class="rail-steps">
+        <a href="#step1">1. 選び方</a>
+        <a href="#step2">2. カタログ</a>
+        <a href="#step3">3. 部品展開</a>
+        <a href="#step4">4. ダッシュボード</a>
+        <a href="#step5">5. 失敗と改善</a>
+        <a href="#step6">6. Mermaid</a>
+      </div>
+    </aside>
+
   <main id="top">
     <section class="hero">
-      <span class="eyebrow">見て・触って・選べる。情報の見せ方カタログ（外部ライブラリなし・すべて手で動く）</span>
+      <span class="eyebrow">見て・触って・迷わず選べる。情報の可視化カタログ（外部ライブラリ不要・オフライン完結）</span>
       <h1>情報の可視化（Info Visualize）わかる動的カタログ</h1>
       <p class="lead">
-        棒グラフや折れ線から、ツリー図・Obsidian のようなグラフビュー・Git のブランチグラフ・マインドマップ・分解図まで。<strong>「何を見せたいか」で 12 に分類した約 55 の見せ方</strong>を、その場で動く実物で並べました。分類を開き、マウスを乗せ、ボタンで切り替えて、向き・不向きを体で覚えてください。最後に、CAD の部品構成から発想した<strong>「部品展開グラフ」</strong>と、連動するダッシュボードの応用例があります。
+        棒グラフや折れ線グラフから、ツリー図・Obsidian のようなグラフビュー・Git のブランチグラフ・マインドマップ・分解図まで。<strong>「何を伝えたいか（目的）」で 12 分類に整理した全 56 種類の表現手法</strong>を、その場で動かせる実物デモで一覧化しました。左の常設メニューからいつでも別の分類へ切り替えられます。巻末には、CAD の部品構成から発想した<strong>「部品展開グラフ」</strong>と、複数グラフが連動するダッシュボードの応用例も用意しています。
       </p>
       <div class="pillars">
-        <div class="pillar-chip"><strong>① 名前より目的で選ぶ</strong><span>比べる・時間・内訳・構造…</span></div>
-        <div class="pillar-chip"><strong>② 位置と長さが読みやすい</strong><span>角度・面積・色は大ざっぱ</span></div>
-        <div class="pillar-chip"><strong>③ 共有するならグラフ</strong><span>共通部品は 1 つ、線が集まる</span></div>
-        <div class="pillar-chip"><strong>④ 全体 → 絞る → 詳細</strong><span>最初から全部を見せない</span></div>
+        <div class="pillar-chip"><strong>① グラフ名より「目的」で選ぶ</strong><span>比較・推移・内訳・構造など</span></div>
+        <div class="pillar-chip"><strong>② 「位置」と「長さ」が最も正確</strong><span>角度・面積・色の濃さは概観向け</span></div>
+        <div class="pillar-chip"><strong>③ 共有要素があるならグラフ</strong><span>共通部品は 1 つに集約して結ぶ</span></div>
+        <div class="pillar-chip"><strong>④ 全体 → 絞り込み → 詳細</strong><span>最初から全情報を詰め込まない</span></div>
       </div>
       <div class="figure-frame"><img src="assets/iv-01-purpose-compass.svg" alt="見せたいものから選ぶ12の分類" /></div>
       <div class="toc-grid">
-        <a class="toc-item" href="#step1"><span class="toc-no">1</span>目的から選ぶ・読みやすさの差</a>
-        <a class="toc-item" href="#step2"><span class="toc-no">2</span>動くカタログ（12 分類・約 55 種）</a>
+        <a class="toc-item" href="#step1"><span class="toc-no">1</span>目的から選ぶ・読み取りやすさの差</a>
+        <a class="toc-item" href="#step2"><span class="toc-no">2</span>動くカタログ（12 分類・全 56 種）</a>
         <a class="toc-item" href="#step3"><span class="toc-no">3</span>応用①：部品展開グラフ</a>
         <a class="toc-item" href="#step4"><span class="toc-no">4</span>応用②：連動ダッシュボード</a>
-        <a class="toc-item" href="#step5"><span class="toc-no">5</span>よくある失敗と代わり</a>
+        <a class="toc-item" href="#step5"><span class="toc-no">5</span>よくある失敗パターンと改善例</a>
         <a class="toc-item" href="#step6"><span class="toc-no">6</span>Markdown（Mermaid）で描く</a>
       </div>
     </section>
 
     <!-- STEP 1 -->
     <section class="lesson" id="step1">
-      <span class="lesson-kicker">STEP 1 — 選び方の土台</span>
-      <h2>何を見せたい？ から選ぶ。そして、読み取りやすさには差がある</h2>
+      <span class="lesson-kicker">STEP 1 — 表現手法を選ぶための土台</span>
+      <h2>「何を伝えたいか」から選ぶ。表現方法による読み取りやすさの違い</h2>
       <div class="story-box">
-        <strong>グラフの名前から選ぶと迷います。</strong>見る人に何を分かってほしいかを先に決めると、形はほぼ決まります。下の 12 個から選ぶと、カタログのその分類が開きます。
+        <strong>グラフの名前から探し始めると迷いやすくなります。</strong>まずは「見る人に何を理解してほしいか」を決めると、適した表現形式は自然と絞り込めます。下の 12 分類（または左側の常設メニュー）をクリックすると、該当するカタログ分類が開きます。
       </div>
       <div class="exp-card">
         <div class="step-bar">
-          <span class="step-label">👇 見せたいものを選ぶ（カタログの分類が開きます）</span>
+          <span class="step-label">👇 伝えたい目的に合う分類を選んでみてください（該当カタログが開いてジャンプします）</span>
           <div class="purpose-grid" id="purposeGrid"></div>
         </div>
         <div class="stage">
-          <div class="step-label" style="margin-bottom:6px;">🔬 体験：同じ 3 つの数（A・B・C）を、5 つの見た目で表す。B を動かして、どの見た目で差が分かるか試す</div>
+          <div class="step-label" style="margin-bottom:6px;">🔬 インタラクティブ体験：同じ 3 つの数値（A・B・C）を 5 通りの表現で比較。スライダーで B の値を動かし、どの表現なら差を見分けやすいか試してみましょう</div>
           <div class="perc-ctrl">
             <label for="percB">B の値</label><input type="range" id="percB" min="20" max="60" value="45" /><output id="percOut">45</output>
-            <span style="color:var(--ink-muted);font-weight:700;">（A = 40、C = 25）</span>
+            <span style="color:var(--ink-muted);font-weight:700;">（A = 40、C = 25 で固定）</span>
           </div>
           <div class="demo" id="percDemo"></div>
           <div class="figure-frame" style="margin-bottom:0;"><img src="assets/iv-03-choose-flow.svg" alt="数は1つならタイル、時間なら折れ線、内訳なら横棒、構造なら共有の有無で木かグラフ" /></div>
         </div>
         <div class="takeaway">
-          <span class="takeaway-head">💡 ここがポイント</span>
-          B を 40（A と同じ）の近くにすると、<strong>位置と長さでは差が分かるのに、角度・面積・色の濃さではほとんど分かりません</strong>。細かい差を比べさせたいときは、棒やドットを使います（<a href="00_how-to-choose.md">00 章</a>）。
+          <span class="takeaway-head">💡 STEP 1 の要点</span>
+          B の値を 40（A と同じ）付近に近づけると、<strong>「位置」や「長さ」ではわずかな差も正確に読み取れるのに対し、「角度」「面積」「色の濃さ」では違いがほとんど判別できない</strong>ことが体感できます。正確な数値比較を行いたい場合は、棒グラフやドットプロットを選びましょう（詳しくは <a href="../md-viewer.html?doc=info-visualize%2F00_how-to-choose.md">00 章：選び方の土台</a>）。
         </div>
       </div>
     </section>
 
     <!-- STEP 2 -->
     <section class="lesson" id="step2">
-      <span class="lesson-kicker">STEP 2 — 動くカタログ</span>
-      <h2>12 分類・約 55 の見せ方を、実物で触る</h2>
+      <span class="lesson-kicker">STEP 2 — 実物で比較できる表現カタログ</span>
+      <h2>12 分類・全 56 種類の可視化カタログ（実物デモ付き）</h2>
       <div class="story-box">
-        <strong>分類を開くと、中の図が動き出します。</strong>マウスを乗せると値が出て、ボタンで並べ替え・切り替え・広げるができます。各カードの下に、<strong>向く場面・気をつけること・Markdown（Mermaid）で描くときの種類</strong>を書いています。
+        <strong>各分類を開くと、実物のインタラクティブ図表が動き出します。</strong>カーソルを合わせて値を確認したり、ボタンやスライダーを操作したりしながら使い勝手を比べてみてください。<br>
+        <strong>🤖 AI に作成を依頼するときのコツ：</strong>各カードの見出し・英語名・右下のコピーボタンには、可視化分野で広く通じる<strong>標準的な一般名称</strong>を記載しています。AI へ依頼するときは<strong>「このデータをカレンダーヒートマップで作成して」「対策前後の比較をダンベルチャートで可視化して」</strong>のように名称をそのまま伝えるだけで、狙い通りの図表をスムーズに作ってもらえます。
       </div>
       <div class="cat-tools">
-        <input type="search" class="search" id="catSearch" placeholder="🔍 名前やキーワードで探す（例：木、時間、Git、割合）" />
+        <input type="search" class="search" id="catSearch" placeholder="🔍 名称やキーワードで絞り込む（例：カレンダー、ツリー、Git、割合、Heatmap）" />
         <button type="button" class="sub-btn" id="openAll">すべて開く</button>
         <button type="button" class="sub-btn" id="closeAll">すべて閉じる</button>
       </div>
       <div id="catalog"></div>
-      <div class="empty-note" id="emptyNote">見つかりませんでした。別の言葉で探してみてください。</div>
+      <div class="empty-note" id="emptyNote">該当する表現が見つかりませんでした。別のキーワードでお試しください。</div>
     </section>
 
     <!-- STEP 3 -->
     <section class="lesson" id="step3">
       <span class="lesson-kicker">STEP 3 — 応用①：CAD の部品構成から発想する</span>
-      <h2>部品展開グラフ：大きな対象から広げて、共通の部品はつなぐ</h2>
+      <h2>部品展開グラフ：全体から段階的に広げ、共通部品は 1 つに集約する</h2>
       <div class="story-box">
-        <strong>最初はロボットアーム 1 つだけ。</strong>丸をクリックすると、組み立て単位、さらに部品へと広がります。モーターやボルトのような<strong>共通の部品は 1 つだけ</strong>で、使っている組み立てから線が集まります。部品をクリックすると、<strong>それを使っている先（逆展開）</strong>が光り、1 台に何個使うかが出ます。丸はドラッグで動かせます（Obsidian のグラフビューと同じ力学モデル）。
+        <strong>初期表示は「ロボットアーム」1 つだけ。</strong>丸いノードをクリックすると、アセンブリ（組み立て単位）から個別部品へと展開されます。モーターやボルトなどの<strong>共通部品は 1 つのノードに集約され</strong>、使用しているすべてのアセンブリから線が伸びます。部品をクリックすると<strong>使われ先（逆展開）</strong>がハイライトされ、1 台あたりの総使用数も自動計算されます（ノードはドラッグで自由に配置できます）。
       </div>
       <div class="figure-frame"><img src="assets/iv-04-tree-vs-graph.svg" alt="同じ部品構成を、木で描くと共通部品が何度も出る。グラフで描くと共通部品は1つで線が集まる" /></div>
       <div class="exp-card">
         <div class="stage">
           <div class="bom-ctrl">
-            <button type="button" class="run-btn" id="bomStep">▶ 1 段広げる</button>
-            <button type="button" class="sub-btn" id="bomAll">すべて広げる</button>
-            <button type="button" class="sub-btn" id="bomReset">↺ たたむ</button>
+            <button type="button" class="run-btn" id="bomStep">▶ 1 段階広げる</button>
+            <button type="button" class="sub-btn" id="bomAll">すべて展開</button>
+            <button type="button" class="sub-btn" id="bomReset">↺ 折りたたむ</button>
             <button type="button" class="mini-btn on" id="bomShared">共通部品を強調</button>
-            <button type="button" class="mini-btn" id="bomTree">木で見る（比較）</button>
+            <button type="button" class="mini-btn" id="bomTree">ツリー図で比較</button>
           </div>
           <div class="bom-layout">
             <div class="bom-stage" id="bomStage"></div>
             <div class="bom-side">
               <div class="stat-pair">
-                <div class="stat"><span class="sl">表示中</span><span class="sv" id="bomShown">1</span></div>
-                <div class="stat"><span class="sl">共通の部品</span><span class="sv" id="bomSharedN">0</span></div>
+                <div class="stat"><span class="sl">表示中の要素</span><span class="sv" id="bomShown">1</span></div>
+                <div class="stat"><span class="sl">共通部品の数</span><span class="sv" id="bomSharedN">0</span></div>
               </div>
               <div class="side-card" id="bomDetail"></div>
             </div>
           </div>
         </div>
         <div class="takeaway">
-          <span class="takeaway-head">💡 ここがポイント</span>
-          「木で見る」に切り替えると、同じ部品が何度も出てきます。<strong>共通の部品を 1 つにまとめると、変更の影響（どこで使われているか）が一目で分かります</strong>。データの形と作り方は <a href="04_applied.md#1-部品展開グラフ大きな対象から広げて共通の部品はつなぐ">04 章</a> へ。
+          <span class="takeaway-head">💡 STEP 3 の要点</span>
+          「ツリー図で比較」に切り替えると、同じボルトやモーターが複数箇所に重複して現れます。<strong>共通部品を 1 ノードにまとめるネットワーク型（グラフ）にすると、「この部品を変更したらどこに影響するか」が一目で把握できます</strong>。データ構造と設計の詳細は <a href="../md-viewer.html?doc=info-visualize%2F04_applied.md#1-部品展開グラフ大きな対象から広げて共通の部品はつなぐ">04 章：応用例</a> をご覧ください。
         </div>
       </div>
     </section>
 
     <!-- STEP 4 -->
     <section class="lesson" id="step4">
-      <span class="lesson-kicker">STEP 4 — 応用②：組み合わせて、連動させる</span>
-      <h2>連動ダッシュボード：絞り込みも、棒のクリックも、全部に効く</h2>
+      <span class="lesson-kicker">STEP 4 — 応用②：複数ビューを組み合わせて連動させる</span>
+      <h2>連動ダッシュボード：条件フィルタもグラフのクリックも、全パネルへ即座に反映</h2>
       <div class="story-box">
-        <strong>問いは 1 つ：「この 8 週間、AI アプリはうまく動いたか」。</strong>上の絞り込みで顧客を選ぶと、数字・推移・内訳・明細がそろって変わります。内訳の棒をクリックすると、その失敗の種類だけに絞られます（連動ビュー）。データは説明用の架空のものです。
+        <strong>1 画面で答える問いは 1 つに絞る：「この 8 週間、AI アプリは安定して稼働したか？」。</strong>上部の顧客フィルタを切り替えると、KPI・週次推移・失敗内訳・明細テーブルがすべて連動して更新されます。さらに失敗内訳の棒をクリックすると、その原因だけに絞り込んだ分析ができます（連動ビュー／クロスフィルタリング）。※表示データは説明用のサンプルです。
       </div>
       <div class="exp-card">
         <div class="stage">
@@ -371,47 +557,47 @@
             <div class="panel">
               <div class="panel-head"><span>週ごとの成功率</span><span class="legend" style="padding:0;" id="dashLegend"></span></div>
               <div id="dashLine"></div>
-              <details class="tv"><summary>表で見る</summary><table class="dash-table" id="dashLineTable"></table></details>
+              <details class="tv"><summary>表データで確認する</summary><table class="dash-table" id="dashLineTable"></table></details>
             </div>
             <div class="panel">
-              <div class="panel-head"><span>失敗の内訳（多い順・クリックで絞る）</span></div>
+              <div class="panel-head"><span>失敗の内訳（多い順・クリックで絞り込み）</span></div>
               <div id="dashBars"></div>
-              <details class="tv"><summary>表で見る</summary><table class="dash-table" id="dashBarTable"></table></details>
+              <details class="tv"><summary>表データで確認する</summary><table class="dash-table" id="dashBarTable"></table></details>
             </div>
           </div>
           <div class="panel">
-            <div class="panel-head"><span>明細（新しい順・最大 6 件）</span><span id="dashCount" style="color:var(--ink-muted);"></span></div>
+            <div class="panel-head"><span>最新の失敗明細（最大 6 件）</span><span id="dashCount" style="color:var(--ink-muted);"></span></div>
             <table class="dash-table" id="dashTable"></table>
           </div>
         </div>
         <div class="takeaway">
-          <span class="takeaway-head">💡 ここがポイント</span>
-          絞り込みは<strong>上に 1 列</strong>、全部に効かせる。数字は<strong>数字のまま</strong>（前の週との差を添える）。系列の<strong>色は顧客ごとに固定</strong>で、絞り込んでも変わりません。すべての図に「表で見る」を付けています（<a href="04_applied.md#2-ダッシュボード上から絞る--数字--推移と内訳--明細">04 章</a>）。
+          <span class="takeaway-head">💡 STEP 4 の要点</span>
+          絞り込みコントロールは<strong>画面上部に 1 列でまとめて全パネルへ適用</strong>します。重要指標はグラフ化せず<strong>大きな数字（KPI）＋前週比</strong>で見せ、顧客ごとの色は絞り込んでも固定します。また、すべてのグラフに「表データで確認する」折りたたみを用意しておくと正確性とアクセシビリティが高まります（<a href="../md-viewer.html?doc=info-visualize%2F04_applied.md#2-ダッシュボード上から絞る--数字--推移と内訳--明細">04 章 2 節</a>）。
         </div>
       </div>
     </section>
 
     <!-- STEP 5 -->
     <section class="lesson" id="step5">
-      <span class="lesson-kicker">STEP 5 — よくある失敗</span>
-      <h2>よくある失敗と、代わりの形を切り替えて見る</h2>
+      <span class="lesson-kicker">STEP 5 — やりがちなアンチパターン</span>
+      <h2>よくある失敗パターンと改善例を切り替えて比較する</h2>
       <div class="story-box">
-        <strong>同じデータでも、形を変えるだけで読めるようになります。</strong>「✕ 失敗」と「◯ 代わり」を切り替えてみてください。
+        <strong>同じデータであっても、表現形式を変えるだけで見やすさと正確さは劇的に改善します。</strong>各カードの「✕ 失敗例」と「◯ 改善例」を切り替えて違いを確かめてみてください。
       </div>
       <div class="exp-card"><div class="stage"><div class="ap-grid" id="apGrid"></div></div>
         <div class="takeaway">
-          <span class="takeaway-head">💡 ほかにも</span>
-          3D のグラフ、全部の点に数字、9 色以上の色分け、最初から全部の詳細を見せる——どれも「見る人が何を分かればよいか」が決まっていないときに起きます（<a href="00_how-to-choose.md#4-よくある失敗と代わりの形">00 章 4 節</a>）。
+          <span class="takeaway-head">💡 その他の代表的な落とし穴</span>
+          3D 装飾グラフ、すべての点への数値ラベル乱立、9 色以上の過度な色分け、初期画面への過剰な詳細詰め込み——これらはいずれも「見る人に何を判断してほしいか」が曖昧なままグラフを作り始めたときに起こります（詳しくは <a href="../md-viewer.html?doc=info-visualize%2F00_how-to-choose.md#4-よくある失敗と代わりの形">00 章 4 節</a>）。
         </div>
       </div>
     </section>
 
     <!-- STEP 6 -->
     <section class="lesson" id="step6">
-      <span class="lesson-kicker">STEP 6 — Markdown で描く</span>
-      <h2>GitHub の Markdown にそのまま貼れる Mermaid の雛形</h2>
+      <span class="lesson-kicker">STEP 6 — Markdown にそのまま図を埋め込む</span>
+      <h2>GitHub の Markdown で使える Mermaid テンプレート集</h2>
       <div class="story-box">
-        <strong>GitHub の Markdown は、```mermaid のコードブロックを図として表示します。</strong>設計書・PR・Issue に図を貼るときの雛形です。表示できる種類は、GitHub が使っている Mermaid の版によります。
+        <strong>GitHub の Markdown では、<code>```mermaid</code> のコードブロックを書くだけで図が自動描画されます。</strong>設計書・Pull Request・Issue に図解を添える際のベースとしてご活用ください。（※利用可能な図表タイプは、お使いの環境の Mermaid バージョンによって異なります。）
       </div>
       <div class="exp-card"><div class="stage">
         <div class="prompt-wrap">
@@ -421,7 +607,7 @@
         </div></div>
         <div class="takeaway">
           <span class="takeaway-head">🎉 おつかれさまでした！</span>
-          分類ごとの詳しい解説は <a href="README.md">info-visualize/README.md</a>、出典は <a href="sources.md">sources.md</a> にまとめています。実行記録の数え方は <a href="../knowledge-share/interactive-guide.html">9. ナレッジシェア</a>、知識のつながりは <a href="../knowledge-input/interactive-guide.html">14. ナレッジインプット</a> もあわせてどうぞ。
+          分類ごとの詳しい解説は <a href="../md-viewer.html?doc=info-visualize%2FREADME.md">info-visualize/README.md</a>、参考出典は <a href="../md-viewer.html?doc=info-visualize%2Fsources.md">sources.md</a> にまとめています（読みやすいビューアで開きます）。実行記録の集計方法は <a href="../knowledge-share/interactive-guide.html">9. ナレッジシェア</a>、知識の構造化は <a href="../knowledge-input/interactive-guide.html">14. ナレッジインプット</a> もあわせてご覧ください。
         </div>
       </div>
     </section>
@@ -431,20 +617,37 @@
       <a href="../index.html">🏠 学習ポータルへ戻る</a>
     </footer>
   </main>
+  </div><!-- /.page-shell -->
+
+  <!-- フローティング戻るナビ -->
+  <div class="float-nav" id="floatNav">
+    <a href="#step1" class="float-btn">🎯 目的から選ぶ</a>
+    <a href="#top" class="float-btn">↑ ページ先頭</a>
+  </div>
   <script>
   (function () {
     "use strict";
-    /* ===== 共通：ダークモード・進捗バー ===== */
+    /* ===== 共通：ダークモード（localStorage 連携）・進捗バー・フローティング戻る ===== */
     const themeBtn = document.getElementById("themeToggle");
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeBtn.textContent = theme === "dark" ? "☀️ ライト" : "🌙 ダーク";
+      try { localStorage.setItem("agent-study-theme", theme); } catch {}
+    }
+    try {
+      const saved = localStorage.getItem("agent-study-theme");
+      if (saved === "dark" || saved === "light") setTheme(saved);
+    } catch {}
     themeBtn.addEventListener("click", () => {
       const dark = document.documentElement.getAttribute("data-theme") === "dark";
-      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
-      themeBtn.textContent = dark ? "🌙 ダーク" : "☀️ ライト";
+      setTheme(dark ? "light" : "dark");
     });
     const progressBar = document.getElementById("progressBar");
+    const floatNav = document.getElementById("floatNav");
     window.addEventListener("scroll", () => {
       const h = document.documentElement.scrollHeight - window.innerHeight;
       progressBar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + "%" : "0%";
+      if (floatNav) floatNav.classList.toggle("show", window.scrollY > 420);
     }, { passive: true });
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -460,7 +663,7 @@
     function mk(host, w, h) {
       const old = host.querySelector("svg.demo-svg");
       if (old) old.remove();
-      const s = el("svg", { viewBox: "0 0 " + (w || 320) + " " + (h || 180), class: "demo-svg", role: "img" });
+      const s = el("svg", { viewBox: "0 0 " + (w || 320) + " " + (h || 180), preserveAspectRatio: "xMidYMid meet", class: "demo-svg", role: "img" });
       host.insertBefore(s, host.firstChild);
       return s;
     }
@@ -634,28 +837,28 @@
       combo: '<g fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"><rect x="6" y="4" width="16" height="10" rx="2"/><rect x="27" y="4" width="16" height="10" rx="2"/><rect x="48" y="4" width="16" height="10" rx="2"/><rect x="6" y="18" width="58" height="16" rx="2"/></g><polyline points="10,30 22,24 34,28 46,22 60,24" fill="none" stroke="var(--accent)" stroke-width="1.8"/>'
     };
     const CATS = [
-      { id: "A", name: "比べる", sub: "どれがいちばん多い？", q: "どれが多い？", g: G.bars },
-      { id: "B", name: "時間で変わる", sub: "増えている？ いつ変わった？", q: "増えた？", g: G.line },
-      { id: "C", name: "内訳（全体と部分）", sub: "全体のうち、何がどれだけ？", q: "何がどれだけ？", g: G.part },
-      { id: "D", name: "ばらつき（分布）", sub: "ふつうはどのくらい？ 外れは？", q: "ふつうは？", g: G.dist },
-      { id: "E", name: "関係（相関）", sub: "片方が増えると、もう片方は？", q: "関係ある？", g: G.rel },
-      { id: "F", name: "階層（木）", sub: "何が何に含まれる？", q: "何に含まれる？", g: G.tree },
-      { id: "G", name: "つながり（ネットワーク）", sub: "何と何がつながっている？", q: "何とつながる？", g: G.net },
-      { id: "H", name: "流れ・手順", sub: "どの順で進む？ どこへ流れる？", q: "どの順？", g: G.flow },
-      { id: "I", name: "出来事・履歴", sub: "いつ何があった？ どう分かれた？", q: "いつ何が？", g: G.event },
-      { id: "J", name: "考えを整理する", sub: "何を考える？ どう分ける？", q: "どう分ける？", g: G.idea },
-      { id: "K", name: "形・空間", sub: "どこにある？ どう組み合わさる？", q: "どこに？", g: G.space },
-      { id: "L", name: "組み合わせ（応用）", sub: "1 画面で見て、掘り下げる", q: "全体と詳細", g: G.combo }
+      { id: "A", name: "大きさ・順位を比べる", short: "比べる", sub: "どれがいちばん多い？ 差はどれくらい？", q: "どれが多い？", g: G.bars },
+      { id: "B", name: "時間の推移を見る", short: "時間の推移", sub: "増えている？ いつ変化が起きた？", q: "どう変わった？", g: G.line },
+      { id: "C", name: "内訳・割合を示す", short: "内訳・割合", sub: "全体の中で、何がどれくらいの割合？", q: "何がどれだけ？", g: G.part },
+      { id: "D", name: "ばらつき・分布を見る", short: "分布", sub: "標準的な範囲は？ 外れ値はどこ？", q: "ばらつきは？", g: G.dist },
+      { id: "E", name: "関係性・相関を調べる", short: "関係・相関", sub: "片方が増えると、もう片方はどう変わる？", q: "関係はある？", g: G.rel },
+      { id: "F", name: "階層構造（ツリー）", short: "階層（木）", sub: "何が何に含まれている？ 親子関係は？", q: "親子関係は？", g: G.tree },
+      { id: "G", name: "つながり（ネットワーク）", short: "つながり", sub: "何と何が結びついている？ 共有要素は？", q: "何とつながる？", g: G.net },
+      { id: "H", name: "流れ・業務手順", short: "流れ・手順", sub: "どの順序で進む？ どこで分岐する？", q: "どの順で進む？", g: G.flow },
+      { id: "I", name: "出来事・履歴・工程", short: "出来事・履歴", sub: "いつ何が起きた？ どう分岐・合流した？", q: "いつ何が？", g: G.event },
+      { id: "J", name: "考えや原因を整理する", short: "考えを整理", sub: "要素をどう分類する？ 優先順位は？", q: "どう整理する？", g: G.idea },
+      { id: "K", name: "形・位置・空間", short: "形・空間", sub: "物理的にどこにある？ どう組み合わさる？", q: "どこにある？", g: G.space },
+      { id: "L", name: "組み合わせ（応用パターン）", short: "組み合わせ", sub: "1 画面で全体を見渡し、詳細へ掘り下げる", q: "全体と詳細", g: G.combo }
     ];
     const ENTRIES = [];
-    /* add(分類, 名前, ひとこと, 向く, 気をつける, Markdown, 描く関数, 探す言葉) */
-    function add(cat, name, one, good, caution, md, demo, kw) {
-      ENTRIES.push({ cat, name, one, good, caution, md, demo, kw: kw || "" });
+    /* add(分類, 一般名称, 英語標準名称, ひとこと説明, 向いている場面, 気をつけたい点, Markdown, 描く関数, 検索語) */
+    function add(cat, name, en, one, good, caution, md, demo, kw) {
+      ENTRIES.push({ cat, name, en, one, good, caution, md, demo, kw: kw || "" });
     }
     /* =====================================================================
-       A. 比べる
+       A. 大きさ・順位を比べる
     ===================================================================== */
-    add("A", "縦棒", "項目ごとの大きさを、棒の高さで比べる。", "項目が少ない（〜12）。月ごとなど順番があるもの", "棒は 0 から始める。太すぎない棒にする", "XY Chart（棒）", (host, ctrl) => {
+    add("A", "縦棒グラフ", "Vertical Bar Chart", "項目ごとの数値を棒の高さで表し、大きさの違いを直感的に比較します。", "項目数が 12 個程度までで、月別など自然な並び順があるデータの比較に適しています。", "縦軸は必ず 0 から始め、棒が太くなりすぎないよう適切な余白を保ちましょう。", "XY Chart（棒）", (host, ctrl) => {
       const data = [["1月", 12], ["2月", 18], ["3月", 15], ["4月", 22], ["5月", 19], ["6月", 26]];
       let sorted = false;
       function draw() {
@@ -677,7 +880,7 @@
       draw();
     }, "棒 bar 縦棒 比較 月");
 
-    add("A", "横棒（多い順）", "順位と差がひと目で分かる。名前が長くても読める。", "項目が多い・名前が長い。ランキング", "並びは多い順（順番に意味がある項目はその順）", "XY Chart（棒）", (host, ctrl) => {
+    add("A", "横棒グラフ（ランキング）", "Horizontal Bar Chart", "長い項目名も読みやすく保ったまま、順位と数値の差を一目で伝えます。", "項目数が多いデータや、エラー名などラベル文字が長いランキング表示に最適です。", "特別な順序がない限り多い順に並べると、上位の課題が瞬時に把握できます。", "XY Chart（棒）", (host, ctrl) => {
       const data = [["面の参照エラー", 34], ["単位の抜け", 27], ["寸法の誤り", 19], ["タイムアウト", 12], ["権限エラー", 8], ["形状の失敗", 6], ["その他", 4]];
       let mode = 0;
       function draw() {
@@ -698,7 +901,7 @@
       draw();
     }, "横棒 ランキング 順位 失敗の種類");
 
-    add("A", "グループ棒", "2〜3 の系列を、項目ごとに並べて比べる。", "「去年と今年」を顧客ごとに比べる", "系列は 3 つまで。多ければ小さく並べる（L3）", "—", (host) => {
+    add("A", "集合棒グラフ（グループ棒）", "Grouped Bar Chart", "項目ごとに 2〜3 系列の棒を隣り合わせに配置し、グループ間の差を比較します。", "「昨年と今年」など、2〜3 個の系列を顧客や部門ごとに見比べたい場面に適しています。", "系列が 4 つ以上になると読みにくくなるため、スモールマルチプル（L3）を検討しましょう。", "—", (host) => {
       const items = ["A 社", "B 社", "C 社", "D 社"], ser = [["去年", [14, 9, 12, 6]], ["今年", [9, 8, 15, 3]]];
       const s = mk(host, 320, 170);
       const y = lin(0, 16, 140, 16);
@@ -716,7 +919,7 @@
       legend(host, [[C[0], "去年"], [C[1], "今年"]]);
     }, "グループ 系列 比較 去年 今年");
 
-    add("A", "ドットプロット", "点の位置で正確に比べる。棒より軽く、0 から始めなくてよい。", "値が近い・項目が多いとき", "点が重なるなら、少しずらすか横棒へ", "—", (host, ctrl) => {
+    add("A", "ドットプロット", "Dot Plot", "棒の代わりに点の位置で数値を表すため視覚的な圧迫感が少なく、微細な差を正確に比較できます。", "項目が多い場合や、70%〜100% のように値が近い範囲の差を際立たせたいときに有効です。", "同じ値に点が重なって見づらい場合は、少しずらすか横棒グラフへ切り替えましょう。", "—", (host, ctrl) => {
       const data = [["穴あけ", 91], ["面取り", 86], ["曲げ", 78], ["図面", 95], ["フィレット", 83], ["押し出し", 97], ["パターン", 74], ["組立", 88]];
       let sorted = false;
       function draw() {
@@ -736,25 +939,25 @@
       draw();
     }, "ドット 点 位置 成功率 正確");
 
-    add("A", "数字タイル（KPI）", "数が 1 つなら、グラフにせず数字そのものを大きく見せる。", "「今週の失敗は 12 件（先週より −2）」", "前の期間との差と、小さな推移を添える。1 本の棒グラフにしない", "表・太字", (host, ctrl) => {
+    add("A", "KPI カード（数字タイル）", "KPI Card / Stat Tile", "伝えたい指標が 1 つだけのときはグラフ化せず、数値そのものを主役として大きく見せます。", "「今週の失敗件数：12 件（前週比 −2 件）」のような重要指標の即時把握に最適です。", "数値単体ではなく「前期との増減」や小さな推移（スパークライン）を添えて文脈を補いましょう。", "表・太字", (host, ctrl) => {
       const weeks = [23, 19, 21, 18, 14, 12, 15, 11];
       let i = 5;
       function draw() {
         const v = weeks[i], prev = weeks[i - 1], d = v - prev;
         const cls = d < 0 ? "var(--good)" : d > 0 ? "var(--bad)" : "var(--ink-muted)";
         const pts = weeks.slice(0, i + 1).map((w, k) => (8 + k * (140 / 7)).toFixed(1) + "," + (40 - (w - 8) * 1.8).toFixed(1)).join(" ");
-        host.innerHTML = '<div style="padding:16px 18px;display:grid;gap:4px;">' +
-          '<span style="font-size:0.78rem;font-weight:700;color:var(--ink-muted);">' + (i + 1) + ' 週目の失敗</span>' +
-          '<span style="font-size:3rem;font-weight:800;line-height:1.1;color:var(--ink);">' + v + ' <small style="font-size:1rem;color:var(--ink-muted);">件</small></span>' +
-          '<span style="font-size:0.86rem;font-weight:800;color:' + cls + ';">' + (d < 0 ? "▼ " : d > 0 ? "▲ +" : "± ") + d + " 件（前の週より）" + (d < 0 ? "　減って良い" : d > 0 ? "　増えた" : "") + "</span>" +
-          '<svg viewBox="0 0 160 46" style="width:180px;height:52px;"><polyline points="' + pts + '" fill="none" stroke="var(--mute)" stroke-width="2"/><circle cx="' + pts.split(" ").pop().split(",")[0] + '" cy="' + pts.split(" ").pop().split(",")[1] + '" r="4" fill="var(--c1)"/></svg></div>';
+        host.innerHTML = '<div style="padding:14px 18px;display:grid;gap:4px;align-content:center;height:100%;">' +
+          '<span style="font-size:0.78rem;font-weight:700;color:var(--ink-muted);">' + (i + 1) + ' 週目の失敗件数</span>' +
+          '<span style="font-size:2.7rem;font-weight:800;line-height:1.1;color:var(--ink);">' + v + ' <small style="font-size:1rem;color:var(--ink-muted);">件</small></span>' +
+          '<span style="font-size:0.84rem;font-weight:800;color:' + cls + ';">' + (d < 0 ? "▼ " : d > 0 ? "▲ +" : "± ") + d + " 件（前週比）" + (d < 0 ? "　改善傾向" : d > 0 ? "　増加" : "") + "</span>" +
+          '<svg viewBox="0 0 160 46" style="width:180px;height:46px;"><polyline points="' + pts + '" fill="none" stroke="var(--mute)" stroke-width="2"/><circle cx="' + pts.split(" ").pop().split(",")[0] + '" cy="' + pts.split(" ").pop().split(",")[1] + '" r="4" fill="var(--c1)"/></svg></div>';
       }
       btn(ctrl, "◀ 前の週", () => { if (i > 1) { i--; draw(); } });
       btn(ctrl, "次の週 ▶", () => { if (i < weeks.length - 1) { i++; draw(); } });
       draw();
     }, "KPI 数字 タイル スタット 指標");
 
-    add("A", "レーダーチャート", "いくつかの観点のバランスを、多角形の形で見せる。", "2〜3 個の対象を、5〜8 観点で見比べる", "形と面積の印象に引っぱられる。正確な比較は横棒で", "Radar（beta）", (host, ctrl) => {
+    add("A", "レーダーチャート", "Radar Chart / Spider Chart", "複数の評価軸を放射状に配置し、全体的な強み・弱みのバランスを多角形で表現します。", "2〜3 個の候補を、5〜8 個程度の評価観点で見比べて特徴をつかむ場面に向いています。", "多角形の面積や軸の並び順で印象が変わりやすいため、厳密な数値比較には横棒グラフを使いましょう。", "Radar（beta）", (host, ctrl) => {
       const axes = ["速さ", "正確さ", "安全", "説明", "費用", "手軽さ"];
       const A = [4, 3, 5, 2, 3, 4], B = [3, 5, 3, 4, 4, 2];
       let showB = true;
@@ -780,7 +983,7 @@
     /* =====================================================================
        B. 時間で変わる
     ===================================================================== */
-    add("B", "折れ線", "時間の流れと変わり目を、線の傾きで見せる。", "時間の流れ。系列は 4 本くらいまで", "線は細く。多いときは強調か小さく並べる", "XY Chart（折れ線）", (host) => {
+    add("B", "折れ線グラフ", "Line Chart", "時間の経過に伴う数値の上昇・下降や変化点を、線の傾きによって明確に伝えます。", "週次・月次のトレンド把握に最適で、同時に比較する系列は 4 本程度までが見やすくなります。", "線が 5 本以上に増えて絡み合う場合は、1 本だけ強調するかスモールマルチプル（L3）に分けましょう。", "XY Chart（折れ線）", (host) => {
       const A = [78, 80, 79, 83, 82, 86, 85, 88, 90, 89, 92, 93], B = [70, 72, 75, 74, 73, 71, 76, 78, 77, 81, 82, 84];
       const s = mk(host, 320, 180);
       const x = lin(0, 11, 36, 278), y = lin(60, 100, 160, 14);
@@ -805,7 +1008,7 @@
       legend(host, [[C[0], "A 社", true], [C[1], "B 社", true]]);
     }, "折れ線 推移 時系列 トレンド 成功率");
 
-    add("B", "面グラフ", "1 つの系列の推移を、線の下を薄く塗って目立たせる。", "累計や 1 系列の量の推移", "面を何枚も重ねると、下以外の変化が読みにくい", "—", (host) => {
+    add("B", "面グラフ（エリアチャート）", "Area Chart", "折れ線の下側を淡く塗りつぶし、推移だけでなく蓄積されたボリューム感を強調します。", "累計件数の伸びや、単一系列の総量推移を印象づけたい場面に適しています。", "複数系列を重ねると奥の系列が隠れたり増減が読みにくくなったりするため、原則 1〜2 系列にとどめましょう。", "—", (host) => {
       let acc = 0;
       const vals = [8, 12, 9, 15, 14, 18, 16, 21, 19, 24, 22, 27].map((v) => (acc += v));
       const s = mk(host, 320, 180);
@@ -827,9 +1030,9 @@
       });
     }, "面 エリア 累計");
 
-    add("B", "スパークライン", "文や表の中に置く、目盛りのない小さな推移。", "数字タイルや表の横に、形だけを添える", "正確な値は読めない。数字と一緒に使う", "—", (host) => {
-      const rows = [["実行回数", [40, 42, 45, 44, 48, 52, 55, 54, 58, 61], "61 回"], ["成功率", [82, 84, 83, 86, 85, 88, 87, 90, 91, 92], "92%"], ["平均時間", [62, 60, 58, 59, 55, 53, 52, 50, 49, 48], "48 秒"], ["👎 の数", [9, 8, 10, 7, 7, 6, 5, 6, 4, 3], "3 件"]];
-      host.innerHTML = '<div style="padding:10px 14px;display:grid;gap:6px;">' + rows.map(([n, v, last]) => {
+    add("B", "スパークライン", "Sparkline", "軸や目盛りを省いた超小型の折れ線を、表のセル内や KPI カードの横にそのまま埋め込みます。", "一覧表の各行や KPI の隣に「増えているか・減っているか」の勢いだけを簡潔に添えたいときに便利です。", "細かい数値は読み取れないため、必ず最新値などの具体的な数字とセットで配置しましょう。", "—", (host) => {
+      const rows = [["実行回数", [40, 42, 45, 44, 48, 52, 55, 54, 58, 61], "61 回"], ["成功率", [82, 84, 83, 86, 85, 88, 87, 90, 91, 92], "92%"], ["平均時間", [62, 60, 58, 59, 55, 53, 52, 50, 49, 48], "48 秒"], ["低評価数", [9, 8, 10, 7, 7, 6, 5, 6, 4, 3], "3 件"]];
+      host.innerHTML = '<div style="padding:12px 16px;display:grid;gap:10px;align-content:center;height:100%;">' + rows.map(([n, v, last]) => {
         const mn = Math.min(...v), mx = Math.max(...v);
         const pts = v.map((w, i) => (2 + i * 13).toFixed(1) + "," + (22 - ((w - mn) / (mx - mn || 1)) * 18).toFixed(1)).join(" ");
         const lp = pts.split(" ").pop().split(",");
@@ -837,7 +1040,7 @@
       }).join("") + "</div>";
     }, "スパークライン 小さい 推移 表の中");
 
-    add("B", "カレンダーヒートマップ", "日ごと・曜日ごとの多い少ないを、色の濃さで見せる。", "1 年の活動、曜日のくせ", "色の濃さは細かい差に向かない。数はマウスを乗せて見る", "—", (host) => {
+    add("B", "カレンダーヒートマップ", "Calendar Heatmap", "日付・曜日ごとの活動量や発生件数を、カレンダー状のマス目の濃淡で俯瞰します。", "数か月〜1 年間の稼働パターンや、特定の曜日に偏る傾向を発見するのに適しています。", "色の濃淡だけでは細かな差が分かりにくいため、カーソルを合わせたときに正確な件数を表示しましょう。", "—", (host) => {
       const r = rng(11), days = ["月", "火", "水", "木", "金", "土", "日"];
       const s = mk(host, 320, 180);
       const data = [];
@@ -853,7 +1056,7 @@
       el("text", { x: 46 + 7 * 14 + 4, y: 172 }, s, "多");
     }, "カレンダー ヒートマップ 曜日 日ごと 色の濃さ");
 
-    add("B", "ダンベル／スロープ", "2 つの時点の前後を、項目ごとに線でつないで見せる。", "「対策の前と後」を項目ごとに", "時点は 2 つだけ。3 つ以上なら折れ線", "—", (host, ctrl) => {
+    add("B", "ダンベルチャート／スロープグラフ", "Dumbbell / Slope Chart", "「対策前と対策後」など 2 つの時点の変化幅や順位の入れ替わりを、項目ごとの線で対比します。", "改善施策のビフォー・アフターや、2 期比較を複数項目まとめて見せたいときに効果的です。", "比較できるのは 2 時点のみです。3 時点以上の変化を追いたい場合は折れ線グラフを選びましょう。", "—", (host, ctrl) => {
       const data = [["面の参照", 14, 3], ["単位", 11, 4], ["寸法", 8, 7], ["時間切れ", 6, 6], ["権限", 5, 1], ["形状", 4, 5]];
       let mode = 0;
       function draw() {
@@ -891,7 +1094,7 @@
        C. 内訳
     ===================================================================== */
     const PARTS = [["面の参照", 38], ["単位", 27], ["寸法", 18], ["時間切れ", 11], ["その他", 6]];
-    add("C", "多い順の横棒（割合）", "内訳どうしを比べるなら、まずこれ。1 本の基準線にそろう。", "内訳の比較の第一候補", "合計（全体の件数）も一緒に書く", "XY Chart（棒）", (host) => {
+    add("C", "横棒グラフ（構成比・割合）", "Ranked Bar Chart (%)", "すべての項目が同じ基準線から伸びるため、内訳どうしの比率差を最も正確に比較できます。", "円グラフの代わりに、構成比の順位と細かな差をきちんと伝えたいときの第一候補です。", "割合（%）だけだと母数の規模が分からないため、全体の合計件数も必ず併記しましょう。", "XY Chart（棒）", (host) => {
       const s = mk(host, 320, 160);
       const x = lin(0, 45, 80, 290);
       el("text", { x: 300, y: 14, "text-anchor": "end" }, s, "失敗 全 100 件の内訳");
@@ -905,7 +1108,7 @@
       el("line", { x1: 80, x2: 80, y1: 22, y2: 154, stroke: "var(--axis)" }, s);
     }, "内訳 割合 横棒 パーセント");
 
-    add("C", "積み上げ棒", "内訳の変化や、いくつかの全体を並べて比べる。", "月ごとの内訳の移り変わり", "一番下以外の部分は比べにくい。部分の比較は横棒で", "—", (host) => {
+    add("C", "積み上げ棒グラフ", "Stacked Bar Chart", "全体の合計量の変化と、その中に含まれる各区分の内訳推移を同時に示します。", "月ごとの総件数と原因別内訳の移り変わりを 1 つのグラフで把握したい場面に向いています。", "最下段以外の区分は基準線が揃わず比較しにくいため、区分ごとの正確な比較には横棒グラフを使いましょう。", "—", (host) => {
       const months = ["9月", "10月", "11月", "12月"], ser = [["面の参照", [14, 12, 8, 5]], ["単位", [9, 8, 7, 4]], ["その他", [6, 7, 5, 5]]];
       const s = mk(host, 320, 170);
       const y = lin(0, 30, 146, 14);
@@ -927,7 +1130,7 @@
       legend(host, ser.map((sr, j) => [C[j], sr[0]]));
     }, "積み上げ スタック 内訳 推移");
 
-    add("C", "セグメントバー", "1 つの全体を、1 本の帯で割合に分ける。", "カードや表の中で、1 本だけ内訳を見せる", "6 つまで。細かい部分は「その他」へまとめる", "—", (host, ctrl) => {
+    add("C", "帯グラフ（セグメントバー）", "100% Stacked Bar / Segmented Bar", "1 つの全体を 1 本の横帯として分割し、省スペースで各区分の構成比を見せます。", "カードや一覧表の中で、縦幅を取らずに単一データの割合内訳を表示したいときに重宝します。", "区分が増えすぎると細い帯が判別できなくなるため 5〜6 項目までに絞り、細部は「その他」にまとめましょう。", "—", (host, ctrl) => {
       let thin = false;
       function draw() {
         const s = mk(host, 320, 110);
@@ -948,7 +1151,7 @@
       legend(host, PARTS.map((p, i) => [C[i], p[0]]));
     }, "セグメント 帯 割合 内訳 100%");
 
-    add("C", "円・ドーナツ", "だいたいの割合（半分以上、など）を伝える。", "2〜6 個を、ざっくり伝えるとき", "近い値の比較に使わない。3D にしない。比較は横棒で", "pie", (host, ctrl) => {
+    add("C", "円グラフ／ドーナツチャート", "Pie / Donut Chart", "全体に対する大まかな割合（過半数・約 4 割など）を親しみやすい形で伝えます。", "2〜5 個程度の区分について、おおよそのシェア感をざっくり共有したい場面に適しています。", "値が近い項目の比較や 3D 表現は誤認のもとになります。厳密な比較には横棒グラフを選びましょう。", "pie", (host, ctrl) => {
       let donut = false, near = false;
       function draw() {
         const d = near ? [["面の参照", 23], ["単位", 21], ["寸法", 20], ["時間切れ", 19], ["その他", 17]] : PARTS;
@@ -970,7 +1173,7 @@
       draw();
     }, "円グラフ ドーナツ パイ 割合");
 
-    add("C", "ツリーマップ", "階層つきの内訳を、四角の面積で見せる。", "容量・費用の内訳（フォルダの大きさなど）", "面積の比較は大ざっぱ。小さすぎる四角には文字を入れない", "Treemap", (host) => {
+    add("C", "ツリーマップ", "Treemap", "入れ子になった矩形の面積によって、階層構造を持つデータの内訳を限られた画面に収めます。", "ディスク容量・コスト構造・予算配分など、カテゴリ別の構成比を俯瞰したいときに便利です。", "面積の差は視覚的に大まかにしか比較できません。狭い枠内に無理に文字を詰め込まない配慮が必要です。", "Treemap", (host) => {
       const groups = [["AI 呼び出し", [["計画", 30], ["検査", 12], ["要約", 8]]], ["CAD 計算", [["形状", 26], ["描画", 10]]], ["保存", [["ログ", 9], ["図面", 6]]], ["その他", [["その他", 5]]]];
       const s = mk(host, 320, 180);
       function split(items, x, y, w, h, out) {
@@ -996,7 +1199,7 @@
       legend(host, groups.map((g, i) => [C[i], g[0]]));
     }, "ツリーマップ 面積 内訳 階層 容量 費用");
 
-    add("C", "ワッフル", "100 マスのうち何マスか、で割合を見せる。", "「10 回に 3 回」を直感的に伝える", "細かい差には向かない", "—", (host, ctrl) => {
+    add("C", "ワッフルチャート", "Waffle Chart", "10×10 の 100 マスを塗り分けることで、「100 回中〇回」という割合を直感的に伝えます。", "進捗率や発生率などをプレゼン資料やレポートで印象的に表現したいときに効果的です。", "小数点レベルの細かな差の比較には向かないため、具体的な数値（%）を大きく併記しましょう。", "—", (host, ctrl) => {
       let v = 37;
       function draw() {
         const s = mk(host, 320, 170);
@@ -1017,7 +1220,7 @@
     ===================================================================== */
     const r1 = rng(5), SAMPLE = Array.from({ length: 160 }, () => Math.max(18, Math.min(88, normal(r1, 48, 10))));
     SAMPLE.push(84, 86, 22);
-    add("D", "ヒストグラム", "値がどのあたりに多いかを、区切りごとの数で見せる。", "実行時間・寸法誤差の分布", "区切りの幅で形が変わる。幅を変えて確かめる", "—", (host, ctrl) => {
+    add("D", "ヒストグラム", "Histogram", "連続する数値を一定の区間（階級）に区切り、どの範囲にデータが集中しているかを可視化します。", "処理時間・寸法誤差・スコアなど、データの偏りや山が 2 つあるかを確認したいときに必須です。", "区間の幅（ビン幅）によってグラフの形が大きく変わるため、幅を切り替えながら実態を確かめましょう。", "—", (host, ctrl) => {
       let bw = 5;
       function draw() {
         const s = mk(host, 320, 180);
@@ -1036,7 +1239,7 @@
       draw();
     }, "ヒストグラム 分布 度数 ばらつき 実行時間");
 
-    add("D", "箱ひげ図", "真ん中・ばらつき・外れ値を、1 本の箱に要約する。", "いくつかのグループを並べて比べる", "見慣れない人がいるので、説明を 1 行添える", "—", (host) => {
+    add("D", "箱ひげ図（ボックスプロット）", "Box Plot", "中央値・ばらつきの範囲（四分位範囲）・外れ値を 1 本のコンパクトな箱に要約します。", "バージョン別やチーム別など、複数グループのばらつき具合を横に並べて比較したいときに最適です。", "統計グラフに見慣れていない読み手も多いため、「箱＝中央の 50%・太線＝中央値」といった凡例を添えましょう。", "—", (host) => {
       const r = rng(9);
       const groups = [["スキル v1", 55, 12], ["スキル v2", 48, 8], ["スキル v3", 42, 6]].map(([n, m, sd]) => [n, Array.from({ length: 60 }, () => normal(r, m, sd)).concat([m + sd * 3.2]).sort((a, b) => a - b)]);
       const s = mk(host, 320, 180);
@@ -1058,7 +1261,7 @@
       legend(host, [["var(--c1)", "箱＝真ん中の半分・太線＝真ん中"], ["var(--c2)", "外れ値"]]);
     }, "箱ひげ ボックスプロット 分布 外れ値 四分位");
 
-    add("D", "点の分布（ビースウォーム）", "1 つ 1 つの値を点で並べ、かたまりと外れを見せる。", "件数が数百まで。外れを見つける", "多すぎると重なる。そのときはヒストグラムへ", "—", (host) => {
+    add("D", "ビースウォームプロット", "Beeswarm Plot", "各データ点を重ならないように並べてプロットし、データの密集度合いと個別の外れ値を両立して見せます。", "数十〜数百件規模のデータで、全体の分布と同時に 1 件ごとの異常値も確認したい場面に適しています。", "件数が数千件を超えると点が溢れて見にくくなるため、大規模データではヒストグラムや箱ひげ図を使いましょう。", "—", (host) => {
       const s = mk(host, 320, 170);
       const x = lin(15, 90, 20, 300);
       const vals = SAMPLE.slice(0, 90).concat([84, 86, 22]).sort((a, b) => a - b);
@@ -1083,7 +1286,7 @@
     /* =====================================================================
        E. 関係
     ===================================================================== */
-    add("E", "散布図", "2 つの量の関係と、外れを点の位置で見せる。", "「手順が多いほど失敗しやすい？」", "相関は原因とは限らない。外れの理由を見る", "—", (host, ctrl) => {
+    add("E", "散布図", "Scatter Plot", "縦軸と横軸の 2 変数で点の位置をプロットし、相関関係の強さや特異な外れ値を見つけます。", "「手順数が増えるほど失敗率も上がるか」といった 2 変数間の関係性を検証したいときに使います。", "相関関係が見えても因果関係とは限りません。傾向から大きく外れた点の背景もあわせて調べましょう。", "—", (host, ctrl) => {
       const r = rng(21);
       const pts = Array.from({ length: 40 }, () => { const xv = 3 + r() * 12; return [xv, Math.max(0, 2 + 1.6 * xv + normal(r, 0, 3.5))]; });
       pts.push([5, 24]);
@@ -1107,7 +1310,7 @@
       draw();
     }, "散布図 相関 関係 外れ 回帰");
 
-    add("E", "バブル", "散布図に、3 つ目の量を円の大きさで足す。", "「使った回数 × 成功率」に失敗件数を足す", "面積は読み取りにくい。大きさは補助と考える", "—", (host) => {
+    add("E", "バブルチャート", "Bubble Chart", "散布図の 2 軸に加えて、円の面積で 3 つ目の指標（件数や規模など）を重ねて表現します。", "「利用回数 × 成功率」に「失敗件数」を重ねるなど、3 変数のバランスを俯瞰したい場面に向きます。", "円の面積は正確な数値比較が難しいため、半径ではなく面積を値に比例させ、ツールチップで実数を補いましょう。", "—", (host) => {
       const d = [["穴あけ", 120, 91, 11], ["面取り", 80, 86, 11], ["曲げ", 45, 78, 10], ["図面", 150, 95, 8], ["フィレット", 60, 83, 10], ["押し出し", 200, 97, 6], ["パターン", 30, 74, 8], ["組立", 95, 88, 11]];
       const s = mk(host, 320, 180);
       const x = lin(0, 220, 40, 306), y = lin(70, 100, 156, 14);
@@ -1120,7 +1323,7 @@
       el("text", { x: 300, y: 26, "text-anchor": "end" }, s, "円の大きさ＝失敗の件数");
     }, "バブル 散布 大きさ 3つの量");
 
-    add("E", "ヒートマップ（行列）", "2 つの分類の組み合わせごとの量を、マスの濃さで見せる。", "「スキル × 失敗の種類」の件数", "色の濃さは大ざっぱ。数字も出せるようにする", "—", (host, ctrl) => {
+    add("E", "マトリクスヒートマップ", "Matrix Heatmap", "縦軸と横軸の 2 つのカテゴリの組み合わせごとに、値の大きさを色の濃淡で一覧表示します。", "「スキル × エラー種別」のクロス集計など、どこに問題が集中しているかを一目で探す場面に最適です。", "色だけでは厳密な件数が分かりにくいため、マスの中に数値を表示する切り替えやツールチップを用意しましょう。", "—", (host, ctrl) => {
       const rows = ["穴あけ", "面取り", "曲げ", "図面", "組立"], cols = ["面の参照", "単位", "寸法", "時間切れ"];
       const m = [[12, 3, 2, 1], [9, 1, 4, 0], [1, 2, 7, 3], [0, 6, 2, 1], [3, 1, 1, 8]];
       let nums = false;
@@ -1147,7 +1350,7 @@
       { n: "ベース", c: [{ n: "台座" }, { n: "脚" }, { n: "モーター M1" }] },
       { n: "アーム", c: [{ n: "上腕", c: [{ n: "リンク A" }, { n: "モーター M2" }] }, { n: "前腕", c: [{ n: "リンク B" }, { n: "ベアリング" }] }] },
       { n: "ハンド", c: [{ n: "指" }, { n: "センサー" }] }] };
-    add("F", "ツリー図（折りたたみ）", "親子関係と深さを、枝分かれで見せる。クリックで開閉。", "組織、分類、部品構成、判断の木", "横に広がりやすい。折りたたみを付け、最初は浅く見せる", "flowchart", (host) => {
+    add("F", "ツリー図（折りたたみ式）", "Collapsible Tree Diagram", "親から子へと枝分かれする階層構造と深さを線で結び、クリックで必要な枝だけ開閉できます。", "組織図・カテゴリ分類・部品構成・意思決定木など、上下関係が明確な構造の整理に適しています。", "項目が増えると横や縦に広がりやすいため、初期状態は浅い階層に留め、折りたたみを活用しましょう。", "flowchart", (host) => {
       const closed = new Set(["アーム"]);
       function draw() {
         const s = mk(host, 320, 200);
@@ -1176,7 +1379,7 @@
       legend(host, [["var(--accent)", "塗りつぶし＝たたんでいる（クリックで開く）"]]);
     }, "ツリー 木 階層 折りたたみ 親子 部品構成");
 
-    add("F", "インデントの木（フォルダ表示）", "深い階層を、字下げで縦に並べる。", "ファイル、BOM（部品表）、目次", "全体の形は見えにくい。全体はツリー図やツリーマップで", "TreeView（beta）", (host) => {
+    add("F", "ツリービュー（階層フォルダ表示）", "Indented Tree / Tree View", "インデント（字下げ）を使って深い階層構造を縦リストで表示し、開閉しながら詳細を辿れます。", "ファイル構成・部品表（BOM）・ドキュメントの目次など、ラベルを正確に読ませたい構造に最適です。", "全体のバランスや規模感は把握しにくいため、全体像を見せたいときはツリー図やツリーマップを併用しましょう。", "TreeView（beta）", (host) => {
       const T = ["my-cad-ai-app/", [["knowledge/", [["rules/", ["R-002-min-wall.md"]], ["customers/", [["a-corp/", ["C-A-003-hole-pitch.md"]], ["b-corp/", ["C-B-001-english.md"]]]], ["knowhow/", ["K-012-faces.md"]]]], ["src/knowledge/", ["build-context.mjs", "checks.mjs"]], ["feedback/lessons/", ["L-012.md", "L-013.md"]], "README.md"]];
       const open = new Set(["my-cad-ai-app/", "my-cad-ai-app/knowledge/"]);
       function html(node, depth, path) {
@@ -1185,14 +1388,14 @@
         return '<div class="hit" tabindex="0" data-k="' + key + '" style="padding-left:' + depth * 16 + 'px;font-weight:700;color:var(--ink);cursor:pointer;">' + (isOpen ? "▾ 📂 " : "▸ 📁 ") + name + (isOpen ? "" : '<span style="font-weight:400;color:var(--ink-muted);">（' + kids.length + "）</span>") + "</div>" + (isOpen ? kids.map((k) => html(k, depth + 1, key)).join("") : "");
       }
       function draw() {
-        host.innerHTML = '<div style="padding:10px 14px;font-family:var(--font-mono);font-size:0.78rem;line-height:1.75;min-height:180px;">' + html(T, 0, "") + "</div>";
+        host.innerHTML = '<div style="padding:10px 14px;font-family:var(--font-mono);font-size:0.76rem;line-height:1.7;height:100%;overflow:auto;">' + html(T, 0, "") + "</div>";
         host.querySelectorAll("[data-k]").forEach((d) => d.addEventListener("click", () => { const k = d.dataset.k; if (open.has(k)) open.delete(k); else open.add(k); draw(); }));
       }
       draw();
     }, "インデント フォルダ ファイル 字下げ BOM 部品表 目次");
 
     const GROUPS = [["AI 呼び出し", [["計画", 30], ["検査", 12], ["要約", 8]]], ["CAD 計算", [["形状", 26], ["描画", 10]]], ["保存", [["ログ", 9], ["図面", 6]]], ["その他", [["その他", 5]]]];
-    add("F", "サンバースト", "階層と各部分の割合を、同心円の輪で見せる。", "容量・費用の内訳を階層ごとに", "外側ほど細く、読みにくい。クリックで 1 つに絞る", "—", (host) => {
+    add("F", "サンバーストチャート", "Sunburst Chart", "中心から外側に向かって階層を同心円状に広げ、各要素の割合を扇形の角度で表現します。", "多階層のコスト内訳やアクセス経路など、階層ごとの構成比をコンパクトに見せたい場面に向いています。", "外側の輪になるほど幅が狭くラベルが読みにくくなるため、クリックで特定階層を拡大できる操作が有効です。", "—", (host) => {
       let focus = -1;
       function draw() {
         const s = mk(host, 320, 190), cx = 160, cy = 95;
@@ -1221,7 +1424,7 @@
       draw();
     }, "サンバースト 同心円 階層 内訳");
 
-    add("F", "アイシクル", "サンバーストを四角にしたもの。深さを左から右へ。", "階層つきの内訳。深さが 3〜4 段", "横幅が要る。小さい部分は文字を省く", "—", (host) => {
+    add("F", "アイシクルチャート", "Icicle Chart / Partition Chart", "サンバーストを直線的な矩形に展開し、階層の深さを左から右（または上から下）に整列させます。", "3〜4 階層程度の内訳を、角度のゆがみなく長さベースで比較したい場面に適しています。", "階層が深くなると横幅を消費します。面積の小さい項目はラベルを省き、カーソル操作で補いましょう。", "—", (host) => {
       const s = mk(host, 320, 180);
       const tot = GROUPS.reduce((a, g) => a + g[1].reduce((x, y) => x + y[1], 0), 0);
       const y = lin(0, tot, 8, 172);
@@ -1245,7 +1448,7 @@
       });
     }, "アイシクル パーティション 階層 内訳");
 
-    add("F", "円パッキング", "入れ子のかたまりを、円の中の円で見せる。", "「何が何に含まれるか」をざっくり", "大きさの比較は不正確。正確な量は横棒で", "—", (host) => {
+    add("F", "サークルパッキング", "Circle Packing", "大きな円の中に小さな円を入れ子状に収め、グループの包含関係と大まかな規模感を伝えます。", "「どのカテゴリにどんな要素がまとまっているか」を柔らかい印象で直感的に見せたいときに適しています。", "余白が生まれやすく正確な面積比較には向かないため、厳密な数値比較には横棒グラフを併用しましょう。", "—", (host) => {
       const s = mk(host, 320, 190), cx = 160, cy = 95, R = 88;
       el("circle", { cx, cy, r: R, fill: "var(--surface-soft)", stroke: "var(--border-strong)" }, s);
       const gv = GROUPS.map(([n, ch]) => ch.reduce((a, b) => a + b[1], 0));
@@ -1280,7 +1483,7 @@
       return { nodes, links };
     }
     const nbr = (i) => new Set(NET_LINKS.filter((l) => l[0] === i || l[1] === i).map((l) => (l[0] === i ? l[1] : l[0])));
-    add("G", "ノードリンク図（力学モデル）", "つながりを線で結び、引き合う力・離れる力で自然に並べる。Obsidian のグラフビューと同じ考え方。", "メモのつながり、依存関係、部品の共有", "数百を超えると絡まる。色分け・絞り込み・ローカル表示を付ける", "flowchart", (host, ctrl) => {
+    add("G", "ネットワーク図（力学モデル）", "Force-Directed Graph", "要素どうしのつながりを線で結び、引力と斥力のシミュレーションで自然な配置に整えます（Obsidian のグラフビューと同様）。", "メモ・ナレッジの関連網、システム依存関係、複数製品で共有される部品の全体把握に最適です。", "ノードが数百個を超えると線が絡み合いやすくなります。色分け・フィルタ・ローカル表示を組み合わせましょう。", "flowchart", (host, ctrl) => {
       const W = 320, H = 210, s = mk(host, W, H);
       const { nodes, links } = netData(W, H);
       const opt = { repel: 700, len: 42, cx: W / 2, cy: H / 2, w: W, h: H, pad: 10 };
@@ -1307,7 +1510,7 @@
       legend(host, [[C[0], "形の作業"], [C[1], "寸法・顧客"], [C[2], "知識・ループ"]]);
     }, "ノードリンク グラフ ネットワーク 力学 Obsidian グラフビュー force");
 
-    add("G", "ローカルグラフ", "1 つのものの近所（1〜2 段先）だけを出す。", "「このメモ／部品は何とつながる？」", "段数（深さ）を選べるようにする", "—", (host, ctrl) => {
+    add("G", "ローカルグラフ", "Local Graph / Ego Network", "着目している 1 つの要素を中心に据え、直接つながる 1〜2 段階先の関係だけを抽出して表示します。", "「この部品を変更したらどこへ影響するか」「この資料と関連するメモは何か」を迷わず確認できます。", "探索範囲が広がりすぎないよう、表示する深さ（1 ホップ／2 ホップ）を切り替えられるようにしましょう。", "—", (host, ctrl) => {
       let center = 3, depth = 1;
       function draw() {
         const s = mk(host, 320, 200), cx = 160, cy = 100;
@@ -1332,7 +1535,7 @@
       legend(host, [["var(--accent)", "中心（ほかをクリックで移動）"]]);
     }, "ローカルグラフ 近所 深さ Obsidian");
 
-    add("G", "隣接行列", "つながりを、行と列の交わるマスで見せる。", "ノードが多く、線が絡まるとき", "形は見えにくい。並び順で見え方が変わる", "—", (host, ctrl) => {
+    add("G", "隣接行列", "Adjacency Matrix", "要素を縦と横に並べ、つながりの有無を交差するマスの色で表すため、線同士の重なりが一切起きません。", "つながりが非常に密で、通常のネットワーク図だと線が絡まって読めなくなるときの強力な代替手段です。", "行と列の並び順で見え方が大きく変わるため、グループ順や接続数順など並び替え機能を用意しましょう。", "—", (host, ctrl) => {
       const N = 12;
       let mode = 0;
       function draw() {
@@ -1356,7 +1559,7 @@
       draw();
     }, "隣接行列 マトリクス つながり");
 
-    add("G", "アークダイアグラム", "1 列に並べて、つながりを弧で結ぶ。", "順番のあるもの（工程・章）のつながり", "全体のかたまりは見えにくい", "—", (host) => {
+    add("G", "アークダイアグラム", "Arc Diagram", "要素を一直線に並べ、関係のある要素どうしを半円状の弧（アーク）で結んでつながりを示します。", "工程順や章立てなど、もともと明確な順序を持つ要素間の参照関係や戻りを可視化するのに向きます。", "ネットワーク全体のクラスター構造は捉えにくいため、全体俯瞰には力学モデル図を使い分けましょう。", "—", (host) => {
       const N = 12, s = mk(host, 320, 190), x = (i) => 18 + i * 26, base = 112;
       const arcs = NET_LINKS.filter((l) => l[0] < N && l[1] < N).map(([a, b]) => {
         const r = Math.abs(x(b) - x(a)) / 2;
@@ -1389,7 +1592,7 @@
       }
       requestAnimationFrame(f);
     }
-    add("H", "フローチャート", "手順と分かれ道を、箱と矢印で見せる。", "作業の手順、判断の流れ", "1 枚 15 個くらいまで。超えたら分ける", "flowchart", (host, ctrl) => {
+    add("H", "フローチャート", "Flowchart", "処理ステップを四角、条件分岐をひし形、進行方向を矢印で表し、手順と分岐の全体像を整理します。", "業務手順・承認フロー・エラー時の差し戻しルートなど、流れと条件判断を明確にしたい場面に定番です。", "1 枚に 15 要素を超えると追いにくくなります。大きな業務はフェーズごとに複数図へ分割しましょう。", "flowchart", (host, ctrl) => {
       const s = mk(host, 320, 190);
       const mkr = el("marker", { id: "fcArr", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }, el("defs", {}, s));
       el("path", { d: "M0 1 L10 5 L0 9 z", fill: "var(--ink-muted)" }, mkr);
@@ -1407,7 +1610,7 @@
       if (!reduceMotion) setTimeout(() => tokenRun(s, route, "var(--accent)", 3600), 400);
     }, "フローチャート 手順 分岐 判断 流れ図");
 
-    add("H", "スイムレーン", "誰（どこ）が、どの手順をするかを、列に分けて見せる。", "人・AI・システムの受け渡し", "列（レーン）は 5 つくらいまで", "flowchart の subgraph／Swimlanes（beta）", (host, ctrl) => {
+    add("H", "スイムレーン図", "Swimlane Diagram", "担当者やシステムごとに帯（レーン）を分け、「誰がどのタイミングで何を受け渡すか」を明示します。", "人・AI・外部ツール（CAD 等）が連携する業務で、役割分担と引き継ぎポイントを整理するのに最適です。", "レーン数が 6 本以上になると一覧性が落ちるため、主な登場主体 3〜5 個程度に集約しましょう。", "flowchart の subgraph／Swimlanes（beta）", (host, ctrl) => {
       const s = mk(host, 320, 190), lanes = ["人", "AI", "CAD"];
       lanes.forEach((l, i) => { el("rect", { x: 4, y: 8 + i * 58, width: 312, height: 54, rx: 8, fill: i % 2 ? "var(--surface-soft)" : "var(--chart-bg)", stroke: "var(--border)" }, s); el("text", { x: 14, y: 39 + i * 58, class: "t-strong" }, s, l); });
       const steps = [[70, 0, "依頼"], [120, 1, "計画"], [170, 1, "検査"], [220, 2, "実行"], [262, 1, "報告"], [292, 0, "確認"]];
@@ -1417,7 +1620,7 @@
       btn(ctrl, "▶ 流す", () => tokenRun(s, P, "var(--accent)", 3000));
     }, "スイムレーン 担当 受け渡し 業務フロー");
 
-    add("H", "状態遷移図", "状態と、移り変わるきっかけを見せる。", "Issue の状態、機械の動作モード", "状態が多すぎるときは分ける", "stateDiagram-v2", (host, ctrl) => {
+    add("H", "状態遷移図", "State Machine Diagram", "対象が取り得る「状態」と、ある状態から別の状態へ切り替わる「きっかけ（イベント）」を整理します。", "チケット・Issue のライフサイクルや、機器・アプリの動作モード設計で遷移漏れを防ぐのに有効です。", "状態や遷移イベントが多すぎると図が煩雑になります。複合状態（階層化）や図の分割を検討しましょう。", "stateDiagram-v2", (host, ctrl) => {
       const S = { 未着手: [40, 70], 作業中: [130, 70], レビュー中: [230, 70], 完了: [270, 150] };
       const E = [["着手", "未着手", "作業中"], ["PR を出す", "作業中", "レビュー中"], ["差し戻す", "レビュー中", "作業中"], ["承認", "レビュー中", "完了"]];
       let cur = "未着手";
@@ -1441,7 +1644,7 @@
       draw();
     }, "状態遷移 ステート ステートマシン 状態");
 
-    add("H", "シーケンス図", "時間の順に、誰が誰に何を伝えたかを見せる。", "AI・ツール・人のメッセージのやり取り", "登場人物は 6 つくらいまで", "sequenceDiagram", (host, ctrl) => {
+    add("H", "シーケンス図", "Sequence Diagram", "上から下への時間軸に沿って、登場主体どうしが交わすリクエストと応答の順序を正確に描きます。", "ユーザー・AI アプリ・API・CAD ツール間の呼び出し手順や、非同期通信の設計レビューに不可欠です。", "横に並ぶ登場主体が 6〜7 個を超えると見づらくなるため、主要なコンポーネントに絞って描きましょう。", "sequenceDiagram", (host, ctrl) => {
       const P = [["人", 50], ["AI アプリ", 160], ["CAD ツール", 270]];
       const M = [[0, 1, "穴をあけて"], [1, 2, "list_faces()"], [2, 1, "面の一覧"], [1, 2, "create_hole(F3)"], [2, 1, "成功"], [1, 0, "できました"]];
       let n = 1;
@@ -1462,7 +1665,7 @@
       legend(host, [["var(--accent)", "呼び出し（実線）・返事（点線）", true]]);
     }, "シーケンス やり取り メッセージ 時系列 API");
 
-    add("H", "サンキー図", "量の流れと分かれ方を、帯の太さで見せる。", "「実行 → 成功／失敗 → 原因」の件数", "線が多いと絡まる。主な流れだけにする", "Sankey", (host) => {
+    add("H", "サンキーダイアグラム", "Sankey Diagram", "ある段階から次の段階へ移動する「量」の大きさを帯の太さで表現し、分岐や集約を可視化します。", "「全実行 → 成功／失敗 → 原因別件数」のように、全体の総量がどこへ流れたかを追う場面に適しています。", "細かな経路をすべて描くと帯が交差して読みにくくなります。主要な流れ以外は「その他」へ集約しましょう。", "Sankey", (host) => {
       const s = mk(host, 320, 190);
       const k = 1.5, col = [20, 150, 280], nodeW = 12;
       const N = { 実行: [col[0], 20, 100], 成功: [col[1], 14, 78], 失敗: [col[1], 14 + 78 * k + 14, 22], 面の参照: [col[2], 110, 10], 単位: [col[2], 110 + 10 * k + 8, 7], その他: [col[2], 110 + 17 * k + 16, 5] };
@@ -1482,7 +1685,7 @@
       });
     }, "サンキー 流れ 分岐 件数 フロー");
 
-    add("H", "ファネル", "段階ごとに減っていく数を、細くなる帯で見せる。", "「依頼 → 計画 → 合格 → 成功」の歩留まり", "段の順が決まっているときだけ", "—", (host) => {
+    add("H", "ファネルチャート", "Funnel Chart", "プロセスが進むにつれて件数が絞り込まれていく様子を、段階的に細くなる帯で示します。", "「依頼 → 計画生成 → 検査合格 → 実行成功」のように、どの工程で離脱・失敗が多いかを見つけるのに最適です。", "工程が一方向に進むプロセス専用です。途中で戻るルートや分岐が多い場合はサンキー図を使いましょう。", "—", (host) => {
       const st = [["依頼", 120], ["計画できた", 110], ["検査に合格", 96], ["実行に成功", 84]];
       const s = mk(host, 320, 180);
       const w = lin(0, 120, 0, 240);
@@ -1498,7 +1701,7 @@
     /* =====================================================================
        I. 出来事・履歴
     ===================================================================== */
-    add("I", "タイムライン", "いつ、何が起きたかを、1 本の時間の線の上に並べる。", "障害の経緯、製品の歴史、年表", "出来事は 1 行で。間隔が不ぞろいなら目盛りを付ける", "timeline", (host) => {
+    add("I", "タイムライン（年表）", "Timeline", "起きた出来事や節目を 1 本の時間軸上に時系列で配置し、全体の経緯をひと目で振り返ります。", "障害対応の経緯整理、プロダクトの歩み、プロジェクトの主要マイルストーン共有に適しています。", "1 つの出来事ラベルは短く簡潔にし、時間間隔が不均等な場合は目盛りを正しく取って誤解を防ぎましょう。", "timeline", (host) => {
       const ev = [[1, "試作", "AI アプリの最初の版"], [3, "スキル導入", "手順をスキルにまとめた"], [5, "記録を共有", "ナレッジシェアを始めた"], [7, "単位の事故", "寸法が 25.4 倍になった"], [8, "検査を追加", "単位のない値を止める"], [10, "ループ開始", "毎週のまとめを自動に"], [12, "クラウド検討", "利用者が社外にも"]];
       const s = mk(host, 320, 176), x = lin(1, 12, 20, 300);
       el("line", { x1: 14, x2: 306, y1: 90, y2: 90, stroke: "var(--axis)", "stroke-width": 2 }, s);
@@ -1513,7 +1716,7 @@
       });
     }, "タイムライン 年表 経緯 歴史 出来事");
 
-    add("I", "Git のブランチグラフ", "分かれて、合流した履歴を線路のように見せる。ボタンで作ってみる。", "誰の変更がいつ main に入ったか", "線が多いと読めない。必要なブランチだけ", "gitGraph", (host, ctrl) => {
+    add("I", "Git ブランチグラフ", "Git Branch Graph", "開発の分岐（ブランチ）と統合（マージ）の履歴を路線図のように描き、変更の流れを把握します。", "複数人・並列タスクでの開発において「どの変更がいつ main に取り込まれたか」を追う場面に役立ちます。", "すべての古いブランチを表示すると絡まりやすいため、現在関係する主要ブランチに絞って表示しましょう。", "gitGraph", (host, ctrl) => {
       let commits, featHead, mainHead, seq;
       function reset() { seq = 1; commits = [{ id: "c1", lane: 0, parents: [], msg: "最初のコミット" }]; mainHead = "c1"; featHead = null; }
       const MSG = ["板の形を作る", "単位を mm に", "図面を出力", "穴あけを追加", "面取りを追加", "面を取り直す", "テストを足す"];
@@ -1542,7 +1745,7 @@
           else lines.push((open ? "* | " : "* ") + c.id + " " + c.msg);
         });
         let pre = host.querySelector("pre");
-        if (!pre) { pre = document.createElement("pre"); pre.style.cssText = "margin:0;padding:8px 12px;background:#0f172a;color:#e2e8f0;font-family:var(--font-mono);font-size:0.72rem;line-height:1.5;max-height:150px;overflow:auto;"; host.appendChild(pre); }
+        if (!pre) { pre = document.createElement("pre"); pre.style.cssText = "margin:0;padding:6px 10px;background:#0f172a;color:#e2e8f0;font-family:var(--font-mono);font-size:0.68rem;line-height:1.45;max-height:84px;overflow:auto;border-radius:6px;"; host.appendChild(pre); }
         pre.textContent = "$ git log --graph --oneline（簡略）\n" + lines.join("\n");
       }
       btn(ctrl, "main にコミット", () => { mainHead = nc(0, [mainHead], MSG[seq % 3]); draw(); });
@@ -1554,7 +1757,7 @@
       draw();
     }, "Git ブランチ グラフ マージ コミット 履歴 log graph");
 
-    add("I", "ガントチャート", "予定の期間と重なりを、横の帯で見せる。", "作業の予定、並行作業、遅れの確認", "細かくしすぎない（1 行 1 作業）", "gantt", (host, ctrl) => {
+    add("I", "ガントチャート", "Gantt Chart", "各タスクの開始日・終了日・並行状況・依存関係を横方向のバーで一覧表示します。", "プロジェクトの工程計画、並行作業の重なり確認、基準日（今日）に対する進捗遅れの把握に定番です。", "タスクを細分化しすぎると全体像が崩れます。1 行に 1 つの明確な作業単位を保ちましょう。", "gantt", (host, ctrl) => {
       const T = [["設計", 1, 3], ["スキル", 2, 5], ["検査", 4, 6], ["テスト", 5, 8], ["公開", 8, 9]], deps = [[0, 1], [1, 2], [2, 3], [3, 4]];
       let showDeps = false;
       function draw() {
@@ -1574,11 +1777,11 @@
       draw();
     }, "ガント 予定 スケジュール 工程");
 
-    add("I", "カンバン", "仕事を状態ごとの列に並べ、流れと詰まりを見せる。カードをクリックで右へ。", "「未着手 → 作業中 → 確認 → 完了」", "列は 5 つくらいまで。作業中の上限を決める", "kanban", (host) => {
+    add("I", "カンバンボード", "Kanban Board", "タスクカードを進行ステータスごとの列に並べ、作業の流れとボトルネックをリアルタイムに可視化します。", "「未着手 → 作業中 → レビュー → 完了」といったチームの日次タスク管理や滞留発見に最適です。", "列を増やしすぎず 4〜5 列程度にとどめ、「作業中」の上限数（WIP 制限）を設けると効果的です。", "kanban", (host) => {
       const cols = ["未着手", "作業中", "確認", "完了"];
       let cards = [["単位の検査", 0], ["面の取り直し", 0], ["図面の英語化", 1], ["評価ケース", 1], ["README", 2], ["スキル v1.4", 3]];
       function draw() {
-        host.innerHTML = '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;min-height:180px;">' + cols.map((c, i) => {
+        host.innerHTML = '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;height:100%;align-items:stretch;">' + cols.map((c, i) => {
           const items = cards.filter((k) => k[1] === i), over = i === 1 && items.length > 2;
           return '<div style="background:var(--surface-soft);border-radius:8px;padding:6px;border:1px solid ' + (over ? "var(--bad)" : "var(--border)") + ';"><div style="font-size:0.72rem;font-weight:800;color:' + (over ? "var(--bad)" : "var(--ink-sub)") + ';">' + c + " " + items.length + (i === 1 ? " / 上限 2" : "") + "</div>" +
             items.map((k) => '<div class="hit" tabindex="0" data-n="' + k[0] + '" style="margin-top:5px;padding:5px 6px;border-radius:6px;background:var(--chart-bg);border:1px solid var(--border-strong);font-size:0.72rem;font-weight:700;color:var(--ink);">' + k[0] + "</div>").join("") + "</div>";
@@ -1591,7 +1794,7 @@
     /* =====================================================================
        J. 考えを整理する
     ===================================================================== */
-    add("J", "マインドマップ", "1 つのテーマから、枝分かれで考えを広げる。枝をクリックで開閉。", "アイデア出し、ノートのまとめ", "横のつながりは描けない。必要ならコンセプトマップへ", "mindmap", (host) => {
+    add("J", "マインドマップ", "Mind Map", "中心となる 1 つのテーマから放射状に枝を広げ、関連するアイデアや要素を連想的に整理します。", "ブレインストーミング、要件の洗い出し、会議メモや学習ノートの構造化に広く使われます。", "木構造のため枝同士の横のつながりは表現しにくくなります。相互関係を示すならコンセプトマップを選びましょう。", "mindmap", (host) => {
       const B = [["ルール", ["絶対", "顧客別", "職場"]], ["記録", ["run.json", "steps"]], ["画面", ["共有ボタン", "👍👎"]], ["テスト", ["回帰", "評価ケース"]]];
       const closed = new Set();
       function draw() {
@@ -1616,7 +1819,7 @@
       draw();
     }, "マインドマップ 発想 アイデア 枝 放射");
 
-    add("J", "コンセプトマップ", "言葉どうしを、名前のある線でつなぐ。輪も描ける。", "仕組みの説明、用語の関係", "線の名前（「使う」「含む」）を必ず書く", "flowchart（線にラベル）", (host, ctrl) => {
+    add("J", "コンセプトマップ（概念図）", "Concept Map", "概念どうしを「〜を作る」「〜を読む」などの関係ラベル付き矢印で結び、循環ループも含めて表現します。", "仕組みの全体像の説明、専門用語どうしの関係整理、フィードバックループの解説に非常に有効です。", "矢印を引くだけで終わらせず、すべての線に関係を表す動詞ラベルを明記して意味を明確にしましょう。", "flowchart（線にラベル）", (host, ctrl) => {
       const N = { AI: [160, 26], 記録: [276, 92], 教訓: [160, 164], ルール: [44, 92], スキル: [70, 164] };
       const E = [["AI", "記録", "残す"], ["記録", "教訓", "から作る"], ["教訓", "ルール", "に足す"], ["ルール", "AI", "読む"], ["教訓", "スキル", "に足す"], ["スキル", "AI", "使う"]];
       const s = mk(host, 320, 190);
@@ -1639,7 +1842,7 @@
       btn(ctrl, "▶ 輪をたどる", () => tokenRun(s, loopPts, "var(--accent)", 3200));
     }, "コンセプトマップ 概念図 関係 用語 ループ");
 
-    add("J", "親和図（付箋を寄せる）", "ばらばらの付箋を、似たもので集めてかたまりにする。", "振り返り、意見・不具合の分類", "かたまりに見出しを付ける。数を数える", "—", (host, ctrl) => {
+    add("J", "親和図（KJ 法）", "Affinity Diagram", "散らばったメモや付箋から共通点を見つけてグルーピングし、課題の全体像を構造化します。", "振り返り（レトロスペクティブ）、ユーザー意見やエラー報告の分類・傾向把握に役立ちます。", "付箋を寄せて終わりにせず、各グループに簡潔な見出しと件数を付けて優先度の判断材料にしましょう。", "—", (host, ctrl) => {
       const notes = [["mm が抜けた", 0], ["インチで解釈", 0], ["単位の型", 0], ["F3 が消えた", 1], ["面番号が変わる", 1], ["list_faces 忘れ", 1], ["CAD が遅い", 2], ["AI の待ち", 2], ["タイムアウト", 2], ["25.4 倍", 0], ["フィレット後", 1], ["夜は速い", 2]];
       const r = rng(4), W = 320, H = 200;
       const scatter = notes.map(() => [8 + r() * (W - 108), 8 + r() * (H - 40)]);
@@ -1656,7 +1859,7 @@
       });
     }, "親和図 KJ法 付箋 分類 振り返り");
 
-    add("J", "2×2 マトリクス（象限）", "2 つの軸で、4 つの象限に分けて位置を見せる。", "「効果 × 手間」で優先順位を決める", "軸の意味をはっきり書く。点の位置は話し合って決める", "quadrantChart", (host, ctrl) => {
+    add("J", "2×2 マトリクス（象限チャート）", "2x2 Matrix / Quadrant Chart", "2 つの評価軸（例：効果 × 手間）で平面を 4 象限に区切り、各項目の立ち位置と優先度を整理します。", "改善施策の優先順位付けや、リスクの「発生頻度 × 影響度」の整理・意思決定に定番です。", "両軸の意味と方向を明確に記載し、各要素の配置根拠をチームで合意しながら位置づけましょう。", "quadrantChart", (host, ctrl) => {
       const items = [["単位の検査を足す", 0.25, 0.85], ["面の取り直しを自動化", 0.7, 0.8], ["説明文を整える", 0.2, 0.3], ["全部を作り直す", 0.9, 0.55], ["評価ケースを足す", 0.35, 0.65], ["画面の色を変える", 0.55, 0.15]];
       let hl = false;
       function draw() {
@@ -1672,7 +1875,7 @@
       draw();
     }, "2x2 象限 マトリクス 優先順位 効果 手間");
 
-    add("J", "ベン図", "集合の重なり（どちらにも当てはまる）を見せる。", "2〜3 個の集合の重なり", "4 つ以上は読めない。表かアップセット図へ", "Venn（beta）", (host, ctrl) => {
+    add("J", "ベン図", "Venn Diagram", "複数の集合が重なり合う領域を図示し、共通要素と単独要素の関係を直感的に伝えます。", "2〜3 個の条件やエラー要因が「どのくらい同時に発生しているか」を示す場面に適しています。", "集合が 4 つ以上になると重なりが複雑すぎて読めなくなります。その場合は集計表やアップセット図を使いましょう。", "Venn（beta）", (host, ctrl) => {
       let three = true;
       function draw() {
         const s = mk(host, 320, 190);
@@ -1686,7 +1889,7 @@
       draw();
     }, "ベン図 集合 重なり");
 
-    add("J", "特性要因図（フィッシュボーン）", "1 つの問題の、原因の候補を分類して並べる。", "不具合の原因の洗い出し（再発防止の前に）", "分類（人・方法・材料・機械など）を先に決める", "Ishikawa", (host) => {
+    add("J", "特性要因図（フィッシュボーン図）", "Fishbone / Ishikawa Diagram", "1 つの結果（問題）に対して、考えられる要因を魚の骨のように大分類・小分類へ枝分けして整理します。", "品質トラブルや不具合の根本原因分析（RCA）、再発防止策を検討する前の要因洗い出しに定番です。", "最初に「人・方法・材料・機械（4M）」などの大骨の分類軸を決めてから書き出すと漏れが減ります。", "Ishikawa", (host) => {
       const s = mk(host, 320, 190);
       el("line", { x1: 16, x2: 246, y1: 95, y2: 95, stroke: "var(--ink-muted)", "stroke-width": 3 }, s);
       el("rect", { x: 248, y: 76, width: 66, height: 38, rx: 8, fill: "var(--accent)" }, s);
@@ -1709,7 +1912,7 @@
     /* =====================================================================
        K. 形・空間
     ===================================================================== */
-    add("K", "分解図", "部品を組み立ての向きに離して、組み合わせ方を見せる。", "組み立て手順、部品の位置関係", "部品が多いときは、組み立て単位ごとに分ける", "—", (host, ctrl) => {
+    add("K", "分解図（エクスプローデッドビュー）", "Exploded View Diagram", "組み立てられた部品を結合軸に沿って引き離して配置し、構成部品と組付順序を直感的に示します。", "機械の組み立てマニュアル、メンテナンス手順書、部品どうしの空間的な関係説明に欠かせません。", "部品点数が多すぎる場合は 1 枚に詰め込まず、サブアセンブリ（組み立て単位）ごとに図を分けましょう。", "—", (host, ctrl) => {
       let t = 0.6;
       function draw() {
         const s = mk(host, 320, 210);
@@ -1735,7 +1938,7 @@
       legend(host, [[C[0], "台座"], [C[1], "モーター"], [C[2], "カバー"], [C[3], "ボルト"]]);
     }, "分解図 展開 組立 CAD 部品 アイソメ");
 
-    add("K", "平面図の上の点", "どこで起きたかを、図面や地図の上の点で見せる。", "工場のどの機械で、建物のどこで", "背景は薄く。点を主役にする", "—", (host) => {
+    add("K", "フロアマップ（空間プロット）", "Floor Plan / Spatial Plot", "工場レイアウトや建築平面図などの空間図面上に、発生件数や異常ポイントを点で重ねて表示します。", "工場内のどの設備で停止が多いか、建物内のどこに問題が集中しているかなど位置と数値の紐づけに有効です。", "背景図面の線や色は控えめに抑え、主役であるデータ点（マーカー）がひと目で浮き立つように設計しましょう。", "—", (host) => {
       const s = mk(host, 320, 190);
       el("rect", { x: 10, y: 10, width: 300, height: 168, rx: 6, fill: "var(--surface-soft)", stroke: "var(--border-strong)" }, s);
       el("line", { x1: 160, x2: 160, y1: 10, y2: 120, stroke: "var(--border-strong)" }, s); el("line", { x1: 10, x2: 310, y1: 120, y2: 120, stroke: "var(--border-strong)" }, s);
@@ -1750,7 +1953,7 @@
       legend(host, [["var(--c2)", "円の大きさ＝停止の回数"]]);
     }, "平面図 配置 レイアウト 工場 位置");
 
-    add("K", "地図（タイルの地図）", "地域ごとの量を、地図の形に並べたマスで見せる。", "拠点・地域ごとの件数", "本物の地図は面積の大きい地域が目立ちすぎる。タイルや表も検討", "GeoJSON・TopoJSON（GitHub）", (host) => {
+    add("K", "タイルグリッドマップ", "Tile Grid Map", "地理的な配置関係を保ちつつ、各地域を同じ大きさのタイル（マス）で表してデータ量を公平に比較します。", "都道府県別・拠点別の件数など、面積の大小に左右されずに地域傾向を俯瞰したい場面に適しています。", "実際の地図（コロプレス図）は面積の広い地域が過度に目立ちやすいため、比較重視ならタイル型や表も検討しましょう。", "GeoJSON・TopoJSON（GitHub）", (host) => {
       const R = [["北海道", 5, 0, 4], ["東北", 5, 1, 7], ["関東", 5, 2, 28], ["中部", 4, 2, 16], ["近畿", 3, 2, 19], ["中国", 2, 2, 6], ["四国", 3, 3, 3], ["九州", 1, 3, 9]];
       const s = mk(host, 320, 200), max = 28;
       R.forEach(([n, cx, cy, v]) => {
@@ -1765,7 +1968,7 @@
       el("text", { x: 34 + 7 * 14 + 4, y: 194 }, s, "多");
     }, "地図 タイル 地域 拠点 GeoJSON");
 
-    add("K", "3D モデル", "形そのものを、回して見せる。ドラッグで回転。", "部品の形の確認", "印刷やレビューには 2D の図も添える", "ASCII STL（GitHub）", (host, ctrl) => {
+    add("K", "3D ワイヤーフレーム／モデル表示", "3D Model Viewer", "立体形状をマウスドラッグで自由に回転させ、どの角度からでも形状・穴位置・干渉を確認できます。", "CAD 部品の形状レビューや、2D 図面だけでは把握しにくい立体的な構造確認に適しています。", "3D 表示だけでは正確な寸法読み取りや印刷レビューが難しいため、必ず 2D 図面や寸法情報も併用しましょう。", "ASCII STL（GitHub）", (host, ctrl) => {
       const prof = [[0, 0], [60, 0], [60, 6], [6, 6], [6, 50], [0, 50]];
       const V = [], E = [];
       [0, 40].forEach((z) => prof.forEach(([x, y]) => V.push([x, y, z])));
@@ -1800,17 +2003,17 @@
     /* =====================================================================
        L. 組み合わせ（応用）
     ===================================================================== */
-    add("L", "部品展開グラフ", "大きな対象から、クリックで組み立て・部品へ広げる。共通の部品は 1 つで、線が集まる。", "部品構成（BOM）、知識のつながり、依存関係", "最初は 1 つだけ。広げる・逆にたどる・詳細はカードで", "flowchart（静的な図）", (host, ctrl) => {
-      host.innerHTML = '<img src="assets/iv-06-bom-expand.svg" alt="部品展開グラフの図" style="display:block;width:100%;height:auto;background:#fff;" />';
+    add("L", "部品展開グラフ（インタラクティブ BOM）", "Interactive BOM Graph", "製品ノードからクリックで段階的に部品へ展開し、共通部品を 1 ノードに集約して影響範囲を可視化します。", "CAD の部品構成（BOM）、ナレッジの依存網、変更時の影響調査（逆展開）を行う画面に最適です。", "最初から全要素を開くと画面が煩雑になります。「1 ノードから広げる＋逆展開ハイライト＋詳細カード」が鍵です。", "flowchart（静的な図）", (host, ctrl) => {
+      host.innerHTML = '<img src="assets/iv-06-bom-expand.svg" alt="部品展開グラフの図" style="display:block;width:100%;max-height:218px;object-fit:contain;background:#fff;margin:auto;" />';
       btn(ctrl, "▶ STEP 3 で触る", () => document.getElementById("step3").scrollIntoView({ behavior: "smooth" }));
     }, "部品展開 BOM 部品表 CAD グラフ 共通部品 逆展開 Obsidian");
 
-    add("L", "ダッシュボード", "絞り込み・数字・推移・内訳・明細を 1 画面に組み合わせる。", "「今週、うまく動いたか」を 1 画面で", "1 画面 1 つの問い。絞り込みは上に 1 列で全部に効かせる", "—", (host, ctrl) => {
-      host.innerHTML = '<img src="assets/iv-10-dashboard.svg" alt="ダッシュボードの組み立ての図" style="display:block;width:100%;height:auto;background:#fff;" />';
+    add("L", "ダッシュボード", "Analytical Dashboard", "絞り込みバー・KPI カード・推移グラフ・内訳・明細テーブルを 1 画面に統合し、全体から詳細まで追えます。", "「今週の AI アプリ運用は順調か」といった定例モニタリングや意思決定のハブ画面として機能します。", "1 画面 1 テーマを徹底し、絞り込み条件は上部に 1 列で配置して画面内の全パネルへ一括反映させましょう。", "—", (host, ctrl) => {
+      host.innerHTML = '<img src="assets/iv-10-dashboard.svg" alt="ダッシュボードの組み立ての図" style="display:block;width:100%;max-height:218px;object-fit:contain;background:#fff;margin:auto;" />';
       btn(ctrl, "▶ STEP 4 で触る", () => document.getElementById("step4").scrollIntoView({ behavior: "smooth" }));
     }, "ダッシュボード KPI 一覧 画面");
 
-    add("L", "スモールマルチプル／強調", "線が多いときは、1 本を強調するか、小さく並べる。", "系列が 5 つ以上のとき", "小さく並べるときは、目盛りをそろえる", "—", (host, ctrl) => {
+    add("L", "スモールマルチプル／強調表示", "Small Multiples / Highlight Chart", "系列が多く線が絡み合うグラフを、同じ尺度の小型パネルに分割して並べるか、1 本だけ色強調します。", "比較対象が 5 系列以上あり、1 枚のグラフに重ねると判読できなくなる「スパゲッティ現象」の解決策です。", "小型パネルを並べる際は、すべてのパネルで縦軸・横軸の目盛り範囲を統一して正確に比較できるようにしましょう。", "—", (host, ctrl) => {
       const r = rng(8), names = ["穴あけ", "面取り", "曲げ", "図面", "組立", "押し出し"];
       const ser = names.map(() => { let v = 40 + r() * 30; return Array.from({ length: 10 }, () => (v = Math.max(5, Math.min(95, v + (r() - 0.5) * 22)))); });
       let mode = 0, hi = 0;
@@ -1836,7 +2039,7 @@
       draw();
     }, "スモールマルチプル 小さく並べる 強調 線が多い");
 
-    add("L", "連動ビュー", "1 つの図で選ぶと、ほかの図もその条件に絞られる。", "内訳を選んで、推移や明細を掘り下げる", "何が選ばれているかを、いつも見えるようにする", "—", (host) => {
+    add("L", "連動ビュー（クロスフィルタ）", "Linked Views / Cross-Filtering", "片方のグラフで項目をクリックすると、連動する別グラフや一覧表がその条件で即座に絞り込まれます。", "原因別グラフから特定の失敗を選び、関連する実行時間分布や詳細ログへドリルダウンする分析画面に有効です。", "「現在どの条件で絞り込まれているか」と「解除ボタン」を常に分かりやすい位置に表示しておきましょう。", "—", (host) => {
       const cats = [["面の参照", 0], ["単位", 1], ["時間切れ", 2]];
       const r = rng(13);
       const pts = Array.from({ length: 36 }, (_, i) => ({ c: i % 3, x: 2 + r() * 13, y: 20 + r() * 60 + (i % 3) * 8 }));
@@ -1861,40 +2064,127 @@
       legend(host, cats.map(([n], i) => [C[i], n]));
     }, "連動 ブラッシング リンキング 絞り込み クロスフィルタ");
     /* =====================================================================
-       カタログを組み立てる（分類を開いたときに中の図を動かし始める）
+       カタログを組み立てる（統一フォーマット・常設ナビ連動）
     ===================================================================== */
     const catalog = document.getElementById("catalog");
+    const railList = document.getElementById("railList");
+    const mobileCatBar = document.getElementById("mobileCatBar");
     const mdChip = (md) => {
-      if (md === "—") return "—（専用の図なし）";
+      if (md === "—") return "—（専用記法なし）";
       const m = md.match(/^([a-z][A-Za-z0-9-]*)(.*)$/);
       return m ? '<code class="md-chip">' + m[1] + "</code>" + m[2] : md;
     };
     function renderCat(id) {
       ENTRIES.filter((e) => e.cat === id && !e.done).forEach((e) => {
         e.done = true;
-        try { e.demo(e.card.querySelector(".demo"), e.card.querySelector(".demo-ctrl")); }
+        const demoEl = e.card.querySelector(".demo");
+        const ctrlEl = e.card.querySelector(".demo-ctrl");
+        try { e.demo(demoEl, ctrlEl); }
         catch (err) { console.error("demo failed: " + e.name, err); }
+        if (!ctrlEl.children.length) {
+          ctrlEl.innerHTML = '<span class="ctrl-hint">🖱️ 図にカーソルを合わせる／クリックして動きを確認</span>';
+        }
       });
     }
+    function jumpToCat(id) {
+      const d = document.getElementById("cat-" + id);
+      if (!d) return;
+      d.style.display = "";
+      d.open = true;
+      renderCat(id);
+      d.scrollIntoView({ behavior: "smooth", block: "start" });
+      setActiveNav(id);
+    }
+    function setActiveNav(id) {
+      if (railList) railList.querySelectorAll(".rail-btn").forEach((b) => b.classList.toggle("active", b.dataset.cat === id));
+      if (mobileCatBar) mobileCatBar.querySelectorAll(".mobile-cat-chip").forEach((b) => b.classList.toggle("active", b.dataset.cat === id));
+    }
+
     CATS.forEach((c) => {
       const items = ENTRIES.filter((e) => e.cat === c.id);
       const d = document.createElement("details");
       d.className = "cat"; d.id = "cat-" + c.id;
-      d.innerHTML = '<summary><svg class="cat-glyph" viewBox="0 0 70 40" aria-hidden="true">' + c.g + '</svg><span class="cat-title">' + c.id + ". " + c.name + "<small>" + c.sub + '</small></span><span class="cat-count">' + items.length + ' 種</span></summary><div class="cat-grid"></div>';
+      d.innerHTML =
+        '<summary><svg class="cat-glyph" viewBox="0 0 70 40" aria-hidden="true">' + c.g + '</svg>' +
+        '<span class="cat-title">' + c.id + ". " + c.name + "<small>" + c.sub + "</small></span>" +
+        '<span class="cat-count">' + items.length + " 種</span></summary>" +
+        '<div class="cat-grid"></div>' +
+        '<div class="cat-foot"><span>分類 ' + c.id + "：" + c.name + "（全 " + items.length + " 種）</span>" +
+        '<span style="display:flex;gap:6px;flex-wrap:wrap;">' +
+        '<a href="#step1" class="cat-back-btn">🎯 目的選択（STEP 1）へ戻る</a>' +
+        '<a href="#step2" class="cat-back-btn">🔍 検索バーへ</a>' +
+        "</span></div>";
       const grid = d.querySelector(".cat-grid");
       items.forEach((e, k) => {
         const card = document.createElement("div");
         card.className = "vcard";
-        card.dataset.search = (e.name + " " + e.one + " " + e.kw + " " + e.good + " " + c.name + " " + e.md).toLowerCase();
-        card.innerHTML = "<h4><span>" + e.name + '</span><span class="vid">' + c.id + (k + 1) + '</span></h4><p class="vone">' + e.one + '</p><div class="demo"></div><div class="demo-ctrl"></div>' +
-          '<div class="vmeta"><span>◯ <b>向く：</b>' + e.good + '</span><span class="ng">△ <b>気をつける：</b>' + e.caution + "</span><span>✎ <b>Markdown で描くなら：</b>" + mdChip(e.md) + "</span></div>";
+        card.dataset.search = (e.name + " " + e.en + " " + e.one + " " + e.kw + " " + e.good + " " + e.caution + " " + c.name + " " + e.md).toLowerCase();
+        card.innerHTML =
+          '<div class="vhead"><div class="vhead-titles"><h4>' + e.name + '</h4><span class="v-en">' + e.en + '</span></div><span class="vid">' + c.id + (k + 1) + "</span></div>" +
+          '<p class="vone">' + e.one + "</p>" +
+          '<div class="demo"></div>' +
+          '<div class="demo-ctrl"></div>' +
+          '<div class="vmeta">' +
+            '<div class="meta-box meta-good"><span class="meta-lbl">✓ 向いている場面</span><span>' + e.good + "</span></div>" +
+            '<div class="meta-box meta-caution"><span class="meta-lbl">⚠ 気をつけたい点</span><span>' + e.caution + "</span></div>" +
+            '<div class="meta-footer">' +
+              '<span class="meta-md">✎ <b>Markdown：</b>' + mdChip(e.md) + "</span>" +
+              '<button type="button" class="ai-copy-btn" data-prompt="' + e.name + "（" + e.en + "）" + '" title="AI に依頼するときの名称をコピー">🤖 名称コピー</button>' +
+            "</div>" +
+          "</div>";
         grid.appendChild(card);
         e.card = card;
       });
       d.addEventListener("toggle", () => { if (d.open) renderCat(c.id); });
       catalog.appendChild(d);
+
+      // 左サイドバー常設ナビのボタン
+      if (railList) {
+        const rb = document.createElement("button");
+        rb.type = "button"; rb.className = "rail-btn"; rb.dataset.cat = c.id;
+        rb.innerHTML = '<svg viewBox="0 0 70 40" aria-hidden="true">' + c.g + '</svg><span class="rn">' + c.id + ". " + c.short + '</span><span class="rc">' + items.length + "</span>";
+        rb.addEventListener("click", () => jumpToCat(c.id));
+        railList.appendChild(rb);
+      }
+      // 狭い画面用スティッキー横チップバー
+      if (mobileCatBar) {
+        const mb = document.createElement("button");
+        mb.type = "button"; mb.className = "mobile-cat-chip"; mb.dataset.cat = c.id;
+        mb.textContent = c.id + ". " + c.short;
+        mb.addEventListener("click", () => jumpToCat(c.id));
+        mobileCatBar.appendChild(mb);
+      }
     });
+
+    // AI 名称コピーボタンの動作
+    catalog.addEventListener("click", async (ev) => {
+      const btn = ev.target.closest(".ai-copy-btn");
+      if (!btn) return;
+      const label = btn.dataset.prompt;
+      try {
+        await navigator.clipboard.writeText(label + "で可視化してください");
+        btn.textContent = "✅ コピー済み";
+        setTimeout(() => { btn.textContent = "🤖 名称コピー"; }, 1500);
+      } catch {
+        btn.textContent = "⚠️ 手動コピー";
+        setTimeout(() => { btn.textContent = "🤖 名称コピー"; }, 1600);
+      }
+    });
+
+    // スクロール位置に連動して常設ナビの現在地をハイライト
+    window.addEventListener("scroll", () => {
+      let current = CATS[0].id;
+      for (const c of CATS) {
+        const d = document.getElementById("cat-" + c.id);
+        if (d && d.style.display !== "none" && d.getBoundingClientRect().top <= 180) {
+          current = c.id;
+        }
+      }
+      setActiveNav(current);
+    }, { passive: true });
+
     document.getElementById("cat-A").open = true;
+    setActiveNav("A");
     const search = document.getElementById("catSearch"), emptyNote = document.getElementById("emptyNote");
     search.addEventListener("input", () => {
       const q = search.value.trim().toLowerCase();
@@ -1910,16 +2200,24 @@
       });
       emptyNote.style.display = any ? "none" : "block";
     });
-    document.getElementById("openAll").addEventListener("click", () => CATS.forEach((c) => { document.getElementById("cat-" + c.id).open = true; }));
-    document.getElementById("closeAll").addEventListener("click", () => CATS.forEach((c) => { document.getElementById("cat-" + c.id).open = false; }));
+    const openAllCats = () => CATS.forEach((c) => { const d = document.getElementById("cat-" + c.id); d.open = true; renderCat(c.id); });
+    const closeAllCats = () => CATS.forEach((c) => { document.getElementById("cat-" + c.id).open = false; });
+    document.getElementById("openAll").addEventListener("click", openAllCats);
+    document.getElementById("closeAll").addEventListener("click", closeAllCats);
+    const railOpenAll = document.getElementById("railOpenAll");
+    const railCloseAll = document.getElementById("railCloseAll");
+    const railSearchBtn = document.getElementById("railSearchBtn");
+    if (railOpenAll) railOpenAll.addEventListener("click", openAllCats);
+    if (railCloseAll) railCloseAll.addEventListener("click", closeAllCats);
+    if (railSearchBtn) railSearchBtn.addEventListener("click", () => { setTimeout(() => search.focus(), 250); });
 
     /* 目的から選ぶ */
     const pg = document.getElementById("purposeGrid");
     CATS.forEach((c) => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "purpose-btn";
-      b.innerHTML = '<svg viewBox="0 0 70 40" aria-hidden="true">' + c.g + "</svg>" + c.name.replace(/（.*）/, "") + '<span class="pq">' + c.q + "</span>";
-      b.addEventListener("click", () => { const d = document.getElementById("cat-" + c.id); d.open = true; d.scrollIntoView({ behavior: "smooth" }); });
+      b.innerHTML = '<svg viewBox="0 0 70 40" aria-hidden="true">' + c.g + "</svg>" + c.short + '<span class="pq">' + c.q + "</span>";
+      b.addEventListener("click", () => jumpToCat(c.id));
       pg.appendChild(b);
     });
 
@@ -2171,15 +2469,15 @@
     dashRender();
 
     /* =====================================================================
-       よくある失敗と代わり
+       よくある失敗パターンと改善例
     ===================================================================== */
     const AP = [
-      { t: "近い値を円グラフで比べる", notes: ["<b>✕</b> 23・21・20・19・17。角度ではどれが大きいか、ほとんど分かりません。", "<b>◯</b> 多い順の横棒なら、1 本の基準線にそろうので、差がすぐ分かります。"], draw(s, good) {
+      { t: "値が近い項目を円グラフで比べる", notes: ["<b>✕ 失敗例：</b>23%・21%・20%・19%・17% のように差が小さいと、角度だけでは順位をほとんど見分けられません。", "<b>◯ 改善例：</b>多い順の横棒グラフにすれば共通の基準線から比較でき、わずかな差も瞬時に把握できます。"], draw(s, good) {
         const d = [["面の参照", 23], ["単位", 21], ["寸法", 20], ["時間切れ", 19], ["その他", 17]];
         if (!good) { let a0 = -Math.PI / 2; d.forEach(([n, v], i) => { const a1 = a0 + (v / 100) * Math.PI * 2; el("path", { d: arcPath(110, 90, 0, 72, a0, a1), fill: C[i], stroke: "var(--chart-bg)", "stroke-width": 2 }, s); a0 = a1; }); d.forEach(([n], i) => { el("rect", { x: 210, y: 40 + i * 20, width: 10, height: 10, rx: 2, fill: C[i] }, s); el("text", { x: 226, y: 49 + i * 20 }, s, n); }); }
         else { const x = lin(0, 25, 80, 290); d.forEach(([n, v], i) => { el("text", { x: 74, y: 34 + i * 28, "text-anchor": "end" }, s, n); el("path", { d: hbar(80, 22 + i * 28, x(v) - 80, 16), fill: "var(--c1)" }, s); el("text", { x: x(v) + 4, y: 35 + i * 28, class: "t-strong" }, s, v + "%"); }); }
       } },
-      { t: "目盛りが 2 つある二軸グラフ", notes: ["<b>✕</b> 左右の目盛りの合わせ方しだいで、2 本の線が「一緒に動いている」ように見えてしまいます。", "<b>◯</b> 2 つのグラフに分け、時間の軸だけそろえます。それぞれの変化を正しく読めます。"], draw(s, good) {
+      { t: "左右で目盛りの異なる二軸グラフ", notes: ["<b>✕ 失敗例：</b>左右の軸の縮尺を操作すると、ほとんど変化していない指標まで「連動して急上昇した」ように誤認させます。", "<b>◯ 改善例：</b>グラフを上下 2 段に分け、横の時間軸だけを揃えることで、それぞれの実態を正しく伝えられます。"], draw(s, good) {
         const runs = [120, 150, 170, 210, 260, 300, 340, 390], rate = [84, 85, 84, 86, 85, 87, 86, 88];
         const x = lin(0, 7, 40, 280);
         if (!good) {
@@ -2196,14 +2494,14 @@
           el("text", { x: 286, y: 107 }, s, "90%"); el("text", { x: 286, y: 170 }, s, "80%");
         }
       } },
-      { t: "量の多さを虹色の濃淡で", notes: ["<b>✕</b> 虹色では、赤と青のどちらが多いのか分かりません。色が変わるところに、ない境目が見えてしまいます。", "<b>◯</b> 1 つの色の「薄い → 濃い」なら、濃いほど多いと迷わず読めます。"], draw(s, good) {
+      { t: "数値の大小を虹色（レインボー）で表す", notes: ["<b>✕ 失敗例：</b>虹色パレットは「赤と青のどちらが大きいか」直感的に分からず、色が切り替わる位置に架空の境界が見えてしまいます。", "<b>◯ 改善例：</b>単一色の「薄い → 濃い」のグラデーションにすれば、濃いほど値が大きいと誰が見ても迷いません。"], draw(s, good) {
         const r = rng(17);
         for (let i = 0; i < 6; i++) for (let j = 0; j < 9; j++) {
           const v = Math.min(1, Math.max(0, (j / 8) * 0.7 + r() * 0.35));
           el("rect", { x: 20 + j * 30, y: 14 + i * 26, width: 27, height: 23, rx: 3, fill: good ? SEQ[Math.min(6, Math.floor(v * 7))] : "hsl(" + Math.round(260 - v * 260) + ",80%,55%)" }, s);
         }
       } },
-      { t: "3D の円グラフ", notes: ["<b>✕</b> 手前の部分は厚みが見えて大きく、奥の部分は小さく見えます。同じ 25% でも違って見えます。", "<b>◯</b> 平らな横棒にすれば、ゆがみはありません。"], draw(s, good) {
+      { t: "立体（3D）の円グラフを使う", notes: ["<b>✕ 失敗例：</b>遠近感と側面の厚みによって手前の項目が大きく・奥の項目が小さく歪んでしまい、同じ 25% でも不均等に見えます。", "<b>◯ 改善例：</b>装飾を省いた平面（2D）の横棒グラフにすれば、すべての項目が同じ基準で正しく比較できます。"], draw(s, good) {
         const d = [["手前", 25], ["右", 25], ["奥", 25], ["左", 25]];
         if (!good) {
           let a0 = Math.PI / 4;
@@ -2220,7 +2518,7 @@
       apGrid.appendChild(card);
       const demo = card.querySelector(".demo"), note = card.querySelector(".ap-note");
       const show = (good) => { const s = mk(demo, 320, 180); a.draw(s, good); note.innerHTML = a.notes[good ? 1 : 0]; };
-      toggles(card.querySelector(".demo-ctrl"), ["✕ 失敗", "◯ 代わり"], (i) => show(i === 1));
+      toggles(card.querySelector(".demo-ctrl"), ["✕ 失敗例", "◯ 改善例"], (i) => show(i === 1));
       show(false);
     });
 

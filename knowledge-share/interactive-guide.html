@@ -314,7 +314,41 @@
       max-height: 160px; overflow-y: auto; white-space: pre-wrap; margin: 0;
     }
 
-    /* STEP 3：1リポ vs 2リポ診断 */
+    /* STEP 3：1リポ vs 2リポ比較＆診断 */
+    .repo-compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0 18px; }
+    .repo-card {
+      padding: 16px 18px; border-radius: 14px; background: var(--surface);
+      border: 1.5px solid var(--border); box-shadow: var(--card-shadow);
+    }
+    .repo-card.is-one { border-top: 4px solid var(--teal); }
+    .repo-card.is-two { border-top: 4px solid var(--accent); }
+    .repo-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .repo-card h3 { margin: 0; font-size: 0.98rem; color: var(--ink); }
+    .repo-tag { padding: 2px 9px; border-radius: 99px; font-size: 0.72rem; font-weight: 800; }
+    .repo-card.is-one .repo-tag { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal); }
+    .repo-card.is-two .repo-tag { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .repo-card ul { margin: 0; padding-left: 1.3em; font-size: 0.84rem; color: var(--ink-sub); line-height: 1.65; }
+    .repo-card li { margin-bottom: 4px; }
+    .fig-switcher {
+      margin: 0 0 20px; border-radius: 16px; border: 1px solid var(--border);
+      background: var(--surface); overflow: hidden; box-shadow: var(--card-shadow);
+    }
+    .fig-switch-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 16px; background: var(--surface-soft); border-bottom: 1px solid var(--border);
+    }
+    .fig-switch-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .fig-tab {
+      padding: 6px 12px; border-radius: 9px; border: 1.5px solid var(--border-strong);
+      background: var(--surface); color: var(--ink-sub); font-family: inherit;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.18s var(--ease);
+    }
+    .fig-tab:hover { border-color: var(--accent); color: var(--accent); }
+    .fig-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    [data-theme="dark"] .fig-tab.active { color: #0b1120; }
+    .fig-switch-body { padding: 10px; background: #ffffff; }
+    .fig-switch-body img { display: block; width: 100%; height: auto; }
+    .fig-switch-cap { padding: 10px 16px; background: var(--surface-soft); border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--ink-sub); }
     .diag-list { display: grid; gap: 10px; margin-bottom: 18px; }
     .diag-row {
       display: flex; flex-direction: column; gap: 9px;
@@ -370,6 +404,16 @@
     .diag-chip.c-one { border-color: var(--teal); color: var(--teal); }
     .diag-chip.c-two { border-color: var(--accent); color: var(--accent); }
     .diag-result p { margin: 0 0 8px; font-size: 0.88rem; color: var(--ink-sub); }
+    .diag-result .store-pane.kn { border-color: var(--accent); }
+    .diag-result .store-pane.one { border-color: var(--teal); }
+    .diag-result .store-pane.amb { border-color: var(--amber); }
+    .diag-perm-row {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+    }
+    .perm-pill {
+      display: inline-block; padding: 2px 8px; border-radius: 6px;
+      font-size: 0.72rem; font-weight: 800; background: var(--surface-soft); border: 1px solid var(--border-strong); color: var(--ink);
+    }
 
     /* STEP 3：大きなファイルの置き場（Q5・Q6） */
     .diag-row.is-off { opacity: 0.45; }
@@ -448,7 +492,7 @@
 
     @media (max-width: 820px) {
       .pillars, .toc-grid, .select-grid, .select-grid.five, .select-grid.four, .select-grid.two,
-      .metric-row, .opt-cols, .sim-body, .guard-grid, .yn-group, .store-split, .store-opts {
+      .metric-row, .opt-cols, .sim-body, .guard-grid, .yn-group, .store-split, .store-opts, .repo-compare-grid {
         grid-template-columns: 1fr;
       }
       .hero { padding: 24px 20px; }
@@ -471,8 +515,8 @@
         <span class="page-chip">📚 ナレッジシェア</span>
       </div>
       <div class="util-btns">
-        <a href="README.md" class="util-btn">📖 README</a>
-        <a href="sources.md" class="util-btn">🔎 出典一覧</a>
+        <a href="../md-viewer.html?doc=knowledge-share%2FREADME.md" class="util-btn">📖 README</a>
+        <a href="../md-viewer.html?doc=knowledge-share%2Fsources.md" class="util-btn">🔎 出典一覧</a>
         <button type="button" class="util-btn" id="themeToggle">🌙 ダーク</button>
       </div>
     </div>
@@ -501,28 +545,28 @@
   <main id="top">
     <!-- ヒーロー -->
     <section class="hero">
-      <span class="eyebrow">専用クラウド DB 不要！ボタン 1 つで GitHub に実行記録を溜めて AI を育てる</span>
+      <span class="eyebrow">専用クラウド DB 不要！ボタン 1 つで GitHub に実行記録を蓄積し、AI を着実に育てる</span>
       <h1>ナレッジシェア（Knowledge Share）わかる動的ガイド</h1>
       <p class="lead">
-        2〜3 人の立ち上げ初期プロジェクトで、ローカル AI アプリ（例：CAD 操作 AI）の<strong>結果と途中経過のログを、共有ボタン 1 つで GitHub に溜めていき、どこで・何回・なぜ失敗しているかを数えて AI のスキル・ルールを直す</strong>ための実践ガイドです。5 つのステップで、仕組みの組み方を体験できます。
+        2〜3 人の立ち上げ初期プロジェクトで、ローカル AI アプリ（例：CAD 操作 AI）の<strong>実行結果と途中ログを共有ボタン 1 つで GitHub に蓄積し、「どこで・何回・なぜ失敗したか」を集計して AI のスキルやルールを改善する</strong>ための実践ガイドです。6 つのステップを通して、設計から運用・発展までを体験しながら学べます。
       </p>
 
       <div class="pillars">
         <div class="pillar-chip">
-          <strong>① ボタン 1 つで溜まる</strong>
-          <span>結果も途中ログも GitHub へ自動保存</span>
+          <strong>① ボタン 1 つで蓄積</strong>
+          <span>実行結果も途中ログも GitHub へ自動保存</span>
         </div>
         <div class="pillar-chip">
-          <strong>② 生ログが主役</strong>
-          <span>事実は全部、AI の解釈は少しだけ</span>
+          <strong>② 生ログを主役に</strong>
+          <span>事実は丸ごと残し、AI の解釈は簡潔に</span>
         </div>
         <div class="pillar-chip">
-          <strong>③ 20〜50 件で数える</strong>
-          <span>どこで・何回・なぜ失敗したかを表に</span>
+          <strong>③ 20〜50 件で集計</strong>
+          <span>どこで・何回・なぜ失敗したかを一覧化</span>
         </div>
         <div class="pillar-chip">
-          <strong>④ 人が 1 項目ずつ直す</strong>
-          <span>改善案は AI、採用は人が PR で</span>
+          <strong>④ 人が 1 件ずつ改善</strong>
+          <span>改善案の作成は AI、採用判断は人が PR で</span>
         </div>
       </div>
 
@@ -547,13 +591,13 @@
       <span class="lesson-kicker">STEP 1 — 世の中の選択肢と成長ステップ</span>
       <h2>専用クラウド DB の前に選べる「5 つの蓄積方法」を比べる</h2>
       <div class="story-box">
-        <strong>まずは軽く始めて、増えたら移せばよい：</strong>
-        世の中には、データを Git リポジトリへ自動コミットし続ける <strong>Git scraping（Simon Willison）</strong> や、GitHub Issues／Discussions を保存先にする <strong>Utterances／Giscus</strong> のように、専用 DB なしで GitHub を活かす実績ある工夫があります。下の 5 案をクリックして見比べてみましょう。おすすめは<strong>「② リポジトリへ自動保存」</strong>です。
+        <strong>まずは手軽に始めて、件数が増えたら段階的に移行する：</strong>
+        データを Git リポジトリへ自動コミットし続ける <strong>Git scraping（Simon Willison）</strong> や、GitHub Issues／Discussions を保存先として活用する <strong>Utterances／Giscus</strong> のように、専用データベースを用意せずに GitHub を活かす実績ある手法があります。下の 5 つの選択肢をクリックして比較してみましょう。立ち上げ初期のおすすめは<strong>「② リポジトリへ自動保存」</strong>です。
       </div>
 
       <div class="exp-card">
         <div class="step-bar">
-          <span class="step-label">👇 5 つの蓄積方法をクリックして、導入の軽さ・認証・向く場面を比較</span>
+          <span class="step-label">👇 5 つの蓄積方法をクリックして、導入の手軽さ・認証・向いている場面を比較してみましょう</span>
           <div class="select-grid five" id="optTabs">
             <button type="button" class="sel-btn active" data-opt="0">
               <span class="sel-title">① GitHub Issue</span>
@@ -584,7 +628,7 @@
 
         <div class="takeaway">
           <span class="takeaway-head">💡 STEP 1 の要点</span>
-          2〜3 人の立ち上げ初期は<strong>「② リポジトリへ自動保存（ボタン → API で直接書き込み）」</strong>から始め、CAD などの大きな実体ファイルだけ<strong>「④ Box 等の共有フォルダ」</strong>へ外置きする組み合わせが軽くて安全です。トークンを渡せない人が加わったら「① Issue」の経路を足します。
+          2〜3 人の立ち上げ初期は<strong>「② リポジトリへ自動保存（共有ボタン → GitHub API で直接書き込み）」</strong>から始め、CAD モデルなどの大きな実体ファイルだけ<strong>「④ Box などの共有フォルダ」</strong>へ外出しする組み合わせが手軽かつ安全です。トークン（認証用の鍵）を渡せないメンバーが加わったタイミングで、「① Issue」の経路を追加します。
         </div>
       </div>
     </section>
@@ -596,8 +640,8 @@
       <span class="lesson-kicker">STEP 2 — 何を残し、どう送るか</span>
       <h2>1 回の実行を「1 フォルダ」で残し、ボタン 1 つで GitHub へ送る</h2>
       <div class="story-box">
-        <strong>事実は全部、解釈は少し：</strong>
-        アプリは毎回の実行を自動で記録します。<code>run.json</code>（成否・止まった手順・エラー・版）と <code>steps.jsonl</code>（AI が呼んだ CAD コマンドと結果を 1 行ずつ）が事実、<code>notes.md</code> や <code>why</code>（AI の一言メモ）は解釈です。集計には事実だけを使い、「単位ミス」のような分類は 20〜50 件たまってから付けます。
+        <strong>事実は丸ごと残し、解釈は控えめに：</strong>
+        アプリは毎回の実行を自動で記録します。<code>run.json</code>（成否・止まった手順・エラー・バージョン）と <code>steps.jsonl</code>（AI が呼び出した CAD コマンドと結果の 1 行ずつの生ログ）が「事実」、<code>notes.md</code> や <code>why</code>（AI の一言メモ）が「解釈」です。集計には客観的な事実だけを使い、「単位ミス」などの原因分類は 20〜50 件ほど集まってからまとめて行います。
       </div>
 
       <div class="figure-frame">
@@ -605,8 +649,8 @@
       </div>
 
       <div class="story-box">
-        <strong>送り方の安全ルール：</strong>
-        ブラウザ側の HTML／JS に GitHub のトークンを書いてはいけません。基本は<strong>「経路 A：アプリが API で直接書き込む（clone 不要）」</strong>。トークンを用意しない人には<strong>「経路 B：Issue 画面（＋経路 C で runs/ に保存）」</strong>、書き込み権限を配りたくないときは<strong>「経路 D：dispatch → Actions」</strong>を使います。切り替えて動きを見てみましょう。
+        <strong>安全に送信するための基本ルール：</strong>
+        ブラウザ側の HTML／JavaScript に GitHub の認証トークンを直接書いてはいけません。基本は<strong>「経路 A：アプリの裏側（ローカル処理）から API で直接書き込む（clone 不要）」</strong>です。トークンを持たない試用メンバーには<strong>「経路 B：Issue 画面（＋経路 C で runs/ に自動保存）」</strong>、各 PC に書き込み権限を配りたくない場合は<strong>「経路 D：dispatch → Actions」</strong>を使い分けます。下のタブで動きを見比べてみてください。
       </div>
 
       <div class="exp-card">
@@ -693,39 +737,73 @@
     </section>
 
     <!-- ================================================================
-         STEP 3：1 リポジトリ vs 2 リポジトリ かんたん診断
+         STEP 3：1 リポジトリ vs 2 リポジトリ 比較＆かんたん診断
     ================================================================ -->
     <section class="lesson" id="step3">
-      <span class="lesson-kicker">STEP 3 — GitHub のリポジトリ構成を決める</span>
-      <h2>リポジトリは 1 つか 2 つか？ 大きなファイルはどこへ？ かんたん診断</h2>
+      <span class="lesson-kicker">STEP 3 — GitHub のリポジトリ構成と大きなファイルの置き場を決める</span>
+      <h2>1 リポ構成か 2 リポ構成か？ 大きなファイルはどこへ？ かんたん診断</h2>
       <div class="story-box">
-        <strong>権限と履歴のキレイさで選ぶ：</strong>
-        アプリ本体と同じリポジトリに置く「1 リポ」は管理が 1 か所で手軽ですが、ファイルで自動保存すると開発の履歴に混ざり、送る人にアプリのコードの書き込み権限が要ります。下の Q1〜Q4 を切り替えて、今の状況に合う構成と理由を確かめてみましょう。
-      </div>
-      <div class="story-box">
-        <strong>大きなファイルは GitHub に入れない：</strong>
-        CAD の実体・画像・動画・測定データは、GitHub に入れると重くなり、履歴から消すのも大変です。Git LFS は費用と全員の PC への導入が要り、引き継ぐ人の負担にもなります。<strong>社員なら誰でも使えるストレージ（Box など）があれば、重い実体はそこへ置き、GitHub の <code>run.json</code> には参照だけ</strong>を書きます。Q5・Q6 で、あなたの環境に合う置き場を確かめてみましょう。
+        <strong>最初に押さえたいポイント（なぜ 2 つに分けるのか）：</strong>
+        アプリのコードと実行記録を同じ場所に置く<strong>「1 リポ構成」</strong>は管理先が 1 つで手軽に見えますが、実行記録を自動でファイル保存しようとすると<strong>利用者にもアプリのコード書き込み権限を渡す必要があり、開発履歴（<code>git log</code>）にも大量の自動コミットが混ざってしまいます</strong>。一方、記録専用の箱を分ける<strong>「2 リポ構成」</strong>なら、空の Private リポジトリを 1 つ作るだけで権限も履歴もすっきり分離できます。
       </div>
 
-      <div class="figure-frame">
-        <img src="assets/ks-08-two-repo-flow.svg" alt="2リポジトリ構成の全体の流れ：利用者はアプリ用リポをcloneして動かし、記録はAPIでナレッジ専用リポに直接書き込む。分析する人だけがナレッジ専用リポを取得して集計し、スキルを直してアプリ用リポにPRする" />
+      <div class="repo-compare-grid">
+        <div class="repo-card is-one">
+          <div class="repo-card-head">
+            <h3>📦 1 リポ構成（アプリと同居）</h3>
+            <span class="repo-tag">手軽さ優先・少人数＋Issue 向け</span>
+          </div>
+          <ul>
+            <li><strong>構造：</strong>アプリ用リポジトリ 1 つの中に、コードも記録（Issue 等）もまとめる</li>
+            <li><strong>メリット：</strong>新しくリポジトリを作る手間がなく、開発メンバー 2〜3 人ならすぐ始められる</li>
+            <li><strong>注意点：</strong>ファイル自動保存をすると開発履歴が汚れ、試用メンバーにもコードの閲覧・書込権限が必要になる</li>
+          </ul>
+        </div>
+        <div class="repo-card is-two">
+          <div class="repo-card-head">
+            <h3>📚 2 リポ構成（アプリ用 ＋ ナレッジ専用）</h3>
+            <span class="repo-tag">★ 基本おすすめ・自動保存向け</span>
+          </div>
+          <ul>
+            <li><strong>構造：</strong>「① アプリ用リポ」と「② ナレッジ専用リポ（<code>runs/</code>）」の 2 つに分ける</li>
+            <li><strong>メリット：</strong>試用メンバーにアプリの編集権限を渡さずに済み、<code>git log</code> も汚さず、複数ツールの記録も横断集計できる</li>
+            <li><strong>注意点：</strong>空の Private リポを 1 つ用意し、<code>run.json</code> にアプリとスキルの版を明記して紐づける</li>
+          </ul>
+        </div>
       </div>
-      <p style="margin:-6px 0 18px;font-size:0.86rem;color:var(--ink-sub);">1 リポ構成で同じ流れを行う場合と、その注意点は <a href="assets/ks-09-one-repo-flow.svg" style="color:var(--accent);font-weight:800;">ks-09（1 リポの流れ）</a> を見てください。</p>
+
+      <div class="fig-switcher" id="repoFigSwitcher">
+        <div class="fig-switch-bar">
+          <span style="font-size:0.82rem;font-weight:800;color:var(--ink-muted);">🖼️ 図で見比べる（クリックで切り替え）</span>
+          <div class="fig-switch-tabs">
+            <button type="button" class="fig-tab active" data-fig="compare">📊 1 リポ vs 2 リポ比較</button>
+            <button type="button" class="fig-tab" data-fig="two">📚 2 リポの流れ（基本形）</button>
+            <button type="button" class="fig-tab" data-fig="one">📦 1 リポの流れ（比較用）</button>
+          </div>
+        </div>
+        <div class="fig-switch-body">
+          <img id="repoFigImg" src="assets/ks-04-one-vs-two-repos.svg" alt="1リポジトリ構成と2リポジトリ構成の比較図" />
+        </div>
+        <div class="fig-switch-cap" id="repoFigCap">
+          <strong>1 リポ vs 2 リポの違い：</strong>左の 1 リポは 1 か所で完結しますが権限と履歴が混ざります。右の 2 リポは、利用者に「ナレッジ専用リポの書込権限だけ」を渡せるため、運用が安全で長持ちします。
+        </div>
+      </div>
 
       <div class="exp-card">
         <div class="stage">
           <div class="diag-list" id="diagList">
+            <div class="diag-divider">📂 パート 1：1 リポ構成 vs 2 リポ構成 診断（Q1〜Q4）</div>
             <div class="diag-row" data-q="q1">
               <span class="diag-q">Q1. ナレッジをどうやって蓄積する予定ですか？</span>
               <div class="yn-group">
-                <button type="button" class="yn-btn active" data-val="auto">ファイルで自動保存（API / Actions）</button>
-                <button type="button" class="yn-btn" data-val="issue">Issue だけで貯める（URL 事前入力）</button>
+                <button type="button" class="yn-btn" data-val="issue">Issue だけで貯める（URL 事前入力・要約のみ）</button>
+                <button type="button" class="yn-btn active" data-val="auto">ファイルで自動保存（API / Actions・途中ログも保存）</button>
               </div>
             </div>
             <div class="diag-row" data-q="q2">
               <span class="diag-q">Q2. 共有機能を使うのは誰ですか？</span>
               <div class="yn-group">
-                <button type="button" class="yn-btn active" data-val="dev">開発メンバー中心（2〜3 人の身内）</button>
+                <button type="button" class="yn-btn active" data-val="dev">開発メンバー中心（2〜3 人の身内のみ）</button>
                 <button type="button" class="yn-btn" data-val="trial">開発以外の試用メンバーにも使ってもらう</button>
               </div>
             </div>
@@ -740,15 +818,20 @@
               <span class="diag-q">Q4. 立ち上げ時点で、どちらをより重視しますか？</span>
               <div class="yn-group">
                 <button type="button" class="yn-btn active" data-val="fast">管理先 1 箇所の手軽さ（今日すぐ開始）</button>
-                <button type="button" class="yn-btn" data-val="clean">権限分離と <code>git log</code> のキレイさ（長期前提）</button>
+                <button type="button" class="yn-btn" data-val="clean">権限分離と <code>git log</code> のキレイさ（長期運用前提）</button>
               </div>
             </div>
           </div>
 
           <div class="diag-result" id="diagResult"></div>
 
-          <div class="diag-list" id="storeList" style="margin-top:22px;">
-            <div class="diag-divider">🗄️ 大きなファイル（バイナリ）の置き場</div>
+          <div class="story-box" style="margin-top:24px;margin-bottom:14px;">
+            <strong>大きなファイルは GitHub に入れない：</strong>
+            CAD の実体データ・画像・動画・測定データなどを GitHub に直接入れるとリポジトリが急激に重くなり、履歴から削除するのも大変です。また Git LFS（大容量ファイル拡張）は追加費用や全員の PC へのセットアップが必要で、引き継ぎの負担になりがちです。<strong>社員なら誰でも使えるストレージ（Box など）があれば、重い実体はそちらに置き、GitHub の <code>run.json</code> には参照先だけ</strong>を書くのが最も安全です。
+          </div>
+
+          <div class="diag-list" id="storeList">
+            <div class="diag-divider">🗄️ パート 2：大きなファイル（バイナリ）の置き場 診断（Q5〜Q6）</div>
             <div class="diag-row" data-q="q5">
               <span class="diag-q">Q5. CAD の実体・画像・動画・測定データなど、大きなファイルも残しますか？</span>
               <div class="yn-group">
@@ -759,7 +842,7 @@
             <div class="diag-row is-off" data-q="q6" id="diagRowQ6">
               <span class="diag-q">Q6. 社員なら誰でも使えるストレージ（Box・OneDrive・社内 NAS など）はありますか？ <span class="diag-sub-note" id="diagQ6Note">（Q5 で「大きなファイルも」を選ぶと答えられます）</span></span>
               <div class="yn-group">
-                <button type="button" class="yn-btn active" data-val="yes">ある（アプリを入れるだけで使える）</button>
+                <button type="button" class="yn-btn active" data-val="yes">ある（同期アプリを入れるだけで使える）</button>
                 <button type="button" class="yn-btn" data-val="no">ない（GitHub しかない）</button>
               </div>
             </div>
@@ -770,7 +853,7 @@
 
         <div class="takeaway">
           <span class="takeaway-head">💡 STEP 3 の要点</span>
-          迷ったら<strong>「ファイルで自動保存するなら 2 リポ。Issue だけ・開発メンバーだけなら 1 リポでも可」</strong>です。2 リポにするときは、<code>run.json</code> に <strong><code>app_version</code>（アプリの版）と <code>skill</code>（スキルの版）</strong>を必ず入れておくと、どの版で失敗したか、直した後に失敗率が下がったかを追えます。大きなファイルは<strong>「重い実体は Box など、GitHub には参照だけ」</strong>が基本です（詳しくは <a href="02_github-architecture.md#5-大きなファイルバイナリはどこに置くか" style="color:var(--accent);font-weight:800;">02 章 5 節</a>）。
+          迷ったら<strong>「ファイルで自動保存するなら 2 リポ。Issue だけ・開発メンバーだけなら 1 リポでも可」</strong>と覚えておけば大丈夫です。2 リポ構成にする際は、<code>run.json</code> に <strong><code>app_version</code>（アプリの版）と <code>skill</code>（スキルの版）</strong>を必ず記録しておくと、「どの版で失敗し、改善後に失敗率がどう下がったか」を正確に追跡できます。大きなファイルは<strong>「重い実体は Box など、GitHub には参照だけ」</strong>が基本です（詳しくは <a href="../md-viewer.html?doc=knowledge-share%2F02_github-architecture.md#5-大きなファイルバイナリはどこに置くか" style="color:var(--accent);font-weight:800;">02 章 5 節</a>）。
         </div>
       </div>
     </section>
@@ -782,8 +865,8 @@
       <span class="lesson-kicker">STEP 4 — 貯めた記録を AI の精度に変える</span>
       <h2>数えて直す 4 ステップ ＆ 自動保存を壊さない 4 つの工夫</h2>
       <div class="story-box">
-        <strong>「貯めっぱなし」も「AI に丸投げ」も効かない：</strong>
-        20〜50 件たまったら、<strong>「どこで・何回・なぜ」を数え、上位の失敗の生ログを読み、人が 1 項目ずつスキルに足す</strong>。これを週 1 回 30 分（目安）くり返します。AI に任せるのは「数える・まとめる・改善案の下書き」までです。
+        <strong>「貯めっぱなし」でも「AI に丸投げ」でも成果は出ない：</strong>
+        実行記録が 20〜50 件ほど集まったら、<strong>「どこで・何回・なぜ失敗したか」を集計し、件数の多い失敗の生ログを読んで、人が 1 項目ずつスキルを改善する</strong>——このサイクルを週 1 回 30 分（目安）で回します。AI に任せるのは「集計・要約・改善案の下書き」までとし、最終的な採用は人が判断するのがポイントです。
       </div>
 
       <div class="exp-card">
@@ -841,14 +924,14 @@
     </section>
 
     <!-- ================================================================
-         STEP 5：そのままコピーして使える 4 種のテンプレート
+         STEP 5：そのままコピーして使える 6 種の雛形
     ================================================================ -->
     <section class="lesson" id="step5">
       <span class="lesson-kicker">STEP 5 — 今日からすぐ試せる道具箱</span>
       <h2>コピペで使える 6 種の雛形</h2>
       <div class="story-box">
-        <strong>最初に要るのは ①〜④ だけ：</strong>
-        「② 記録＆共有モジュール」をアプリに入れれば、ボタン 1 つで <code>runs/</code> に溜まり始めます。20 件くらいたまったら「③ 集計スクリプト」で表にし、「④ 分析プロンプト」で AI に改善案を出させます。⑤⑥ は、トークンを用意しない人が加わってから足します。
+        <strong>最初に必要なのは ①〜④ の 4 つだけ：</strong>
+        「② 記録＆共有モジュール」をアプリに組み込めば、ボタン 1 つで <code>runs/</code> に記録が溜まり始めます。20 件ほど集まったら「③ 集計スクリプト」で傾向を表にし、「④ 分析プロンプト」で AI に改善案の下書きを作らせます。⑤⑥ は、認証トークンを用意しない試用メンバーが加わったタイミングで追加すれば十分です。
       </div>
 
       <div class="exp-card">
@@ -889,8 +972,8 @@
 
       <div class="exp-card">
         <div class="step-bar">
-          <span class="step-label">👇 段階を選ぶと、図と説明が切り替わります</span>
-          <div class="select-grid four" id="stageTabs">
+          <span class="step-label">👇 段階を選ぶと、構成図と解説が切り替わります</span>
+          <div class="select-grid five" id="stageTabs">
             <button type="button" class="sel-btn active" data-stage="0">
               <span class="sel-title">段階 1：GitHub だけ</span>
               <span class="sel-sub">いまの形（ここから）</span>
@@ -907,6 +990,10 @@
               <span class="sel-title">段階 4：クラウドへ</span>
               <span class="sel-sub">マネージドサービス</span>
             </button>
+            <button type="button" class="sel-btn" data-stage="4">
+              <span class="sel-title">🗺️ 全体ロードマップ</span>
+              <span class="sel-sub">4 段階を 1 枚で比較</span>
+            </button>
           </div>
         </div>
 
@@ -918,12 +1005,12 @@
         </div>
 
         <div class="takeaway">
-          <span class="takeaway-head">🗺️ 4 段階のロードマップ</span>
-          4 段階を 1 枚で見比べるなら <a href="assets/ks-10-evolution-roadmap.svg" style="color:var(--accent);font-weight:800;">ks-10（ロードマップ）</a>、DB の表の例や送り先の差し替え方は <a href="04_evolution-db-cloud.md" style="color:var(--accent);font-weight:800;">04. この先の発展</a> にまとめています。段階は飛ばしてもかまいません。困りごとが出たら 1 段ずつ進むのがおすすめです。
+          <span class="takeaway-head">🗺️ 4 段階の発展ロードマップ</span>
+          データベースのテーブル設計例や送り先の差し替え手順など、詳しい解説は <a href="../md-viewer.html?doc=knowledge-share%2F04_evolution-db-cloud.md" style="color:var(--accent);font-weight:800;">04. この先の発展（解説ページ）</a> にまとめています。途中の段階を飛ばして進んでもかまいません。課題が出てきたタイミングで 1 段ずつ拡張するのがおすすめです。
         </div>
         <div class="takeaway">
           <span class="takeaway-head">🎉 おつかれさまでした！</span>
-          詳しい解説は <a href="README.md" style="color:var(--accent);font-weight:800;">knowledge-share/README.md</a>、出典は <a href="sources.md" style="color:var(--accent);font-weight:800;">sources.md</a> にまとめています。スキルの評価ループや大容量 CAD の目録管理は <a href="../agent-skill/interactive-guide.html" style="color:var(--accent);font-weight:800;">6. スキルガイド</a> もあわせてご活用ください。
+          詳しい解説は <a href="../md-viewer.html?doc=knowledge-share%2FREADME.md" style="color:var(--accent);font-weight:800;">knowledge-share/README.md</a>、参考にした出典は <a href="../md-viewer.html?doc=knowledge-share%2Fsources.md" style="color:var(--accent);font-weight:800;">sources.md</a> をご覧ください（見やすいビューアで開きます）。スキルの評価ループや大容量 CAD データの目録管理は <a href="../agent-skill/interactive-guide.html" style="color:var(--accent);font-weight:800;">6. スキルガイド</a> もあわせてご活用ください。
         </div>
       </div>
     </section>
@@ -1258,12 +1345,20 @@ jobs:
 
   <script>
     (function () {
-      /* 共通：ダークモード＆進捗バー */
+      /* 共通：ダークモード（localStorage 連携）＆進捗バー */
       const themeBtn = document.getElementById("themeToggle");
+      function setTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        themeBtn.textContent = theme === "dark" ? "☀️ ライト" : "🌙 ダーク";
+        try { localStorage.setItem("agent-study-theme", theme); } catch {}
+      }
+      try {
+        const saved = localStorage.getItem("agent-study-theme");
+        if (saved === "dark" || saved === "light") setTheme(saved);
+      } catch {}
       themeBtn.addEventListener("click", () => {
         const dark = document.documentElement.getAttribute("data-theme") === "dark";
-        document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
-        themeBtn.textContent = dark ? "🌙 ダーク" : "☀️ ライト";
+        setTheme(dark ? "light" : "dark");
       });
 
       const progressBar = document.getElementById("progressBar");
@@ -1277,14 +1372,14 @@ jobs:
         {
           title: "案① GitHub Issue（URL 事前入力）",
           badge: "人が読む・話し合う記録向き",
-          summary: "共有ボタンで、実行記録を入れた Issue 作成画面を開き、人が確認して送る方法。Utterances など、GitHub Issues を保存先にする OSS と同じ発想です。",
+          summary: "共有ボタンから、実行記録を事前入力した Issue 作成画面を開き、人が内容を確認して投稿する方法です。GitHub Issues を保存先にする OSS（Utterances など）と同じ発想です。",
           metrics: [
             { l: "導入の手軽さ", v: "◎ 数時間〜即開始" },
-            { l: "認証", v: "◎ ブラウザのログインだけ" },
+            { l: "認証", v: "◎ ブラウザのログインのみ" },
             { l: "集計のしやすさ", v: "○ gh issue list --json で取得" }
           ],
-          pros: "・送る前に利用者が画面で機密が入っていないか確かめられる<br>・トークンを用意しなくても、ブラウザのログインだけで送れる<br>・一覧・検索・ラベル・コメントでの議論が最初から使える",
-          cons: "・URL が長すぎると 414 エラーになるので、載せられるのは要約だけ（途中ログは載らない）<br>・本文は文章なので、項目の取り出しにひと手間（Actions で runs/ に保存すれば解消）"
+          pros: "・送信前に利用者が画面上で機密情報の有無を目視確認できる<br>・トークンを用意しなくても、ブラウザの GitHub ログインだけで送信できる<br>・一覧・検索・ラベル・コメントでの議論機能が最初から使える",
+          cons: "・URL が長すぎると 414 エラーになるため、載せられるのは要約のみ（途中ログは載らない）<br>・本文がテキスト形式なので項目の取り出しにひと手間かかる（Actions で runs/ に自動保存すれば解消）"
         },
         {
           title: "案② GitHub リポジトリへ自動保存（1 実行 1 フォルダ）",
@@ -1463,9 +1558,39 @@ jobs:
         });
       });
 
-      /* STEP 3：1リポ vs 2リポ診断（4 条件・16 通り） */
+      /* STEP 3：比較図スイッチャー */
+      const REPO_FIGS = {
+        compare: {
+          img: "assets/ks-04-one-vs-two-repos.svg",
+          alt: "1リポジトリ構成と2リポジトリ構成の比較図",
+          cap: "<strong>1 リポ vs 2 リポの違い：</strong>左の 1 リポは管理先が 1 つで手軽ですが権限と履歴が混ざります。右の 2 リポは、利用者に「ナレッジ専用リポの書込権限だけ」を渡せるため、運用が安全で長持ちします。"
+        },
+        two: {
+          img: "assets/ks-08-two-repo-flow.svg",
+          alt: "2リポジトリ構成の全体の流れ：利用者はアプリ用リポをcloneして動かし、記録はAPIでナレッジ専用リポに直接書き込む",
+          cap: "<strong>2 リポ構成の流れ（基本形）：</strong>利用者は「① アプリ用リポ」だけを手元に取得し、記録は API で「② ナレッジ専用リポ」へ直接書き込みます。全員分の記録を取得して集計するのは分析担当者だけです。"
+        },
+        one: {
+          img: "assets/ks-09-one-repo-flow.svg",
+          alt: "1リポジトリ構成の全体の流れ：アプリと記録を同じリポジトリに置く",
+          cap: "<strong>1 リポ構成の流れ（比較用）：</strong>アプリ本体と記録が同じリポジトリに同居します。ファイルで自動保存すると、利用者全員にアプリの Write 権限が必要になり、<code>git pull</code> のたびに他人の記録も手元へ降ってきます。"
+        }
+      };
+      document.querySelectorAll("#repoFigSwitcher .fig-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#repoFigSwitcher .fig-tab").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const f = REPO_FIGS[btn.dataset.fig];
+          const img = document.getElementById("repoFigImg");
+          img.src = f.img; img.alt = f.alt;
+          document.getElementById("repoFigCap").innerHTML = f.cap;
+        });
+      });
+
+      /* STEP 3：1リポ vs 2リポ診断（4 条件・16 通り、構成図＆手順連動） */
       const diagState = { q1: "auto", q2: "dev", q3: "single", q4: "fast", q5: "text", q6: "yes" };
       const diagResult = document.getElementById("diagResult");
+      const REPO_DOC = '<a href="../md-viewer.html?doc=knowledge-share%2F02_github-architecture.md#3-どこに置くか1-リポか-2-リポか" style="color:var(--accent);font-weight:800;">02 章 3 節</a>';
 
       function renderDiag() {
         const isAuto = diagState.q1 === "auto";
@@ -1473,59 +1598,116 @@ jobs:
         const isMulti = diagState.q3 === "multi";
         const isClean = diagState.q4 === "clean";
 
-        // 0〜7 点（0 に近いほど 1 リポ寄り、7 に近いほど 2 リポ寄り）
-        const score = (isAuto ? 3 : 0) + (isTrial ? 2 : 0) + (isMulti ? 1 : 0) + (isClean ? 1 : 0);
-        const pct = Math.round((score / 7) * 100);
+        // 0〜8 点（Q1 自動保存は構成を決める最重要因子のため +4、残りは +2 / +1 / +1）
+        // これにより自動保存を選んだ時点でメーターも必ず右半分（2リポ推奨側）を指す
+        const score = (isAuto ? 4 : 0) + (isTrial ? 2 : 0) + (isMulti ? 1 : 0) + (isClean ? 1 : 0);
+        const pct = Math.round((score / 8) * 100);
 
         const chips = [
           isAuto
-            ? '<span class="diag-chip c-two">保存方法：ファイルで自動保存（2リポ寄り +3）</span>'
-            : '<span class="diag-chip c-one">保存方法：Issue だけ（1リポ寄り）</span>',
+            ? '<span class="diag-chip c-two">保存方法：ファイルで自動保存（2 リポ寄り +4）</span>'
+            : '<span class="diag-chip c-one">保存方法：Issue だけ（1 リポ寄り）</span>',
           isTrial
-            ? '<span class="diag-chip c-two">使う人：試用メンバーにも（2リポ寄り +2）</span>'
-            : '<span class="diag-chip c-one">使う人：開発メンバーだけ（1リポ寄り）</span>',
+            ? '<span class="diag-chip c-two">使う人：試用メンバーにも（2 リポ寄り +2）</span>'
+            : '<span class="diag-chip c-one">使う人：開発メンバーだけ（1 リポ寄り）</span>',
           isMulti
-            ? '<span class="diag-chip c-two">範囲：複数ツールを横断（2リポ寄り +1）</span>'
-            : '<span class="diag-chip c-one">範囲：この 1 アプリだけ（1リポ寄り）</span>',
+            ? '<span class="diag-chip c-two">範囲：複数ツールを横断（2 リポ寄り +1）</span>'
+            : '<span class="diag-chip c-one">範囲：この 1 アプリだけ（1 リポ寄り）</span>',
           isClean
-            ? '<span class="diag-chip c-two">重視：権限と履歴の分離（2リポ寄り +1）</span>'
-            : '<span class="diag-chip c-one">重視：今日すぐ始める手軽さ（1リポ寄り）</span>'
+            ? '<span class="diag-chip c-two">重視：権限と履歴の分離（2 リポ寄り +1）</span>'
+            : '<span class="diag-chip c-one">重視：今日すぐ始める手軽さ（1 リポ寄り）</span>'
         ].join("");
 
-        let cls, badge, title, reason, point;
+        let cls, badge, title, visualHtml, stepsHtml, reason, point, figSrc, figAlt;
 
         if (isAuto) {
           cls = "is-two";
-          badge = "2 リポ推奨（スコア " + score + "/7）";
+          badge = "2 リポ推奨（スコア " + score + "/8）";
           title = "📚 おすすめ：2 リポジトリ構成（アプリ用 ＋ ナレッジ専用）";
+          visualHtml =
+            '<div class="store-split">' +
+              '<div class="store-pane gh"><strong>① アプリ用リポ（コード・スキル）</strong>アプリ本体と <code>SKILL.md</code> を管理<div class="diag-perm-row"><span class="perm-pill">利用者：Read</span><span class="perm-pill">開発者：Write</span></div></div>' +
+              '<div class="store-link">📤<br>API 送信<br><small>版IDで紐づけ</small></div>' +
+              '<div class="store-pane kn"><strong>② ナレッジ専用リポ（<code>runs/</code>）</strong>実行記録の自動保存先（clone 不要）<div class="diag-perm-row"><span class="perm-pill">利用者：Write</span><span class="perm-pill">分析者：取得＆集計</span></div></div>' +
+            '</div>';
           const reasons = [
-            "ファイルで自動保存すると、送る人に書き込み権限が要ります。ナレッジ専用リポなら、アプリのコードの権限を渡さずに済みます",
-            "自動コミットがアプリの <code>git log</code> や CI に混ざりません"
+            "ファイルで自動保存するには送信者に書き込み権限が必要ですが、ナレッジ専用リポを分ければアプリのコード権限を渡さずに済みます",
+            "実行ごとの自動コミットがアプリ開発の <code>git log</code> や CI に混ざりません"
           ];
-          if (isTrial) reasons.push("試用メンバーにはナレッジ専用リポの権限だけを渡せます（トークンを渡したくない人は経路 B＋C や経路 D で送ります）");
-          if (isMulti) reasons.push("複数ツールの実行記録も、同じ <code>runs/</code> の形で横断して集計できます");
-          if (isClean) reasons.push("最初から権限と履歴の境界をきれいに保てます");
-          reason = reasons.join("。") + "。手間は、空の Private リポを 1 つ作るだけです。";
-          point = "おすすめ経路：送る人にナレッジ専用リポの Write を付け、STEP 2 の「経路 A（API で直接書き込み）」で送ります（利用者の PC に clone は不要）。<code>run.json</code> にはアプリとスキルの版を必ず入れます。";
+          if (isTrial) reasons.push("試用メンバーにはナレッジ専用リポの権限だけを渡せます（トークンを配りたくない場合は経路 B＋C や経路 D を併用）");
+          if (isMulti) reasons.push("複数ツールの実行記録も同じ <code>runs/</code> 形式にそろえて 1 か所で横断集計できます");
+          if (isClean) reasons.push("最初から権限と履歴の境界をきれいに保ったまま運用を始められます");
+          reason = reasons.join("。") + "。追加の手間は空の Private リポを 1 つ作るだけです。";
+          stepsHtml =
+            '<ol class="store-steps">' +
+              '<li>ナレッジ専用の空の Private リポ（例：<code>cad-ai-knowledge</code>）を 1 つ作成する</li>' +
+              '<li>送信する人に専用リポの Write 権限を付け、STEP 2 の<strong>「経路 A（API で直接書き込み）」</strong>で送る（利用者の PC に clone 不要）</li>' +
+              '<li><code>run.json</code> に <code>app_version</code> と <code>skill</code> の版を必ず記録し、分析者だけが専用リポを取得して集計する</li>' +
+            '</ol>';
+          point = "権限表と詳しい手順は " + REPO_DOC + " にまとめています。";
+          figSrc = "assets/ks-08-two-repo-flow.svg";
+          figAlt = "2リポジトリ構成の全体の流れ";
         } else if (!isTrial && !isMulti) {
           cls = "is-one";
-          badge = "1 リポで十分（スコア " + score + "/7）";
+          badge = "1 リポで十分（スコア " + score + "/8）";
           title = "📦 おすすめ：1 リポジトリ構成（アプリと同居 ＋ Issue）";
-          reason = "開発メンバーだけで Issue に貯めるなら、管理先が 1 つの 1 リポがいちばん手軽です。Issue はコミットを作らないので、開発の <code>git log</code> も汚れません。";
-          if (isClean) reason += " Issue だけなら履歴も混ざらないので、1 リポのままでも十分きれいに保てます。";
-          point = "おすすめ経路：STEP 2 の「経路 B（Issue 画面）」で始め、途中ログまで残したくなったら、ナレッジ専用リポを作って経路 A に移ります。";
+          visualHtml =
+            '<div class="store-split">' +
+              '<div class="store-pane one"><strong>① アプリ用リポ（1 か所で完結）</strong>コード・スキル ＋ <strong>GitHub Issues</strong> に要約を蓄積<div class="diag-perm-row"><span class="perm-pill">開発メンバーのみ</span><span class="perm-pill">git log は汚れない</span></div></div>' +
+              '<div class="store-link">➡️<br>将来の拡張</div>' +
+              '<div class="store-pane"><strong>途中ログも残したくなったら</strong>空の専用リポを 1 つ足して「2 リポ＋経路 A」へ移行可能</div>' +
+            '</div>';
+          reason = "開発メンバーだけで Issue に要約を蓄積するなら、管理先が 1 か所で済む 1 リポ構成が最も手軽です。Issue はコミットを作らないため、開発の <code>git log</code> も汚れません。";
+          if (isClean) reason += " Issue 運用であれば履歴が混ざる心配がないため、1 リポのままでも十分きれいに保てます。";
+          stepsHtml =
+            '<ol class="store-steps">' +
+              '<li>アプリ用リポに Issue フォーム（STEP 5 の雛形⑤）を配置する</li>' +
+              '<li>アプリの共有ボタンから STEP 2 の<strong>「経路 B（Issue 画面）」</strong>を開き、内容を確認して送信する</li>' +
+              '<li>途中ログ（<code>steps.jsonl</code>）まで自動保存したくなったら、ナレッジ専用リポを作って 2 リポへ移行する</li>' +
+            '</ol>';
+          point = "1 リポと 2 リポの比較表は " + REPO_DOC + " で確認できます。";
+          figSrc = "assets/ks-09-one-repo-flow.svg";
+          figAlt = "1リポジトリ構成の全体の流れ";
         } else if (isTrial && !isMulti) {
           cls = "is-both";
-          badge = "境界ケース（スコア " + score + "/7）";
-          title = "⚖️ コードを見せてよいなら「1 リポ＋Issue」、見せたくないなら「2 リポ」";
-          reason = "Private リポで Issue を書くには、そのリポジトリを読む権限が要ります。つまり 1 リポだと、試用メンバーはアプリのコードも全部読めます。社内で問題なければ 1 リポで十分ですが、見せたくないならナレッジ専用リポを 1 つ作ります。";
-          point = "実践ポイント：どちらでも、試用メンバーはトークン不要の「経路 B（Issue 画面）」から始められます。";
+          badge = "境界ケース（スコア " + score + "/8）";
+          title = "⚖️ 試用メンバーにコードを見せてよいなら「1 リポ」、見せたくないなら「2 リポ」";
+          visualHtml =
+            '<div class="store-split">' +
+              '<div class="store-pane one"><strong>1 リポ ＋ Issue でよい場合</strong>社内の身内メンバーで、アプリのコードが見えても問題ないとき</div>' +
+              '<div class="store-link">⚖️<br>判断軸<br><small>コードの公開範囲</small></div>' +
+              '<div class="store-pane kn"><strong>2 リポに分けるべき場合</strong>試用メンバーにはコードを見せず、Issue 投稿用リポだけ公開したいとき</div>' +
+            '</div>';
+          reason = "Private リポジトリに Issue を投稿するには、そのリポジトリの閲覧権限（Read）が必要です。つまり 1 リポ構成では試用メンバーがアプリのコードもすべて閲覧できます。社内で問題なければ 1 リポで十分ですが、分離したい場合はナレッジ専用リポを 1 つ作ります。";
+          stepsHtml =
+            '<ol class="store-steps">' +
+              '<li>まず「試用メンバーにアプリのソースコードを見せてよいか」をチームで確認する</li>' +
+              '<li>どちらの構成でも、試用メンバーはトークン不要の<strong>「経路 B（Issue 画面）」</strong>からすぐ参加できる</li>' +
+              '<li>後から自動保存に切り替える予定があるなら、最初から 2 リポにしておくと手戻りがない</li>' +
+            '</ol>';
+          point = "判断基準の詳細は " + REPO_DOC + " をご覧ください。";
+          figSrc = "assets/ks-04-one-vs-two-repos.svg";
+          figAlt = "1リポジトリ構成と2リポジトリ構成の比較図";
         } else {
           cls = score >= 3 ? "is-two" : "is-both";
-          badge = (score >= 3 ? "2 リポ寄り" : "境界ケース") + "（スコア " + score + "/7）";
-          title = "⚖️ 複数ツールで使うなら、ナレッジ専用リポに集めると集計しやすい";
-          reason = "Issue だけなら 1 リポでも回せますが、複数のツールの記録を横断して見るなら、ナレッジ専用リポに集めたほうが 1 か所で集計できます。" + (isTrial ? " 試用メンバーにアプリのコードを見せずに済む点も、2 リポの利点です。" : "");
-          point = "実践ポイント：2 つ目のツールがもう動いているなら 2 リポ、まだ構想段階なら 1 リポから始めても手戻りは小さめです。";
+          badge = (score >= 3 ? "2 リポ寄り" : "境界ケース") + "（スコア " + score + "/8）";
+          title = "⚖️ 複数ツールを横断するなら、ナレッジ専用リポに集約すると集計しやすい";
+          visualHtml =
+            '<div class="store-split">' +
+              '<div class="store-pane gh"><strong>アプリ A / アプリ B …</strong>各アプリのコード・スキルはそれぞれのリポで管理</div>' +
+              '<div class="store-link">📥<br>横断集約</div>' +
+              '<div class="store-pane kn"><strong>ナレッジ専用リポ（1 か所）</strong>全ツールの Issue・記録をまとめて集計・比較</div>' +
+            '</div>';
+          reason = "Issue 運用であれば各アプリの 1 リポでも回せますが、複数ツールの記録を横断して傾向を見たい場合は、ナレッジ専用リポに集約した方が 1 か所で効率よく集計できます。" + (isTrial ? " 試用メンバーにアプリのコードを見せずに済む点も 2 リポの大きな利点です。" : "");
+          stepsHtml =
+            '<ol class="store-steps">' +
+              '<li>2 つ目のツールがすでに動いているなら、ナレッジ専用リポを 1 つ作成して集約する</li>' +
+              '<li>まだ 1 アプリ目の検証段階なら 1 リポから始めても移行の手戻りは小さめ</li>' +
+              '<li>記録には必ずツール名・版（<code>app_version</code>）を入れて横断比較できるようにする</li>' +
+            '</ol>';
+          point = "詳しい構成比較は " + REPO_DOC + " にまとめています。";
+          figSrc = "assets/ks-04-one-vs-two-repos.svg";
+          figAlt = "1リポジトリ構成と2リポジトリ構成の比較図";
         }
 
         diagResult.className = "diag-result " + cls;
@@ -1536,15 +1718,18 @@ jobs:
             '<div class="diag-meter-track"><div class="diag-meter-pin" style="left:' + pct + '%;"></div></div>' +
           '</div>' +
           '<div class="diag-factors">' + chips + '</div>' +
+          visualHtml +
           '<p><strong>診断理由：</strong>' + reason + '</p>' +
-          '<p style="margin:0;font-weight:700;color:var(--ink);">✅ ' + point + '</p>';
+          stepsHtml +
+          '<p style="margin:0;font-weight:700;color:var(--ink);">✅ ' + point + '</p>' +
+          '<div class="store-fig"><img src="' + figSrc + '" alt="' + figAlt + '" /></div>';
       }
 
       /* STEP 3：大きなファイルの置き場（Q5・Q6） */
       const storeResult = document.getElementById("storeResult");
       const rowQ6 = document.getElementById("diagRowQ6");
       const q6Note = document.getElementById("diagQ6Note");
-      const BIG_DOC = '<a href="02_github-architecture.md#5-大きなファイルバイナリはどこに置くか" style="color:var(--accent);font-weight:800;">02 章 5 節</a>';
+      const BIG_DOC = '<a href="../md-viewer.html?doc=knowledge-share%2F02_github-architecture.md#5-大きなファイルバイナリはどこに置くか" style="color:var(--accent);font-weight:800;">02 章 5 節（解説ページ）</a>';
 
       function renderStore() {
         const isBig = diagState.q5 === "big";
@@ -1570,7 +1755,7 @@ jobs:
               '<div class="store-link">🔗<br>path<br>＋ sha256</div>' +
               '<div class="store-pane bx"><strong>Box など（社内ストレージ）</strong><code>.step</code>・画像・動画・測定データ<br>＝ 必要なときに開くもの</div>' +
             '</div>' +
-            '<p><strong>理由：</strong>社員なら誰でも、アプリ（Box Drive など）を入れるだけで使えます。権限も社内のルールのまま。Git LFS のような追加の費用や、全員の PC への設定、引き継ぐ人が仕組みを覚える手間がかかりません。</p>' +
+            '<p><strong>理由：</strong>社員であれば同期アプリ（Box Drive など）を入れるだけですぐ使え、アクセス権限も社内のルールをそのまま活かせます。Git LFS のような追加費用や全員の PC への個別設定、引き継ぎ担当者が特殊な仕組みを覚える負担がかかりません。</p>' +
             '<ol class="store-steps">' +
               '<li>各自の PC に Box Drive を入れる（Box のフォルダが普段のフォルダのように見える）</li>' +
               '<li>チームの置き場を決める（例：<code>Box/cad-ai-knowledge/artifacts/</code>）</li>' +
@@ -1651,7 +1836,7 @@ jobs:
       });
       renderLoop(0);
 
-      /* STEP 5：4種のテンプレート＆コピー */
+      /* STEP 5：6 種の雛形＆コピー */
       /* 雛形の本文はページ内の <script type="text/plain" id="tpl-src-N"> から読む（03 章の md と同じ内容） */
       const TEMPLATES = [0, 1, 2, 3, 4, 5].map(i => document.getElementById("tpl-src-" + i).textContent.replace(/^\n/, "").replace(/\s+$/, ""));
 
@@ -1741,8 +1926,23 @@ jobs:
             { l: "見える化", v: "BI・LLM 観測ツール" }
           ],
           point: "・例（Azure）：Functions・Database for PostgreSQL・Blob Storage・Entra ID（AWS・Google Cloud にも同じ役割のサービスがある）<br>・スキルの PR では CI で評価ケースを自動で回す",
-          nextLabel: "⚠ クラウドで気をつけること",
-          next: "・費用（常に動き続けるものを減らす）<br>・記録の保存期間と削除のルール<br>・読む人と送る人の権限を分ける<br>・社内のクラウド利用ルール"
+          nextLabel: "⚠️ クラウド移行時の注意点",
+          next: "・費用管理（常時稼働リソースを必要最小限に抑える）<br>・記録の保存期間と削除ルールの策定<br>・閲覧者と送信者の権限分離<br>・社内のクラウド利用規定の確認"
+        },
+        {
+          img: "assets/ks-10-evolution-roadmap.svg",
+          alt: "段階1（GitHubだけ）から段階4（クラウド）までの発展ロードマップ全体像",
+          title: "🗺️ 4 段階の発展ロードマップ（全体比較）",
+          badge: "困りごとが出たら 1 段ずつ進む",
+          summary: "記録のデータ形式（run.json / steps.jsonl）は最初から最後まで変えず、「受け口」と「置き場」だけを規模に合わせて差し替えます。途中の段階を飛ばして進んでも問題ありません。",
+          metrics: [
+            { l: "変わらない芯", v: "run.json / steps.jsonl の形式" },
+            { l: "変わる部分", v: "受け口（API）と保存先（DB）" },
+            { l: "進め方の原則", v: "課題が出てから 1 段拡張" }
+          ],
+          point: "・段階 1（GitHub だけ）でデータ形式と改善サイクルをまず定着させる<br>・集計が重くなったら段階 2（集計用 DB）で SQL・可視化を足す<br>・権限分離や大量送信が必要になったら段階 3・4 へ移行する",
+          nextLabel: "📖 詳しい設計ガイド",
+          next: "・DB のテーブル定義例や送信先の差し替え手順は「04. この先の発展」にまとめています<br>・まずは段階 1 で 20〜50 件の実行記録を集めることから始めましょう"
         }
       ];
 

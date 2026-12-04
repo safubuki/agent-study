@@ -224,20 +224,28 @@
     .kind-tag { display: inline-flex; align-items: center; gap: 5px; padding: 1px 9px; border-radius: 99px; font-size: 0.74rem; font-weight: 800; color: var(--kc); background: var(--ks); border: 1px solid var(--kc); white-space: nowrap; }
 
     /* =====================================================================
-       STEP 1：仕分けクイズ
+       STEP 1：仕分けクイズ & カード化比較
     ===================================================================== */
     .quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
     .score { font-size: 0.9rem; font-weight: 800; color: var(--ink); }
     .score .sc-n { color: var(--accent); font-size: 1.2rem; }
-    .quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .quiz-card { padding: 13px 15px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface-soft); transition: border-color 0.25s, background-color 0.25s; }
+    .quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; }
+    .quiz-card {
+      padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface-soft);
+      transition: border-color 0.25s, background-color 0.25s;
+      display: flex; flex-direction: column;
+    }
     .quiz-card.is-ok { border-color: var(--ok); background: var(--ok-soft); }
     .quiz-card.is-ng { border-color: var(--ng); background: var(--ng-soft); }
-    .q-text { font-size: 0.9rem; font-weight: 800; color: var(--ink); margin-bottom: 9px; line-height: 1.55; }
+    .q-text {
+      font-size: 0.9rem; font-weight: 800; color: var(--ink); margin-bottom: 10px;
+      line-height: 1.55; min-height: 3.1em; /* 常に 2 行分の高さを確保してボタン位置を揃える */
+      display: flex; align-items: flex-start;
+    }
     .q-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .q-btn {
-      padding: 6px 4px; border-radius: 9px; border: 1.5px solid var(--kc); background: var(--surface); color: var(--kc);
-      font-family: inherit; font-size: 0.74rem; font-weight: 800; cursor: pointer; line-height: 1.3; transition: all 0.18s var(--ease);
+      padding: 7px 4px; border-radius: 9px; border: 1.5px solid var(--kc); background: var(--surface); color: var(--kc);
+      font-family: inherit; font-size: 0.75rem; font-weight: 800; cursor: pointer; line-height: 1.3; transition: all 0.18s var(--ease);
     }
     .q-btn:hover:not(:disabled) { background: var(--ks); }
     .q-btn.picked { background: var(--kc); color: #fff; }
@@ -245,80 +253,159 @@
     .q-btn:disabled { cursor: default; }
     .q-btn:disabled:not(.picked):not(.answer) { opacity: 0.35; }
     .q-btn.answer { box-shadow: 0 0 0 3px color-mix(in srgb, var(--kc) 35%, transparent); }
-    .q-result { margin-top: 9px; font-size: 0.8rem; color: var(--ink-sub); line-height: 1.6; }
+    .q-result { margin-top: 10px; font-size: 0.8rem; color: var(--ink-sub); line-height: 1.6; }
     .q-result strong { color: var(--ink); }
 
-    /* =====================================================================
-       STEP 2：渡し方（タイムライン）
-    ===================================================================== */
-    .actor-who { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .who-chip { padding: 5px 14px; border-radius: 99px; border: 1.5px solid var(--border-strong); background: var(--surface); font-size: 0.82rem; font-weight: 800; color: var(--ink-muted); opacity: 0.5; transition: all 0.3s var(--ease); }
-    .who-chip.on { opacity: 1; border-color: var(--accent); background: var(--accent-soft); color: var(--ink); transform: translateY(-2px); }
-    .tl { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 48px 0 16px; }
-    .tl-step { position: relative; text-align: center; font-size: 0.8rem; font-weight: 800; color: var(--ink-sub); padding-top: 22px; }
-    .tl-step::before { content: ""; position: absolute; top: 6px; left: 0; right: 0; height: 4px; background: var(--border-strong); }
-    .tl-step:first-child::before { left: 50%; }
-    .tl-step:last-child::before { right: 50%; }
-    .tl-step::after { content: ""; position: absolute; top: 0; left: calc(50% - 8px); width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 3px solid var(--border-strong); }
-    .tl-pin {
-      position: absolute; top: -30px; transform: translateX(-50%); transition: left 0.55s var(--ease);
-      padding: 2px 10px; border-radius: 99px; font-size: 0.74rem; font-weight: 800; white-space: nowrap;
-      background: var(--accent); color: #fff; box-shadow: var(--primary-shadow);
+    /* カード型 vs 1枚スキル比較ボックス */
+    .card-vs-box {
+      margin-top: 20px; padding: 18px 20px; border-radius: 16px;
+      background: var(--surface); border: 1.5px solid var(--border); box-shadow: var(--card-shadow);
     }
-    [data-theme="dark"] .tl-pin { color: #0b1120; }
-    .tl-pin::after { content: ""; position: absolute; left: calc(50% - 6px); bottom: -6px; border-top: 6px solid var(--accent); border-left: 6px solid transparent; border-right: 6px solid transparent; }
-    .tl-pin.maybe { background: var(--surface); color: var(--k-cust); border: 2px dashed var(--k-cust); box-shadow: none; }
-    .tl-pin.maybe::after { border-top-color: var(--k-cust); }
-    .tl-pin.gate { background: var(--k-abs); }
-    .tl-pin.gate::after { border-top-color: var(--k-abs); }
-    .code-mini { margin: 10px 0 0; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 10px 12px; font-family: var(--font-mono); font-size: 0.74rem; line-height: 1.6; white-space: pre-wrap; word-break: break-all; }
+    .card-vs-box h3 { margin: 0 0 8px; font-size: 1rem; color: var(--ink); }
+    .card-vs-lead { margin: 0 0 12px; font-size: 0.88rem; color: var(--ink-sub); line-height: 1.65; }
+    .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .vs-col { padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--border); font-size: 0.84rem; line-height: 1.65; color: var(--ink-sub); }
+    .vs-col.bad { background: var(--ng-soft); border-color: color-mix(in srgb, var(--ng) 35%, var(--border)); }
+    .vs-col.good { background: var(--ok-soft); border-color: color-mix(in srgb, var(--ok) 40%, var(--border)); }
+    .vs-col strong.vh { display: block; font-size: 0.88rem; color: var(--ink); margin-bottom: 6px; }
+    .vs-col ul { margin: 0; padding-left: 1.25em; }
+    .vs-col li { margin-bottom: 4px; }
 
     /* =====================================================================
-       STEP 3：1 束を組み立てる
+       STEP 2：用語ガイド＋渡し方（フロー＆詳細）
     ===================================================================== */
-    .pick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .pick-group .step-label { margin-bottom: 6px; }
+    .glossary-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 18px;
+    }
+    .gloss-card {
+      padding: 11px 12px; border-radius: 12px; background: var(--surface);
+      border: 1.5px solid var(--border); font-size: 0.78rem; line-height: 1.55; color: var(--ink-sub);
+      display: flex; flex-direction: column; gap: 4px; cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s var(--ease), background-color 0.2s;
+    }
+    .gloss-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .gloss-card.active { border-color: var(--accent); background: var(--accent-soft); }
+    .gloss-card strong { font-size: 0.84rem; color: var(--ink); display: block; }
+    .gloss-card .g-tag {
+      display: inline-block; align-self: flex-start; padding: 1px 7px; border-radius: 99px;
+      font-size: 0.68rem; font-weight: 800; background: var(--surface-soft); color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .actor-who { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .who-label { font-size: 0.78rem; font-weight: 800; color: var(--ink-muted); margin-right: 4px; }
+    .who-chip { padding: 5px 14px; border-radius: 99px; border: 1.5px solid var(--border-strong); background: var(--surface); font-size: 0.82rem; font-weight: 800; color: var(--ink-muted); opacity: 0.48; transition: all 0.3s var(--ease); }
+    .who-chip.on { opacity: 1; border-color: var(--accent); background: var(--accent-soft); color: var(--ink); transform: translateY(-1px); }
+    .way-flow {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 16px;
+    }
+    .wf-step {
+      position: relative; padding: 11px 10px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--surface-soft);
+      font-size: 0.78rem; text-align: center; color: var(--ink-muted); transition: all 0.25s var(--ease);
+    }
+    .wf-step .wf-no { display: block; font-size: 0.7rem; font-weight: 800; color: var(--ink-muted); margin-bottom: 2px; }
+    .wf-step .wf-name { display: block; font-size: 0.86rem; font-weight: 800; color: var(--ink); }
+    .wf-step .wf-note { display: block; margin-top: 5px; font-size: 0.72rem; line-height: 1.4; min-height: 2.8em; }
+    .wf-step.hit {
+      border-color: var(--accent); background: var(--accent-soft); color: var(--ink);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
+    }
+    .wf-step.hit.maybe { border-style: dashed; border-color: var(--k-cust); background: var(--k-cust-soft); }
+    .wf-step.hit.gate { border-color: var(--k-abs); background: var(--k-abs-soft); }
+    .wf-badge {
+      display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 99px;
+      font-size: 0.7rem; font-weight: 800; background: var(--accent); color: #fff;
+    }
+    [data-theme="dark"] .wf-badge { color: #0b1120; }
+    .wf-step.hit.maybe .wf-badge { background: var(--k-cust); color: #fff; }
+    .wf-step.hit.gate .wf-badge { background: var(--k-abs); color: #fff; }
+    .way-analogy {
+      margin: 10px 0 0; padding: 10px 14px; border-radius: 10px;
+      background: var(--surface); border-left: 4px solid var(--accent);
+      font-size: 0.84rem; color: var(--ink-sub); line-height: 1.6;
+    }
+    .way-analogy strong { color: var(--ink); }
+    .way-pc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .way-pc-box { padding: 10px 12px; border-radius: 10px; font-size: 0.82rem; line-height: 1.55; color: var(--ink-sub); }
+    .way-pc-box.pro { background: var(--ok-soft); border: 1px solid color-mix(in srgb, var(--ok) 40%, var(--border)); }
+    .way-pc-box.con { background: var(--ng-soft); border: 1px solid color-mix(in srgb, var(--ng) 35%, var(--border)); }
+    .way-pc-box strong { display: block; color: var(--ink); margin-bottom: 3px; font-size: 0.8rem; }
+    .code-mini { margin: 12px 0 0; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 10px 12px; font-family: var(--font-mono); font-size: 0.74rem; line-height: 1.6; white-space: pre-wrap; word-break: break-all; }
+
+    /* =====================================================================
+       STEP 3：1 束を組み立てる（複数作業選択＋検査ガイド）
+    ===================================================================== */
+    .pick-row { display: grid; grid-template-columns: 0.85fr 1.35fr; gap: 16px; }
+    .pick-group .step-label { margin-bottom: 7px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .seg { display: flex; gap: 6px; flex-wrap: wrap; }
-    .seg-btn { padding: 7px 14px; border-radius: 10px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink-sub); font-family: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
+    .seg-btn {
+      padding: 7px 13px; border-radius: 10px; border: 1.5px solid var(--border-strong);
+      background: var(--surface); color: var(--ink-sub); font-family: inherit;
+      font-size: 0.82rem; font-weight: 800; cursor: pointer; transition: all 0.18s var(--ease);
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .seg-btn:hover { border-color: var(--accent); color: var(--ink); }
     .seg-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
     [data-theme="dark"] .seg-btn.active { color: #0b1120; }
+    .seg-quick {
+      padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--ink-muted); font-family: inherit;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .seg-quick:hover { border-color: var(--accent); color: var(--accent); }
     .pack-layout { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; align-items: start; }
     .shelf { display: grid; gap: 8px; }
     .shelf-row { padding: 8px 10px; border-radius: 12px; background: var(--ks); border: 1.5px solid var(--kc); }
-    .shelf-head { font-size: 0.76rem; font-weight: 800; color: var(--kc); margin-bottom: 6px; }
+    .shelf-head { font-size: 0.76rem; font-weight: 800; color: var(--kc); margin-bottom: 6px; display: flex; justify-content: space-between; gap: 6px; }
     .shelf-cards { display: flex; flex-wrap: wrap; gap: 6px; }
     .kcard {
       padding: 4px 8px; border-radius: 8px; border: 1.5px solid var(--kc); background: var(--surface);
       font-size: 0.72rem; font-weight: 700; color: var(--ink-sub); line-height: 1.35; max-width: 100%;
-      transition: opacity 0.35s, transform 0.35s var(--ease), box-shadow 0.35s;
+      transition: opacity 0.3s, transform 0.3s var(--ease), box-shadow 0.3s;
     }
     .kcard b { color: var(--kc); font-family: var(--font-mono); margin-right: 4px; }
-    .kcard.off { opacity: 0.25; transform: scale(0.96); }
+    .kcard .ktask { font-size: 0.66rem; color: var(--ink-muted); font-weight: 600; margin-left: 4px; }
+    .kcard.off { opacity: 0.24; transform: scale(0.97); }
     .kcard.on { box-shadow: 0 0 0 2px color-mix(in srgb, var(--kc) 40%, transparent); }
     .pack-box { border-radius: 14px; border: 2px solid var(--accent); background: var(--surface); overflow: hidden; }
     .pack-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: var(--accent-soft); border-bottom: 1px solid var(--accent-border); font-size: 0.86rem; font-weight: 800; }
     .pack-stats { display: flex; gap: 10px; font-size: 0.76rem; color: var(--ink-muted); font-weight: 700; }
-    .pack-pre { margin: 0; padding: 12px 14px; max-height: 340px; overflow: auto; font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: var(--ink); }
+    .pack-pre { margin: 0; padding: 12px 14px; max-height: 360px; overflow: auto; font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: var(--ink); }
     .pack-pre .h2 { color: var(--accent); font-weight: 800; }
     .compare-note { margin-top: 10px; padding: 10px 12px; border-radius: 11px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 0.8rem; color: var(--ink-sub); }
-    .check-panel { margin-top: 16px; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--k-abs); background: var(--surface); }
-    .check-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .check-panel { margin-top: 18px; padding: 16px 18px; border-radius: 14px; border: 1.5px solid var(--k-abs); background: var(--surface); }
+    .check-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
     .check-head h4 { margin: 0; font-size: 0.98rem; }
+    .check-guide {
+      margin: 0 0 12px; padding: 10px 14px; border-radius: 10px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--ink-sub); line-height: 1.6;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .check-presets { display: flex; gap: 6px; flex-wrap: wrap; }
     .verdict { padding: 4px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 800; }
     .verdict.ok { background: var(--ok-soft); color: var(--ok); border: 1.5px solid var(--ok); }
     .verdict.ng { background: var(--ng-soft); color: var(--ng); border: 1.5px solid var(--ng); }
-    .plan-ctrls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 10px; }
-    .ctrl { padding: 9px 11px; border-radius: 11px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 0.8rem; font-weight: 700; color: var(--ink-sub); }
-    .ctrl label { display: flex; justify-content: space-between; gap: 6px; }
+    .plan-ctrls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .ctrl {
+      padding: 10px 12px; border-radius: 11px; background: var(--surface-soft);
+      border: 1.5px solid var(--border); font-size: 0.8rem; font-weight: 700; color: var(--ink-sub);
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+    .ctrl.is-active { border-color: var(--accent-border); background: var(--surface); }
+    .ctrl.is-inactive { opacity: 0.52; }
+    .ctrl label { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
     .ctrl output { font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
-    .ctrl input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0 2px; }
+    .ctrl-sub { display: flex; justify-content: space-between; font-size: 0.71rem; color: var(--ink-muted); font-weight: 600; gap: 6px; }
+    .ctrl-badge { font-weight: 800; color: var(--accent); }
     .check-list { display: grid; gap: 6px; }
     .check-item { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.8rem; color: var(--ink-sub); line-height: 1.5; }
     .check-item .ci { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; font-size: 0.76rem; }
     .check-item.ok .ci { background: var(--ok); }
     .check-item.ng { border-color: var(--ng); background: var(--ng-soft); }
     .check-item.ng .ci { background: var(--ng); }
-    .check-item.skip { opacity: 0.6; }
+    .check-item.skip { opacity: 0.62; }
     .check-item.skip .ci { background: var(--border-strong); }
     [data-theme="dark"] .check-item .ci { color: #0b1120; }
 
@@ -338,7 +425,7 @@
     .clash-result strong { color: var(--ink); }
 
     /* =====================================================================
-       STEP 5：コマ送り
+       STEP 5：コマ送り（意味のある状態モーション）
     ===================================================================== */
     .frame-ctrl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .frame-dots { display: flex; gap: 5px; flex-wrap: wrap; }
@@ -350,12 +437,66 @@
     .actor { text-align: center; padding: 8px 3px 6px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--surface); font-size: 0.7rem; font-weight: 700; color: var(--ink-muted); line-height: 1.35; opacity: 0.42; transition: all 0.3s var(--ease); }
     .actor .a-ic { display: block; font-size: 1.3rem; line-height: 1.35; }
     .actor.on { opacity: 1; border-color: var(--accent); background: var(--accent-soft); color: var(--ink); transform: translateY(-3px); }
-    .hop { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border); margin-bottom: 14px; font-size: 0.84rem; font-weight: 800; color: var(--ink); }
-    .hop-line { position: relative; height: 2px; background: var(--border-strong); margin-right: 8px; }
-    .hop-line::after { content: ""; position: absolute; right: -8px; top: -5px; border-left: 9px solid var(--border-strong); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
-    .hop-dot { position: absolute; top: -6px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); animation: hopmove 1.8s var(--ease) infinite; }
-    @keyframes hopmove { 0% { left: 0; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { left: calc(100% - 14px); opacity: 0; } }
-    .hop-what { position: absolute; left: 50%; top: -24px; transform: translateX(-50%); font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); white-space: nowrap; }
+    .actor.err { opacity: 1; border-color: var(--ng); background: var(--ng-soft); color: var(--ng); transform: translateY(-3px); }
+
+    .hop-stage {
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px;
+      padding: 14px 16px; border-radius: 14px; background: var(--surface-soft);
+      border: 1.5px solid var(--border); margin-bottom: 14px;
+    }
+    .hop-stage.is-block { border-color: var(--ng); background: var(--ng-soft); }
+    .hop-stage.is-pass { border-color: var(--ok); background: var(--ok-soft); }
+    .hop-node {
+      padding: 6px 12px; border-radius: 10px; background: var(--surface);
+      border: 1.5px solid var(--border-strong); font-size: 0.82rem; font-weight: 800; color: var(--ink);
+      white-space: nowrap;
+    }
+    .hop-track {
+      position: relative; height: 42px; display: flex; align-items: center; justify-content: center;
+    }
+    .hop-rail {
+      position: absolute; left: 0; right: 10px; top: 50%; height: 3px;
+      background: var(--border-strong); transform: translateY(-50%); border-radius: 99px;
+    }
+    .hop-rail::after {
+      content: ""; position: absolute; right: -8px; top: -5px;
+      border-left: 9px solid var(--border-strong); border-top: 6px solid transparent; border-bottom: 6px solid transparent;
+    }
+    .hop-stage.is-block .hop-rail { background: color-mix(in srgb, var(--ng) 45%, var(--border-strong)); }
+    .hop-stage.is-block .hop-rail::after { border-left-color: var(--ng); }
+    .hop-stage.is-pass .hop-rail { background: color-mix(in srgb, var(--ok) 55%, var(--border-strong)); }
+    .hop-stage.is-pass .hop-rail::after { border-left-color: var(--ok); }
+    .hop-packet {
+      position: relative; z-index: 2; padding: 4px 12px; border-radius: 99px;
+      font-size: 0.76rem; font-weight: 800; white-space: nowrap;
+      background: var(--accent); color: #fff; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
+      animation: hopDeliver 0.75s var(--ease) forwards;
+    }
+    [data-theme="dark"] .hop-packet { color: #0b1120; }
+    .hop-stage.is-block .hop-packet {
+      background: var(--ng); color: #fff;
+      animation: hopReject 0.85s var(--ease) forwards;
+    }
+    .hop-stage.is-pass .hop-packet {
+      background: var(--ok); color: #fff;
+      animation: hopPass 0.75s var(--ease) forwards;
+    }
+    @keyframes hopDeliver {
+      0% { transform: translateX(-60px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes hopReject {
+      0% { transform: translateX(-70px); opacity: 0; }
+      55% { transform: translateX(26px); opacity: 1; }
+      75% { transform: translateX(-10px); }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes hopPass {
+      0% { transform: translateX(-60px) scale(0.92); opacity: 0; }
+      70% { transform: translateX(10px) scale(1.04); opacity: 1; }
+      100% { transform: translateX(0) scale(1); opacity: 1; }
+    }
+
     .frame-grid { display: grid; grid-template-columns: 1fr 1.18fr; gap: 16px; align-items: start; }
     .frame-text h4 { margin: 0 0 8px; font-size: 1.05rem; color: var(--ink); }
     .frame-text p { margin: 0 0 10px; font-size: 0.88rem; color: var(--ink-sub); }
@@ -364,6 +505,61 @@
     .data-head { font-size: 0.74rem; font-weight: 800; color: var(--ink-muted); margin-bottom: 4px; }
     .data-pane { background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 12px 14px; margin: 0; font-family: var(--font-mono); font-size: 0.74rem; line-height: 1.62; white-space: pre-wrap; word-break: break-all; max-height: 300px; overflow: auto; }
     .data-pane .c-dim { color: #94a3b8; } .data-pane .c-key { color: #7dd3fc; } .data-pane .c-add { color: #4ade80; } .data-pane .c-del { color: #fb7185; } .data-pane .c-warn { color: #fbbf24; }
+
+    /* =====================================================================
+       STEP 6：段階アーキテクチャ連動図
+    ===================================================================== */
+    .stage-visual {
+      padding: 16px 18px; border-radius: 16px; background: var(--surface-soft);
+      border: 1.5px solid var(--border); margin-bottom: 14px;
+    }
+    .stage-ladder {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;
+    }
+    .ladder-step {
+      padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: var(--surface); font-size: 0.74rem; color: var(--ink-muted);
+      cursor: pointer; transition: all 0.2s var(--ease); text-align: left;
+    }
+    .ladder-step strong { display: block; font-size: 0.8rem; color: var(--ink); }
+    .ladder-step.passed { border-color: var(--accent-border); background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface)); }
+    .ladder-step.current {
+      border-color: var(--accent); background: var(--accent); color: #fff;
+      box-shadow: var(--primary-shadow); transform: translateY(-2px);
+    }
+    .ladder-step.current strong { color: #fff; }
+    [data-theme="dark"] .ladder-step.current, [data-theme="dark"] .ladder-step.current strong { color: #0b1120; }
+    .arch-flow {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    }
+    .arch-node {
+      padding: 12px 13px; border-radius: 12px; background: var(--surface);
+      border: 1.5px solid var(--border-strong); position: relative;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .arch-node.changed {
+      border-color: var(--k-cust); background: var(--k-cust-soft);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--k-cust) 25%, transparent);
+    }
+    .arch-lbl { font-size: 0.7rem; font-weight: 800; color: var(--ink-muted); display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .arch-new {
+      padding: 1px 6px; border-radius: 99px; font-size: 0.64rem; font-weight: 800;
+      background: var(--k-cust); color: #fff;
+    }
+    .arch-val { font-size: 0.9rem; font-weight: 800; color: var(--ink); line-height: 1.38; }
+    .arch-desc { font-size: 0.75rem; color: var(--ink-sub); line-height: 1.48; }
+    .stage-core-bar {
+      margin-top: 12px; padding: 8px 12px; border-radius: 10px;
+      background: var(--surface); border: 1px dashed var(--accent);
+      font-size: 0.78rem; color: var(--ink-sub);
+    }
+    .stage-core-bar strong { color: var(--accent); }
+    details.stage-figs { margin-top: 12px; font-size: 0.82rem; }
+    details.stage-figs summary { cursor: pointer; font-weight: 800; color: var(--accent); padding: 4px 0; }
+    .stage-figs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+    .stage-figs-grid figure { margin: 0; padding: 8px; border-radius: 12px; background: #fff; border: 1px solid var(--border); }
+    .stage-figs-grid img { display: block; width: 100%; height: auto; }
+    .stage-figs-grid figcaption { margin-top: 6px; font-size: 0.74rem; color: #475569; text-align: center; }
 
     /* =====================================================================
        STEP 7：雛形
@@ -381,18 +577,17 @@
     footer.foot a { color: var(--accent); font-weight: 700; text-decoration: none; }
 
     @media (prefers-reduced-motion: reduce) {
-      .hop-dot { animation: none; left: calc(50% - 7px); }
+      .hop-packet { animation: none !important; }
       .clash.bounce .lose { animation: none; }
     }
     @media (max-width: 820px) {
       .pillars, .toc-grid, .select-grid, .select-grid.five, .select-grid.four, .opt-cols, .metric-row,
-      .quiz-grid, .pick-row, .pack-layout, .plan-ctrls, .frame-grid { grid-template-columns: 1fr; }
+      .quiz-grid, .pick-row, .pack-layout, .plan-ctrls, .frame-grid, .vs-grid, .glossary-grid,
+      .way-flow, .way-pc, .stage-ladder, .arch-flow, .stage-figs-grid { grid-template-columns: 1fr; }
       .q-btns { grid-template-columns: repeat(2, 1fr); }
       .actor-strip { grid-template-columns: repeat(4, 1fr); }
-      .hop { grid-template-columns: 1fr; gap: 6px; }
-      .hop-line { margin: 26px 10px 8px 0; }
+      .hop-stage { grid-template-columns: 1fr; gap: 8px; text-align: center; }
       .clash { grid-template-columns: 1fr; }
-      .tl-step { font-size: 0.68rem; }
       .clash.go .left, .clash.go .right { transform: none; }
       .hero { padding: 24px 20px; }
       .stage { padding: 18px; }
@@ -413,8 +608,8 @@
         <span class="page-chip">🗂️ ナレッジインプット</span>
       </div>
       <div class="util-btns">
-        <a href="README.md" class="util-btn">📖 README</a>
-        <a href="sources.md" class="util-btn">🔎 出典一覧</a>
+        <a href="../md-viewer.html?doc=knowledge-input%2FREADME.md" class="util-btn">📖 README</a>
+        <a href="../md-viewer.html?doc=knowledge-input%2Fsources.md" class="util-btn">🔎 出典一覧</a>
         <button type="button" class="util-btn" id="themeToggle">🌙 ダーク</button>
       </div>
     </div>
@@ -442,40 +637,40 @@
 
   <main id="top">
     <section class="hero">
-      <span class="eyebrow">全部をスキルのフォルダに入れる、の次の一歩</span>
+      <span class="eyebrow">「全部をスキルのフォルダに入れる」からの次のステップ</span>
       <h1>ナレッジインプット（Knowledge Input）わかる動的ガイド</h1>
       <p class="lead">
-        職場のルール、絶対に守るべきルール、お客様ごとのルール、現場のノウハウ。AI アプリに入れたい情報を<strong>4 種類に仕分け、カードにそろえ、アプリが選んで AI に渡し、必ず守るものはコードで検査する</strong>しくみを、手元の Git から作るための体験ガイドです。7 つのステップで、触りながらつかめます。
+        職場のルール、絶対に破れない安全・品質ルール、顧客ごとの個別ルール、現場のノウハウ。AI アプリに覚えさせたい知識を<strong>4 種類に仕分け、1 ルール 1 ファイルのカードに整理し、アプリが条件に合わせて選んで AI に渡し、重要ルールはプログラムで自動検査する</strong>仕組みを、手元の Git から段階的に構築するための体験ガイドです。
       </p>
       <div class="pillars">
-        <div class="pillar-chip"><strong>① 情報は 4 種類</strong><span>強さと、選ぶ鍵が違う</span></div>
-        <div class="pillar-chip"><strong>② 鍵を知るならアプリが渡す</strong><span>顧客・作業で選んで注入</span></div>
-        <div class="pillar-chip"><strong>③ 必ず守るものは検査</strong><span>AI への指示はお願い</span></div>
-        <div class="pillar-chip"><strong>④ どこから入れても PR</strong><span>自動チェックと担当の承認</span></div>
+        <div class="pillar-chip"><strong>① 知識は 4 種類に仕分け</strong><span>守る強さと適用条件が異なる</span></div>
+        <div class="pillar-chip"><strong>② 条件を知るなら自動注入</strong><span>顧客・作業からアプリが抽出</span></div>
+        <div class="pillar-chip"><strong>③ 絶対ルールはコード検査</strong><span>AI への指示だけでは不十分</span></div>
+        <div class="pillar-chip"><strong>④ どこから提案しても PR</strong><span>自動チェックと担当者承認</span></div>
       </div>
       <div class="figure-frame">
         <img src="assets/ki-01-four-kinds.svg" alt="AIアプリに入れたい4種類の情報の地図：強さと効く範囲で分ける" />
       </div>
       <div class="toc-grid">
-        <a class="toc-item" href="#step1"><span class="toc-no">1</span>仕分けクイズ：4 種類のどれ？</a>
-        <a class="toc-item" href="#step2"><span class="toc-no">2</span>4 つの渡し方と検査</a>
-        <a class="toc-item" href="#step3"><span class="toc-no">3</span>1 束を組み立てて検査する</a>
-        <a class="toc-item" href="#step4"><span class="toc-no">4</span>ぶつかったらどちらが勝つ？</a>
-        <a class="toc-item" href="#step5"><span class="toc-no">5</span>入れ方の流れをコマ送り</a>
-        <a class="toc-item" href="#step6"><span class="toc-no">6</span>段階：索引・DB・クラウド</a>
-        <a class="toc-item" href="#step7"><span class="toc-no">7</span>すぐ使える雛形 14 種</a>
+        <a class="toc-item" href="#step1"><span class="toc-no">1</span>仕分けクイズとカード型の理由</a>
+        <a class="toc-item" href="#step2"><span class="toc-no">2</span>4 つの渡し方と検査（用語解説）</a>
+        <a class="toc-item" href="#step3"><span class="toc-no">3</span>1 束の自動組立とコード検査</a>
+        <a class="toc-item" href="#step4"><span class="toc-no">4</span>ルールが衝突したときの優先順</a>
+        <a class="toc-item" href="#step5"><span class="toc-no">5</span>ルール追加から反映までをコマ送り</a>
+        <a class="toc-item" href="#step6"><span class="toc-no">6</span>規模拡大：索引・DB・クラウドへ</a>
+        <a class="toc-item" href="#step7"><span class="toc-no">7</span>すぐ使える実践テンプレート 14 種</a>
       </div>
     </section>
 
     <!-- ================================================================
-         STEP 1：仕分けクイズ
+         STEP 1：仕分けクイズ & カード型にする理由
     ================================================================ -->
     <section class="lesson" id="step1">
-      <span class="lesson-kicker">STEP 1 — 4 種類の情報</span>
-      <h2>仕分けクイズ：この 1 文は、4 種類のどれ？</h2>
+      <span class="lesson-kicker">STEP 1 — 4 種類の知識と「カード管理」の考え方</span>
+      <h2>仕分けクイズ：このルールは、4 種類のどれに分類される？</h2>
       <div class="story-box">
-        <strong>全部をスキルのフォルダに入れると、混ざる・読まれない・どれが最新か分からない、が起き始めます。</strong>
-        最初の一歩は仕分けです。「破ったら事故か（強さ）」と「いつ効くか（選ぶ鍵）」で、4 種類のどれかを選んでみてください。
+        <strong>すべての知識をスキルのフォルダに詰め込むと、「他社ルールが混ざる」「大事なルールが読まれない」「どれが最新か分からない」といった問題が起き始めます。</strong>
+        最初の一歩は、知識を「破ったときの重大さ（強さ）」と「いつ適用するか（選ぶ鍵）」で 4 種類に仕分けることです。下の 8 問で感覚をつかんでみましょう。
       </div>
       <div class="figure-frame">
         <img src="assets/ki-02-skills-chaos.svg" alt="全部をスキルのフォルダに入れると、A社の作業にB社のルールが混ざる・大事なルールが読まれない・どれが最新か分からない" />
@@ -490,10 +685,36 @@
             </span>
           </div>
           <div class="quiz-grid" id="quizGrid"></div>
+
+          <div class="card-vs-box">
+            <h3>🗂️ なぜ「1 つのスキル（長文 Markdown）」ではなく「1 ルール 1 ファイルのカード型」にするのか？</h3>
+            <p class="card-vs-lead">
+              最初はスキルにルールをまとめて書くのが手軽ですが、数が増えてくるとメンテナンスが急速に難しくなります。<strong>「作業の手順（ワークフロー）」はスキルに残し、「ルールやノウハウ」は 1 件 1 ファイルのカードに切り出す</strong>ことで、運用と自動チェックが一気に楽になります。
+            </p>
+            <div class="vs-grid">
+              <div class="vs-col bad">
+                <strong class="vh">📄 1 つのスキル（長文）に全部書く場合</strong>
+                <ul>
+                  <li>複数人が同時にルールを追記すると、編集が衝突しやすい</li>
+                  <li>A 社・B 社のルールが同じ文書に混ざり、AI が誤って参照する</li>
+                  <li>「どのルールが古いか・誰の担当か」が本文に埋もれて追えない</li>
+                  <li>プログラムで数値検査（<code>limit</code>）を連動させにくい</li>
+                </ul>
+              </div>
+              <div class="vs-col good">
+                <strong class="vh">🗂️ 1 ルール 1 ファイルのカードに分ける場合</strong>
+                <ul>
+                  <li><strong>フォルダで大分類：</strong><code>rules/</code>（絶対）・<code>workplace/</code>（職場）・<code>customers/a-corp/</code>（顧客別）・<code>knowhow/</code>（ノウハウ）に棚分け</li>
+                  <li><strong>タグで横断分類：</strong>作業種別（<code>tasks: [hole]</code>）や部品・アセンブリ（<code>parts: [bracket]</code>）はカード先頭のメタ欄に記入</li>
+                  <li>必要なカードだけ自動抽出でき、変更履歴・承認・廃止も 1 枚単位で管理可能</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="takeaway">
           <span class="takeaway-head">💡 迷ったときの見分け方</span>
-          破ったら事故・損害 → <strong>絶対</strong>。うちの職場の既定値 → <strong>職場</strong>。特定のお客様だけ → <strong>顧客別</strong>。その場面のコツ → <strong>ノウハウ</strong>。いくつもの段取り（手順）は、スキルに残します（<a href="00_four-kinds-of-knowledge.md">00 章</a>・<a href="02_structure-the-knowledge.md#7-フェーズ-1-からの移し方">移し方</a>）。
+          破ったら事故・損害になる → <strong>絶対ルール</strong>。職場の標準・既定値 → <strong>職場のルール</strong>。特定のお客様だけの条件 → <strong>顧客別ルール</strong>。特定作業のコツ → <strong>ノウハウ</strong>。複数の段取りから成る「作業手順」は、これまで通りスキルに残します（<a href="../md-viewer.html?doc=knowledge-input%2F00_four-kinds-of-knowledge.md">00 章：全体像</a>・<a href="../md-viewer.html?doc=knowledge-input%2F02_structure-the-knowledge.md#7-フェーズ-1-からの移し方">スキルからの移行手順</a>）。
         </div>
       </div>
     </section>
@@ -502,63 +723,87 @@
          STEP 2：4 つの渡し方と検査
     ================================================================ -->
     <section class="lesson" id="step2">
-      <span class="lesson-kicker">STEP 2 — 誰が選び、いつ届くか</span>
-      <h2>4 つの渡し方と検査：知識は「いつ」AI に届く？</h2>
+      <span class="lesson-kicker">STEP 2 — 誰が選び、どのタイミングで AI に届くか</span>
+      <h2>4 つの渡し方と検査：そもそも「参照の指示」「ツール」「注入」とは？</h2>
       <div class="story-box">
-        <strong>スキルにする？「参照しろ」と書く？ 注入の仕組みを作る？</strong>
-        違いは「誰が選ぶか」と「いつ届くか」です。切り替えて、旗（知識が届く時点）の位置と、選ぶ人を見比べてください。
+        <strong>「スキルに書く」「参照しろと指示する」「ツールで探させる」「アプリから注入する」——何が違うのか？</strong>
+        それぞれの言葉の意味をまず下の 5 枚のカードで整理したうえで、ボタンを切り替えて<strong>「依頼 → AI が考える → 作業計画 → CAD 実行」のどの瞬間に誰が動くのか</strong>を見比べてみましょう。
       </div>
       <div class="figure-frame">
         <img src="assets/ki-03-four-ways.svg" alt="AIに知識を渡す4つの方法（スキル・参照の指示・ツール・注入）と、出力をコードが検査する仕組み" />
       </div>
+
+      <div class="glossary-grid" id="wayGlossary">
+        <div class="gloss-card active" data-way="0">
+          <span class="g-tag">AI が判断</span>
+          <strong>① スキル</strong>
+          <span>名前と説明文だけ先に渡し、AI が「今の作業に必要」と判断したときだけ本文を読む仕組み。</span>
+        </div>
+        <div class="gloss-card" data-way="1">
+          <span class="g-tag">リファレンス指示</span>
+          <strong>② 参照の指示</strong>
+          <span>「穴あけ時は <code>hole.md</code> を読んで」とプロンプトや設定に明記し、AI に外部ファイルを見に行かせる方法。</span>
+        </div>
+        <div class="gloss-card" data-way="2">
+          <span class="g-tag">検索関数 / MCP</span>
+          <strong>③ ツール</strong>
+          <span><code>search_knowhow()</code> のような検索用の関数（MCP ツール等）を渡し、AI が必要なとき呼び出して情報を得る方法。</span>
+        </div>
+        <div class="gloss-card" data-way="3">
+          <span class="g-tag">自動差し込み</span>
+          <strong>④ 注入</strong>
+          <span>AI に探させず、アプリ側のプログラムが顧客・作業に合うルールを選び、毎回プロンプトへ自動で差し込む方法。</span>
+        </div>
+        <div class="gloss-card" data-way="4">
+          <span class="g-tag">プログラム検証</span>
+          <strong>⑤ 検査</strong>
+          <span>AI が作った作業計画を CAD に渡す直前にプログラムで数値チェックし、違反があれば自動ブロックする関所。</span>
+        </div>
+      </div>
+
       <div class="exp-card">
         <div class="step-bar">
-          <span class="step-label">👇 渡し方を選ぶ</span>
+          <span class="step-label">👇 仕組みを切り替えて、処理の流れのどこで効くか・メリットと注意点を確認しましょう</span>
           <div class="select-grid five" id="wayTabs">
             <button type="button" class="sel-btn active" data-way="0"><span class="sel-title">① スキル</span><span class="sel-sub">AI が説明文で選ぶ</span></button>
             <button type="button" class="sel-btn" data-way="1"><span class="sel-title">② 参照の指示</span><span class="sel-sub">「〜を読む」と書く</span></button>
-            <button type="button" class="sel-btn" data-way="2"><span class="sel-title">③ ツール</span><span class="sel-sub">AI が呼ぶ・コードが返す</span></button>
-            <button type="button" class="sel-btn" data-way="3"><span class="sel-title">④ 注入</span><span class="sel-sub">アプリが鍵で選ぶ</span></button>
-            <button type="button" class="sel-btn" data-way="4"><span class="sel-title">⑤ 検査</span><span class="sel-sub">コードが守る</span></button>
+            <button type="button" class="sel-btn" data-way="2"><span class="sel-title">③ ツール</span><span class="sel-sub">AI が検索関数を呼ぶ</span></button>
+            <button type="button" class="sel-btn" data-way="3"><span class="sel-title">④ 注入</span><span class="sel-sub">アプリが条件で差し込む</span></button>
+            <button type="button" class="sel-btn" data-way="4"><span class="sel-title">⑤ 検査</span><span class="sel-sub">実行前にコードで止める</span></button>
           </div>
         </div>
         <div class="stage">
           <div class="actor-who" id="wayWho">
-            <span class="who-chip" data-who="ai">🤖 AI が選ぶ</span>
-            <span class="who-chip" data-who="app">⚙️ アプリが選ぶ</span>
-            <span class="who-chip" data-who="code">🛡️ コードが確かめる</span>
+            <span class="who-label">動く主体：</span>
+            <span class="who-chip" data-who="ai">🤖 AI が判断して動く</span>
+            <span class="who-chip" data-who="app">⚙️ アプリのコードが自動で渡す</span>
+            <span class="who-chip" data-who="code">🛡️ 検査コードが強制チェック</span>
           </div>
-          <div class="tl" id="wayTl">
-            <span class="tl-pin" id="wayPin">ここで届く</span>
-            <div class="tl-step">依頼</div>
-            <div class="tl-step">AI が考える</div>
-            <div class="tl-step">作業計画</div>
-            <div class="tl-step">CAD を動かす</div>
-          </div>
+          <div class="way-flow" id="wayFlow"></div>
           <div class="opt-card way-detail" id="wayDetail"></div>
         </div>
         <div class="takeaway">
-          <span class="takeaway-head">💡 1 つの問いで決まる</span>
-          <strong>選ぶための鍵（顧客・作業）を、アプリがすでに知っているか？</strong> 知っているなら ④ 注入。知らない・範囲が広いなら ③ ツールや ① スキルで AI に探させる。破ったら事故なら、どれを選んでも ⑤ 検査を足します（<a href="01_four-ways-to-deliver.md">01 章</a>）。
+          <span class="takeaway-head">💡 選び方は「1 つの質問」で決まる</span>
+          <strong>「どのルールを使うかの条件（顧客・作業）を、アプリ側がすでに知っているか？」</strong>——知っているなら迷わず <strong>④ 注入</strong> を選びます。条件が事前に決まらない・件数が多いノウハウは <strong>③ ツール</strong> や <strong>① スキル</strong> で AI に探させます。そして「破ったら事故になるルール」には、どの渡し方でも必ず <strong>⑤ 検査</strong> を組み合わせます（詳しくは <a href="../md-viewer.html?doc=knowledge-input%2F01_four-ways-to-deliver.md">01 章：4 つの渡し方</a>）。
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         STEP 3：1 束を組み立てる
+         STEP 3：1 束を組み立てて検査する
     ================================================================ -->
     <section class="lesson" id="step3">
-      <span class="lesson-kicker">STEP 3 — 選んで渡す・必ず守る</span>
-      <h2>顧客と作業を選んで、「AI に渡す 1 束」を組み立てる</h2>
+      <span class="lesson-kicker">STEP 3 — 「④ 注入」と「⑤ 検査」を動かして体感する</span>
+      <h2>顧客と作業を選んで、「AI に渡す 1 束」を組み立て・自動検査する</h2>
       <div class="story-box">
-        <strong>アプリは、画面で選ばれた顧客と作業を鍵にして、カードを選びます。</strong>
-        顧客と作業を切り替えると、棚のカードのどれが選ばれ、どの順で 1 束になるかが変わります。下の「検査」では、AI が出した作業計画を、束に入った <code>must</code> のカードで確かめます。
+        <strong>このステップで体験できること：</strong>
+        全部のルールを毎回 AI に丸ごと渡すと、他社ルールが混ざったり指示が長すぎて見落とされたりします。そこでアプリは、画面上で選ばれた<strong>「① 顧客」と「② 作業（複数同時選択可）」を条件にして、左の棚から必要なカードだけを自動ピックアップし、右の「AI に渡す 1 束（プロンプトに注入するテキスト）」を毎回組み立てます</strong>。顧客や作業を切り替えて、どのカードが光り、不要なカードがどう除外されるかを試してみてください。
       </div>
       <div class="exp-card">
         <div class="step-bar">
           <div class="pick-row">
             <div class="pick-group">
-              <span class="step-label">👇 ① 顧客（画面で選んでいる）</span>
+              <span class="step-label">👇 ① 顧客（画面で 1 つ選択）</span>
               <div class="seg" id="custSeg">
                 <button type="button" class="seg-btn active" data-v="a-corp">A 社</button>
                 <button type="button" class="seg-btn" data-v="b-corp">B 社</button>
@@ -566,11 +811,20 @@
               </div>
             </div>
             <div class="pick-group">
-              <span class="step-label">👇 ② 作業（依頼から決まる）</span>
+              <span class="step-label">
+                <span>👇 ② 作業内容（複数同時に選べます）</span>
+                <span style="display:inline-flex;gap:5px;">
+                  <button type="button" class="seg-quick" id="taskAllBtn">すべて選択</button>
+                  <button type="button" class="seg-quick" id="taskResetBtn">穴あけのみ</button>
+                </span>
+              </span>
               <div class="seg" id="taskSeg">
-                <button type="button" class="seg-btn active" data-v="hole">穴あけ</button>
-                <button type="button" class="seg-btn" data-v="bend">曲げ</button>
-                <button type="button" class="seg-btn" data-v="drawing">図面</button>
+                <button type="button" class="seg-btn active" data-v="hole">☑ 穴あけ</button>
+                <button type="button" class="seg-btn" data-v="chamfer">☐ 面取り</button>
+                <button type="button" class="seg-btn" data-v="bend">☐ 曲げ</button>
+                <button type="button" class="seg-btn" data-v="weld">☐ 溶接・接合</button>
+                <button type="button" class="seg-btn" data-v="finish">☐ 塗装・表面処理</button>
+                <button type="button" class="seg-btn" data-v="drawing">☐ 図面出力</button>
               </div>
             </div>
           </div>
@@ -578,12 +832,12 @@
         <div class="stage">
           <div class="pack-layout">
             <div>
-              <div class="data-head">🗄️ knowledge/ の棚（選ばれたカードが光る）</div>
+              <div class="data-head">🗄️ knowledge/ の棚（条件に一致して選ばれたカードだけが光ります）</div>
               <div class="shelf" id="shelf"></div>
             </div>
             <div>
               <div class="pack-box">
-                <div class="pack-head"><span>📦 AI に渡す 1 束（強い順）</span><span class="pack-stats" id="packStats"></span></div>
+                <div class="pack-head"><span>📦 AI に渡す 1 束（優先順＝強い順に自動整列）</span><span class="pack-stats" id="packStats"></span></div>
                 <pre class="pack-pre" id="packPre"></pre>
               </div>
               <div class="compare-note" id="compareNote"></div>
@@ -592,20 +846,46 @@
 
           <div class="check-panel">
             <div class="check-head">
-              <h4>🛡️ 検査：AI が出した作業計画を、CAD を動かす前に確かめる</h4>
+              <h4>🛡️ ⑤ 検査シミュレーション：AI が出した作業計画を、CAD 実行前にプログラムで自動チェック</h4>
               <span class="verdict" id="verdict"></span>
             </div>
+            <div class="check-guide">
+              <span>
+                <strong>操作のしかた：</strong>下の 4 つのスライダーは、<strong>「AI が生成した作業計画の数値」を擬似的に変更するテスト操作盤</strong>です。スライダーを動かしてわざとルール違反の値にすると、上で選んだ束に含まれる <code>must</code> ルールに引っかかり、CAD 実行をブロックして AI へ差し戻す動きを確認できます。
+              </span>
+              <span class="check-presets">
+                <button type="button" class="sub-btn" id="presetNgBtn">⚠️ 違反する例を試す</button>
+                <button type="button" class="sub-btn" id="presetOkBtn">✅ すべて合格にする</button>
+              </span>
+            </div>
             <div class="plan-ctrls">
-              <div class="ctrl"><label for="ctlPitch">穴の間隔 <output id="outPitch">20 mm</output></label><input type="range" id="ctlPitch" min="10" max="40" step="1" value="20" /></div>
-              <div class="ctrl"><label for="ctlWall">肉厚 <output id="outWall">2.0 mm</output></label><input type="range" id="ctlWall" min="1.0" max="3.0" step="0.1" value="2.0" /></div>
-              <div class="ctrl"><label for="ctlUnit">数値に単位 <output id="outUnit">付ける</output></label><input type="range" id="ctlUnit" min="0" max="1" step="1" value="1" /></div>
+              <div class="ctrl" id="wrapPitch">
+                <label for="ctlPitch">穴の中心間隔（AI の計画値）<output id="outPitch">20 mm</output></label>
+                <input type="range" id="ctlPitch" min="10" max="40" step="1" value="20" />
+                <div class="ctrl-sub"><span>基準：A 社・穴あけ時は 25 mm 以上</span><span class="ctrl-badge" id="badgePitch"></span></div>
+              </div>
+              <div class="ctrl" id="wrapBendR">
+                <label for="ctlBendR">曲げ内側 R ÷ 板厚（AI の計画値）<output id="outBendR">1.5 倍</output></label>
+                <input type="range" id="ctlBendR" min="0.5" max="3.0" step="0.5" value="1.5" />
+                <div class="ctrl-sub"><span>基準：B 社・曲げ時は板厚の 2.0 倍以上</span><span class="ctrl-badge" id="badgeBendR"></span></div>
+              </div>
+              <div class="ctrl" id="wrapWall">
+                <label for="ctlWall">部品の肉厚（AI の計画値）<output id="outWall">2.0 mm</output></label>
+                <input type="range" id="ctlWall" min="1.0" max="3.0" step="0.1" value="2.0" />
+                <div class="ctrl-sub"><span>基準：絶対ルール 1.5 mm 以上（常に有効）</span><span class="ctrl-badge" id="badgeWall"></span></div>
+              </div>
+              <div class="ctrl" id="wrapUnit">
+                <label for="ctlUnit">寸法の数値への単位付与 <output id="outUnit">付ける</output></label>
+                <input type="range" id="ctlUnit" min="0" max="1" step="1" value="1" />
+                <div class="ctrl-sub"><span>基準：絶対ルール 単位必須（常に有効）</span><span class="ctrl-badge" id="badgeUnit"></span></div>
+              </div>
             </div>
             <div class="check-list" id="checkList"></div>
           </div>
         </div>
         <div class="takeaway">
-          <span class="takeaway-head">💡 ここがポイント</span>
-          A 社 → B 社に切り替えると、<strong>A 社のカードは束から消え、A 社の「穴の間隔」の検査も行われなくなります</strong>。ほかの顧客のルールは入れない（混ざらない・見せない）。絶対ルールは、どの顧客でも必ず入り、必ず検査されます。コードは <a href="02_structure-the-knowledge.md#4-選んで渡すコード注入">02 章の build-context.mjs と checks.mjs</a> と同じ考え方です。
+          <span class="takeaway-head">💡 STEP 3 の要点</span>
+          A 社 → B 社に切り替えると、<strong>A 社のカードは束から完全に除外され、代わりに B 社のカードが自動で組み込まれます</strong>（指定なしのときのみ顧客ルールが 0 枚になります）。また作業を複数選べば、それぞれの作業に必要なノウハウ・ルールが漏れなく合算されます。この仕組みは <a href="../md-viewer.html?doc=knowledge-input%2F02_structure-the-knowledge.md#4-選んで渡すコード注入">02 章の build-context.mjs と checks.mjs</a> としてそのまま実装できます。
         </div>
       </div>
     </section>
@@ -614,35 +894,35 @@
          STEP 4：ぶつかったら
     ================================================================ -->
     <section class="lesson" id="step4">
-      <span class="lesson-kicker">STEP 4 — 優先順</span>
-      <h2>ぶつかったら、どちらが勝つ？</h2>
+      <span class="lesson-kicker">STEP 4 — ルールどうしが衝突したときの優先順位</span>
+      <h2>内容が食い違ったら、どちらのルールが優先される？</h2>
       <div class="story-box">
-        <strong>絶対 ＞ 顧客別 ＞ 職場 ＞ ノウハウ。</strong>
-        顧客は職場の既定値を上書きできますが、絶対ルールは顧客の指定でも上書きしません。例を選んで「▶ ぶつける」を押してみてください。
+        <strong>優先順位は「絶対ルール ＞ 顧客別ルール ＞ 職場のルール ＞ ノウハウ」の順です。</strong>
+        顧客別ルールは職場の標準（既定値）を上書きできますが、安全・品質に関わる「絶対ルール」は顧客からの指定であっても上書きできません。下の例を選んで「▶ ルールをぶつける」を押してみてください。
       </div>
       <div class="figure-frame">
         <img src="assets/ki-05-priority.svg" alt="優先順：絶対ルール＞顧客別ルール＞職場のルール＞ノウハウ" />
       </div>
       <div class="exp-card">
         <div class="step-bar">
-          <span class="step-label">👇 例を選ぶ</span>
+          <span class="step-label">👇 衝突パターンを選んで比較してみましょう</span>
           <div class="select-grid" id="clashTabs">
             <button type="button" class="sel-btn active" data-cl="0"><span class="sel-title">例 1：公差の等級</span><span class="sel-sub">職場 m ⇔ A 社 f</span></button>
-            <button type="button" class="sel-btn" data-cl="1"><span class="sel-title">例 2：肉厚</span><span class="sel-sub">顧客 1.2 mm ⇔ 絶対 1.5 mm 以上</span></button>
-            <button type="button" class="sel-btn" data-cl="2"><span class="sel-title">例 3：曲げの R</span><span class="sel-sub">ノウハウ ⇔ B 社</span></button>
+            <button type="button" class="sel-btn" data-cl="1"><span class="sel-title">例 2：最小肉厚</span><span class="sel-sub">顧客 1.2 mm ⇔ 絶対 1.5 mm 以上</span></button>
+            <button type="button" class="sel-btn" data-cl="2"><span class="sel-title">例 3：曲げの内側 R</span><span class="sel-sub">ノウハウ ⇔ B 社ルール</span></button>
           </div>
         </div>
         <div class="stage">
           <div style="display:flex;gap:8px;margin-bottom:6px;">
-            <button type="button" class="run-btn" id="clashGo">▶ ぶつける</button>
-            <button type="button" class="sub-btn" id="clashReset">↺ 戻す</button>
+            <button type="button" class="run-btn" id="clashGo">▶ ルールをぶつける</button>
+            <button type="button" class="sub-btn" id="clashReset">↺ 元に戻す</button>
           </div>
           <div class="clash" id="clashBox"></div>
           <div class="clash-result" id="clashResult"></div>
         </div>
         <div class="takeaway">
-          <span class="takeaway-head">💡 絶対ルールを変えるのは人</span>
-          お客様が「絶対ルールより緩くしてほしい」と言ったら、AI は従わずに止まり、人に確認します。変えるかどうかは品質の担当者が決め、変えるならカードの PR で変えます（<a href="02_structure-the-knowledge.md#3-ぶつかったときの優先順">02 章 3 節</a>）。
+          <span class="takeaway-head">💡 絶対ルールの例外判断は必ず「人」が行う</span>
+          お客様から「絶対ルールより緩い条件にしてほしい」と要望があった場合、AI は独断で従わず作業を止めて担当者へ確認を求めます。特例を認めるかどうかは品質責任者が判断し、基準自体を見直す場合は PR でカードを更新します（<a href="../md-viewer.html?doc=knowledge-input%2F02_structure-the-knowledge.md#3-ぶつかったときの優先順">02 章 3 節</a>）。
         </div>
       </div>
     </section>
@@ -651,11 +931,11 @@
          STEP 5：入れ方の流れ（コマ送り）
     ================================================================ -->
     <section class="lesson" id="step5">
-      <span class="lesson-kicker">STEP 5 — 誰が、どこから入れるか</span>
-      <h2>営業が入れた 1 枚が、次の実行で効くまでをコマ送りで見る</h2>
+      <span class="lesson-kicker">STEP 5 — 運用ワークフロー（誰が・どこから登録するか）</span>
+      <h2>営業が提案した 1 枚のルールが、次の AI 実行に効くまでをコマ送りで追う</h2>
       <div class="story-box">
-        <strong>どこから入れても、最後は PR。</strong>
-        Git を知らない営業がフォームに書いた 1 つのルールが、自動チェックで 1 度止まり、直して、担当が承認し、次の実行から「A 社の束」に入るまでを、登場人物と実際のデータで追います。
+        <strong>どの窓口から登録しても、最終的には必ず PR（変更提案）と 2 つの関所を通します。</strong>
+        Git に詳しくない営業担当がフォームに入力した新しい顧客ルールが、自動チェック（lint）で一度誤りを検知してブロックされ、修正後に顧客担当の承認を経て、次の AI 実行から自動的に効き始めるまでの流れをコマ送りで確認しましょう。
       </div>
       <div class="figure-frame">
         <img src="assets/ki-08-input-flow.svg" alt="設計者はアプリから、営業はIssueのフォームから、開発者はPRから入れる。どれもPRになり、自動チェックと担当の承認を通る" />
@@ -669,48 +949,59 @@
             <div class="frame-dots" id="fDots"></div>
           </div>
           <div class="actor-strip" id="actorStrip"></div>
-          <div class="hop" id="hop"></div>
+          <div class="hop-stage" id="hop"></div>
           <div class="frame-grid">
             <div class="frame-text" id="frameText"></div>
             <div id="frameData"></div>
           </div>
         </div>
         <div class="takeaway">
-          <span class="takeaway-head">💡 関所が 2 つあるから、誰でも入れられる</span>
-          書き方の誤りは<strong>自動チェック</strong>が止め、中身の正しさは<strong>その顧客の担当</strong>が決めます。だから、入り口を広げても混乱しません（<a href="03_input-workflow.md">03 章</a>）。
+          <span class="takeaway-head">💡 2 つの関所があるから、現場の誰でも安心して提案できる</span>
+          書式や配置先のミスは<strong>自動チェック（lint）</strong>が機械的に防ぎ、内容の妥当性は<strong>その顧客の担当者（CODEOWNERS）</strong>が承認します。この仕組みにより、入力窓口をチーム全体へ広げてもルール棚が荒れません（<a href="../md-viewer.html?doc=knowledge-input%2F03_input-workflow.md">03 章：入力ワークフロー</a>）。
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         STEP 6：段階
+         STEP 6：段階（アーキテクチャ連動図）
     ================================================================ -->
     <section class="lesson" id="step6">
-      <span class="lesson-kicker">STEP 6 — ローカルから DB・クラウドへ</span>
-      <h2>置き場は育てる。カードの形は変えない</h2>
+      <span class="lesson-kicker">STEP 6 — ローカルから DB・クラウドへの成長ロードマップ</span>
+      <h2>保管場所は段階的に育てる。カードの形式と優先順は変えない</h2>
       <div class="story-box">
-        <strong>最初は手元の Git の Markdown で十分です。</strong>
-        困りごとが出たら 1 段だけ進みます。どの段階でも、4 種類の分け方・カードの欄・優先順・「ルールは鍵で選び、ノウハウは検索で探す」は変えません。
+        <strong>立ち上げ期は手元の Git リポジトリ（Markdown カード）だけで十分です。</strong>
+        枚数や利用者が増えて課題が出てきたタイミングで、1 段階だけ拡張します。下の段階ボタンを押すと、<strong>上の構成図のどの役割が進化するのか（オレンジ枠）</strong>と、下の解説が連動して切り替わります。
       </div>
       <div class="exp-card">
         <div class="step-bar">
-          <span class="step-label">👇 段階を選ぶ</span>
+          <span class="step-label">👇 段階を選ぶと、構成図と解説が連動して切り替わります</span>
           <div class="select-grid four" id="stageTabs">
-            <button type="button" class="sel-btn active" data-st="0"><span class="sel-title">① Git の Markdown</span><span class="sel-sub">いまある道具だけ</span></button>
-            <button type="button" class="sel-btn" data-st="1"><span class="sel-title">② 手元の索引</span><span class="sel-sub">SQLite で探す</span></button>
-            <button type="button" class="sel-btn" data-st="2"><span class="sel-title">③ 共有 DB ＋ 管理画面</span><span class="sel-sub">権限・履歴・承認</span></button>
-            <button type="button" class="sel-btn" data-st="3"><span class="sel-title">④ クラウド ＋ 検索</span><span class="sel-sub">全社・社外へ</span></button>
+            <button type="button" class="sel-btn active" data-st="0"><span class="sel-title">① Git の Markdown</span><span class="sel-sub">今の道具だけで開始</span></button>
+            <button type="button" class="sel-btn" data-st="1"><span class="sel-title">② 手元の索引（SQLite）</span><span class="sel-sub">ノウハウを全文検索</span></button>
+            <button type="button" class="sel-btn" data-st="2"><span class="sel-title">③ 共有 DB ＋ 管理画面</span><span class="sel-sub">顧客別の権限・承認</span></button>
+            <button type="button" class="sel-btn" data-st="3"><span class="sel-title">④ クラウド ＋ 類似検索</span><span class="sel-sub">全社展開・MCP 連携</span></button>
           </div>
         </div>
         <div class="stage">
-          <div class="figure-frame" style="margin-top:0;">
-            <img id="stageImg" src="assets/ki-09-growth.svg" alt="" />
-          </div>
+          <div class="stage-visual" id="stageVisual"></div>
           <div class="opt-card" id="stageDetail"></div>
+          <details class="stage-figs">
+            <summary>🖼️ 補足図解を見る（4 段階の全体イメージ ／ ルール鍵抽出 vs 類似検索の違い）</summary>
+            <div class="stage-figs-grid">
+              <figure>
+                <img src="assets/ki-09-growth.svg" alt="Gitのマークダウン→手元の索引→共有DBと管理画面→クラウドと検索" />
+                <figcaption>置き場だけを育て、カードの形式は変えない（ki-09）</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/ki-10-rules-vs-search.svg" alt="ルールは鍵で選ぶと毎回同じ。似たもの検索は言い方で変わり、ルールが抜けることもある" />
+                <figcaption>ルールは必ず「鍵で抽出」、ノウハウは「検索」で使い分ける（ki-10）</figcaption>
+              </figure>
+            </div>
+          </details>
         </div>
         <div class="takeaway">
-          <span class="takeaway-head">💡 量が少ないうちは検索を作らない</span>
-          Anthropic は、知識全体が 20 万トークン（約 500 ページ）より小さければ、検索を作らずに全部をプロンプトに入れてよい（プロンプトキャッシュで速く安くできる）と書いています。ただし顧客別ルールは「入るから全部」にせず、顧客で絞ります（<a href="04_grow-to-db.md">04 章</a>）。
+          <span class="takeaway-head">💡 知識量が少ないうちは、無理に検索基盤を作らない</span>
+          Anthropic のガイドラインでも、知識全体が 20 万トークン（約 500 ページ）未満なら検索基盤を組まずにプロンプトへ直接渡してよい（プロンプトキャッシュで高速・低コスト化できる）とされています。ただし顧客別ルールだけは「入るから全部渡す」のではなく、混入防止のため必ず顧客条件で絞り込みます（詳しくは <a href="../md-viewer.html?doc=knowledge-input%2F04_grow-to-db.md">04 章：DB・クラウドへの成長</a>）。
         </div>
       </div>
     </section>
@@ -719,11 +1010,11 @@
          STEP 7：雛形
     ================================================================ -->
     <section class="lesson" id="step7">
-      <span class="lesson-kicker">STEP 7 — 今日からすぐ試せる道具箱</span>
+      <span class="lesson-kicker">STEP 7 — 今日からすぐ試せる実践テンプレート集</span>
       <h2>コピペで使える 14 種の雛形</h2>
       <div class="story-box">
-        <strong>最初に要るのは、カード 4 種・build-context.mjs・checks.mjs だけ：</strong>
-        困っているルールを 5 枚ほどカードにし、選んで渡すスクリプトをアプリに入れ、must のルールを 1 つだけ検査にします。人に入れてもらうようになったら、lint・テスト・ワークフロー・フォーム・CODEOWNERS を足します。
+        <strong>最初に用意するのは「カード 4 種・<code>build-context.mjs</code>・<code>checks.mjs</code>」の 6 つだけで十分です。</strong>
+        まずは現場で特に困っているルールを 5 枚ほどカード化し、自動抽出スクリプトをアプリへ組み込み、<code>must</code> ルールを 1 つだけ自動検査にしてみましょう。チームメンバーに提案してもらう段階になってから、lint・テスト・Issue フォーム・CODEOWNERS を追加します。
       </div>
       <div class="figure-frame">
         <img src="assets/ki-06-card-anatomy.svg" alt="1枚のカードの欄と、それを使う仕組み（選ぶ・検査・根拠・担当）" />
@@ -741,7 +1032,7 @@
         </div>
         <div class="takeaway">
           <span class="takeaway-head">🎉 おつかれさまでした！</span>
-          詳しい解説は <a href="README.md">knowledge-input/README.md</a>、出典は <a href="sources.md">sources.md</a> にまとめています。教訓を作って戻すループは <a href="../feedback-loop/interactive-guide.html">13. フィードバックループ</a>、実行記録を貯める仕組みは <a href="../knowledge-share/interactive-guide.html">9. ナレッジシェア</a> へ。
+          詳しい解説は <a href="../md-viewer.html?doc=knowledge-input%2FREADME.md">knowledge-input/README.md</a>、参考にした出典は <a href="../md-viewer.html?doc=knowledge-input%2Fsources.md">sources.md</a> にまとめています（読みやすいビューアで開きます）。教訓を作って戻すループは <a href="../feedback-loop/interactive-guide.html">13. フィードバックループ</a>、実行記録を貯める仕組みは <a href="../knowledge-share/interactive-guide.html">9. ナレッジシェア</a> もあわせてご活用ください。
         </div>
       </div>
     </section>
@@ -1074,12 +1365,20 @@ export function proposeKnowledgeUrl({ customer = "", task = "", rule = "" }) {
 
   <script>
     (function () {
-      /* 共通：ダークモード＆進捗バー */
+      /* 共通：ダークモード（localStorage 連携）＆進捗バー */
       const themeBtn = document.getElementById("themeToggle");
+      function setTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        themeBtn.textContent = theme === "dark" ? "☀️ ライト" : "🌙 ダーク";
+        try { localStorage.setItem("agent-study-theme", theme); } catch {}
+      }
+      try {
+        const saved = localStorage.getItem("agent-study-theme");
+        if (saved === "dark" || saved === "light") setTheme(saved);
+      } catch {}
       themeBtn.addEventListener("click", () => {
         const dark = document.documentElement.getAttribute("data-theme") === "dark";
-        document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
-        themeBtn.textContent = dark ? "🌙 ダーク" : "☀️ ライト";
+        setTheme(dark ? "light" : "dark");
       });
       const progressBar = document.getElementById("progressBar");
       window.addEventListener("scroll", () => {
@@ -1087,7 +1386,6 @@ export function proposeKnowledgeUrl({ customer = "", task = "", rule = "" }) {
         progressBar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + "%" : "0%";
       }, { passive: true });
       const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const KIND = {
         absolute: { name: "絶対ルール", short: "絶対" },
@@ -1098,25 +1396,25 @@ export function proposeKnowledgeUrl({ customer = "", task = "", rule = "" }) {
       const KIND_KEYS = ["absolute", "workplace", "customer", "knowhow"];
 
       /* =================================================================
-         STEP 1：仕分けクイズ
+         STEP 1：仕分けクイズ（2行統一・改行位置調整済み）
       ================================================================= */
       const QUIZ = [
-        { t: "公差の指定がない寸法は、普通公差の中級（m）にする", a: "workplace",
-          why: "うちの職場の<strong>既定値</strong>。お客様の指定があれば、そちらが優先されます。", how: "いつも ④ 注入" },
-        { t: "A 社の部品は、穴の中心どうしの間隔を 25 mm 以上にする", a: "customer",
-          why: "<strong>A 社の仕事だけ</strong>に効く決まり。B 社の仕事には入れません。", how: "顧客で選んで ④ 注入。must なので ⑤ 検査も" },
-        { t: "CAD に渡す寸法の数値には、必ず単位を付ける", a: "absolute",
-          why: "単位がないと CAD の既定の単位で解釈され、<strong>寸法が変わる事故</strong>になります。", how: "④ 注入（短く理由つき）＋ ⑤ 検査" },
+        { t: "公差の指定がない寸法は、普通公差の中級（m）を既定とする", a: "workplace",
+          why: "職場の標準的な<strong>既定値</strong>です。お客様からの個別指定がある場合は、そちらが優先されます。", how: "毎回 ④ 注入で渡す" },
+        { t: "A 社の部品では、穴の中心間隔を 25 mm 以上にする", a: "customer",
+          why: "<strong>A 社の案件だけ</strong>に適用される決まりです。B 社の作業には混入させません。", how: "顧客条件で選んで ④ 注入 ＋ must のため ⑤ 検査" },
+        { t: "CAD に渡す寸法の数値には、必ず単位（mm 等）を付ける", a: "absolute",
+          why: "単位が欠けると CAD 側の既定単位で解釈され、<strong>寸法が 25.4 倍になる等の重大事故</strong>につながります。", how: "④ 注入（理由つき）＋ ⑤ 検査で強制チェック" },
         { t: "面取りのあとは、面の番号を取り直してから穴をあける", a: "knowhow",
-          why: "穴あけ・面取りの<strong>場面でだけ</strong>役立つコツ。破っても事故ではなく、やり直しになります。", how: "作業で選んで ④ 注入。増えたら ③ ツールで検索" },
-        { t: "B 社に出す図面の注記は、英語で書く", a: "customer",
-          why: "<strong>B 社の仕事だけ</strong>の決まり。A 社の図面には入れません。", how: "顧客と作業（図面）で選んで ④ 注入" },
-        { t: "ファイル名は「部品番号-版.step」にする（例：BR-0123-B.step）", a: "workplace",
-          why: "うちの職場の<strong>決まりごと</strong>。どのお客様の仕事でも同じです。", how: "いつも ④ 注入（形が決まっているので ⑤ 検査にもしやすい）" },
-        { t: "薄板の曲げは、内側の R を板厚以上にすると割れにくい", a: "knowhow",
-          why: "曲げの<strong>場面でだけ</strong>役立つ知識。", how: "作業（曲げ）で選んで ④ 注入" },
-        { t: "部品の肉厚は 1.5 mm 以上にする（顧客の指定でも薄くしない）", a: "absolute",
-          why: "薄いと成形で割れる。<strong>顧客の指定でも上書きしない</strong>決まりです。", how: "④ 注入 ＋ ⑤ 検査（数値で判定できる）" }
+          why: "穴あけ・面取りの<strong>特定場面で役立つコツ</strong>です。破っても事故ではなく手直しで済みます。", how: "作業条件で ④ 注入（数が増えたら ③ ツールで検索）" },
+        { t: "B 社へ提出する図面の注記は、すべて英語で記載する", a: "customer",
+          why: "<strong>B 社向け案件だけ</strong>の取り決めです。A 社の図面には適用しません。", how: "顧客 × 作業（図面）で選んで ④ 注入" },
+        { t: "出力ファイル名は「部品番号-版.step」の形式で統一する", a: "workplace",
+          why: "顧客を問わず共通で守る<strong>職場の運用ルール</strong>です。", how: "毎回 ④ 注入（形式が明確なため ⑤ 検査も可能）" },
+        { t: "薄板の曲げ加工では、内側 R を板厚以上にすると割れにくい", a: "knowhow",
+          why: "板金の曲げ作業で知っておくと品質が安定する<strong>現場の知識・コツ</strong>です。", how: "作業（曲げ）で選んで ④ 注入" },
+        { t: "部品の肉厚は 1.5 mm 以上を厳守（顧客指定でも薄くしない）", a: "absolute",
+          why: "1.5 mm 未満は成形時に割れや反りが発生します。<strong>顧客の要望であっても譲れない安全基準</strong>です。", how: "④ 注入 ＋ ⑤ 検査（数値で機械判定）" }
       ];
       const quizState = QUIZ.map(() => null);
       const quizGrid = document.getElementById("quizGrid");
@@ -1132,7 +1430,7 @@ export function proposeKnowledgeUrl({ customer = "", task = "", rule = "" }) {
           }).join("");
           const res = picked === null ? "" :
             '<div class="q-result">' + (picked === q.a ? "✅ 正解！ " : "❌ 正解は「" + KIND[q.a].name + "」。 ") + q.why +
-            '<br>→ 渡し方：<strong>' + q.how + "</strong></div>";
+            '<br>→ おすすめの渡し方：<strong>' + q.how + "</strong></div>";
           return '<div class="quiz-card ' + cls + '"><div class="q-text">' + (i + 1) + ". " + esc(q.t) + '</div><div class="q-btns">' + btns + "</div>" + res + "</div>";
         }).join("");
         const done = quizState.filter((v) => v !== null).length;
@@ -1151,84 +1449,155 @@ export function proposeKnowledgeUrl({ customer = "", task = "", rule = "" }) {
       renderQuiz();
 
       /* =================================================================
-         STEP 2：4 つの渡し方と検査
+         STEP 2：4 つの渡し方と検査（用語カード＋4ステップ連動）
       ================================================================= */
-      const WAYS = [
-        { who: "ai", pin: 1.5, pinText: "考える途中で（読むかは AI しだい）", pinCls: "maybe",
-          title: "① スキル", badge: "AI しだい",
-          m: [["誰が選ぶ", "AI（説明文を見て）"], ["いつ届く", "関係ありそうだと AI が判断したとき"], ["確実さ", "読まれないことがある"], ["向く情報", "作業の手順、たまに要る知識"]],
-          body: "名前と説明文は毎回読まれ、本文は「使う」と判断されたときに読まれます。手順には最適ですが、毎回必ず効かせたいルールには向きません。",
-          code: "---\nname: cad-bracket-generator\ndescription: L 字ブラケットを CAD で作る手順。…\n---" },
-        { who: "ai", pin: 1.5, pinText: "考える途中で（指示を守れば）", pinCls: "maybe",
-          title: "② 参照の指示", badge: "指示しだい",
-          m: [["誰が選ぶ", "AI（指示に従って）"], ["いつ届く", "AI が指示を守ってファイルを読んだとき"], ["確実さ", "スキルより明示的。でも AI しだい"], ["向く情報", "置き場所が決まった少数の資料"]],
-          body: "常時の指示に「穴あけのときは knowledge/knowhow/hole.md を読む」と書く方法です。スキルより場所がはっきりしますが、読むかどうかは AI が決めます。",
-          code: "# AGENTS.md\n- 穴あけの作業では、knowledge/knowhow/hole.md を読んでから計画を立てる" },
-        { who: "ai", pin: 1.5, pinText: "AI がツールを呼んだとき", pinCls: "",
-          title: "③ ツール", badge: "呼べば確実",
-          m: [["誰が選ぶ", "呼ぶのは AI、返す中身はコード"], ["いつ届く", "AI がツールを呼んだとき"], ["確実さ", "呼べば決まった結果が返る"], ["向く情報", "量が多い知識の検索、最新のデータ"]],
-          body: "<code>search_knowhow(言葉)</code> のような関数を AI に渡します。中身はコードが決めるので確実ですが、呼ぶかどうかは AI が決めます。MCP では「ツール＝モデルが呼ぶもの」です。",
-          code: "search_knowhow({ query: \"面取り 穴 面の番号\" })\n→ [K-012] 面取りのあとは、面の番号を取り直す …" },
-        { who: "app", pin: 1.0, pinText: "考え始める前に、毎回", pinCls: "",
-          title: "④ 注入", badge: "毎回確実",
-          m: [["誰が選ぶ", "アプリのコード（顧客・作業を鍵に）"], ["いつ届く", "毎回、AI が考え始める前"], ["確実さ", "選んだものは必ず届く"], ["向く情報", "絶対・職場・顧客別のルール"]],
-          body: "アプリが、画面で分かっている顧客と作業を鍵にカードを選び、強い順に 1 束にして指示の末尾に足します。MCP では「リソース＝アプリが渡し方を決めるもの」に当たります。",
-          code: "const ctx = buildContext({ customer: \"a-corp\", task: \"hole\" });\nquery({ prompt, options: { systemPrompt: { type: \"preset\", preset: \"claude_code\", append: ctx.text } } });" },
-        { who: "code", pin: 3.0, pinText: "CAD を動かす前に、必ず", pinCls: "gate",
-          title: "⑤ 検査（守る仕組み）", badge: "決定的",
-          m: [["誰が確かめる", "コード"], ["いつ", "AI が作業計画を出したあと、CAD を動かす前"], ["確実さ", "AI の判断を通らない"], ["向く情報", "破ったら事故になるルール（数値で判定できる形に）"]],
-          body: "AI への指示は、どれだけ強く書いても「お願い」です。must のルールは、AI が出した作業計画をコードで確かめ、違反ならカードの ID と理由を付けて差し戻します。",
-          code: "const problems = runChecks(plan, ctx.cards);\nif (problems.length) → AI に差し戻す（2 回でだめなら人に確認）" }
+      const FLOW_STEPS = [
+        { no: "STEP 1", name: "依頼が届く" },
+        { no: "STEP 2", name: "AI が考える" },
+        { no: "STEP 3", name: "作業計画を作る" },
+        { no: "STEP 4", name: "CAD を動かす" }
       ];
-      const wayPin = document.getElementById("wayPin");
+      const WAYS = [
+        {
+          who: "ai", hitStep: 1, hitCls: "maybe", hitBadge: "AI が読むか判断",
+          stepNotes: ["依頼文を受け取る", "説明文を見て「関係ありそう」と思えばスキル本文を読む", "読んだ手順を参考に計画を作成", "計画通りに実行"],
+          title: "① スキル（Agent Skills）", badge: "AI の判断しだい",
+          body: "スキルの「名前と短い説明文」だけを最初に AI へ見せておき、AI 自身が「今の作業に必要だ」と判断したときだけ本文を読み込む仕組みです。手順書には最適ですが、毎回 100% 読まれる保証はありません。",
+          analogy: "<strong>身近なたとえ：</strong>本棚の背表紙（説明文）だけ見せておき、担当者が「このマニュアルが必要そうだな」と思ったら自分で手に取って開くスタイルです。",
+          pro: "必要なときだけ本文を読むため、AI のコンテキスト（記憶枠）を無駄に圧迫しません。複数ステップの作業手順をまとめるのに最適です。",
+          con: "説明文が似ていると別スキルを選んだり、そもそも読み忘れたりするため、「絶対ルール」や「顧客別ルール」の適用漏れが起きやすいです。",
+          m: [["誰が選ぶか", "AI（説明文から判断）"], ["届くタイミング", "AI が必要と判断したとき"], ["確実性", "△ 読まれない場合がある"], ["向いている情報", "作業の手順・たまに使う知識"]],
+          code: "---\nname: cad-bracket-generator\ndescription: L 字ブラケットを CAD で作る手順（造形・穴あけ・面取り・図面出力）\n---"
+        },
+        {
+          who: "ai", hitStep: 1, hitCls: "maybe", hitBadge: "指示に従えば読む",
+          stepNotes: ["依頼と「参照指示」を受け取る", "指示通りに該当ファイルを開いて読むか AI が判断", "読んだ資料を参考に計画を作成", "計画通りに実行"],
+          title: "② 参照の指示（リファレンス指定）", badge: "AI の順守しだい",
+          body: "システムプロンプトや <code>AGENTS.md</code> などに「穴あけのときは <code>knowledge/knowhow/hole.md</code> を読むこと」とファイルの置き場所を明記して、AI に自分で読み込みへ行かせる方法です。",
+          analogy: "<strong>身近なたとえ：</strong>作業指示書に「穴あけのときは『別冊リファレンス P.12』を確認してください」とメモ書きしておくイメージです。",
+          pro: "ファイルのパスを明示できるため、スキルよりも AI が迷いにくく、実装の手間もほとんどかかりません。",
+          con: "ファイルを読む行動そのものは依然として AI 任せのため、指示が長くなると読み飛ばすリスクが残ります。",
+          m: [["誰が選ぶか", "AI（書かれた指示に従う）"], ["届くタイミング", "AI が指定ファイルを開いたとき"], ["確実性", "○ スキルより明確だが AI 次第"], ["向いている情報", "置き場所が決まった少数の参照資料"]],
+          code: "# AGENTS.md（AI への常時指示）\n- 穴あけの作業を行う前に、必ず knowledge/knowhow/hole.md を読んでから計画を立てる"
+        },
+        {
+          who: "ai", hitStep: 1, hitCls: "", hitBadge: "検索ツールを呼ぶ",
+          stepNotes: ["依頼文を受け取る", "AI が検索ツール（関数 / MCP）を呼び、コードが結果を返す", "返ってきた知識を元に計画を作成", "計画通りに実行"],
+          title: "③ ツール（検索関数・MCP ツール）", badge: "呼べば結果は確実",
+          body: "<code>search_knowhow(キーワード)</code> のような関数（または MCP ツール）を AI に用意しておき、AI が作業中に必要な情報を自ら検索・取得する方法です。検索ロジックはコードで動くため、呼ばれれば正確な結果を返せます。",
+          analogy: "<strong>身近なたとえ：</strong>社内のナレッジ検索システムを AI に使わせ、困ったときに自分でキーワード検索して該当ページを引かせるスタイルです。",
+          pro: "ノウハウが数百〜数千件に増えても、必要な記事だけをピンポイントで取得でき、最新のデータベース情報にも対応できます。",
+          con: "ツールを「そもそも呼び出すかどうか」は AI の判断に委ねられるため、毎回必ず守らせたいルールには不向きです。",
+          m: [["誰が選ぶか", "呼ぶのは AI／返す中身はコード"], ["届くタイミング", "AI がツールを呼び出したとき"], ["確実性", "○ 呼べば確定した結果が返る"], ["向いている情報", "件数が多いノウハウ検索・最新データ"]],
+          code: "// AI が必要時に呼び出すツール\nsearch_knowhow({ query: \"面取り 穴 面の番号\" })\n→ [K-012] 面取りのあとは、cad.list_faces で面の番号を取り直す …"
+        },
+        {
+          who: "app", hitStep: 0, hitCls: "", hitBadge: "思考前に毎回自動注入",
+          stepNotes: ["アプリが顧客・作業から該当カードを自動抽出し、プロンプトに差し込む", "AI は最初から必要なルールだけを見た状態で考える", "ルールに沿った作業計画を作成", "計画通りに実行"],
+          title: "④ 注入（アプリによる自動差し込み）", badge: "毎回 100% 届く",
+          body: "画面上で分かっている「顧客名」や「作業内容」を条件に、<strong>アプリ側のプログラムが該当ルールだけを選び出し、AI が考え始める前にプロンプトへ自動で差し込む</strong>方法です。AI に探させないため、漏れや他社ルールの混入を防げます。",
+          analogy: "<strong>身近なたとえ：</strong>仕事を渡す前に、アプリが「今回の A 社・穴あけ案件で守るルール束」をクリップ留めして机の上に必ず置いておくイメージです。",
+          pro: "対象ルールが 100% 確実に AI へ届き、無関係な顧客のルールは 1 文字も渡さないため、精度と安全性が大幅に高まります。",
+          con: "アプリ側で抽出コード（<code>build-context.mjs</code>）を組み込み、カードに分類タグ（顧客・作業）を付ける準備が必要です。",
+          m: [["誰が選ぶか", "アプリのコード（条件で自動抽出）"], ["届くタイミング", "毎回、AI が考え始める前"], ["確実性", "◎ 選んだカードは必ず届く"], ["向いている情報", "絶対・職場・顧客別の各ルール"]],
+          code: "// アプリ側で毎回実行してから AI へ渡す\nconst ctx = buildContext({ customer: \"a-corp\", tasks: [\"hole\"] });\nquery({ prompt, options: { systemPrompt: { append: ctx.text } } });"
+        },
+        {
+          who: "code", hitStep: 2, hitCls: "gate", hitBadge: "CAD 実行前に強制検査",
+          stepNotes: ["依頼を受け取る", "AI がルールを見ながら考える", "出力された作業計画をコードが数値検査 → 違反なら差し戻し！", "合格した計画だけ CAD を動かす"],
+          title: "⑤ 検査（プログラムによる実行前チェック）", badge: "100% 決定的",
+          body: "AI への指示はどれだけ強調して書いても「お願い」に過ぎず、まれに見落とします。破ったら事故になる <code>must</code> ルールは、AI が出した作業計画を CAD 実行直前にプログラム（<code>checks.mjs</code>）で数値検証し、違反があれば自動で差し戻します。",
+          analogy: "<strong>身近なたとえ：</strong>設計者が書いた図面を、機械加工に回す前に「自動チェック機」に通して、肉厚不足や寸法漏れがあれば機械を止める安全装置です。",
+          pro: "AI の気まぐれや見落としを完全に遮断でき、違反したルール ID と理由を AI に返せば自動でやり直しさせられます。",
+          con: "数値や形式など「機械で判定できる条件」に落とし込む必要があり、曖昧な感覚的ルールはコード化できません。",
+          m: [["誰が確かめるか", "検査プログラム（コード）"], ["動くタイミング", "作業計画の出力後・CAD 実行前"], ["確実性", "◎ AI の判断を通さない強制ブロック"], ["向いている情報", "破ったら事故・品質不良になるルール"]],
+          code: "const problems = runChecks(plan, ctx.cards);\nif (problems.length > 0) {\n  // CAD を動かさず違反 ID と理由を AI へ差し戻す（2 回連続 NG なら人へ確認）\n}"
+        }
+      ];
+
       function renderWay(i) {
         const w = WAYS[i];
+        document.querySelectorAll("#wayTabs .sel-btn").forEach((x) => x.classList.toggle("active", Number(x.dataset.way) === i));
+        document.querySelectorAll("#wayGlossary .gloss-card").forEach((x) => x.classList.toggle("active", Number(x.dataset.way) === i));
         document.querySelectorAll("#wayWho .who-chip").forEach((c) => c.classList.toggle("on", c.dataset.who === w.who));
-        wayPin.style.left = (w.pin / 4 * 100) + "%";
-        wayPin.className = "tl-pin " + w.pinCls;
-        wayPin.textContent = w.pinText;
+
+        document.getElementById("wayFlow").innerHTML = FLOW_STEPS.map((st, idx) => {
+          const isHit = idx === w.hitStep;
+          return '<div class="wf-step' + (isHit ? " hit " + w.hitCls : "") + '">' +
+            '<span class="wf-no">' + st.no + '</span>' +
+            '<span class="wf-name">' + st.name + '</span>' +
+            '<span class="wf-note">' + esc(w.stepNotes[idx]) + '</span>' +
+            (isHit ? '<span class="wf-badge">' + w.hitBadge + '</span>' : '') +
+          '</div>';
+        }).join("");
+
         document.getElementById("wayDetail").innerHTML =
           '<div class="opt-top"><h4 style="margin:0;font-size:1.05rem;">' + w.title + '</h4><span class="opt-badge">' + w.badge + "</span></div>" +
-          '<p style="margin:0;font-size:0.88rem;color:var(--ink-sub);">' + w.body + "</p>" +
+          '<p style="margin:0;font-size:0.88rem;color:var(--ink-sub);line-height:1.68;">' + w.body + "</p>" +
+          '<div class="way-analogy">' + w.analogy + "</div>" +
+          '<div class="way-pc">' +
+            '<div class="way-pc-box pro"><strong>✓ メリット・得意なこと</strong>' + w.pro + '</div>' +
+            '<div class="way-pc-box con"><strong>⚠ 気をつけたい点</strong>' + w.con + '</div>' +
+          '</div>' +
           '<div class="metric-row">' + w.m.map((x) => '<div class="metric-box"><span class="ml">' + x[0] + '</span><span class="mv">' + x[1] + "</span></div>").join("") + "</div>" +
           '<pre class="code-mini">' + esc(w.code) + "</pre>";
       }
-      document.querySelectorAll("#wayTabs .sel-btn").forEach((b) => b.addEventListener("click", () => {
-        document.querySelectorAll("#wayTabs .sel-btn").forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
+      document.querySelectorAll("#wayTabs .sel-btn, #wayGlossary .gloss-card").forEach((b) => b.addEventListener("click", () => {
         renderWay(Number(b.dataset.way));
       }));
       renderWay(0);
 
       /* =================================================================
-         STEP 3：1 束を組み立てる（02 章の build-context.mjs と同じ選び方）
+         STEP 3：1 束を組み立てる（B 社ルール充実 ＋ 6 作業の複数選択 ＋ 検査強化）
       ================================================================= */
       const CARDS = [
+        // 絶対ルール（常に有効）
         { id: "R-001", kind: "absolute", title: "寸法の数値には必ず単位を付ける", strength: "must", check: "has_units",
-          body: "CAD に渡す数値には、必ず単位を付ける（例：{ value: 20, unit: \"mm\" }）。\n## なぜ\n数値だけだと CAD 側の既定の単位で解釈され、寸法が変わることがある（教訓 L-013）。" },
-        { id: "R-002", kind: "absolute", title: "肉厚は 1.5 mm 以上にする", strength: "must", check: "min_wall", limit: 1.5,
-          body: "部品の肉厚は 1.5 mm 以上にする。顧客の指定でも、これより薄くしない。\n## なぜ\n1.5 mm より薄いと、成形で割れや反りが出る（品質基準 QS-07）。" },
+          body: "CAD に渡す数値には必ず単位を付ける（例：{ value: 20, unit: \"mm\" }）。\n## なぜ\n数値だけだと CAD 側の既定単位で解釈され、寸法が大きく変わる事故につながる（教訓 L-013）。" },
+        { id: "R-002", kind: "absolute", title: "部品の肉厚は 1.5 mm 以上にする", strength: "must", check: "min_wall", limit: 1.5,
+          body: "部品の肉厚は 1.5 mm 以上を厳守する。顧客の指定であっても薄くしない。\n## なぜ\n1.5 mm 未満は成形時に割れや反りが出る（品質基準 QS-07）。" },
+
+        // 顧客別ルール：A 社
+        { id: "C-A-001", kind: "customer", customer: "a-corp", title: "公差は普通公差の精級（f）にする", strength: "should",
+          body: "A 社の部品は、公差指定のない寸法を普通公差の精級（f）にする（職場の既定 m より優先）。" },
+        { id: "C-A-003", kind: "customer", customer: "a-corp", title: "穴の中心間隔は 25 mm 以上にする", strength: "must", tasks: ["hole"], check: "min_hole_pitch", limit: 25,
+          body: "A 社の部品では、穴の中心どうしの間隔を 25 mm 以上にする。\n## なぜ\nA 社の組立治具の都合で、間隔が狭いと工具が入らない。" },
+        { id: "C-A-004", kind: "customer", customer: "a-corp", title: "溶接部は全周溶接を基本とする", strength: "should", tasks: ["weld"],
+          body: "A 社の構造部品は、特記がない限り強度確保のため全周溶接（すみ肉）を指定する。" },
+
+        // 顧客別ルール：B 社（全作業共通＋穴あけ・曲げ・図面で必ず表示されるように充実）
+        { id: "C-B-000", kind: "customer", customer: "b-corp", title: "公差は粗級（c）・材料記号を明記する", strength: "should",
+          body: "B 社の部品は、公差指定のない寸法を普通公差の粗級（c）とし、材質欄へ JIS 材料記号を必ず明記する。" },
+        { id: "C-B-001", kind: "customer", customer: "b-corp", title: "図面の注記は英語で記載する", strength: "should", tasks: ["drawing"],
+          body: "B 社（海外拠点向け）に提出する図面の注記・表題欄は英語で記載する。" },
+        { id: "C-B-002", kind: "customer", customer: "b-corp", title: "曲げの内側 R は板厚の 2.0 倍以上にする", strength: "must", tasks: ["bend"], check: "min_bend_r", limit: 2.0,
+          body: "B 社の板金部品は、曲げの内側 R を板厚の 2.0 倍以上にする（現場ノウハウの「板厚以上」より厳しい顧客基準）。" },
+        { id: "C-B-003", kind: "customer", customer: "b-corp", title: "穴は板の端面から 12 mm 以上離す", strength: "should", tasks: ["hole"],
+          body: "B 社の板金部品では、プレス変形を防ぐため穴の中心を端面から 12 mm 以上離して配置する。" },
+
+        // 職場のルール
         { id: "W-004", kind: "workplace", title: "公差の既定は普通公差の中級（m）", strength: "should",
-          body: "寸法に公差の指定がないときは、普通公差の中級（m）にする。顧客の指定があれば、そちらに従う。" },
-        { id: "W-005", kind: "workplace", title: "穴径は標準のドリル径から選ぶ", strength: "should", tasks: ["hole"],
-          body: "穴の径は、社内の標準ドリル径の表から選ぶ。表にない径は、理由を書いて人に確認する。" },
+          body: "寸法に公差の指定がないときは普通公差の中級（m）にする。顧客別ルールがある場合はそちらに従う。" },
+        { id: "W-005", kind: "workplace", title: "穴径は社内標準ドリル径から選ぶ", strength: "should", tasks: ["hole"],
+          body: "穴の直径は社内の標準ドリル径一覧から選択する。一覧にない径を使う場合は理由を添えて担当者へ確認する。" },
         { id: "W-006", kind: "workplace", title: "ファイル名は「部品番号-版.step」", strength: "should",
-          body: "出力するファイル名は「部品番号-版.step」（例：BR-0123-B.step）にする。" },
-        { id: "C-A-001", kind: "customer", customer: "a-corp", title: "公差は普通公差の精級（f）", strength: "should",
-          body: "A 社の部品は、公差の指定がない寸法を普通公差の精級（f）にする（職場の既定 m より優先）。" },
-        { id: "C-A-003", kind: "customer", customer: "a-corp", title: "穴の中心どうしの間隔は 25 mm 以上", strength: "must", tasks: ["hole"], check: "min_hole_pitch", limit: 25,
-          body: "A 社の部品では、穴の中心どうしの間隔を 25 mm 以上にする。\n## なぜ\nA 社の組み立て治具の都合。間隔が狭いと工具が入らない。" },
-        { id: "C-B-001", kind: "customer", customer: "b-corp", title: "図面の注記は英語で書く", strength: "should", tasks: ["drawing"],
-          body: "B 社に出す図面の注記は英語で書く。" },
-        { id: "C-B-002", kind: "customer", customer: "b-corp", title: "曲げの内側 R は板厚の 2 倍以上", strength: "should", tasks: ["bend"],
-          body: "B 社の板金部品は、曲げの内側 R を板厚の 2 倍以上にする（ノウハウの「板厚以上」より厳しい）。" },
-        { id: "K-012", kind: "knowhow", title: "面取りのあとは、面の番号を取り直す", strength: "tip", tasks: ["hole", "chamfer"],
-          body: "面取り・フィレットのあとは、cad.list_faces で面の番号を取り直してから穴をあける。" },
-        { id: "K-020", kind: "knowhow", title: "薄板の曲げは、内側の R を板厚以上に", strength: "tip", tasks: ["bend"],
-          body: "板金の曲げでは、内側の曲げ R を板厚以上にすると割れにくい。" },
-        { id: "K-031", kind: "knowhow", title: "図面の寸法は基準面から入れる", strength: "tip", tasks: ["drawing"],
-          body: "図面の寸法は、加工の基準になる面から入れると、現場で読み違えにくい。" }
+          body: "出力ファイル名は「部品番号-版.step」（例：BR-0123-B.step）の規則に統一する。" },
+        { id: "W-007", kind: "workplace", title: "塗装面の角部には C0.5 以上の面取りを入れる", strength: "should", tasks: ["chamfer", "finish"],
+          body: "塗膜の剥がれを防ぐため、塗装指定のある面と接するエッジには C0.5 以上の面取りを付ける。" },
+
+        // ノウハウ・知識
+        { id: "K-012", kind: "knowhow", title: "面取りのあとは面の番号を取り直す", strength: "tip", tasks: ["hole", "chamfer"],
+          body: "面取り・フィレット実行後は CAD 側で面 ID が振り直されるため、cad.list_faces で取り直してから穴あけを行う。" },
+        { id: "K-020", kind: "knowhow", title: "薄板の曲げは内側 R を板厚以上にする", strength: "tip", tasks: ["bend"],
+          body: "一般的な薄板の曲げ加工では、内側 R を板厚以上に設定するとクラック（割れ）を防ぎやすい。" },
+        { id: "K-031", kind: "knowhow", title: "図面の寸法は加工の基準面から記入する", strength: "tip", tasks: ["drawing"],
+          body: "図面の寸法は加工時の基準面から並列に記入すると、累積公差や現場の読み違いを防げる。" },
+        { id: "K-035", kind: "knowhow", title: "溶接前の仮付けは対称位置に入れて歪みを抑える", strength: "tip", tasks: ["weld"],
+          body: "長尺ブラケットの溶接では、熱による反りを抑えるため左右対称の順序で仮付け位置を指定する。" },
+        { id: "K-040", kind: "knowhow", title: "アルマイト処理前はタップ穴にマスキング注記を添える", strength: "tip", tasks: ["finish"],
+          body: "めねじ（タップ穴）にアルマイト皮膜が乗るとボルトが入らなくなるため、処理図面にマスキング指示を必ず追記する。" }
       ];
+
       const ORDER = ["absolute", "customer", "workplace", "knowhow"];
       const HEAD = {
         absolute: "## 絶対ルール（必ず守る。ほかのどれと食い違っても、こちらに従う）",
@@ -1236,10 +1605,15 @@ export function proposeKnowledgeUrl({ customer = "", task = "", rule = "" }) {
         workplace: "## 職場のルール（既定）",
         knowhow: "## ノウハウ（参考）"
       };
-      function buildContext(customer, task, cards) {
-        const picked = cards.filter((c) =>
-          (c.kind !== "customer" || c.customer === customer) &&
-          (!Array.isArray(c.tasks) || c.tasks.length === 0 || c.tasks.includes(task)));
+      const CUST_NAME = { "a-corp": "A 社", "b-corp": "B 社", "": "顧客の指定なし" };
+      const TASK_NAME = { hole: "穴あけ", chamfer: "面取り", bend: "曲げ", weld: "溶接・接合", finish: "塗装・表面処理", drawing: "図面出力" };
+
+      function buildContext(customer, tasksSet, cards) {
+        const picked = cards.filter((c) => {
+          const custOk = c.kind !== "customer" || (customer !== "" && c.customer === customer);
+          const taskOk = !Array.isArray(c.tasks) || c.tasks.length === 0 || c.tasks.some((t) => tasksSet.has(t));
+          return custOk && taskOk;
+        });
         picked.sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || a.id.localeCompare(b.id));
         const parts = [];
         for (const kind of ORDER) {
@@ -1248,49 +1622,98 @@ export function proposeKnowledgeUrl({ customer = "", task = "", rule = "" }) {
         }
         return { text: parts.join("\n\n"), ids: picked.map((c) => c.id), cards: picked };
       }
+
       const CHECKS = {
-        has_units: (plan) => (plan.units ? null : "単位のない数値があります（例：diameter: 20）"),
-        min_hole_pitch: (plan, limit) => (plan.holes >= 2 && plan.pitch < limit ? "穴 1 と 2 の間隔が " + plan.pitch.toFixed(1) + " mm（" + limit + " mm 以上が必要）" : null),
+        has_units: (plan) => (plan.units ? null : "単位のない数値が含まれています（例：diameter: 20）"),
+        min_hole_pitch: (plan, limit) => (plan.pitch < limit ? "穴 1 と 2 の間隔が " + plan.pitch.toFixed(1) + " mm（" + limit + " mm 以上が必要）" : null),
+        min_bend_r: (plan, limit) => (plan.bendR < limit ? "曲げ内側 R が板厚の " + plan.bendR.toFixed(1) + " 倍（" + limit.toFixed(1) + " 倍以上が必要）" : null),
         min_wall: (plan, limit) => (plan.wall < limit ? "肉厚が " + plan.wall.toFixed(1) + " mm（" + limit + " mm 以上が必要）" : null)
       };
-      const CUST_NAME = { "a-corp": "A 社", "b-corp": "B 社", "": "顧客の指定なし" };
-      const TASK_NAME = { hole: "穴あけ", bend: "曲げ", drawing: "図面" };
-      const pk = { customer: "a-corp", task: "hole" };
+
+      const pk = { customer: "a-corp", tasks: new Set(["hole"]) };
       const shelf = document.getElementById("shelf");
+
+      function formatTaskBadge(c) {
+        const tags = [];
+        if (c.customer) tags.push(CUST_NAME[c.customer]);
+        if (Array.isArray(c.tasks) && c.tasks.length) tags.push(c.tasks.map((t) => TASK_NAME[t] || t).join("・"));
+        else if (c.kind === "customer") tags.push("全作業");
+        return tags.length ? '<span class="ktask">[' + tags.join(" / ") + ']</span>' : "";
+      }
+
       shelf.innerHTML = ["absolute", "customer", "workplace", "knowhow"].map((k) =>
-        '<div class="shelf-row k-' + k + '"><div class="shelf-head">' + KIND[k].name + (k === "customer" ? "（customers/a-corp・b-corp）" : "") + '</div><div class="shelf-cards">' +
-        CARDS.filter((c) => c.kind === k).map((c) => '<span class="kcard" data-id="' + c.id + '"><b>' + c.id + "</b>" + esc(c.title) + "</span>").join("") +
+        '<div class="shelf-row k-' + k + '"><div class="shelf-head"><span>' + KIND[k].name + (k === "customer" ? "（customers/a-corp・b-corp）" : "") + '</span><span data-cnt="' + k + '"></span></div><div class="shelf-cards">' +
+        CARDS.filter((c) => c.kind === k).map((c) => '<span class="kcard" data-id="' + c.id + '"><b>' + c.id + "</b>" + esc(c.title) + formatTaskBadge(c) + "</span>").join("") +
         "</div></div>").join("");
 
+      function syncTaskButtons() {
+        document.querySelectorAll("#taskSeg .seg-btn").forEach((b) => {
+          const on = pk.tasks.has(b.dataset.v);
+          b.classList.toggle("active", on);
+          b.textContent = (on ? "☑ " : "☐ ") + TASK_NAME[b.dataset.v];
+        });
+      }
+
       function renderPack() {
-        const ctx = buildContext(pk.customer, pk.task, CARDS);
+        const ctx = buildContext(pk.customer, pk.tasks, CARDS);
         shelf.querySelectorAll(".kcard").forEach((el) => {
           const on = ctx.ids.includes(el.dataset.id);
           el.classList.toggle("on", on);
           el.classList.toggle("off", !on);
         });
+        ["absolute", "customer", "workplace", "knowhow"].forEach((k) => {
+          const total = CARDS.filter((c) => c.kind === k).length;
+          const active = ctx.cards.filter((c) => c.kind === k).length;
+          const elCnt = shelf.querySelector('[data-cnt="' + k + '"]');
+          if (elCnt) elCnt.textContent = active + " / " + total + " 枚採用";
+        });
+
         document.getElementById("packPre").innerHTML = esc(ctx.text).split("\n").map((l) => (l.startsWith("## ") ? '<span class="h2">' + l + "</span>" : l)).join("\n");
         document.getElementById("packStats").textContent = ctx.ids.length + " 枚・" + ctx.text.length + " 文字";
-        const all = buildContext("__all__", null, CARDS.map((c) => Object.assign({}, c, { tasks: [], kind: c.kind, customer: "__all__" })));
+
+        const allTasks = new Set(Object.keys(TASK_NAME));
+        const allChars = CARDS.map((c) => "### [" + c.id + "] " + c.title + "\n" + c.body).join("\n\n").length;
         const others = CARDS.filter((c) => c.kind === "customer" && c.customer !== pk.customer).length;
+        const custPicked = ctx.cards.filter((c) => c.kind === "customer").length;
+        const taskLabel = pk.tasks.size ? [...pk.tasks].map((t) => TASK_NAME[t]).join("＋") : "作業未選択（全作業共通のみ）";
         document.getElementById("compareNote").innerHTML =
-          "📊 全部入れると <strong>" + CARDS.length + " 枚・" + all.text.length + " 文字</strong>。いまは <strong>" + ctx.ids.length + " 枚</strong>だけ。" +
-          (others ? "ほかの顧客のカード <strong>" + others + " 枚</strong>は入れていません（混ざらない・見せない）。" : "");
-        // 検査
+          "📊 条件：<strong>" + CUST_NAME[pk.customer] + "</strong> × <strong>" + taskLabel + "</strong><br>" +
+          "全 <strong>" + CARDS.length + " 枚（約 " + allChars + " 文字）</strong>から、必要な <strong>" + ctx.ids.length + " 枚</strong>だけを抽出。" +
+          (pk.customer === ""
+            ? "顧客が「指定なし」のため、顧客別ルールは 0 枚（除外）になっています。"
+            : CUST_NAME[pk.customer] + " のルール <strong>" + custPicked + " 枚</strong>を採用し、他社ルール <strong>" + others + " 枚</strong>は完全に除外しています。");
+
+        // 検査シミュレーション
         const plan = {
-          holes: pk.task === "hole" ? 2 : 0,
           pitch: Number(document.getElementById("ctlPitch").value),
+          bendR: Number(document.getElementById("ctlBendR").value),
           wall: Number(document.getElementById("ctlWall").value),
           units: document.getElementById("ctlUnit").value === "1"
         };
         document.getElementById("outPitch").textContent = plan.pitch + " mm";
+        document.getElementById("outBendR").textContent = plan.bendR.toFixed(1) + " 倍";
         document.getElementById("outWall").textContent = plan.wall.toFixed(1) + " mm";
         document.getElementById("outUnit").textContent = plan.units ? "付ける" : "付けない";
+
+        // スライダーの有効・対象外ハイライト
+        const pitchActive = ctx.ids.includes("C-A-003");
+        const bendActive = ctx.ids.includes("C-B-002");
+        const setCtrlState = (wrapId, badgeId, active) => {
+          const w = document.getElementById(wrapId), b = document.getElementById(badgeId);
+          w.classList.toggle("is-active", active);
+          w.classList.toggle("is-inactive", !active);
+          b.textContent = active ? "🔍 現在の条件で検査中" : "（現在の条件では対象外）";
+        };
+        setCtrlState("wrapPitch", "badgePitch", pitchActive);
+        setCtrlState("wrapBendR", "badgeBendR", bendActive);
+        setCtrlState("wrapWall", "badgeWall", true);
+        setCtrlState("wrapUnit", "badgeUnit", true);
+
         const mustCards = CARDS.filter((c) => c.strength === "must" && c.check);
         let ng = 0;
         document.getElementById("checkList").innerHTML = mustCards.map((c) => {
           if (!ctx.ids.includes(c.id)) {
-            return '<div class="check-item skip"><span class="ci">–</span><span><strong>[' + c.id + "]</strong> " + esc(c.title) + "：束に入っていないので検査しない（" + (c.customer ? CUST_NAME[c.customer] + "の" : "") + (c.tasks ? c.tasks.map((t) => TASK_NAME[t] || t).join("・") + "の" : "") + "作業だけ）</span></div>";
+            return '<div class="check-item skip"><span class="ci">–</span><span><strong>[' + c.id + "]</strong> " + esc(c.title) + "：現在の束に含まれないため検査対象外（" + (c.customer ? CUST_NAME[c.customer] + "・" : "") + (c.tasks ? c.tasks.map((t) => TASK_NAME[t] || t).join("・") : "") + "の作業時のみ発動）</span></div>";
           }
           const msg = CHECKS[c.check](plan, c.limit);
           if (msg) ng++;
@@ -1298,31 +1721,57 @@ export function proposeKnowledgeUrl({ customer = "", task = "", rule = "" }) {
         }).join("");
         const v = document.getElementById("verdict");
         v.className = "verdict " + (ng ? "ng" : "ok");
-        v.textContent = ng ? "✕ " + ng + " 件の違反 → AI に差し戻す" : "✓ 合格 → CAD を動かす";
+        v.textContent = ng ? "✕ " + ng + " 件のルール違反 → CAD 実行をブロックし AI へ差し戻す" : "✓ 全検査に合格 → CAD を安全に実行";
       }
-      function bindSeg(id, key) {
-        document.querySelectorAll("#" + id + " .seg-btn").forEach((b) => b.addEventListener("click", () => {
-          document.querySelectorAll("#" + id + " .seg-btn").forEach((x) => x.classList.remove("active"));
-          b.classList.add("active");
-          pk[key] = b.dataset.v;
-          renderPack();
-        }));
-      }
-      bindSeg("custSeg", "customer");
-      bindSeg("taskSeg", "task");
-      ["ctlPitch", "ctlWall", "ctlUnit"].forEach((id) => document.getElementById(id).addEventListener("input", renderPack));
+
+      document.querySelectorAll("#custSeg .seg-btn").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll("#custSeg .seg-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        pk.customer = b.dataset.v;
+        renderPack();
+      }));
+      document.querySelectorAll("#taskSeg .seg-btn").forEach((b) => b.addEventListener("click", () => {
+        const v = b.dataset.v;
+        if (pk.tasks.has(v)) pk.tasks.delete(v); else pk.tasks.add(v);
+        syncTaskButtons();
+        renderPack();
+      }));
+      document.getElementById("taskAllBtn").addEventListener("click", () => {
+        Object.keys(TASK_NAME).forEach((k) => pk.tasks.add(k));
+        syncTaskButtons(); renderPack();
+      });
+      document.getElementById("taskResetBtn").addEventListener("click", () => {
+        pk.tasks.clear(); pk.tasks.add("hole");
+        syncTaskButtons(); renderPack();
+      });
+      document.getElementById("presetNgBtn").addEventListener("click", () => {
+        document.getElementById("ctlPitch").value = "18";
+        document.getElementById("ctlBendR").value = "1.0";
+        document.getElementById("ctlWall").value = "1.2";
+        document.getElementById("ctlUnit").value = "0";
+        renderPack();
+      });
+      document.getElementById("presetOkBtn").addEventListener("click", () => {
+        document.getElementById("ctlPitch").value = "30";
+        document.getElementById("ctlBendR").value = "2.5";
+        document.getElementById("ctlWall").value = "2.0";
+        document.getElementById("ctlUnit").value = "1";
+        renderPack();
+      });
+      ["ctlPitch", "ctlBendR", "ctlWall", "ctlUnit"].forEach((id) => document.getElementById(id).addEventListener("input", renderPack));
+      syncTaskButtons();
       renderPack();
 
       /* =================================================================
          STEP 4：ぶつかったら
       ================================================================= */
       const CLASHES = [
-        { left: { k: "workplace", t: "公差 m", s: "職場のルール W-004" }, right: { k: "customer", t: "公差 f", s: "A 社のルール C-A-001" }, lose: "left", mode: "go",
-          result: "<strong>A 社の f が勝ちます。</strong>顧客別ルールは、職場の既定値を上書きしてよい。A 社の仕事では f、ほかの顧客の仕事では m のまま。" },
-        { left: { k: "customer", t: "肉厚 1.2 mm", s: "顧客の指定" }, right: { k: "absolute", t: "肉厚 1.5 mm 以上", s: "絶対ルール R-002" }, lose: "left", mode: "bounce",
-          result: "<strong>絶対ルールの壁ではね返ります。</strong>AI は 1.2 mm にせず、作業を止めて人に確認します。たとえ AI が 1.2 mm の計画を出しても、検査（<code>min_wall</code>）が止めます。" },
-        { left: { k: "knowhow", t: "内側 R ≧ 板厚", s: "ノウハウ K-020" }, right: { k: "customer", t: "内側 R ≧ 板厚 × 2", s: "B 社のルール C-B-002" }, lose: "left", mode: "go",
-          result: "<strong>B 社の「板厚 × 2」が勝ちます。</strong>ノウハウは参考。顧客の指定のほうが強く、この例では、より厳しい値になります。" }
+        { left: { k: "workplace", t: "公差 m（既定）", s: "職場のルール W-004" }, right: { k: "customer", t: "公差 f（個別指定）", s: "A 社のルール C-A-001" }, lose: "left", mode: "go",
+          result: "<strong>A 社の公差 f が優先されます。</strong>顧客別ルールは職場の既定値を上書きできます。A 社の仕事では精級（f）、ほかの案件では既定の中級（m）が維持されます。" },
+        { left: { k: "customer", t: "肉厚 1.2 mm", s: "顧客からの要望" }, right: { k: "absolute", t: "肉厚 1.5 mm 以上", s: "絶対ルール R-002" }, lose: "left", mode: "bounce",
+          result: "<strong>絶対ルールの壁でブロックされます。</strong>AI は 1.2 mm に従わず作業を止めて担当者へ確認します。仮に AI が 1.2 mm の計画を出しても、コード検査（<code>min_wall</code>）が確実に止めます。" },
+        { left: { k: "knowhow", t: "内側 R ≧ 板厚", s: "現場ノウハウ K-020" }, right: { k: "customer", t: "内側 R ≧ 板厚 × 2.0", s: "B 社のルール C-B-002" }, lose: "left", mode: "go",
+          result: "<strong>B 社の「板厚 × 2.0」が優先されます。</strong>ノウハウはあくまで一般的な参考値であり、顧客別ルールの基準が優先適用されます。" }
       ];
       let clashIdx = 0;
       const clashBox = document.getElementById("clashBox");
@@ -1331,7 +1780,7 @@ export function proposeKnowledgeUrl({ customer = "", task = "", rule = "" }) {
         const chip = (side) => '<div class="clash-chip k-' + c[side].k + " " + side + (played && c.lose === side ? " lose" : "") + '">' + esc(c[side].t) + "<small>" + esc(c[side].s) + "</small></div>";
         clashBox.className = "clash" + (played ? " " + c.mode : "");
         clashBox.innerHTML = chip("left") + '<span class="clash-vs">⇔</span>' + chip("right");
-        document.getElementById("clashResult").innerHTML = played ? c.result : "「▶ ぶつける」を押すと、どちらが勝つかが分かります。";
+        document.getElementById("clashResult").innerHTML = played ? c.result : "「▶ ルールをぶつける」を押すと、優先順位の判定結果が表示されます。";
       }
       document.querySelectorAll("#clashTabs .sel-btn").forEach((b) => b.addEventListener("click", () => {
         document.querySelectorAll("#clashTabs .sel-btn").forEach((x) => x.classList.remove("active"));
@@ -1347,7 +1796,7 @@ export function proposeKnowledgeUrl({ customer = "", task = "", rule = "" }) {
       renderClash(false);
 
       /* =================================================================
-         STEP 5：入れ方の流れ（コマ送り）
+         STEP 5：入れ方の流れ（意味のある状態演出付きコマ送り）
       ================================================================= */
       const ACTORS = [
         { id: "sales", ic: "🧑‍💼", name: "営業" },
@@ -1362,45 +1811,56 @@ export function proposeKnowledgeUrl({ customer = "", task = "", rule = "" }) {
       const A = (s) => '<span class="c-add">' + s + "</span>";
       const R = (s) => '<span class="c-del">' + s + "</span>";
       const Wn = (s) => '<span class="c-warn">' + s + "</span>";
-      const beforeIds = buildContext("a-corp", "hole", CARDS).ids;
-      const afterIds = buildContext("a-corp", "hole", CARDS.concat([{ id: "C-A-004", kind: "customer", customer: "a-corp", title: "穴は板の端から 10 mm 以上離す", strength: "should", tasks: ["hole"], body: "" }])).ids;
+      const holeSet = new Set(["hole"]);
+      const beforeIds = buildContext("a-corp", holeSet, CARDS).ids;
+      const afterIds = buildContext("a-corp", holeSet, CARDS.concat([{ id: "C-A-005", kind: "customer", customer: "a-corp", title: "穴は板の端から 10 mm 以上離す", strength: "should", tasks: ["hole"], body: "" }])).ids;
       const FRAMES = [
-        { on: ["sales", "issue"], from: "🧑‍💼 営業", to: "📝 Issue #61", what: "フォームに書く",
-          title: "① 営業がフォームに書く", text: "A 社との打ち合わせで、新しい決まりが分かりました。Git を知らない営業も、Issue のフォームなら書けます。",
-          count: ["提案", "1 件"], head: "Issue #61（フォームの中身）",
-          code: "種類：顧客別ルール\n顧客：a-corp\n効く作業：hole\nルール：A 社の部品では、穴の中心を板の端から 10 mm 以上離す。\nなぜ：端に近いと、A 社のプレスで割れる（2026-11 の打ち合わせ）" },
-        { on: ["issue", "pr"], from: "📝 Issue #61", to: "🔀 PR #62", what: "カードにする",
-          title: "② カードの PR にする", text: "担当者か AI（Issue の担当に Copilot を割り当てるなど）が、フォームの中身を 1 枚のカードにして PR を出します。ところが、置き場所を間違えました。",
-          count: ["足したカード", "1 枚"], head: "PR #62 で足したファイル",
-          code: Wn("knowledge/customers/b-corp/C-A-004-edge.md") + "  " + D("← a-corp ではなく b-corp に置いてしまった") +
-            "\n---\nid: C-A-004\nkind: customer\ncustomer: a-corp\ntitle: 穴は板の端から 10 mm 以上離す\nstrength: should\ntasks: [hole]\nsource: Issue #61\nowner: sales-a\nupdated: 2026-12-03\n---\nA 社の部品では、穴の中心を板の端から 10 mm 以上離す。" },
-        { on: ["pr", "lint"], from: "🔀 PR #62", to: "🤖 knowledge-check", what: "書き方を確かめる",
-          title: "③ 自動チェックが止める", text: "PR ごとに lint が走り、置き場所と <code>customer:</code> が合わないことを見つけて、PR を止めます。中身を人が読む前に、書き方の誤りが分かります。",
-          count: ["エラー", "1 件"], head: "knowledge-check の結果",
-          code: D("$ node scripts/lint-knowledge.mjs") + "\n" + R("エラー: knowledge/customers/b-corp/C-A-004-edge.md: customer: a-corp とフォルダ名が合いません") + "\nカード 13 枚、エラー 1 件、注意 0 件\n" + R("✕ 必須のチェックが失敗 → マージできない") },
-        { on: ["pr", "lint"], from: "🔀 PR #62", to: "🤖 knowledge-check", what: "直してもう一度",
-          title: "④ 直して、もう一度", text: "ファイルを正しい場所に移します。lint もテスト（A 社の束に A 社のルールが入り、B 社のルールは入らない）も合格しました。",
-          count: ["エラー", "0 件"], head: "直したあとの結果",
-          code: D("$ git mv knowledge/customers/b-corp/C-A-004-edge.md knowledge/customers/a-corp/") + "\n" + D("$ node scripts/lint-knowledge.mjs") + "\n" + A("カード 13 枚、エラー 0 件、注意 0 件") + "\n" + D("$ node --test tests/*.test.mjs") + "\n" + A("# pass 2\n# fail 0") },
-        { on: ["owner", "pr"], from: "✅ A 社の担当（sales-a）", to: "🔀 PR #62", what: "中身を承認",
-          title: "⑤ A 社の担当が承認する", text: "<code>CODEOWNERS</code> で、<code>knowledge/customers/a-corp/</code> の変更には A 社の担当の承認が要ります。中身が正しいかは、お客様を知る人が決めます。",
-          count: ["承認", "1 件"], head: ".github/CODEOWNERS（該当する行）",
-          code: "/knowledge/                     @my-org/design-leads\n" + A("/knowledge/customers/a-corp/    @my-org/sales-a") + "  " + D("← この行が効く") + "\n\n" + A("✓ @my-org/sales-a approved these changes") },
-        { on: ["kn", "ai"], from: "🗄️ knowledge/", to: "🧠 AI", what: "次の実行から 1 束に",
-          title: "⑥ マージ → 次の実行から効く", text: "マージされたカードは、次の実行から、A 社の穴あけのときだけ 1 束に入ります。アプリの作り直しも、スキルの書き換えも要りません。",
-          count: ["A 社 × 穴あけの束", beforeIds.length + " 枚 → " + afterIds.length + " 枚"], head: "A 社 × 穴あけで渡すカード",
-          code: D("前：") + beforeIds.join(" ") + "\n" + D("後：") + afterIds.map((id) => (id === "C-A-004" ? A(id) : id)).join(" ") + "\n\n" + D("B 社 × 穴あけの束（C-A-004 は入らない）：") + buildContext("b-corp", "hole", CARDS).ids.join(" ") }
+        { on: ["sales", "issue"], err: [], mode: "", from: "🧑‍💼 営業担当", to: "📝 Issue #61", packet: "📩 フォームからルール提案を送信",
+          title: "① 営業が専用フォームから提案する", text: "A 社との打ち合わせで新しい制約が分かりました。Git の操作を知らない営業担当でも、Web 上の Issue フォームに必要事項を入力するだけで提案できます。",
+          count: ["新規提案", "1 件"], head: "Issue #61（フォームから投稿された内容）",
+          code: "種類：顧客別ルール\n顧客：a-corp\n効く作業：hole\nルール：A 社の部品では、穴の中心を板の端から 10 mm 以上離す。\nなぜ：端に近いと A 社のプレスで割れるため（2026-11 打ち合わせ）" },
+        { on: ["issue", "pr"], err: [], mode: "", from: "📝 Issue #61", to: "🔀 PR #62", packet: "📄 カード化 → PR #62 を作成（※配置先を誤記）",
+          title: "② カード形式にして PR を作成する", text: "開発担当または AI（Copilot 等）が、提案内容を 1 枚のカードファイルに変換して PR #62 を出します。この例では、うっかり <code>a-corp/</code> ではなく <code>b-corp/</code> フォルダに置いてしまいました。",
+          count: ["追加ファイル", "1 枚"], head: "PR #62 で追加されたカード",
+          code: Wn("knowledge/customers/b-corp/C-A-005-edge.md") + "  " + D("← a-corp ではなく b-corp へ誤配置！") +
+            "\n---\nid: C-A-005\nkind: customer\ncustomer: a-corp\ntitle: 穴は板の端から 10 mm 以上離す\nstrength: should\ntasks: [hole]\nsource: Issue #61\nowner: sales-a\nupdated: 2026-12-03\n---\nA 社の部品では、穴の中心を板の端から 10 mm 以上離す。" },
+        { on: ["pr"], err: ["lint"], mode: "is-block", from: "🔀 PR #62", to: "🛡️ 自動チェック", packet: "🚫 フォルダ名不一致を検知 → マージをブロック！",
+          title: "③ 自動チェック（lint）が誤りを検知して止める", text: "PR が作られると自動で <code>lint-knowledge.mjs</code> が実行され、「<code>customer: a-corp</code> なのに <code>b-corp/</code> に置かれている」不整合を検知してマージを停止します。人がレビューする前に機械がミスを食い止めます。",
+          count: ["自動チェック結果", "エラー 1 件（停止）"], head: "knowledge-check（CI）の実行ログ",
+          code: D("$ node scripts/lint-knowledge.mjs") + "\n" + R("エラー: knowledge/customers/b-corp/C-A-005-edge.md: customer: a-corp とフォルダ名が合いません") + "\nカード 19 枚、エラー 1 件、注意 0 件\n" + R("✕ 必須チェックが失敗 → マージ不可（ブロック中）") },
+        { on: ["pr", "lint"], err: [], mode: "is-pass", from: "🔀 PR #62（修正済）", to: "🤖 自動チェック", packet: "✅ a-corp/ へ移動 → lint・テストすべて合格！",
+          title: "④ 正しいフォルダへ移動し、自動チェックに合格", text: "指摘に従ってファイルを <code>knowledge/customers/a-corp/</code> へ移動すると、lint と自動テスト（A 社の束に入り、B 社には混ざらない検証）がすべて合格します。",
+          count: ["自動チェック結果", "エラー 0 件（合格）"], head: "修正後の検証ログ",
+          code: D("$ git mv knowledge/customers/b-corp/C-A-005-edge.md knowledge/customers/a-corp/") + "\n" + D("$ node scripts/lint-knowledge.mjs") + "\n" + A("カード 19 枚、エラー 0 件、注意 0 件") + "\n" + D("$ node --test tests/*.test.mjs") + "\n" + A("# pass 2 / # fail 0（チェック通過）") },
+        { on: ["owner", "pr"], err: [], mode: "is-pass", from: "✅ A 社の担当（sales-a）", to: "🔀 PR #62", packet: "Stamp: ✓ Approved（担当者が内容を承認）",
+          title: "⑤ 顧客担当者がルールの妥当性を承認する", text: "<code>CODEOWNERS</code> の設定により、<code>knowledge/customers/a-corp/</code> の変更には A 社担当（<code>sales-a</code>）の承認が必須になります。内容が業務上正しいかを責任者が最終確認します。",
+          count: ["承認ステータス", "Approved（1 / 1）"], head: ".github/CODEOWNERS の適用箇所",
+          code: "/knowledge/                     @my-org/design-leads\n" + A("/knowledge/customers/a-corp/    @my-org/sales-a") + "  " + D("← 自動で承認者を指定") + "\n\n" + A("✓ @my-org/sales-a approved these changes") },
+        { on: ["kn", "ai"], err: [], mode: "is-pass", from: "🗄️ knowledge/", to: "🧠 AI（渡す 1 束）", packet: "🎉 [C-A-005] が次回の A 社×穴あけから自動適用！",
+          title: "⑥ マージ完了 → 次の実行から自動で効き始める", text: "PR がマージされると、次の実行からアプリが自動的に <code>[C-A-005]</code> を A 社×穴あけの束へ組み込みます。アプリのコード改修やスキルの書き換えは一切不要です。",
+          count: ["A 社 × 穴あけの束", beforeIds.length + " 枚 → " + afterIds.length + " 枚"], head: "次回の実行で AI に渡されるカード ID",
+          code: D("反映前：") + beforeIds.join(" ") + "\n" + D("反映後：") + afterIds.map((id) => (id === "C-A-005" ? A(id) : id)).join(" ") + "\n\n" + D("B 社 × 穴あけの束（影響なし）：") + buildContext("b-corp", holeSet, CARDS).ids.join(" ") }
       ];
+
       let frame = 0, fTimer = null;
       const actorStrip = document.getElementById("actorStrip");
       actorStrip.innerHTML = ACTORS.map((a) => '<div class="actor" data-id="' + a.id + '"><span class="a-ic">' + a.ic + "</span>" + a.name + "</div>").join("");
       const fDots = document.getElementById("fDots");
       fDots.innerHTML = FRAMES.map((_, i) => '<button type="button" class="fdot" data-f="' + i + '" aria-label="コマ ' + (i + 1) + '">' + "①②③④⑤⑥"[i] + "</button>").join("");
+
       function renderFrame() {
         const f = FRAMES[frame];
-        actorStrip.querySelectorAll(".actor").forEach((n) => n.classList.toggle("on", f.on.includes(n.dataset.id)));
+        actorStrip.querySelectorAll(".actor").forEach((n) => {
+          n.classList.toggle("on", f.on.includes(n.dataset.id));
+          n.classList.toggle("err", f.err.includes(n.dataset.id));
+        });
         fDots.querySelectorAll(".fdot").forEach((d, i) => { d.classList.toggle("active", i === frame); d.classList.toggle("done", i < frame); });
-        document.getElementById("hop").innerHTML = "<span>" + f.from + '</span><div class="hop-line"><span class="hop-what">' + f.what + '</span><span class="hop-dot"></span></div><span>' + f.to + "</span>";
+        const hop = document.getElementById("hop");
+        hop.className = "hop-stage" + (f.mode ? " " + f.mode : "");
+        hop.innerHTML =
+          '<span class="hop-node">' + f.from + '</span>' +
+          '<div class="hop-track"><div class="hop-rail"></div><span class="hop-packet">' + esc(f.packet) + '</span></div>' +
+          '<span class="hop-node">' + f.to + '</span>';
         document.getElementById("frameText").innerHTML = "<h4>" + f.title + "</h4><p>" + f.text + '</p><span class="count-chip">' + f.count[0] + '：<span class="cc-n">' + f.count[1] + "</span></span>";
         document.getElementById("frameData").innerHTML = '<div class="data-head">📄 実際のデータ：' + f.head + '</div><pre class="data-pane">' + f.code + "</pre>";
         document.getElementById("fPrev").disabled = frame === 0;
@@ -1413,45 +1873,104 @@ export function proposeKnowledgeUrl({ customer = "", task = "", rule = "" }) {
         if (fTimer) { stopAuto(); return; }
         if (frame === FRAMES.length - 1) frame = 0;
         renderFrame();
-        document.getElementById("fAuto").textContent = "⏸ 止める";
+        document.getElementById("fAuto").textContent = "⏸ 一時停止";
         fTimer = setInterval(() => { if (frame >= FRAMES.length - 1) { stopAuto(); return; } frame++; renderFrame(); }, 3800);
       });
       fDots.querySelectorAll(".fdot").forEach((d) => d.addEventListener("click", () => { stopAuto(); frame = Number(d.dataset.f); renderFrame(); }));
       renderFrame();
 
       /* =================================================================
-         STEP 6：段階
+         STEP 6：段階（連動アーキテクチャ図＋見やすい解説カード）
       ================================================================= */
       const STAGES = [
-        { img: "assets/ki-09-growth.svg", alt: "Gitのマークダウン→手元の索引→共有DBと管理画面→クラウドと検索",
-          title: "① Git の Markdown（ここから）", badge: "追加のサーバーなし",
-          m: [["置き場所", "knowledge/ の Markdown"], ["正本", "Markdown"], ["選び方", "build-context.mjs"], ["承認", "PR ＋ CODEOWNERS"]],
-          point: "・1 ルール 1 カード<br>・lint とテストを PR の必須チェックに<br>・数百枚まではこれで十分", next: "・ノウハウが数百枚を超え、言葉で探したい<br>・作業の種類だけでは絞りきれない" },
-        { img: "assets/ki-09-growth.svg", alt: "手元の索引：MarkdownからSQLiteを作る",
-          title: "② 手元の索引（SQLite）", badge: "正本は Markdown のまま",
-          m: [["置き場所", "Markdown ＋ SQLite"], ["正本", "Markdown（索引は作り直せる）"], ["選び方", "ルールは同じ。ノウハウは全文検索も"], ["承認", "同じ"]],
-          point: "・起動時に Markdown を SQLite に書き写すだけ<br>・FTS5 で全文検索<br>・<code>search_knowhow()</code> を AI のツールに", next: "・Git を使わない書き手が多い<br>・顧客ごとに見てよい人を分けたい<br>・履歴と承認を画面で見たい" },
-        { img: "assets/ki-10-rules-vs-search.svg", alt: "ルールは鍵で選ぶと毎回同じ。似たもの検索は言い方で変わり、ルールが抜けることもある",
-          title: "③ 共有 DB ＋ 管理画面", badge: "正本が DB に移る",
-          m: [["置き場所", "社内の DB（例：PostgreSQL）"], ["正本", "DB"], ["選び方", "同じ条件を SQL で"], ["承認", "管理画面の承認の流れ"]],
-          point: "・A 社の担当は A 社のカードだけ見る・書く<br>・検査のコード（checks.mjs）は Git に残す<br>・ルールは検索に任せない（右の図）", next: "・拠点・部署・社外の利用者が増えた<br>・SSO・監査ログ・バックアップを会社の基準で" },
-        { img: "assets/ki-10-rules-vs-search.svg", alt: "ルールは鍵で選び、ノウハウは似たものを探す",
-          title: "④ クラウド ＋ 検索", badge: "ノウハウは似たもの検索も",
-          m: [["置き場所", "クラウドの DB"], ["正本", "DB"], ["選び方", "ルールは鍵、ノウハウは似たもの検索（pgvector など）"], ["配り方", "MCP：リソースで注入、ツールで検索"]],
-          point: "・MCP のリソース（アプリが渡す）＝ルールの注入<br>・MCP のツール（AI が呼ぶ）＝ノウハウの検索<br>・検索の結果もテストで確かめる", next: "・見せてはいけない情報の権限を先に決める<br>・常に動くサーバーと検索の計算に費用がかかる" }
+        {
+          short: "① Git の Markdown", sub: "出発点（数十〜数百枚）",
+          title: "段階 ①：Git の Markdown カードだけで始める", badge: "追加サーバー不要",
+          nodes: [
+            { lbl: "① 保管場所（正本）", val: "knowledge/（Markdown）", desc: "1 ルール 1 ファイルで Git 管理", changed: false },
+            { lbl: "② 選び方・探し方", val: "build-context.mjs", desc: "顧客・作業の鍵で毎回自動抽出", changed: false },
+            { lbl: "③ AI への渡し方", val: "プロンプトへ自動注入", desc: "選んだカード束を強い順に差し込む", changed: false },
+            { lbl: "④ 承認・チェック", val: "PR ＋ lint ＋ CODEOWNERS", desc: "自動検証と担当者のレビューで保護", changed: false }
+          ],
+          summary: "追加のサーバーやクラウド契約なしで、今日から始められる最小構成です。ルールが数百枚程度までなら、この形だけで十分に高品質な運用が回ります。",
+          point: "・1 ルール 1 カード形式で棚を整備し、lint とテストを PR の必須チェックにする<br>・アプリ側には <code>build-context.mjs</code> と <code>checks.mjs</code> を組み込むだけ<br>・Git の履歴がそのまま監査ログになる",
+          next: "・ノウハウが数百枚を超えて「作業名だけでは絞りきれない」と感じたとき<br>・過去の似た事例をキーワードで全文検索したくなったとき"
+        },
+        {
+          short: "② 手元の索引（SQLite）", sub: "ノウハウの全文検索を追加",
+          title: "段階 ②：手元の索引（SQLite FTS5）でノウハウを検索可能にする", badge: "正本は Markdown のまま",
+          nodes: [
+            { lbl: "① 保管場所（正本）", val: "Markdown ＋ 手元 SQLite", desc: "起動時に Markdown から索引を自動生成", changed: true },
+            { lbl: "② 選び方・探し方", val: "ルール＝鍵 ／ ノウハウ＝全文検索", desc: "SQLite FTS5 でキーワード検索を追加", changed: true },
+            { lbl: "③ AI への渡し方", val: "注入 ＋ search_knowhow()", desc: "AI が必要時に呼べる検索ツールを併用", changed: true },
+            { lbl: "④ 承認・チェック", val: "PR ＋ CODEOWNERS（変更なし）", desc: "登録・承認フローはそのまま維持", changed: false }
+          ],
+          summary: "正本は Git の Markdown のまま変えず、アプリ起動時に手元の SQLite へ自動インデックスを作成する段階です。壊れても Markdown から一瞬で再構築できます。",
+          point: "・ルール（絶対・職場・顧客別）は変わらず「鍵で選んで 100% 注入」を維持<br>・件数が増えたノウハウだけを <code>search_knowhow()</code> ツールで AI に検索させる<br>・サーバー構築不要で、ローカルアプリのまま高速検索を実現",
+          next: "・Git に慣れていない営業・現場の登録者が増えてきたとき<br>・A 社担当に B 社ルールを見せないなど、顧客別の閲覧権限制御が必要になったとき"
+        },
+        {
+          short: "③ 共有 DB ＋ 管理画面", sub: "権限分離・Web 承認フロー",
+          title: "段階 ③：社内共有 DB と管理画面へ移行し、権限・履歴を一元管理", badge: "正本が DB へ移行",
+          nodes: [
+            { lbl: "① 保管場所（正本）", val: "社内 DB（PostgreSQL 等）", desc: "カードの全項目をテーブルへそのまま移行", changed: true },
+            { lbl: "② 選び方・探し方", val: "SQL の WHERE 条件で抽出", desc: "ルールは厳密一致、検索に任せない", changed: true },
+            { lbl: "③ AI への渡し方", val: "社内 API → 注入＆検索", desc: "利用者の閲覧権限に合うカードだけ取得", changed: false },
+            { lbl: "④ 承認・チェック", val: "管理画面の承認ワークフロー", desc: "顧客別の閲覧・編集権限と変更履歴を管理", changed: true }
+          ],
+          summary: "「誰に何を見せてよいか（権限分離）」と「非エンジニアでも直接編集・承認できる管理画面」が必要になったときの段階です。カードの項目構造はそのまま DB の列になります。",
+          point: "・A 社の担当者は A 社のカードだけを閲覧・編集できるように権限制御<br>・検査プログラム（<code>checks.mjs</code>）自体はコードなので Git 管理に残し、閾値（<code>limit</code>）だけ DB から読む<br>・ルール抽出は検索スコア任せにせず、必ず SQL の条件（鍵）で確定抽出する",
+          next: "・複数拠点・部署や社外パートナーにもアプリを展開するとき<br>・全社基準の SSO ログイン、監査ログ、自動バックアップが求められたとき"
+        },
+        {
+          short: "④ クラウド ＋ 類似検索", sub: "全社展開・MCP 知識サーバー",
+          title: "段階 ④：クラウド基盤＋ベクトル類似検索（MCP 知識サーバー化）", badge: "全社・マルチアプリ対応",
+          nodes: [
+            { lbl: "① 保管場所（正本）", val: "クラウドマネージド DB", desc: "SSO・監査ログ・自動バックアップ対応", changed: true },
+            { lbl: "② 選び方・探し方", val: "ルール＝鍵 ／ ノウハウ＝類似検索", desc: "pgvector 等で言い回しが違ってもヒット", changed: true },
+            { lbl: "③ AI への渡し方", val: "MCP（リソース注入 ＋ ツール検索）", desc: "複数の AI アプリから共通知識を参照", changed: true },
+            { lbl: "④ 承認・チェック", val: "管理画面 ＋ 検索精度テスト", desc: "検索結果の品質も継続的に自動検証", changed: false }
+          ],
+          summary: "複数拠点や複数アプリで同じ知識基盤を共有する最終形です。MCP サーバー化すれば、ルールは「リソース（アプリ制御の注入）」、ノウハウは「ツール（AI による類似検索）」として綺麗に配信できます。",
+          point: "・言い回しが多少異なっても関連ノウハウを見つけられるベクトル検索を追加<br>・それでも絶対ルール・顧客別ルールは必ず「鍵による厳密抽出＋コード検査」を維持<br>・「この依頼で狙ったノウハウが上位に来るか」を評価テストで継続検証",
+          next: "・社外秘の顧客条件が別顧客へ漏れないよう、権限境界を最優先で設計する<br>・常時稼働サーバーと検索計算のランニングコストを見極めてから導入する"
+        }
       ];
+
       function renderStage(i) {
         const s = STAGES[i];
-        const img = document.getElementById("stageImg");
-        img.src = s.img; img.alt = s.alt;
+        document.querySelectorAll("#stageTabs .sel-btn").forEach((x) => x.classList.toggle("active", Number(x.dataset.st) === i));
+        const ladderHtml =
+          '<div class="stage-ladder">' +
+            STAGES.map((st, idx) =>
+              '<button type="button" class="ladder-step' + (idx === i ? " current" : idx < i ? " passed" : "") + '" data-st="' + idx + '">' +
+                '<strong>' + st.short + '</strong>' + st.sub +
+              '</button>'
+            ).join("") +
+          '</div>';
+        const archHtml =
+          '<div class="arch-flow">' +
+            s.nodes.map((n) =>
+              '<div class="arch-node' + (n.changed ? " changed" : "") + '">' +
+                '<span class="arch-lbl"><span>' + n.lbl + '</span>' + (n.changed ? '<span class="arch-new">★ ここで進化</span>' : '') + '</span>' +
+                '<span class="arch-val">' + n.val + '</span>' +
+                '<span class="arch-desc">' + n.desc + '</span>' +
+              '</div>'
+            ).join("") +
+          '</div>';
+        const coreBar =
+          '<div class="stage-core-bar"><strong>🔒 全段階で変えない芯：</strong>4 種類の分類・カードの項目構造・優先順位（絶対 ＞ 顧客別 ＞ 職場 ＞ ノウハウ）・「ルールは鍵で抽出し、must はコードで検査」</div>';
+
+        const vis = document.getElementById("stageVisual");
+        vis.innerHTML = ladderHtml + archHtml + coreBar;
+        vis.querySelectorAll(".ladder-step").forEach((b) => b.addEventListener("click", () => renderStage(Number(b.dataset.st))));
+
         document.getElementById("stageDetail").innerHTML =
           '<div class="opt-top"><h4 style="margin:0;font-size:1.05rem;">' + s.title + '</h4><span class="opt-badge">' + s.badge + "</span></div>" +
-          '<div class="metric-row" style="margin-top:0;">' + s.m.map((x) => '<div class="metric-box"><span class="ml">' + x[0] + '</span><span class="mv">' + x[1] + "</span></div>").join("") + "</div>" +
-          '<div class="opt-cols"><div class="opt-col"><strong>🔄 この段階のポイント</strong>' + s.point + '</div><div class="opt-col"><strong>' + (i < 3 ? "▶ 次へ進む合図" : "⚠ 気をつけること") + "</strong>" + s.next + "</div></div>";
+          '<p style="margin:0 0 10px;font-size:0.88rem;color:var(--ink-sub);line-height:1.68;">' + s.summary + "</p>" +
+          '<div class="opt-cols"><div class="opt-col"><strong>🔄 この段階のポイント</strong>' + s.point + '</div><div class="opt-col"><strong>' + (i < 3 ? "▶ 次の段階へ進む合図" : "⚠️ 運用時に気をつけること") + "</strong>" + s.next + "</div></div>";
       }
       document.querySelectorAll("#stageTabs .sel-btn").forEach((b) => b.addEventListener("click", () => {
-        document.querySelectorAll("#stageTabs .sel-btn").forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
         renderStage(Number(b.dataset.st));
       }));
       renderStage(0);

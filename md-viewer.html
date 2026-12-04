@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ドキュメントビューア — agent-study</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-sub: #334155;
+      --ink-muted: #64748b;
+
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+
+      --note: #1d4ed8;     --note-bg: #eff6ff;     --note-bd: #bfdbfe;
+      --tip: #047857;      --tip-bg: #ecfdf5;      --tip-bd: #a7f3d0;
+      --imp: #6d28d9;      --imp-bg: #f5f3ff;      --imp-bd: #ddd6fe;
+      --warn: #b45309;     --warn-bg: #fffbeb;     --warn-bd: #fde68a;
+      --caut: #be123c;     --caut-bg: #fff1f2;     --caut-bd: #fecdd3;
+
+      --card-shadow: 0 4px 24px -8px rgba(15, 23, 42, 0.08);
+      --btn-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+      --font-mono: "Cascadia Code", "Fira Code", Consolas, monospace;
+    }
+
+    [data-guide="knowledge-share"] {
+      --accent: #9d174d; --accent-hover: #831843; --accent-soft: #fdf2f8; --accent-border: #f9a8d4;
+    }
+    [data-guide="info-visualize"] {
+      --accent: #a21caf; --accent-hover: #86198f; --accent-soft: #fdf4ff; --accent-border: #f0abfc;
+    }
+    [data-guide="knowledge-input"] {
+      --accent: #4d7c0f; --accent-hover: #3f6212; --accent-soft: #f7fee7; --accent-border: #bef264;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --ink: #f8fafc;
+      --ink-sub: #cbd5e1;
+      --ink-muted: #94a3b8;
+
+      --accent: #60a5fa;
+      --accent-hover: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-border: rgba(96, 165, 250, 0.36);
+
+      --note: #60a5fa;     --note-bg: rgba(59, 130, 246, 0.14);  --note-bd: rgba(96, 165, 250, 0.35);
+      --tip: #34d399;      --tip-bg: rgba(16, 185, 129, 0.14);   --tip-bd: rgba(52, 211, 153, 0.35);
+      --imp: #a78bfa;      --imp-bg: rgba(139, 92, 246, 0.14);   --imp-bd: rgba(167, 139, 250, 0.35);
+      --warn: #fbbf24;     --warn-bg: rgba(245, 158, 11, 0.14);  --warn-bd: rgba(251, 191, 36, 0.35);
+      --caut: #fb7185;     --caut-bg: rgba(244, 63, 94, 0.14);   --caut-bd: rgba(251, 113, 133, 0.35);
+
+      --card-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.5);
+      --btn-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+    [data-theme="dark"][data-guide="knowledge-share"] {
+      --accent: #f472b6; --accent-hover: #ec4899; --accent-soft: rgba(236, 72, 153, 0.16); --accent-border: rgba(244, 114, 182, 0.38);
+    }
+    [data-theme="dark"][data-guide="info-visualize"] {
+      --accent: #e879f9; --accent-hover: #d946ef; --accent-soft: rgba(217, 70, 239, 0.16); --accent-border: rgba(232, 121, 249, 0.38);
+    }
+    [data-theme="dark"][data-guide="knowledge-input"] {
+      --accent: #a3e635; --accent-hover: #84cc16; --accent-soft: rgba(132, 204, 22, 0.16); --accent-border: rgba(163, 230, 53, 0.38);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: var(--font-sans); font-size: 16px; line-height: 1.85;
+      background: var(--bg); color: var(--ink);
+      transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+    }
+    .progress-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--accent); z-index: 200; }
+
+    /* 全ページ統一ヘッダー */
+    header.topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-row1 {
+      max-width: 1200px; margin: 0 auto; padding: 10px 20px 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      min-height: 48px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-weight: 800; font-size: 15px; color: var(--ink); text-decoration: none; white-space: nowrap;
+    }
+    .brand-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #0f766e); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem;
+    }
+    .page-chip {
+      border-radius: 99px; font-weight: 800; font-size: 12px; padding: 3px 10px;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
+      white-space: nowrap; text-decoration: none;
+    }
+    .util-btns { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+    .util-btn {
+      border-radius: 8px; border: 1.5px solid var(--border-strong);
+      background: var(--surface); color: var(--ink-sub); font-family: inherit;
+      font-size: 12.5px; padding: 6px 11px; line-height: 1.3;
+      font-weight: 700; cursor: pointer; box-shadow: var(--btn-shadow);
+      text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .util-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .util-btn.primary {
+      background: var(--accent); border-color: var(--accent); color: #fff;
+    }
+    [data-theme="dark"] .util-btn.primary { color: #0b1120; }
+    .util-btn.primary:hover { background: var(--accent-hover); color: #fff; }
+    [data-theme="dark"] .util-btn.primary:hover { color: #0b1120; }
+
+    /* レイアウト */
+    .viewer-shell {
+      max-width: 1200px; margin: 0 auto; padding: 24px 20px 80px;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 24px; align-items: start;
+    }
+
+    /* 左サイドバー（スティッキー目次＋章一覧） */
+    aside.sidebar {
+      position: sticky; top: 76px;
+      max-height: calc(100vh - 96px); overflow-y: auto;
+      display: flex; flex-direction: column; gap: 14px;
+      scrollbar-width: thin;
+    }
+    .side-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 14px 12px; box-shadow: var(--card-shadow);
+    }
+    .side-title {
+      font-size: 0.76rem; font-weight: 800; color: var(--accent);
+      letter-spacing: 0.04em; margin: 0 0 8px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .side-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+    .side-list a {
+      display: block; padding: 5px 9px; border-radius: 8px;
+      font-size: 0.8rem; font-weight: 600; color: var(--ink-sub); text-decoration: none;
+      line-height: 1.45; transition: background 0.15s, color 0.15s;
+      overflow-wrap: anywhere;
+    }
+    .side-list a:hover { background: var(--surface-soft); color: var(--ink); }
+    .side-list a.active { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+    .toc-list a.toc-h3 { padding-left: 20px; font-size: 0.76rem; color: var(--ink-muted); }
+    .toc-list a.toc-h3.active { color: var(--accent); }
+
+    /* メイン本文カード */
+    article.doc-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 32px 38px 42px; box-shadow: var(--card-shadow); min-width: 0;
+    }
+    .doc-meta-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding-bottom: 14px; margin-bottom: 22px; border-bottom: 1px solid var(--border);
+      font-size: 0.8rem; color: var(--ink-muted);
+    }
+    .doc-path {
+      font-family: var(--font-mono); font-size: 0.78rem; padding: 3px 10px; border-radius: 8px;
+      background: var(--surface-soft); border: 1px solid var(--border); color: var(--ink-sub);
+    }
+
+    /* Frontmatter カード */
+    .fm-box {
+      margin: 0 0 22px; padding: 12px 16px; border-radius: 12px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.82rem;
+    }
+    .fm-item { display: inline-flex; gap: 6px; align-items: baseline; }
+    .fm-k { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 800; color: var(--accent); }
+    .fm-v { color: var(--ink); font-weight: 700; }
+
+    /* Markdown 本文タイポグラフィ */
+    .md-body > *:first-child { margin-top: 0; }
+    .md-body h1, .md-body h2, .md-body h3, .md-body h4 {
+      color: var(--ink); line-height: 1.4; scroll-margin-top: 84px; position: relative;
+    }
+    .md-body h1 {
+      font-size: clamp(1.5rem, 2.8vw, 1.95rem); margin: 0 0 18px;
+      padding-bottom: 12px; border-bottom: 2px solid var(--accent-border);
+    }
+    .md-body h2 {
+      font-size: clamp(1.22rem, 2.1vw, 1.42rem); margin: 38px 0 14px;
+      padding: 6px 0 6px 14px; border-left: 4px solid var(--accent);
+      background: linear-gradient(90deg, var(--accent-soft), transparent 70%);
+      border-radius: 0 8px 8px 0;
+    }
+    .md-body h3 {
+      font-size: 1.08rem; margin: 28px 0 10px; padding-bottom: 4px; border-bottom: 1px dashed var(--border-strong);
+    }
+    .md-body h4 { font-size: 0.98rem; margin: 22px 0 8px; }
+    .md-body .anchor-flash {
+      animation: anchorPulse 1.8s var(--ease);
+    }
+    @keyframes anchorPulse {
+      0% { box-shadow: 0 0 0 6px var(--accent-soft); background: var(--accent-soft); }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+
+    .md-body p { margin: 0 0 14px; color: var(--ink-sub); }
+    .md-body strong { color: var(--ink); }
+    .md-body a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .md-body a:hover { color: var(--accent-hover); }
+    .md-body hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+
+    .md-body ul, .md-body ol { margin: 0 0 16px; padding-left: 1.65em; color: var(--ink-sub); }
+    .md-body li { margin-bottom: 6px; }
+    .md-body li > ul, .md-body li > ol { margin-top: 6px; margin-bottom: 4px; }
+
+    .md-body :not(pre) > code {
+      font-family: var(--font-mono); font-size: 0.85em; padding: 2px 6px; border-radius: 6px;
+      background: var(--surface-soft); border: 1px solid var(--border); color: var(--ink);
+      word-break: break-word;
+    }
+
+    /* コードブロック */
+    .md-code-wrap {
+      margin: 16px 0 20px; border-radius: 14px; overflow: hidden;
+      border: 1px solid #1e293b; background: #0f172a;
+    }
+    .md-code-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 7px 14px; background: #1e293b; color: #94a3b8;
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700;
+    }
+    .md-copy-btn {
+      padding: 3px 10px; border-radius: 6px; border: 1px solid #475569;
+      background: #0f172a; color: #e2e8f0; font-family: var(--font-sans);
+      font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .md-copy-btn:hover { border-color: #93c5fd; color: #93c5fd; }
+    .md-code-wrap pre {
+      margin: 0; padding: 14px 16px; overflow-x: auto;
+      font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.62; color: #e2e8f0;
+    }
+
+    /* テーブル */
+    .md-table-wrap { overflow-x: auto; margin: 16px 0 22px; border-radius: 12px; border: 1px solid var(--border); }
+    .md-body table { width: 100%; border-collapse: collapse; font-size: 0.88rem; line-height: 1.65; }
+    .md-body th, .md-body td { padding: 10px 13px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .md-body thead th {
+      background: var(--surface-soft); color: var(--ink); font-weight: 800; font-size: 0.82rem;
+      border-bottom: 2px solid var(--border-strong); white-space: nowrap;
+    }
+    .md-body tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-soft) 45%, transparent); }
+    .md-body tbody tr:last-child td { border-bottom: none; }
+
+    /* 引用 & GitHub Alerts */
+    .md-body blockquote {
+      margin: 16px 0 20px; padding: 14px 18px; border-radius: 12px;
+      background: var(--surface-soft); border-left: 4px solid var(--border-strong); color: var(--ink-sub);
+    }
+    .md-body blockquote p:last-child { margin-bottom: 0; }
+    .md-alert {
+      margin: 18px 0 22px; padding: 14px 18px; border-radius: 14px;
+      border: 1.5px solid var(--al-bd); border-left: 5px solid var(--al-fg);
+      background: var(--al-bg); color: var(--ink-sub); font-size: 0.92rem;
+    }
+    .md-alert-title {
+      display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 0.84rem;
+      color: var(--al-fg); margin-bottom: 6px;
+    }
+    .md-alert p:last-child, .md-alert ul:last-child { margin-bottom: 0; }
+    .md-alert.al-note { --al-fg: var(--note); --al-bg: var(--note-bg); --al-bd: var(--note-bd); }
+    .md-alert.al-tip { --al-fg: var(--tip); --al-bg: var(--tip-bg); --al-bd: var(--tip-bd); }
+    .md-alert.al-important { --al-fg: var(--imp); --al-bg: var(--imp-bg); --al-bd: var(--imp-bd); }
+    .md-alert.al-warning { --al-fg: var(--warn); --al-bg: var(--warn-bg); --al-bd: var(--warn-bd); }
+    .md-alert.al-caution { --al-fg: var(--caut); --al-bg: var(--caut-bg); --al-bd: var(--caut-bd); }
+
+    /* 図版（画像） */
+    .md-figure {
+      margin: 18px 0 22px; padding: 12px; border-radius: 16px;
+      border: 1px solid var(--border); background: #ffffff; text-align: center;
+    }
+    .md-figure img {
+      display: block; max-width: 100%; height: auto; margin: 0 auto; cursor: zoom-in;
+    }
+    .md-figure figcaption {
+      margin-top: 8px; font-size: 0.78rem; color: #475569; line-height: 1.5;
+    }
+
+    /* 下部ナビ */
+    .doc-footer-nav {
+      margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+
+    /* ライトボックス（画像拡大） */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 400; display: none;
+      align-items: center; justify-content: center; padding: 24px;
+      background: rgba(15, 23, 42, 0.82); backdrop-filter: blur(4px);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw; max-height: 90vh; background: #ffffff;
+      border-radius: 12px; padding: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .error-box {
+      padding: 24px; border-radius: 16px; border: 1.5px solid var(--caut-bd);
+      background: var(--caut-bg); color: var(--ink);
+    }
+
+    @media (max-width: 980px) {
+      .viewer-shell { grid-template-columns: 1fr; }
+      aside.sidebar { position: static; max-height: none; }
+      article.doc-card { padding: 24px 20px 32px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="topbar">
+    <div class="topbar-row1">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap;">
+        <a href="index.html" class="brand"><span class="brand-icon">🧭</span><span>agent-study</span></a>
+        <a href="index.html" class="page-chip" id="guideChip">📖 ドキュメントビューア</a>
+      </div>
+      <div class="util-btns">
+        <a href="index.html" class="util-btn primary" id="backGuideBtn">← 動的ガイドに戻る</a>
+        <a href="#" class="util-btn" id="rawLinkBtn" target="_blank" rel="noopener">📄 原文(.md)</a>
+        <button type="button" class="util-btn" id="themeToggle">🌙 ダーク</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="viewer-shell">
+    <aside class="sidebar">
+      <div class="side-box" id="tocBox" style="display:none;">
+        <h3 class="side-title">📑 このページの目次</h3>
+        <ul class="side-list toc-list" id="tocList"></ul>
+      </div>
+      <div class="side-box" id="docListBox" style="display:none;">
+        <h3 class="side-title">📚 同じガイドの章一覧</h3>
+        <ul class="side-list" id="docList"></ul>
+      </div>
+    </aside>
+
+    <article class="doc-card">
+      <div class="doc-meta-bar">
+        <span class="doc-path" id="docPath">読み込み中...</span>
+        <span id="docReadInfo">Markdown ビューア（オフライン対応）</span>
+      </div>
+      <div class="md-body" id="mdBody">
+        <p>ドキュメントを読み込んでいます...</p>
+      </div>
+      <div class="doc-footer-nav">
+        <a href="index.html" class="util-btn primary" id="bottomBackBtn">← 動的ガイドに戻る</a>
+        <button type="button" class="util-btn" id="toTopBtn">↑ ページ先頭へ</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="拡大図">
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* ===== テーマ切替（localStorage 共有） ===== */
+    const themeBtn = document.getElementById("themeToggle");
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeBtn.textContent = theme === "dark" ? "☀️ ライト" : "🌙 ダーク";
+      try { localStorage.setItem("agent-study-theme", theme); } catch {}
+    }
+    try {
+      const saved = localStorage.getItem("agent-study-theme");
+      if (saved === "dark" || saved === "light") applyTheme(saved);
+    } catch {}
+    themeBtn.addEventListener("click", () => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      applyTheme(dark ? "light" : "dark");
+    });
+
+    /* ===== 進捗バー & 先頭へ ===== */
+    const progressBar = document.getElementById("progressBar");
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + "%" : "0%";
+    }, { passive: true });
+    document.getElementById("toTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    /* ===== ライトボックス ===== */
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") lightbox.classList.remove("open"); });
+
+    /* ===== ガイドメタ情報 ===== */
+    const GUIDE_META = {
+      "knowledge-share": { label: "📚 ナレッジシェア", guide: "knowledge-share/interactive-guide.html" },
+      "info-visualize": { label: "📊 情報の可視化", guide: "info-visualize/interactive-guide.html" },
+      "knowledge-input": { label: "🗂️ ナレッジインプット", guide: "knowledge-input/interactive-guide.html" },
+      "feedback-loop": { label: "🔁 フィードバックループ", guide: "feedback-loop/interactive-guide.html" },
+      "agent-guide": { label: "🤖 エージェント", guide: "agent-guide/interactive-guide.html" },
+      "agent-skill": { label: "🧩 スキル", guide: "agent-skill/interactive-guide.html" },
+      "copilot-fusion": { label: "⚡ Fusion", guide: "copilot-fusion/interactive-guide.html" },
+      "hook-guide": { label: "🪝 フック", guide: "hook-guide/interactive-guide.html" },
+      "mcp-guide": { label: "🔌 MCP", guide: "mcp-guide/interactive-guide.html" },
+      "uml-guide": { label: "📐 UML・要求図", guide: "uml-guide/interactive-guide.html" },
+      "ui-guide": { label: "🎨 AI・UI設計", guide: "ui-guide/interactive-guide.html" },
+      "real-lite-mock": { label: "🧪 リアルライトモック", guide: "real-lite-mock/interactive-guide.html" },
+      "github-prj": { label: "📋 GitHub管理", guide: "github-prj/interactive-guide.html" },
+      "parallel-ai-dev": { label: "🔀 パラレルAI開発", guide: "parallel-ai-dev/interactive-guide.html" },
+      "work-tree": { label: "🌳 Worktree解説", guide: "work-tree/interactive-guide.html" }
+    };
+
+    /* ===== パス解決ユーティリティ ===== */
+    function normPath(p) {
+      const parts = String(p || "").replace(/\\/g, "/").split("/");
+      const out = [];
+      for (const seg of parts) {
+        if (!seg || seg === ".") continue;
+        if (seg === "..") { if (out.length) out.pop(); }
+        else out.push(seg);
+      }
+      return out.join("/");
+    }
+    function resolveRel(baseDoc, target) {
+      const dir = baseDoc.includes("/") ? baseDoc.slice(0, baseDoc.lastIndexOf("/")) : "";
+      if (target.startsWith("/")) return normPath(target.slice(1));
+      return normPath((dir ? dir + "/" : "") + target);
+    }
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    /* ===== GitHub 互換スラッグ（scripts/verify-repo.js と同一仕様） ===== */
+    function slugifyHeading(rawText) {
+      let s = rawText
+        .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+        .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+        .replace(/`([^`]*)`/g, "$1")
+        .replace(/<[^>]+>/g, "")
+        .replace(/(\*\*|__|~~)(.*?)\1/g, "$2")
+        .replace(/\*([^*]+)\*/g, "$1")
+        .replace(/(^|\s)_([^_]+)_(\s|$)/g, "$1$2$3");
+      s = s.trim().toLowerCase();
+      s = s.replace(/[^\p{L}\p{N}\p{M}\s_-]/gu, "");
+      s = s.replace(/\s/g, "-");
+      return s;
+    }
+
+    /* ===== URL / リンク変換 ===== */
+    function buildLinkHref(docPath, rawTarget) {
+      const t = rawTarget.trim();
+      if (/^(https?:|mailto:|tel:)/i.test(t)) return { href: t, external: true };
+      if (t.startsWith("#")) return { href: t, external: false };
+      const hashIdx = t.indexOf("#");
+      const filePart = hashIdx >= 0 ? t.slice(0, hashIdx) : t;
+      const hashPart = hashIdx >= 0 ? t.slice(hashIdx) : "";
+      const resolved = resolveRel(docPath, decodeURIComponent(filePart));
+      if (resolved.toLowerCase().endsWith(".md")) {
+        return { href: "md-viewer.html?doc=" + encodeURIComponent(resolved) + hashPart, external: false };
+      }
+      return { href: resolved + hashPart, external: false };
+    }
+
+    /* ===== インライン Markdown 変換 ===== */
+    function renderInline(text, docPath) {
+      // 1. コードスパンを一時退避
+      const tokens = [];
+      let s = String(text);
+      s = s.replace(/(`+)([^`]+?)\1/g, (_, _ticks, code) => {
+        const id = "\u0000CODE" + tokens.length + "\u0000";
+        tokens.push("<code>" + esc(code) + "</code>");
+        return id;
+      });
+      // 2. <br> / <br/> のみ一時退避
+      s = s.replace(/<br\s*\/?>/gi, () => {
+        const id = "\u0000BR" + tokens.length + "\u0000";
+        tokens.push("<br>");
+        return id;
+      });
+      // 3. HTML エスケープ
+      s = esc(s);
+      // 4. 画像 ![alt](src)
+      s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => {
+        const cleanSrc = src.trim().replace(/\s+(&quot;[^&]*&quot;|'[^']*')\s*$/, "");
+        const resolved = /^(https?:|data:)/i.test(cleanSrc) ? cleanSrc : resolveRel(docPath, cleanSrc);
+        return '<img src="' + esc(resolved) + '" alt="' + alt + '" style="max-width:100%;height:auto;" />';
+      });
+      // 5. リンク [label](target)
+      s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, target) => {
+        const cleanTarget = target.trim().replace(/\s+(&quot;[^&]*&quot;|'[^']*')\s*$/, "");
+        const link = buildLinkHref(docPath, cleanTarget);
+        const extAttr = link.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+        return '<a href="' + esc(link.href) + '"' + extAttr + ">" + label + "</a>";
+      });
+      // 6. 強調・打ち消し
+      s = s.replace(/\*\*([^\*]+?)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/__([^_]+?)__/g, "<strong>$1</strong>");
+      s = s.replace(/~~([^~]+?)~~/g, "<del>$1</del>");
+      s = s.replace(/(^|[^\w*])\*([^\*\n]+?)\*(?!\*)/g, "$1<em>$2</em>");
+      // 7. 退避したトークンを戻す
+      s = s.replace(/\u0000(?:CODE|BR)(\d+)\u0000/g, (_, i) => tokens[Number(i)]);
+      return s;
+    }
+
+    /* ===== Markdown → HTML 変換本体 ===== */
+    function renderMarkdown(raw, docPath) {
+      const lines = raw.replace(/\r\n/g, "\n").split("\n");
+      let i = 0;
+      const out = [];
+      const toc = [];
+      const slugCounts = new Map();
+
+      // YAML Frontmatter
+      if (lines[0] && lines[0].trim() === "---") {
+        let end = -1;
+        for (let k = 1; k < lines.length; k++) {
+          if (lines[k].trim() === "---" || lines[k].trim() === "...") { end = k; break; }
+        }
+        if (end > 0) {
+          const fmItems = [];
+          for (let k = 1; k < end; k++) {
+            const m = lines[k].match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+            if (m) fmItems.push('<span class="fm-item"><span class="fm-k">' + esc(m[1]) + '</span><span class="fm-v">' + esc(m[2]) + "</span></span>");
+          }
+          if (fmItems.length) out.push('<div class="fm-box">' + fmItems.join("") + "</div>");
+          i = end + 1;
+        }
+      }
+
+      const isTableSep = (line) => /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line || "");
+      const splitTableRow = (line) => {
+        let row = line.trim();
+        if (row.startsWith("|")) row = row.slice(1);
+        if (row.endsWith("|")) row = row.slice(0, -1);
+        return row.split("|").map((c) => c.trim());
+      };
+
+      while (i < lines.length) {
+        const line = lines[i];
+
+        // 空行
+        if (/^\s*$/.test(line)) { i++; continue; }
+
+        // コードフェンス
+        const fm = line.match(/^\s{0,3}(`{3,}|~{3,})(.*)$/);
+        if (fm) {
+          const fenceChar = fm[1][0], fenceLen = fm[1].length;
+          const lang = fm[2].trim() || "text";
+          const codeLines = [];
+          i++;
+          while (i < lines.length) {
+            const close = lines[i].match(/^\s{0,3}(`{3,}|~{3,})\s*$/);
+            if (close && close[1][0] === fenceChar && close[1].length >= fenceLen) { i++; break; }
+            codeLines.push(lines[i]);
+            i++;
+          }
+          const codeText = codeLines.join("\n");
+          out.push(
+            '<div class="md-code-wrap">' +
+              '<div class="md-code-head"><span>' + esc(lang) + '</span><button type="button" class="md-copy-btn">📋 コピー</button></div>' +
+              "<pre><code>" + esc(codeText) + "</code></pre>" +
+            "</div>"
+          );
+          continue;
+        }
+
+        // 見出し
+        const hm = line.match(/^\s{0,3}(#{1,6})\s+(.+?)(?:\s+#+)?\s*$/);
+        if (hm) {
+          const level = hm[1].length;
+          const rawTitle = hm[2];
+          const base = slugifyHeading(rawTitle);
+          const count = slugCounts.get(base) || 0;
+          slugCounts.set(base, count + 1);
+          const id = base ? (count === 0 ? base : base + "-" + count) : "";
+          const idAttr = id ? ' id="' + esc(id) + '"' : "";
+          out.push("<h" + level + idAttr + ">" + renderInline(rawTitle, docPath) + "</h" + level + ">");
+          if ((level === 2 || level === 3) && id) {
+            toc.push({ level, id, text: rawTitle.replace(/[`*_~]/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") });
+          }
+          i++;
+          continue;
+        }
+
+        // 水平線
+        if (/^\s{0,3}(?:---+|\*\*\*+|___+)\s*$/.test(line)) {
+          out.push("<hr />");
+          i++;
+          continue;
+        }
+
+        // 単独画像行 → figure 枠で表示
+        const imgOnly = line.trim().match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+        if (imgOnly) {
+          const alt = imgOnly[1];
+          const rawSrc = imgOnly[2].trim().replace(/\s+(?:"[^"]*"|'[^']*')\s*$/, "");
+          const resolved = /^(https?:|data:)/i.test(rawSrc) ? rawSrc : resolveRel(docPath, rawSrc);
+          out.push(
+            '<figure class="md-figure">' +
+              '<img src="' + esc(resolved) + '" alt="' + esc(alt) + '" loading="lazy" />' +
+              (alt ? "<figcaption>" + esc(alt) + "</figcaption>" : "") +
+            "</figure>"
+          );
+          i++;
+          continue;
+        }
+
+        // 引用 & GitHub Alerts
+        if (/^\s*>\s?/.test(line)) {
+          const qLines = [];
+          while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+            qLines.push(lines[i].replace(/^\s*>\s?/, ""));
+            i++;
+          }
+          const alertM = qLines[0] && qLines[0].trim().match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]$/i);
+          if (alertM) {
+            const kind = alertM[1].toUpperCase();
+            const meta = {
+              NOTE: ["al-note", "ℹ️ メモ（NOTE）"],
+              TIP: ["al-tip", "💡 ヒント（TIP）"],
+              IMPORTANT: ["al-important", "📌 重要（IMPORTANT）"],
+              WARNING: ["al-warning", "⚠️ 注意（WARNING）"],
+              CAUTION: ["al-caution", "🚨 警告（CAUTION）"]
+            }[kind];
+            const inner = renderMarkdown(qLines.slice(1).join("\n"), docPath).html;
+            out.push('<div class="md-alert ' + meta[0] + '"><div class="md-alert-title">' + meta[1] + "</div>" + inner + "</div>");
+          } else {
+            const inner = renderMarkdown(qLines.join("\n"), docPath).html;
+            out.push("<blockquote>" + inner + "</blockquote>");
+          }
+          continue;
+        }
+
+        // テーブル
+        if (line.includes("|") && isTableSep(lines[i + 1])) {
+          const headers = splitTableRow(line);
+          const aligns = splitTableRow(lines[i + 1]).map((c) => {
+            if (c.startsWith(":") && c.endsWith(":")) return "center";
+            if (c.endsWith(":")) return "right";
+            return "left";
+          });
+          i += 2;
+          const rows = [];
+          while (i < lines.length && lines[i].includes("|") && !/^\s*$/.test(lines[i])) {
+            rows.push(splitTableRow(lines[i]));
+            i++;
+          }
+          const thead = "<thead><tr>" + headers.map((h, ci) => '<th style="text-align:' + (aligns[ci] || "left") + '">' + renderInline(h, docPath) + "</th>").join("") + "</tr></thead>";
+          const tbody = "<tbody>" + rows.map((r) => "<tr>" + headers.map((_, ci) => '<td style="text-align:' + (aligns[ci] || "left") + '">' + renderInline(r[ci] || "", docPath) + "</td>").join("") + "</tr>").join("") + "</tbody>";
+          out.push('<div class="md-table-wrap"><table>' + thead + tbody + "</table></div>");
+          continue;
+        }
+
+        // リスト（箇条書き・番号付き、ネスト対応）
+        const listMatch = line.match(/^(\s*)([-*+]|\d+\.)\s+(.*)$/);
+        if (listMatch) {
+          const listHtml = [];
+          const stack = []; // { tag, indent }
+          while (i < lines.length) {
+            const lm = lines[i].match(/^(\s*)([-*+]|\d+\.)\s+(.*)$/);
+            if (!lm) break;
+            const indent = lm[1].replace(/\t/g, "  ").length;
+            const tag = /\d+\./.test(lm[2]) ? "ol" : "ul";
+            let itemText = lm[3];
+            // タスクリスト表記
+            itemText = itemText.replace(/^\[x\]\s+/i, "☑ ").replace(/^\[ \]\s+/, "☐ ");
+
+            while (stack.length && indent < stack[stack.length - 1].indent) {
+              listHtml.push("</li></" + stack.pop().tag + ">");
+            }
+            if (!stack.length || indent > stack[stack.length - 1].indent) {
+              stack.push({ tag, indent });
+              listHtml.push("<" + tag + "><li>" + renderInline(itemText, docPath));
+            } else if (stack[stack.length - 1].tag !== tag) {
+              listHtml.push("</li></" + stack.pop().tag + ">");
+              stack.push({ tag, indent });
+              listHtml.push("<" + tag + "><li>" + renderInline(itemText, docPath));
+            } else {
+              listHtml.push("</li><li>" + renderInline(itemText, docPath));
+            }
+            i++;
+          }
+          while (stack.length) listHtml.push("</li></" + stack.pop().tag + ">");
+          out.push(listHtml.join(""));
+          continue;
+        }
+
+        // 明示的なアンカータグのみの行
+        const rawAnchor = line.trim().match(/^<a\b[^>]*\b(?:id|name)\s*=\s*["']([^"']+)["'][^>]*>\s*<\/a>$/i);
+        if (rawAnchor) {
+          out.push('<a id="' + esc(rawAnchor[1]) + '"></a>');
+          i++;
+          continue;
+        }
+
+        // 段落
+        const para = [];
+        while (
+          i < lines.length &&
+          !/^\s*$/.test(lines[i]) &&
+          !/^\s{0,3}(`{3,}|~{3,})/.test(lines[i]) &&
+          !/^\s{0,3}#{1,6}\s+/.test(lines[i]) &&
+          !/^\s{0,3}(?:---+|\*\*\*+|___+)\s*$/.test(lines[i]) &&
+          !/^\s*>\s?/.test(lines[i]) &&
+          !/^(\s*)([-*+]|\d+\.)\s+/.test(lines[i]) &&
+          !(lines[i].includes("|") && isTableSep(lines[i + 1])) &&
+          !/^!\[([^\]]*)\]\(([^)]+)\)$/.test(lines[i].trim())
+        ) {
+          para.push(lines[i]);
+          i++;
+        }
+        const pHtml = para.map((ln) => renderInline(ln.replace(/  $/, "<br>"), docPath)).join("\n");
+        out.push("<p>" + pHtml + "</p>");
+      }
+
+      return { html: out.join("\n"), toc };
+    }
+
+    /* ===== バンドルスクリプト動的読み込み（file:/// 完全対応） ===== */
+    function loadBundle(groupKey) {
+      return new Promise((resolve) => {
+        if (window.__MD_INDEX__ && window.__MD_INDEX__[groupKey]) { resolve(true); return; }
+        const sc = document.createElement("script");
+        sc.src = "assets/md-bundles/" + encodeURIComponent(groupKey) + ".js";
+        sc.onload = () => resolve(true);
+        sc.onerror = () => resolve(false);
+        document.head.appendChild(sc);
+      });
+    }
+
+    async function loadMarkdownText(docPath) {
+      // まずバンドルから読む（file:/// でも高速＆確実）
+      const top = docPath.includes("/") ? docPath.split("/")[0] : "_root";
+      await loadBundle(top);
+      if (window.__MD_BUNDLES__ && typeof window.__MD_BUNDLES__[docPath] === "string") {
+        return window.__MD_BUNDLES__[docPath];
+      }
+      // http/https 経由なら fetch でフォールバック
+      try {
+        const res = await fetch(docPath);
+        if (res.ok) return await res.text();
+      } catch {}
+      return null;
+    }
+
+    function scrollToHash(hash) {
+      if (!hash) return;
+      const rawId = hash.startsWith("#") ? hash.slice(1) : hash;
+      let target = document.getElementById(rawId);
+      if (!target) {
+        try { target = document.getElementById(decodeURIComponent(rawId)); } catch {}
+      }
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.classList.remove("anchor-flash");
+        void target.offsetWidth;
+        target.classList.add("anchor-flash");
+      }
+    }
+
+    async function init() {
+      const params = new URLSearchParams(location.search);
+      const docPath = normPath(params.get("doc") || "README.md");
+      const top = docPath.includes("/") ? docPath.split("/")[0] : "_root";
+      const meta = GUIDE_META[top] || { label: "🏠 agent-study", guide: "index.html" };
+
+      document.documentElement.setAttribute("data-guide", top);
+      document.getElementById("guideChip").textContent = meta.label + "（解説資料）";
+      document.getElementById("guideChip").href = meta.guide;
+      document.getElementById("backGuideBtn").href = meta.guide;
+      document.getElementById("bottomBackBtn").href = meta.guide;
+      document.getElementById("rawLinkBtn").href = docPath + location.hash;
+      document.getElementById("docPath").textContent = docPath;
+
+      const raw = await loadMarkdownText(docPath);
+      const mdBody = document.getElementById("mdBody");
+
+      if (raw === null) {
+        mdBody.innerHTML =
+          '<div class="error-box"><h3>ドキュメントを読み込めませんでした</h3>' +
+          "<p>指定されたファイル <code>" + esc(docPath) + "</code> が見つかりませんでした。</p>" +
+          '<p><a href="' + esc(docPath) + '">元のファイルを開く</a>か、リポジトリで <code>npm run build:md</code> を実行してください。</p></div>';
+        return;
+      }
+
+      const { html, toc } = renderMarkdown(raw, docPath);
+      mdBody.innerHTML = html;
+
+      // タイトル設定
+      const h1 = mdBody.querySelector("h1");
+      if (h1) document.title = h1.textContent.trim() + " — agent-study";
+
+      // コードコピーボタン
+      mdBody.querySelectorAll(".md-copy-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const code = btn.closest(".md-code-wrap").querySelector("pre").textContent;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = "✅ コピー済み";
+            setTimeout(() => { btn.textContent = "📋 コピー"; }, 1600);
+          } catch {
+            btn.textContent = "⚠️ 手動コピー";
+            setTimeout(() => { btn.textContent = "📋 コピー"; }, 1800);
+          }
+        });
+      });
+
+      // 画像クリック拡大
+      mdBody.querySelectorAll(".md-figure img").forEach((img) => {
+        img.addEventListener("click", () => {
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          lightbox.classList.add("open");
+        });
+      });
+
+      // ページ内目次
+      const tocBox = document.getElementById("tocBox");
+      const tocList = document.getElementById("tocList");
+      if (toc.length) {
+        tocBox.style.display = "";
+        tocList.innerHTML = toc.map((t) =>
+          '<li><a href="#' + esc(t.id) + '" class="' + (t.level === 3 ? "toc-h3" : "toc-h2") + '" data-toc="' + esc(t.id) + '">' + esc(t.text) + "</a></li>"
+        ).join("");
+        // スクロール連動ハイライト
+        const heads = toc.map((t) => document.getElementById(t.id)).filter(Boolean);
+        const onScrollToc = () => {
+          let current = heads[0] ? heads[0].id : "";
+          for (const h of heads) {
+            if (h.getBoundingClientRect().top <= 120) current = h.id;
+          }
+          tocList.querySelectorAll("a").forEach((a) => a.classList.toggle("active", a.dataset.toc === current));
+        };
+        window.addEventListener("scroll", onScrollToc, { passive: true });
+        onScrollToc();
+      }
+
+      // 同じガイドの章一覧
+      const docListBox = document.getElementById("docListBox");
+      const docList = document.getElementById("docList");
+      const list = (window.__MD_INDEX__ && window.__MD_INDEX__[top]) || [];
+      // ルート直下の章ファイル（README, 00_〜, sources など）を優先表示
+      const topFiles = list.filter((x) => {
+        const parts = x.path.split("/");
+        return top === "_root" ? parts.length === 1 : parts.length === 2;
+      });
+      if (topFiles.length > 1) {
+        // README を先頭、sources を末尾、それ以外は番号順
+        topFiles.sort((a, b) => {
+          const rank = (n) => (n.toLowerCase() === "readme.md" ? 0 : n.toLowerCase() === "sources.md" ? 2 : 1);
+          return rank(a.name) - rank(b.name) || a.name.localeCompare(b.name);
+        });
+        docListBox.style.display = "";
+        docList.innerHTML = topFiles.map((item) =>
+          '<li><a href="md-viewer.html?doc=' + encodeURIComponent(item.path) + '" class="' + (item.path === docPath ? "active" : "") + '">' + esc(item.title) + "</a></li>"
+        ).join("");
+      }
+
+      // ハッシュアンカーへ移動
+      if (location.hash) {
+        setTimeout(() => scrollToHash(location.hash), 80);
+      }
+      window.addEventListener("hashchange", () => scrollToHash(location.hash));
+    }
+
+    init();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "library": "C:\\git_home\\turtle-skills-neo",
+  "updatedAt": "2026-12-06T02:31:03.375Z",
+  "skills": {
+    "scripted-skill-generator": {
+      "hash": "5345dbd7666ddf6a91c5ce4d382c94d05a212aef66e05db4de1121fca10a5549"
+    },
+    "vector-figure-creator": {
+      "hash": "a073b3b18d6fe75786e30d0c98a36586496660be0b0b6f6d27ff94bd7f48351c"
+    }
+  }
+}

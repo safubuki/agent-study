@@ -1,76 +1,409 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-label="発表者がスクリーンの横で自分の声で話している。スライドは20秒ごとに自動で切り替わり、タイマーは13秒を指している。右にルールの札が3枚：スライドは20枚、1枚20秒で自動で切り替わる、途中で止めたり戻したりしない。下には20枚のスライドの帯があり、7枚目がいま映っている。合計6分40秒。" font-family="BIZ UDPGothic, Yu Gothic UI, Meiryo, sans-serif" data-figure-type="scene" data-audit-profile="icon-rich">
-  <title>ペチャクチャのルール：20 枚 × 20 秒、自動で進む</title>
-  <rect x="0.5" y="0.5" width="959" height="429" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="480" y="36" font-size="18" font-weight="800" fill="#0f172a" text-anchor="middle">ペチャクチャのルール：20 枚 × 20 秒、自動で進む</text>
-  <rect x="150" y="96" width="300" height="168.75" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="158" y="104" width="284" height="159.75" rx="8.52" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/><path d="M 159 112.1 V 112.52 A 7.52 7.52 0 0 1 166.52 105 H 433.48 A 7.52 7.52 0 0 1 441 112.52 V 112.1 Z" fill="#6366f1"/><rect x="179.3" y="121.75" width="71" height="10.65" rx="5.325" fill="#334155"/><rect x="179.3" y="143.05" width="142" height="99.4" rx="5.964" fill="#ecfccb"/><path d="M 179.3 242.45 L 224.74 190.762 L 253.14 214.618 L 275.86 198.714 L 321.3 242.45 Z" fill="#a3e635"/><path d="M 179.3 242.45 L 207.7 212.63 L 238.94 242.45 Z" fill="#d9f99d"/><circle cx="292.9" cy="168.894" r="9.94" fill="#fbbf24"/><rect x="335.5" y="164.35" width="81.65" height="28.4" rx="5.325" fill="#ea580c"/><rect x="342.6" y="203.4" width="63.9" height="5.325" rx="2.6625" fill="#cbd5e1"/><rect x="406.5" y="249.55" width="24.85" height="8.875" rx="4.4375" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.6"/>
-  <line x1="300" y1="265" x2="300" y2="290" stroke="#94a3b8" stroke-width="1.5"/>
-  <line x1="262" y1="290" x2="338" y2="290" stroke="#94a3b8" stroke-width="1.5"/>
-  <circle cx="92" cy="214" r="15" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
-  <path d="M 64 270 Q 64 236 92 236 Q 120 236 120 270 Z" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
-  <rect x="36" y="120" width="104" height="52" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M 80 172 L 88 186 L 96 172" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-  <line x1="81" y1="172" x2="95" y2="172" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="88" y="142" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">自分の声で</text>
-  <text x="88" y="160" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">その場で話す</text>
-  <circle cx="498" cy="128" r="30" fill="none" stroke="#e2e8f0" stroke-width="7"/>
-  <path d="M 498 98 A 30 30 0 1 1 471.7 142.4" fill="none" stroke="#ea580c" stroke-width="7" stroke-linecap="round"/>
-  <text x="498" y="134" font-size="18" font-weight="800" fill="#c2410c" text-anchor="middle">13</text>
-  <text x="498" y="178" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">20 秒で次へ</text>
-  <circle cx="176" cy="312" r="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M 161 338 Q 161 324 176 324 Q 191 324 191 338 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <circle cx="218" cy="312" r="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M 203 338 Q 203 324 218 324 Q 233 324 233 338 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <circle cx="260" cy="312" r="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M 245 338 Q 245 324 260 324 Q 275 324 275 338 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <circle cx="302" cy="312" r="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M 287 338 Q 287 324 302 324 Q 317 324 317 338 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <circle cx="344" cy="312" r="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M 329 338 Q 329 324 344 324 Q 359 324 359 338 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <circle cx="386" cy="312" r="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M 371 338 Q 371 324 386 324 Q 401 324 401 338 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <circle cx="428" cy="312" r="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M 413 338 Q 413 324 428 324 Q 443 324 443 338 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="578" y="92" width="342" height="64" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="599" y="110" width="24" height="17" rx="3" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
-  <rect x="603" y="114" width="24" height="17" rx="3" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
-  <rect x="607" y="118" width="24" height="17" rx="3" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
-  <text x="646" y="120" font-size="16" font-weight="800" fill="#0f172a" text-anchor="start">20 枚</text>
-  <text x="646" y="140" font-size="12" font-weight="400" fill="#475569" text-anchor="start">スライドは 20 枚</text>
-  <rect x="578" y="172" width="342" height="64" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <circle cx="614" cy="206" r="14" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
-  <line x1="614" y1="206" x2="614" y2="198" stroke="#ea580c" stroke-width="1.6"/>
-  <line x1="614" y1="206" x2="620" y2="209" stroke="#ea580c" stroke-width="1.6"/>
-  <rect x="610" y="187" width="8" height="4" rx="1.5" fill="#ea580c"/>
-  <text x="646" y="200" font-size="16" font-weight="800" fill="#0f172a" text-anchor="start">1 枚 20 秒</text>
-  <text x="646" y="220" font-size="12" font-weight="400" fill="#475569" text-anchor="start">20 秒で自動で切り替わる</text>
-  <rect x="578" y="252" width="342" height="64" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <circle cx="614" cy="284" r="15" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
-  <path d="M 609 276 L 622 284 L 609 292 Z" fill="#ea580c"/>
-  <text x="646" y="280" font-size="16" font-weight="800" fill="#0f172a" text-anchor="start">止めない・戻らない</text>
-  <text x="646" y="300" font-size="12" font-weight="400" fill="#475569" text-anchor="start">途中で止めたり戻したりしない</text>
-  <rect x="63" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="105" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="147" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="189" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="231" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="273" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="315" y="364" width="36" height="20" rx="3" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
-  <rect x="357" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="399" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="441" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="483" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="525" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="567" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="609" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="651" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="693" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="735" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="777" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="819" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <rect x="861" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="81" y="404" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">1</text>
-  <text x="879" y="404" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">20</text>
-  <text x="480" y="408" font-size="13.5" font-weight="800" fill="#c2410c" text-anchor="middle">合計 6 分 40 秒</text>
-  <text x="333" y="356" font-size="11.5" font-weight="700" fill="#c2410c" text-anchor="middle">いまここ</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1080" role="img"
+     aria-label="ペチャクチャ（PechaKucha 20×20）の概要と魅力を1枚にまとめた図。2003年東京生まれで世界1,000都市以上に広がる、日本語の「ぺちゃくちゃ（おしゃべり）」が由来のライブプレゼン形式。写真・図・短い言葉を使ったスライドの前で発表者が笑顔で自分の声で語り、タイマーの20秒ごとにスライドが自動で切り替わり、聴衆が楽しそうに聞いている。基本ルールは3つ：20枚のスライド、1枚20秒で自動送り、止めない・戻らない（合計6分40秒）。魅力は4つ：テンポよくて飽きない、要点が絞られて深く伝わる（20枚をうまく使えば濃い話も届く）、だれでも同じ6分40秒で公平、趣味も仕事も気軽にOK。"
+     font-family="BIZ UDPGothic, Yu Gothic UI, Meiryo, sans-serif"
+     data-figure-type="scene" data-audit-profile="diagram">
+  <title>ペチャクチャって、こんな発表！</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffdf9"/>
+      <stop offset="55%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f0fdfa"/>
+    </linearGradient>
+    <linearGradient id="topBarGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="stageGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff7ed"/>
+      <stop offset="100%" stop-color="#fffdf9"/>
+    </linearGradient>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bae6fd"/>
+      <stop offset="68%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+    <clipPath id="canvasClip">
+      <rect x="0.5" y="0.5" width="959" height="1079" rx="22"/>
+    </clipPath>
+    <clipPath id="slideArtClip">
+      <rect x="248" y="212" width="328" height="172" rx="8"/>
+    </clipPath>
+    <filter id="softShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.05"/>
+    </filter>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <!-- キャンバス背景と上端アクセント帯 -->
+  <rect x="0.5" y="0.5" width="959" height="1079" rx="22" fill="url(#bgGrad)" stroke="#e2e8f0" stroke-width="1"/>
+  <g clip-path="url(#canvasClip)">
+    <rect x="0" y="0" width="960" height="7" fill="url(#topBarGrad)"/>
+  </g>
+
+  <!-- ==================== 1. ヒーローヘッダー ==================== -->
+  <g id="hero-header">
+    <rect x="274" y="24" width="412" height="28" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+    <circle cx="294" cy="38" r="4" fill="#ea580c"/>
+    <text x="307" y="42.5" font-size="12" font-weight="800" fill="#c2410c">PechaKucha 20×20</text>
+    <line x1="448" y1="31" x2="448" y2="45" stroke="#fdba74" stroke-width="1.2"/>
+    <text x="460" y="42.5" font-size="12" font-weight="700" fill="#9a3412">東京生まれ・世界 1,000 都市以上</text>
+
+    <!-- タイトル両脇のさりげないキラリ -->
+    <path d="M 224 72 L 227 79 L 234 82 L 227 85 L 224 92 L 221 85 L 214 82 L 221 79 Z" fill="#fbbf24" opacity="0.85"/>
+    <path d="M 736 72 L 739 79 L 746 82 L 739 85 L 736 92 L 733 85 L 726 82 L 733 79 Z" fill="#2dd4bf" opacity="0.85"/>
+
+    <text x="480" y="92" font-size="30" font-weight="800" fill="#0f172a" text-anchor="middle">ペチャクチャって、こんな発表！</text>
+    <rect x="444" y="102" width="72" height="4" rx="2" fill="#ea580c"/>
+    <text x="480" y="128" font-size="14" font-weight="700" fill="#475569" text-anchor="middle">写真・図・短い言葉でテンポよく伝える</text>
+  </g>
+
+  <!-- ==================== 2. ライブ情景イラスト ==================== -->
+  <g id="live-scene">
+    <rect x="36" y="148" width="888" height="378" rx="20" fill="url(#stageGrad)" stroke="#fed7aa" stroke-width="1.2" filter="url(#softShadow)"/>
+
+    <!-- 会場のあたたかいペンダントライト（スクリーンと重ならない配置） -->
+    <path d="M 62 155 Q 480 176 898 155" fill="none" stroke="#fdba74" stroke-width="1" stroke-dasharray="3 4"/>
+    <g opacity="0.92">
+      <line x1="112" y1="158" x2="112" y2="167" stroke="#d97706" stroke-width="1"/>
+      <circle cx="112" cy="172" r="14" fill="#fef3c7" opacity="0.7"/>
+      <circle cx="112" cy="172" r="4.5" fill="#fbbf24"/>
+
+      <line x1="256" y1="163" x2="256" y2="171" stroke="#d97706" stroke-width="1"/>
+      <circle cx="256" cy="176" r="13" fill="#fef3c7" opacity="0.65"/>
+      <circle cx="256" cy="176" r="4" fill="#fbbf24"/>
+
+      <line x1="692" y1="163" x2="692" y2="171" stroke="#d97706" stroke-width="1"/>
+      <circle cx="692" cy="176" r="13" fill="#fef3c7" opacity="0.65"/>
+      <circle cx="692" cy="176" r="4" fill="#fbbf24"/>
+
+      <line x1="848" y1="158" x2="848" y2="167" stroke="#d97706" stroke-width="1"/>
+      <circle cx="848" cy="172" r="14" fill="#fef3c7" opacity="0.7"/>
+      <circle cx="848" cy="172" r="4.5" fill="#fbbf24"/>
+    </g>
+
+    <!-- 手前のフロアエリア（奥行き） -->
+    <rect x="52" y="402" width="856" height="110" rx="14" fill="#ffffff" opacity="0.65"/>
+
+    <!-- 大きなスクリーン（7枚目・投影中） -->
+    <g id="main-screen">
+      <rect x="228" y="192" width="368" height="10" rx="5" fill="#94a3b8"/>
+      <rect x="236" y="202" width="352" height="194" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#cardShadow)"/>
+
+      <!-- スライドの中の生き生きとしたイラスト（写真・絵が主役） -->
+      <g clip-path="url(#slideArtClip)">
+        <rect x="248" y="212" width="328" height="172" fill="url(#skyGrad)"/>
+        <!-- 太陽 -->
+        <circle cx="520" cy="246" r="24" fill="#fde68a" opacity="0.55"/>
+        <circle cx="520" cy="246" r="15" fill="#fbbf24"/>
+        <!-- ふわふわ雲 -->
+        <g fill="#ffffff" opacity="0.92">
+          <circle cx="294" cy="244" r="11"/>
+          <circle cx="308" cy="240" r="14"/>
+          <circle cx="322" cy="245" r="10"/>
+          <rect x="294" y="244" width="28" height="11"/>
+          <circle cx="446" cy="236" r="9"/>
+          <circle cx="458" cy="233" r="11"/>
+          <circle cx="469" cy="237" r="8"/>
+          <rect x="446" y="236" width="23" height="9"/>
+        </g>
+        <!-- 小さな鳥 -->
+        <path d="M 418 250 Q 422 246 426 250 Q 430 246 434 250" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M 432 260 Q 435 257 438 260 Q 441 257 444 260" fill="none" stroke="#64748b" stroke-width="1.1" stroke-linecap="round"/>
+        <!-- ぷかぷか気球 -->
+        <g>
+          <ellipse cx="384" cy="250" rx="13" ry="15" fill="#fb923c"/>
+          <path d="M 384 235 C 378 241 378 259 384 265 C 390 259 390 241 384 235 Z" fill="#fef3c7"/>
+          <line x1="379" y1="264" x2="381" y2="271" stroke="#9a3412" stroke-width="1"/>
+          <line x1="389" y1="264" x2="387" y2="271" stroke="#9a3412" stroke-width="1"/>
+          <rect x="379" y="271" width="10" height="6" rx="1.5" fill="#b45309"/>
+        </g>
+        <!-- やさしい山と丘 -->
+        <path d="M 248 344 Q 320 270 398 322 Q 478 264 576 326 L 576 384 L 248 384 Z" fill="#86efac"/>
+        <path d="M 248 356 Q 355 298 468 340 Q 528 314 576 338 L 576 384 L 248 384 Z" fill="#4ade80"/>
+        <!-- 丘の上の小さな工房・お家 -->
+        <g>
+          <rect x="314" y="298" width="44" height="32" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+          <path d="M 307 300 L 336 278 L 365 300 Z" fill="#ea580c"/>
+          <rect x="323" y="308" width="11" height="11" rx="2" fill="#bae6fd" stroke="#94a3b8" stroke-width="0.8"/>
+          <rect x="340" y="308" width="10" height="22" rx="1.5" fill="#fdba74"/>
+          <rect x="348" y="280" width="7" height="12" fill="#c2410c"/>
+          <circle cx="354" cy="272" r="4" fill="#ffffff" opacity="0.85"/>
+          <circle cx="360" cy="265" r="5" fill="#ffffff" opacity="0.7"/>
+        </g>
+        <!-- 小さな木々 -->
+        <g>
+          <rect x="442" y="318" width="4" height="14" fill="#92400e"/>
+          <circle cx="444" cy="310" r="11" fill="#16a34a"/>
+          <rect x="466" y="323" width="3.5" height="12" fill="#92400e"/>
+          <circle cx="468" cy="316" r="9" fill="#15803d"/>
+        </g>
+        <!-- スライド下の白い見出し帯 -->
+        <rect x="248" y="344" width="328" height="40" fill="#ffffff" opacity="0.93"/>
+        <text x="264" y="370" font-size="14" font-weight="800" fill="#0f172a">つくって見せる楽しさ</text>
+        <rect x="510" y="354" width="54" height="20" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+        <text x="537" y="368" font-size="11" font-weight="700" fill="#c2410c" text-anchor="middle">07 / 20</text>
+      </g>
+    </g>
+
+    <!-- 次のスライド（8枚目）がスタンバイ -->
+    <g id="next-slide-preview">
+      <line x1="596" y1="300" x2="626" y2="300" stroke="#ea580c" stroke-width="2" marker-end="url(#arrowOrange)"/>
+      <rect x="634" y="264" width="110" height="72" rx="9" fill="#ffffff" stroke="#fdba74" stroke-width="1.3" stroke-dasharray="4 3" filter="url(#cardShadow)"/>
+      <!-- 次のミニイラスト（電球・アイデア） -->
+      <rect x="642" y="272" width="94" height="40" rx="5" fill="#fffbeb"/>
+      <circle cx="689" cy="289" r="10" fill="#fde68a" stroke="#d97706" stroke-width="1.2"/>
+      <rect x="685" y="299" width="8" height="4" rx="1" fill="#d97706"/>
+      <line x1="689" y1="274" x2="689" y2="277" stroke="#d97706" stroke-width="1.2"/>
+      <line x1="674" y1="289" x2="677" y2="289" stroke="#d97706" stroke-width="1.2"/>
+      <line x1="701" y1="289" x2="704" y2="289" stroke="#d97706" stroke-width="1.2"/>
+      <rect x="642" y="318" width="52" height="6" rx="3" fill="#cbd5e1"/>
+      <text x="728" y="326" font-size="11" font-weight="700" fill="#c2410c" text-anchor="end">08</text>
+      <text x="689" y="356" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">つぎへ</text>
+    </g>
+
+    <!-- 20 秒カウントダウンタイマー -->
+    <g id="timer-widget">
+      <rect x="762" y="200" width="136" height="162" rx="16" fill="#ffffff" stroke="#fed7aa" stroke-width="1.3" filter="url(#cardShadow)"/>
+      <!-- ストップウォッチの頭 -->
+      <rect x="819" y="211" width="22" height="6" rx="3" fill="#ea580c"/>
+      <line x1="830" y1="217" x2="830" y2="223" stroke="#ea580c" stroke-width="2"/>
+      <!-- 円環ゲージ -->
+      <circle cx="830" cy="264" r="38" fill="none" stroke="#f1f5f9" stroke-width="8"/>
+      <path d="M 830 226 A 38 38 0 1 1 799.3 286.3" fill="none" stroke="#ea580c" stroke-width="8" stroke-linecap="round"/>
+      <text x="830" y="270" font-size="25" font-weight="800" fill="#c2410c" text-anchor="middle">13</text>
+      <text x="830" y="288" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">/ 20 秒</text>
+      <rect x="780" y="320" width="100" height="26" rx="13" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+      <text x="830" y="337.5" font-size="11.5" font-weight="800" fill="#c2410c" text-anchor="middle">自動で次へ</text>
+    </g>
+
+    <!-- 発表者（笑顔で自分の声で語る） -->
+    <g id="presenter">
+      <!-- 吹き出し -->
+      <rect x="58" y="192" width="154" height="56" rx="14" fill="#ffffff" stroke="#ea580c" stroke-width="1.4" filter="url(#cardShadow)"/>
+      <path d="M 126 248 L 135 262 L 144 248" fill="#ffffff" stroke="#ea580c" stroke-width="1.4"/>
+      <line x1="127.5" y1="248" x2="142.5" y2="248" stroke="#ffffff" stroke-width="2"/>
+      <text x="135" y="215" font-size="12.5" font-weight="800" fill="#c2410c" text-anchor="middle">自分の声で</text>
+      <text x="135" y="234" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">その場で語る！</text>
+
+      <!-- スクリーンを指す腕（面パスで綺麗にフチ取り） -->
+      <path d="M 160 338 Q 182 332 201 317 Q 207 316 205 323 Q 186 342 162 350 Z" fill="#fb923c" stroke="#c2410c" stroke-width="1.2" stroke-linejoin="round"/>
+      <circle cx="206" cy="319" r="6" fill="#fde6d8" stroke="#c2410c" stroke-width="1.1"/>
+
+      <!-- 発表者の体と服 -->
+      <path d="M 101 392 L 105 342 Q 107 326 135 326 Q 163 326 165 342 L 169 392 Z" fill="#fb923c" stroke="#c2410c" stroke-width="1.4"/>
+      <!-- 白い襟 -->
+      <path d="M 123 327 L 135 340 L 147 327" fill="#ffffff" stroke="#c2410c" stroke-width="1.2"/>
+
+      <!-- マイクを持つ左腕（自然な曲げ方） -->
+      <path d="M 106 340 Q 92 354 98 363 Q 104 368 117 352 L 113 344 Q 104 353 102 352 Q 101 350 110 344 Z" fill="#fb923c" stroke="#c2410c" stroke-width="1.2" stroke-linejoin="round"/>
+      <line x1="117" y1="347" x2="124" y2="330" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="125" cy="327" r="4.5" fill="#64748b"/>
+      <circle cx="116" cy="348" r="5.5" fill="#fde6d8" stroke="#c2410c" stroke-width="1.1"/>
+
+      <!-- 髪（後ろ・やさしいダークブラウン） -->
+      <path d="M 111 298 Q 108 270 135 270 Q 162 270 159 298 L 161 316 Q 135 320 109 316 Z" fill="#57534e"/>
+      <!-- 顔 -->
+      <circle cx="135" cy="300" r="22" fill="#fde6d8" stroke="#c2410c" stroke-width="1.3"/>
+      <!-- 前髪 -->
+      <path d="M 114 294 Q 124 278 140 282 Q 152 280 156 293 Q 144 286 132 288 Q 122 287 114 294 Z" fill="#57534e"/>
+      <!-- 笑顔とほっぺ -->
+      <circle cx="127" cy="300" r="2.1" fill="#292524"/>
+      <circle cx="143" cy="300" r="2.1" fill="#292524"/>
+      <circle cx="121" cy="306" r="3.5" fill="#fda4af" opacity="0.65"/>
+      <circle cx="149" cy="306" r="3.5" fill="#fda4af" opacity="0.65"/>
+      <path d="M 129 308 Q 135 315 141 308" fill="none" stroke="#9a3412" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- 多様な聴衆たち（中央対称に配置） -->
+    <g id="audience">
+      <!-- 聴衆 1（ティール） -->
+      <circle cx="270" cy="458" r="15" fill="#57534e"/>
+      <path d="M 246 508 Q 248 478 270 478 Q 292 478 294 508 Z" fill="#99f6e4" stroke="#0d9488" stroke-width="1.2"/>
+      <!-- 聴衆 2（アンバー・ポニーテール） -->
+      <circle cx="366" cy="446" r="6" fill="#64748b"/>
+      <circle cx="354" cy="458" r="15" fill="#64748b"/>
+      <path d="M 330 508 Q 332 478 354 478 Q 376 478 378 508 Z" fill="#fde68a" stroke="#d97706" stroke-width="1.2"/>
+      <!-- 聴衆 3（ブルー） -->
+      <circle cx="438" cy="458" r="15" fill="#475569"/>
+      <path d="M 414 508 Q 416 478 438 478 Q 460 478 462 508 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.2"/>
+      <!-- 聴衆 4（グリーン・おかっぱ） -->
+      <path d="M 507 458 Q 507 443 522 443 Q 537 443 537 458 L 539 474 L 505 474 Z" fill="#57534e"/>
+      <path d="M 498 508 Q 500 478 522 478 Q 544 478 546 508 Z" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.2"/>
+      <!-- 聴衆 5（ラベンダー） -->
+      <circle cx="606" cy="458" r="15" fill="#64748b"/>
+      <path d="M 582 508 Q 584 478 606 478 Q 628 478 630 508 Z" fill="#ddd6fe" stroke="#6366f1" stroke-width="1.2"/>
+      <!-- 聴衆 6（コーラル） -->
+      <circle cx="690" cy="458" r="15" fill="#475569"/>
+      <path d="M 666 508 Q 668 478 690 478 Q 712 478 714 508 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="1.2"/>
+
+      <!-- 聴衆のリアクション吹き出し（左右対称に配置） -->
+      <rect x="114" y="442" width="104" height="32" rx="16" fill="#ffffff" stroke="#0d9488" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <path d="M 218 454 L 228 459 L 218 464" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+      <line x1="218" y1="455" x2="218" y2="463" stroke="#ffffff" stroke-width="2"/>
+      <text x="166" y="462.5" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">おおっ！</text>
+
+      <rect x="742" y="442" width="122" height="32" rx="16" fill="#ffffff" stroke="#ea580c" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <path d="M 742 454 L 732 459 L 742 464" fill="#ffffff" stroke="#ea580c" stroke-width="1.2"/>
+      <line x1="742" y1="455" x2="742" y2="463" stroke="#ffffff" stroke-width="2"/>
+      <text x="803" y="462.5" font-size="12" font-weight="700" fill="#c2410c" text-anchor="middle">テンポいい！</text>
+    </g>
+  </g>
+
+  <!-- ==================== 3. 基本ルール 3 つ ＋ 20 枚バー ==================== -->
+  <g id="core-rules">
+    <rect x="36" y="552" width="5" height="22" rx="2.5" fill="#ea580c"/>
+    <text x="52" y="569" font-size="18" font-weight="800" fill="#0f172a">基本ルールは 3 つだけ</text>
+
+    <rect x="644" y="547" width="280" height="32" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="784" y="568" font-size="14" font-weight="800" fill="#c2410c" text-anchor="middle">20 枚 × 20 秒 ＝ 6 分 40 秒</text>
+
+    <!-- ルールカード 1 -->
+    <g>
+      <rect x="36" y="592" width="280" height="94" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <circle cx="84" cy="639" r="24" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2"/>
+      <rect x="69" y="628" width="22" height="15" rx="2.5" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+      <rect x="73" y="632" width="22" height="15" rx="2.5" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+      <rect x="77" y="636" width="22" height="15" rx="2.5" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+      <circle cx="66" cy="620" r="10" fill="#ea580c"/>
+      <text x="66" y="624" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+      <text x="122" y="633" font-size="16" font-weight="800" fill="#0f172a">20 枚のスライド</text>
+      <text x="122" y="657" font-size="12.5" font-weight="400" fill="#475569">写真・図・要点で組み立てる</text>
+    </g>
+
+    <!-- ルールカード 2 -->
+    <g>
+      <rect x="340" y="592" width="280" height="94" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <circle cx="388" cy="639" r="24" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+      <circle cx="388" cy="642" r="13" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+      <line x1="388" y1="642" x2="388" y2="634" stroke="#d97706" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="388" y1="642" x2="394" y2="645" stroke="#d97706" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="384" y="624" width="8" height="3.5" rx="1.5" fill="#d97706"/>
+      <circle cx="370" cy="620" r="10" fill="#d97706"/>
+      <text x="370" y="624" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+      <text x="426" y="633" font-size="16" font-weight="800" fill="#0f172a">1 枚 20 秒で自動</text>
+      <text x="426" y="657" font-size="12.5" font-weight="400" fill="#475569">待たずに次へ切り替わる</text>
+    </g>
+
+    <!-- ルールカード 3 -->
+    <g>
+      <rect x="644" y="592" width="280" height="94" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <circle cx="692" cy="639" r="24" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.2"/>
+      <circle cx="692" cy="639" r="14" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
+      <path d="M 687 632 L 699 639 L 687 646 Z" fill="#4f46e5"/>
+      <circle cx="674" cy="620" r="10" fill="#4f46e5"/>
+      <text x="674" y="624" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+      <text x="730" y="633" font-size="16" font-weight="800" fill="#0f172a">止めない・戻らない</text>
+      <text x="730" y="657" font-size="12.5" font-weight="400" fill="#475569">ライブ感のまま走りきる</text>
+    </g>
+
+    <!-- 20 枚スライド進行リボン -->
+    <g id="timeline-ribbon">
+      <rect x="36" y="700" width="888" height="82" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="337" y="719" font-size="11" font-weight="800" fill="#c2410c" text-anchor="middle">いま 7 枚目</text>
+      <!-- 1〜6 枚目（通過済み） -->
+      <rect x="73"  y="731" width="36" height="22" rx="4" fill="#ffedd5" stroke="#fdba74" stroke-width="1"/>
+      <rect x="114" y="731" width="36" height="22" rx="4" fill="#ffedd5" stroke="#fdba74" stroke-width="1"/>
+      <rect x="155" y="731" width="36" height="22" rx="4" fill="#ffedd5" stroke="#fdba74" stroke-width="1"/>
+      <rect x="196" y="731" width="36" height="22" rx="4" fill="#ffedd5" stroke="#fdba74" stroke-width="1"/>
+      <rect x="237" y="731" width="36" height="22" rx="4" fill="#ffedd5" stroke="#fdba74" stroke-width="1"/>
+      <rect x="278" y="731" width="36" height="22" rx="4" fill="#ffedd5" stroke="#fdba74" stroke-width="1"/>
+      <!-- 7 枚目（いまここ） -->
+      <rect x="319" y="728" width="36" height="28" rx="5" fill="#ea580c" stroke="#c2410c" stroke-width="1.5"/>
+      <text x="337" y="746.5" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">7</text>
+      <!-- 8〜20 枚目（これから） -->
+      <rect x="360" y="731" width="36" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="401" y="731" width="36" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="442" y="731" width="36" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="483" y="731" width="36" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="524" y="731" width="36" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="565" y="731" width="36" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="606" y="731" width="36" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="647" y="731" width="36" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="688" y="731" width="36" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="729" y="731" width="36" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="770" y="731" width="36" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="811" y="731" width="36" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <rect x="852" y="731" width="36" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+
+      <text x="91" y="772" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">1</text>
+      <text x="480" y="773" font-size="12.5" font-weight="800" fill="#c2410c" text-anchor="middle">合計 6 分 40 秒</text>
+      <text x="870" y="772" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">20</text>
+    </g>
+  </g>
+
+  <!-- ==================== 4. だから面白い！ 4 つの魅力 ==================== -->
+  <g id="charms">
+    <rect x="36" y="804" width="5" height="22" rx="2.5" fill="#0d9488"/>
+    <text x="52" y="821" font-size="18" font-weight="800" fill="#0f172a">だから面白い！ 4 つの魅力</text>
+
+    <!-- 魅力 1：テンポよくて飽きない -->
+    <g>
+      <rect x="36" y="840" width="432" height="80" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="44" y="854" width="4.5" height="52" rx="2.25" fill="#ea580c"/>
+      <circle cx="84" cy="880" r="22" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2"/>
+      <!-- リズムバーのアイコン -->
+      <rect x="72" y="879" width="4" height="12" rx="2" fill="#ea580c"/>
+      <rect x="79" y="870" width="4" height="21" rx="2" fill="#ea580c"/>
+      <rect x="86" y="875" width="4" height="16" rx="2" fill="#ea580c"/>
+      <rect x="93" y="867" width="4" height="24" rx="2" fill="#ea580c"/>
+      <text x="122" y="873" font-size="15" font-weight="800" fill="#0f172a">テンポよくて飽きない</text>
+      <text x="122" y="897" font-size="12.5" font-weight="400" fill="#475569">20 秒ごとに場面がパッと切り替わる</text>
+    </g>
+
+    <!-- 魅力 2：要点が絞られて深く伝わる -->
+    <g>
+      <rect x="492" y="840" width="432" height="80" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="500" y="854" width="4.5" height="52" rx="2.25" fill="#d97706"/>
+      <circle cx="540" cy="880" r="22" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+      <!-- 図＋短い要点のスライドアイコン -->
+      <rect x="526" y="870" width="28" height="20" rx="3" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
+      <rect x="529" y="873" width="11" height="14" rx="1.5" fill="#e0f2fe"/>
+      <path d="M 529 887 L 533 881 L 536 884 L 540 880 L 540 887 Z" fill="#4ade80"/>
+      <rect x="543" y="875" width="8" height="2.5" rx="1" fill="#d97706"/>
+      <rect x="543" y="880" width="8" height="2" rx="1" fill="#94a3b8"/>
+      <rect x="543" y="884" width="6" height="2" rx="1" fill="#cbd5e1"/>
+      <text x="578" y="873" font-size="15" font-weight="800" fill="#0f172a">要点が絞られて深く伝わる</text>
+      <text x="578" y="897" font-size="12.5" font-weight="400" fill="#475569">図や短い言葉と声で濃い話も届く</text>
+    </g>
+
+    <!-- 魅力 3：だれでも同じ 6 分 40 秒 -->
+    <g>
+      <rect x="36" y="934" width="432" height="80" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="44" y="948" width="4.5" height="52" rx="2.25" fill="#0d9488"/>
+      <circle cx="84" cy="974" r="22" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+      <!-- 2 人が並ぶアイコン -->
+      <circle cx="77" cy="968" r="5" fill="#ffffff" stroke="#0d9488" stroke-width="1.3"/>
+      <path d="M 69 984 Q 77 975 85 984" fill="none" stroke="#0d9488" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="91" cy="968" r="5" fill="#ffffff" stroke="#0d9488" stroke-width="1.3"/>
+      <path d="M 83 984 Q 91 975 99 984" fill="none" stroke="#0d9488" stroke-width="1.4" stroke-linecap="round"/>
+      <text x="122" y="967" font-size="15" font-weight="800" fill="#0f172a">だれでも同じ 6 分 40 秒</text>
+      <text x="122" y="991" font-size="12.5" font-weight="400" fill="#475569">公平だから 1 晩に多くの話に出会える</text>
+    </g>
+
+    <!-- 魅力 4：趣味も仕事も気軽に OK -->
+    <g>
+      <rect x="492" y="934" width="432" height="80" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="500" y="948" width="4.5" height="52" rx="2.25" fill="#16a34a"/>
+      <circle cx="540" cy="974" r="22" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+      <!-- 会話・吹き出しのアイコン -->
+      <rect x="527" y="964" width="16" height="12" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.3"/>
+      <rect x="537" y="972" width="16" height="12" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.3"/>
+      <text x="578" y="967" font-size="15" font-weight="800" fill="#0f172a">趣味も仕事も気軽に OK</text>
+      <text x="578" y="991" font-size="12.5" font-weight="400" fill="#475569">学び・仕事・作品・自己紹介まで幅広く</text>
+    </g>
+  </g>
+
+  <!-- ==================== 5. 豆知識フッター ==================== -->
+  <g id="origin-footer">
+    <rect x="36" y="1028" width="888" height="34" rx="17" fill="#fff7ed" stroke="#fed7aa" stroke-width="1"/>
+    <rect x="242" y="1034" width="136" height="22" rx="11" fill="#ea580c"/>
+    <text x="310" y="1049" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">2003 年・東京生まれ</text>
+    <text x="394" y="1049.5" font-size="12.5" font-weight="700" fill="#9a3412">日本語の「ぺちゃくちゃ（おしゃべり）」が由来</text>
+  </g>
 </svg>

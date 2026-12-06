@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-label="よいスライドの例（13枚目「毎朝5分見る」）に番号を付けた解剖図。1 章のタグ：いまどこの話かを小さく示す。2 見出し：短く言い切り句読点を入れない。3 主役の絵：大きく1つ、写真は引き伸ばさない。4 要点：3つまで、文ではなく言葉で。5 ページ番号：聞き手が進み具合を知れる。6 余白：端まで詰めない。" font-family="BIZ UDPGothic, Yu Gothic UI, Meiryo, sans-serif" data-figure-type="anatomy-callout" data-audit-profile="ui-mock">
+  <title>よいスライドの中身：6 つの約束</title>
+  <rect x="0.5" y="0.5" width="959" height="429" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="480" y="36" font-size="18" font-weight="800" fill="#0f172a" text-anchor="middle">よいスライドの中身：6 つの約束</text>
+  <rect x="48" y="84" width="560" height="315" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="64" y="100" width="528" height="283" rx="6" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="80" y="114" width="132" height="24" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+  <circle cx="94" cy="126" r="3.5" fill="#ea580c"/>
+  <text x="104" y="130" font-size="12" font-weight="700" fill="#c2410c" text-anchor="start">具体例 3 / 5</text>
+  <text x="80" y="180" font-size="28" font-weight="800" fill="#0f172a" text-anchor="start">毎朝 5 分見る</text>
+  <rect x="80" y="202" width="268" height="160" rx="9.6" fill="#ecfccb"/><path d="M 80 362 L 165.76 278.8 L 219.36 317.2 L 262.24 291.6 L 348 362 Z" fill="#a3e635"/><path d="M 80 362 L 133.6 314 L 192.56 362 Z" fill="#d9f99d"/><circle cx="294.4" cy="243.6" r="16" fill="#fbbf24"/>
+  <circle cx="378" cy="229" r="5" fill="#ea580c"/>
+  <text x="392" y="234" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">葉の色</text>
+  <circle cx="378" cy="269" r="5" fill="#ea580c"/>
+  <text x="392" y="274" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">土の湿り気</text>
+  <circle cx="378" cy="309" r="5" fill="#ea580c"/>
+  <text x="392" y="314" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">朝の 5 分だけ</text>
+  <rect x="510" y="353" width="62" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="541" y="370" font-size="12" font-weight="700" fill="#475569" text-anchor="middle">13 / 20</text>
+  <circle cx="228" cy="126" r="11" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="228" y="130.5" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+  <circle cx="284" cy="170" r="11" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="284" y="174.5" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+  <circle cx="334" cy="216" r="11" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="334" y="220.5" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+  <circle cx="518" cy="224" r="11" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="518" y="228.5" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">4</text>
+  <circle cx="496" cy="365" r="11" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="496" y="369.5" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">5</text>
+  <circle cx="578" cy="114" r="11" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="578" y="118.5" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">6</text>
+  <circle cx="660" cy="99" r="12" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="660" y="104" font-size="12.5" font-weight="800" fill="#c2410c" text-anchor="middle">1</text>
+  <text x="684" y="102" font-size="14" font-weight="800" fill="#0f172a" text-anchor="start">章のタグ</text>
+  <text x="684" y="121" font-size="12" font-weight="400" fill="#475569" text-anchor="start">いまどこの話かを小さく示す</text>
+  <circle cx="660" cy="151" r="12" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="660" y="156" font-size="12.5" font-weight="800" fill="#c2410c" text-anchor="middle">2</text>
+  <text x="684" y="154" font-size="14" font-weight="800" fill="#0f172a" text-anchor="start">見出し</text>
+  <text x="684" y="173" font-size="12" font-weight="400" fill="#475569" text-anchor="start">短く言い切る。句読点は入れない</text>
+  <circle cx="660" cy="203" r="12" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="660" y="208" font-size="12.5" font-weight="800" fill="#c2410c" text-anchor="middle">3</text>
+  <text x="684" y="206" font-size="14" font-weight="800" fill="#0f172a" text-anchor="start">主役の絵</text>
+  <text x="684" y="225" font-size="12" font-weight="400" fill="#475569" text-anchor="start">大きく 1 つ。写真は引き伸ばさない</text>
+  <circle cx="660" cy="255" r="12" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="660" y="260" font-size="12.5" font-weight="800" fill="#c2410c" text-anchor="middle">4</text>
+  <text x="684" y="258" font-size="14" font-weight="800" fill="#0f172a" text-anchor="start">要点</text>
+  <text x="684" y="277" font-size="12" font-weight="400" fill="#475569" text-anchor="start">3 つまで。文ではなく言葉で</text>
+  <circle cx="660" cy="307" r="12" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="660" y="312" font-size="12.5" font-weight="800" fill="#c2410c" text-anchor="middle">5</text>
+  <text x="684" y="310" font-size="14" font-weight="800" fill="#0f172a" text-anchor="start">ページ番号</text>
+  <text x="684" y="329" font-size="12" font-weight="400" fill="#475569" text-anchor="start">聞き手が進み具合を知れる</text>
+  <circle cx="660" cy="359" r="12" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="660" y="364" font-size="12.5" font-weight="800" fill="#c2410c" text-anchor="middle">6</text>
+  <text x="684" y="362" font-size="14" font-weight="800" fill="#0f172a" text-anchor="start">余白</text>
+  <text x="684" y="381" font-size="12" font-weight="400" fill="#475569" text-anchor="start">端まで詰めない。外側に余裕を</text>
+</svg>

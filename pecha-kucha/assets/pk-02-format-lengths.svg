@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 370" role="img" aria-label="4つの発表形式の長さを共通の目盛りで比べた棒グラフ。5分の位置に薄い基準線が1本ある。ライトニングトークは約5分で枚数も送り方も自由。Igniteは20枚を15秒ずつ自動で送り5分。ペチャクチャは20枚を20秒ずつ自動で送り6分40秒で、20個の区切りが見える。ふつうの発表は15〜30分ほどで目盛りの外まで続く。" font-family="BIZ UDPGothic, Yu Gothic UI, Meiryo, sans-serif" data-figure-type="bar-compare" data-audit-profile="icon-rich">
+  <title>短い発表の形式を、長さで比べる</title>
+  <rect x="0.5" y="0.5" width="959" height="369" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="480" y="36" font-size="18" font-weight="800" fill="#0f172a" text-anchor="middle">短い発表の形式を、長さで比べる</text>
+  <line x1="236" y1="92" x2="236" y2="334" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="298" y1="92" x2="298" y2="334" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="360" y1="92" x2="360" y2="334" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="422" y1="92" x2="422" y2="334" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="484" y1="92" x2="484" y2="334" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="546" y1="92" x2="546" y2="334" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="608" y1="92" x2="608" y2="334" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="670" y1="92" x2="670" y2="334" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="732" y1="92" x2="732" y2="334" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="794" y1="92" x2="794" y2="334" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="856" y1="92" x2="856" y2="334" stroke="#f1f5f9" stroke-width="1"/>
+  <rect x="545" y="88" width="2" height="246" rx="1" fill="#94a3b8" opacity="0.55"/>
+  <rect x="522" y="70" width="48" height="18" rx="9" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="546" y="83" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">5 分</text>
+  <text x="40" y="122" font-size="14" font-weight="800" fill="#0f172a" text-anchor="start">ライトニングトーク</text>
+  <text x="40" y="140" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">枚数も送り方も自由</text>
+  <rect x="236" y="111" width="310" height="26" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="556" y="129" font-size="12.5" font-weight="700" fill="#475569" text-anchor="start">約 5 分</text>
+  <text x="40" y="182" font-size="14" font-weight="800" fill="#0f172a" text-anchor="start">Ignite</text>
+  <text x="40" y="200" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">20 枚 × 15 秒・自動</text>
+  <rect x="236" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="251.5" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="267" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="282.5" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="298" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="313.5" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="329" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="344.5" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="360" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="375.5" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="391" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="406.5" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="422" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="437.5" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="453" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="468.5" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="484" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="499.5" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="515" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="530.5" y="171" width="15.5" height="26" rx="2" fill="#e2e8f0" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="556" y="189" font-size="12.5" font-weight="700" fill="#475569" text-anchor="start">5 分</text>
+  <text x="40" y="242" font-size="14" font-weight="800" fill="#c2410c" text-anchor="start">ペチャクチャ</text>
+  <text x="40" y="260" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">20 枚 × 20 秒・自動</text>
+  <rect x="236" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="256.667" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="277.333" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="298" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="318.667" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="339.333" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="360" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="380.667" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="401.333" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="422" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="442.667" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="463.333" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="484" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="504.667" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="525.333" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="546" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="566.667" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="587.333" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="608" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="628.667" y="231" width="20.6667" height="26" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="659.333" y="249" font-size="13" font-weight="800" fill="#c2410c" text-anchor="start">6 分 40 秒</text>
+  <text x="40" y="302" font-size="14" font-weight="800" fill="#0f172a" text-anchor="start">ふつうの発表</text>
+  <text x="40" y="320" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">長さは会による</text>
+  <defs><linearGradient id="pk2fade" x1="0" x2="1"><stop offset="0" stop-color="#f1f5f9"/><stop offset="0.75" stop-color="#f1f5f9"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+  <rect x="236" y="291" width="640" height="26" rx="6" fill="url(#pk2fade)"/>
+  <text x="870" y="309" font-size="12.5" font-weight="700" fill="#475569" text-anchor="end">15〜30 分 →</text>
+  <text x="236" y="352" font-size="11.5" font-weight="700" fill="#94a3b8" text-anchor="middle">0</text>
+  <text x="546" y="352" font-size="11.5" font-weight="700" fill="#94a3b8" text-anchor="middle">5 分</text>
+  <text x="856" y="352" font-size="11.5" font-weight="700" fill="#94a3b8" text-anchor="middle">10 分</text>
+</svg>

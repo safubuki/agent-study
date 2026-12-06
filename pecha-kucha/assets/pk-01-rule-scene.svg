@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-label="発表者がスクリーンの横で自分の声で話している。スライドは20秒ごとに自動で切り替わり、タイマーは13秒を指している。右にルールの札が3枚：スライドは20枚、1枚20秒で自動で切り替わる、途中で止めたり戻したりしない。下には20枚のスライドの帯があり、7枚目がいま映っている。合計6分40秒。" font-family="BIZ UDPGothic, Yu Gothic UI, Meiryo, sans-serif" data-figure-type="scene" data-audit-profile="icon-rich">
+  <title>ペチャクチャのルール：20 枚 × 20 秒、自動で進む</title>
+  <rect x="0.5" y="0.5" width="959" height="429" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="480" y="36" font-size="18" font-weight="800" fill="#0f172a" text-anchor="middle">ペチャクチャのルール：20 枚 × 20 秒、自動で進む</text>
+  <rect x="150" y="96" width="300" height="168.75" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="158" y="104" width="284" height="159.75" rx="8.52" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/><path d="M 159 112.1 V 112.52 A 7.52 7.52 0 0 1 166.52 105 H 433.48 A 7.52 7.52 0 0 1 441 112.52 V 112.1 Z" fill="#6366f1"/><rect x="179.3" y="121.75" width="71" height="10.65" rx="5.325" fill="#334155"/><rect x="179.3" y="143.05" width="142" height="99.4" rx="5.964" fill="#ecfccb"/><path d="M 179.3 242.45 L 224.74 190.762 L 253.14 214.618 L 275.86 198.714 L 321.3 242.45 Z" fill="#a3e635"/><path d="M 179.3 242.45 L 207.7 212.63 L 238.94 242.45 Z" fill="#d9f99d"/><circle cx="292.9" cy="168.894" r="9.94" fill="#fbbf24"/><rect x="335.5" y="164.35" width="81.65" height="28.4" rx="5.325" fill="#ea580c"/><rect x="342.6" y="203.4" width="63.9" height="5.325" rx="2.6625" fill="#cbd5e1"/><rect x="406.5" y="249.55" width="24.85" height="8.875" rx="4.4375" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.6"/>
+  <line x1="300" y1="265" x2="300" y2="290" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="262" y1="290" x2="338" y2="290" stroke="#94a3b8" stroke-width="1.5"/>
+  <circle cx="92" cy="214" r="15" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <path d="M 64 270 Q 64 236 92 236 Q 120 236 120 270 Z" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="36" y="120" width="104" height="52" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M 80 172 L 88 186 L 96 172" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="81" y1="172" x2="95" y2="172" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="88" y="142" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">自分の声で</text>
+  <text x="88" y="160" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">その場で話す</text>
+  <circle cx="498" cy="128" r="30" fill="none" stroke="#e2e8f0" stroke-width="7"/>
+  <path d="M 498 98 A 30 30 0 1 1 471.7 142.4" fill="none" stroke="#ea580c" stroke-width="7" stroke-linecap="round"/>
+  <text x="498" y="134" font-size="18" font-weight="800" fill="#c2410c" text-anchor="middle">13</text>
+  <text x="498" y="178" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">20 秒で次へ</text>
+  <circle cx="176" cy="312" r="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M 161 338 Q 161 324 176 324 Q 191 324 191 338 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="218" cy="312" r="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M 203 338 Q 203 324 218 324 Q 233 324 233 338 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="260" cy="312" r="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M 245 338 Q 245 324 260 324 Q 275 324 275 338 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="302" cy="312" r="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M 287 338 Q 287 324 302 324 Q 317 324 317 338 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="344" cy="312" r="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M 329 338 Q 329 324 344 324 Q 359 324 359 338 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="386" cy="312" r="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M 371 338 Q 371 324 386 324 Q 401 324 401 338 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="428" cy="312" r="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M 413 338 Q 413 324 428 324 Q 443 324 443 338 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="578" y="92" width="342" height="64" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="599" y="110" width="24" height="17" rx="3" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+  <rect x="603" y="114" width="24" height="17" rx="3" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+  <rect x="607" y="118" width="24" height="17" rx="3" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+  <text x="646" y="120" font-size="16" font-weight="800" fill="#0f172a" text-anchor="start">20 枚</text>
+  <text x="646" y="140" font-size="12" font-weight="400" fill="#475569" text-anchor="start">スライドは 20 枚</text>
+  <rect x="578" y="172" width="342" height="64" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="614" cy="206" r="14" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+  <line x1="614" y1="206" x2="614" y2="198" stroke="#ea580c" stroke-width="1.6"/>
+  <line x1="614" y1="206" x2="620" y2="209" stroke="#ea580c" stroke-width="1.6"/>
+  <rect x="610" y="187" width="8" height="4" rx="1.5" fill="#ea580c"/>
+  <text x="646" y="200" font-size="16" font-weight="800" fill="#0f172a" text-anchor="start">1 枚 20 秒</text>
+  <text x="646" y="220" font-size="12" font-weight="400" fill="#475569" text-anchor="start">20 秒で自動で切り替わる</text>
+  <rect x="578" y="252" width="342" height="64" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="614" cy="284" r="15" fill="#ffffff" stroke="#ea580c" stroke-width="1.6"/>
+  <path d="M 609 276 L 622 284 L 609 292 Z" fill="#ea580c"/>
+  <text x="646" y="280" font-size="16" font-weight="800" fill="#0f172a" text-anchor="start">止めない・戻らない</text>
+  <text x="646" y="300" font-size="12" font-weight="400" fill="#475569" text-anchor="start">途中で止めたり戻したりしない</text>
+  <rect x="63" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="105" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="147" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="189" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="231" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="273" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="315" y="364" width="36" height="20" rx="3" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+  <rect x="357" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="399" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="441" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="483" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="525" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="567" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="609" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="651" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="693" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="735" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="777" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="819" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="861" y="364" width="36" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="81" y="404" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">1</text>
+  <text x="879" y="404" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">20</text>
+  <text x="480" y="408" font-size="13.5" font-weight="800" fill="#c2410c" text-anchor="middle">合計 6 分 40 秒</text>
+  <text x="333" y="356" font-size="11.5" font-weight="700" fill="#c2410c" text-anchor="middle">いまここ</text>
+</svg>

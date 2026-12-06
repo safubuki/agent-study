@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ペチャクチャ わかる動的ガイド — pecha-kucha</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-sub: #334155;
+      --ink-muted: #475569;
+
+      --accent: #c2410c;
+      --accent-hover: #9a3412;
+      --accent-soft: #fff7ed;
+      --accent-border: #fdba74;
+
+      --blue: #1d4ed8;    --blue-soft: #eff6ff;
+      --emerald: #047857; --emerald-soft: #ecfdf5;
+      --violet: #6d28d9;  --violet-soft: #f5f3ff;
+      --amber: #b45309;   --amber-soft: #fffbeb;
+      --rose: #be123c;    --rose-soft: #fff1f2;
+      --teal: #0f766e;    --teal-soft: #f0fdfa;
+      --slate: #475569;   --slate-soft: #f1f5f9;
+
+      /* 5 つの役目（導入・背景・転換・具体例・まとめ） */
+      --r-intro: #0f766e;  --r-intro-soft: #f0fdfa;
+      --r-back: #64748b;   --r-back-soft: #f1f5f9;
+      --r-turn: #d97706;   --r-turn-soft: #fef3c7;
+      --r-case: #4f46e5;   --r-case-soft: #eef2ff;
+      --r-sum: #15803d;    --r-sum-soft: #dcfce7;
+
+      --card-shadow: 0 4px 24px -8px rgba(15, 23, 42, 0.08);
+      --btn-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      --primary-shadow: 0 6px 18px -4px rgba(194, 65, 12, 0.34);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+      --font-mono: "Cascadia Code", "Fira Code", Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --ink: #f8fafc;
+      --ink-sub: #cbd5e1;
+      --ink-muted: #94a3b8;
+
+      --accent: #fb923c;
+      --accent-hover: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.16);
+      --accent-border: rgba(251, 146, 60, 0.38);
+
+      --blue: #60a5fa;    --blue-soft: rgba(59, 130, 246, 0.16);
+      --emerald: #34d399; --emerald-soft: rgba(16, 185, 129, 0.16);
+      --violet: #a78bfa;  --violet-soft: rgba(139, 92, 246, 0.16);
+      --amber: #fbbf24;   --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #fb7185;    --rose-soft: rgba(244, 63, 94, 0.16);
+      --teal: #2dd4bf;    --teal-soft: rgba(20, 184, 166, 0.16);
+      --slate: #94a3b8;   --slate-soft: rgba(148, 163, 184, 0.14);
+
+      --r-intro: #2dd4bf;  --r-intro-soft: rgba(20, 184, 166, 0.16);
+      --r-back: #94a3b8;   --r-back-soft: rgba(148, 163, 184, 0.14);
+      --r-turn: #fbbf24;   --r-turn-soft: rgba(251, 191, 36, 0.16);
+      --r-case: #818cf8;   --r-case-soft: rgba(99, 102, 241, 0.16);
+      --r-sum: #4ade80;    --r-sum-soft: rgba(74, 222, 128, 0.14);
+
+      --card-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.5);
+      --btn-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: var(--font-sans); font-size: 16px; line-height: 1.85;
+      background: var(--bg); color: var(--ink);
+      transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+    }
+    .progress-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--accent); z-index: 200; }
+
+    /* =====================================================================
+       全ページ完全統一ヘッダー
+    ===================================================================== */
+    header.topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-row1 {
+      max-width: 1040px; margin: 0 auto; padding: 10px 20px 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-weight: 800; color: var(--ink); text-decoration: none; white-space: nowrap;
+    }
+    .brand-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #0f766e); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem;
+    }
+    .page-chip {
+      border-radius: 99px; font-weight: 800;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
+      white-space: nowrap;
+    }
+    .util-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .util-btn {
+      border-radius: 8px; border: 1.5px solid var(--border-strong);
+      background: var(--surface); color: var(--ink-sub); font-family: inherit;
+      font-weight: 700; cursor: pointer; box-shadow: var(--btn-shadow);
+      text-decoration: none; white-space: nowrap;
+    }
+    .util-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .topbar-row2 {
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface-soft) 72%, transparent);
+    }
+    .guide-nav {
+      max-width: 1040px; margin: 0 auto; padding: 6px 20px;
+      display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: thin;
+    }
+    .guide-nav a {
+      border-radius: 8px; color: var(--ink-muted); text-decoration: none; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+    .guide-nav a:hover { color: var(--ink); background: var(--surface); }
+    .guide-nav a.current { color: #fff; background: var(--accent); }
+    [data-theme="dark"] .guide-nav a.current { color: #0b1120; }
+
+    header.topbar, header.topbar * {
+      font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif !important;
+      letter-spacing: 0 !important;
+    }
+    header.topbar .topbar-row1 { min-height: 48px; box-sizing: border-box; }
+    header.topbar .brand { font-size: 15px !important; line-height: 1.3 !important; }
+    header.topbar .page-chip { font-size: 12px !important; line-height: 1.4 !important; padding: 3px 10px !important; }
+    header.topbar .util-btn { font-size: 12.5px !important; line-height: 1.3 !important; padding: 6px 11px !important; }
+    header.topbar .guide-nav { gap: 4px !important; min-height: 42px; box-sizing: border-box; }
+    header.topbar .guide-nav a { font-size: 13px !important; line-height: 1.4 !important; padding: 5px 11px !important; font-weight: 700 !important; }
+
+    /* =====================================================================
+       メインレイアウト（他ガイドと共通の部品）
+    ===================================================================== */
+    main { max-width: 980px; margin: 0 auto; padding: 34px 20px 96px; }
+    .hero {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 34px 32px; margin-bottom: 52px; box-shadow: var(--card-shadow);
+    }
+    .eyebrow { display: inline-block; font-size: 0.82rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+    .hero h1 { margin: 0 0 14px; font-size: clamp(1.55rem, 3vw, 2.08rem); line-height: 1.38; }
+    .hero p.lead { margin: 0 0 20px; color: var(--ink-sub); max-width: 780px; }
+    .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
+    .pillar-chip {
+      padding: 12px 14px; border-radius: 12px; background: var(--surface-soft);
+      border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.5;
+    }
+    .pillar-chip strong { display: block; color: var(--ink); font-size: 0.88rem; margin-bottom: 2px; }
+    .pillar-chip span { color: var(--ink-muted); font-size: 0.78rem; }
+    .figure-frame {
+      border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+      background: #ffffff; margin: 18px 0 22px; padding: 8px;
+    }
+    .figure-frame img { display: block; width: 100%; height: auto; }
+    .toc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .toc-item {
+      display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--ink);
+      text-decoration: none; font-size: 0.85rem; font-weight: 700; transition: all 0.2s var(--ease);
+    }
+    .toc-item:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); transform: translateX(2px); }
+    .toc-no {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      background: var(--accent); color: #fff; font-size: 0.76rem; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    [data-theme="dark"] .toc-no { color: #0b1120; }
+
+    section.lesson { margin-bottom: 68px; scroll-margin-top: 112px; }
+    .lesson-kicker { font-size: 0.8rem; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; display: block; margin-bottom: 4px; }
+    .lesson h2 { margin: 0 0 12px; font-size: clamp(1.32rem, 2.3vw, 1.62rem); line-height: 1.38; }
+    .story-box {
+      padding: 15px 20px; border-radius: 14px; background: var(--surface-soft);
+      border-left: 4px solid var(--accent); margin-bottom: 18px; font-size: 0.94rem; color: var(--ink-sub);
+    }
+    .story-box strong { color: var(--ink); }
+    .exp-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      overflow: hidden; box-shadow: var(--card-shadow);
+    }
+    .step-bar { padding: 16px 22px; background: var(--surface-soft); border-bottom: 1px solid var(--border); }
+    .step-label { display: block; font-size: 0.82rem; font-weight: 800; color: var(--ink-muted); margin-bottom: 10px; }
+    .ctrl-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ctrl-row + .ctrl-row { margin-top: 10px; }
+    .ctrl-name { font-size: 0.78rem; font-weight: 800; color: var(--ink-muted); min-width: 4.5em; }
+    .select-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .sel-btn {
+      text-align: left; padding: 11px 13px; border-radius: 12px;
+      border: 2px solid var(--border-strong); background: var(--surface);
+      color: var(--ink); font-family: inherit; cursor: pointer;
+      box-shadow: var(--btn-shadow); transition: all 0.2s var(--ease);
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .sel-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .sel-btn.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
+    .sel-btn .sel-title { display: block; font-size: 0.86rem; font-weight: 800; line-height: 1.38; }
+    .sel-btn .sel-sub { display: block; font-size: 0.76rem; color: var(--ink-muted); line-height: 1.48; }
+    .seg-btn {
+      padding: 6px 13px; border-radius: 99px; border: 1.5px solid var(--border-strong);
+      background: var(--surface); color: var(--ink-sub); font-family: inherit;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.18s var(--ease);
+    }
+    .seg-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .seg-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    [data-theme="dark"] .seg-btn.active { color: #0b1120; }
+    .stage { padding: 24px; }
+    .takeaway { padding: 18px 24px; background: var(--surface-soft); border-top: 1px solid var(--border); font-size: 0.93rem; }
+    .takeaway-head { font-size: 0.8rem; font-weight: 800; color: var(--accent); display: block; margin-bottom: 4px; }
+    .takeaway a, .story-box a { color: var(--accent); font-weight: 800; }
+    .run-btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 10px;
+      border: 2px solid var(--accent); background: var(--accent); color: #fff; font-family: inherit;
+      font-size: 0.86rem; font-weight: 800; cursor: pointer; box-shadow: var(--primary-shadow);
+      transition: all 0.2s var(--ease);
+    }
+    [data-theme="dark"] .run-btn { color: #0b1120; }
+    .run-btn:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); }
+    .run-btn:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+    .sub-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 10px;
+      border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink);
+      font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; box-shadow: var(--btn-shadow);
+    }
+    .sub-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .sub-btn:disabled { opacity: 0.45; cursor: default; }
+    .stat-tile { padding: 11px 13px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+    .stat-tile .sl { display: block; font-size: 0.74rem; font-weight: 700; color: var(--ink-muted); line-height: 1.4; }
+    .stat-tile .sv { display: block; font-size: 1.55rem; font-weight: 800; color: var(--ink); line-height: 1.25; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .stat-tile .sv small { font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); margin-left: 2px; }
+
+    /* 役目の色 */
+    .role-intro { --rc: var(--r-intro); --rs: var(--r-intro-soft); }
+    .role-back  { --rc: var(--r-back);  --rs: var(--r-back-soft); }
+    .role-turn  { --rc: var(--r-turn);  --rs: var(--r-turn-soft); }
+    .role-case  { --rc: var(--r-case);  --rs: var(--r-case-soft); }
+    .role-sum   { --rc: var(--r-sum);   --rs: var(--r-sum-soft); }
+    .role-chip {
+      display: inline-block; padding: 1px 10px; border-radius: 99px; font-size: 0.74rem; font-weight: 800;
+      background: var(--rs); color: var(--rc); border: 1.5px solid var(--rc); line-height: 1.6;
+    }
+    .role-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 12px; }
+    .role-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .role-legend i { width: 12px; height: 12px; border-radius: 3px; background: var(--rs); border: 2px solid var(--rc); display: inline-block; }
+
+    /* =====================================================================
+       STEP 1：自動送りの体験
+    ===================================================================== */
+    .play-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: start; }
+    .screen {
+      position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden;
+      background: #fffdf7; border: 2px solid var(--border-strong); color: #0f172a;
+      --r-intro: #0f766e; --r-intro-soft: #f0fdfa; --r-back: #64748b; --r-back-soft: #f1f5f9;
+      --r-turn: #d97706; --r-turn-soft: #fef3c7; --r-case: #4f46e5; --r-case-soft: #eef2ff;
+      --r-sum: #15803d; --r-sum-soft: #dcfce7;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    }
+    .screen .scr-role { position: absolute; top: 10px; left: 12px; }
+    .screen .scr-pic { font-size: clamp(2.6rem, 7vw, 4.2rem); line-height: 1.1; }
+    .screen .scr-pic svg { width: clamp(150px, 26vw, 220px); height: auto; display: block; }
+    .screen .scr-title { font-size: clamp(1rem, 2.2vw, 1.35rem); font-weight: 800; text-align: center; padding: 0 16px; line-height: 1.4; }
+    .screen .scr-no {
+      position: absolute; right: 12px; bottom: 14px; padding: 1px 10px; border-radius: 99px;
+      background: #ffffff; border: 1px solid #cbd5e1; font-size: 0.74rem; font-weight: 800; color: #475569;
+      font-variant-numeric: tabular-nums;
+    }
+    .screen .scr-bar { position: absolute; left: 0; bottom: 0; height: 6px; background: #ea580c; width: 0%; }
+    .screen .scr-end {
+      position: absolute; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column;
+      background: rgba(255, 253, 247, 0.94); font-weight: 800; font-size: 1.1rem; gap: 6px; text-align: center; padding: 12px;
+    }
+    .screen.ended .scr-end { display: flex; }
+    .screen .scr-end small { font-size: 0.82rem; font-weight: 700; color: #475569; }
+    .side-col { display: grid; gap: 10px; }
+    .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .script-card { padding: 13px 15px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border); }
+    .script-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.76rem; font-weight: 800; color: var(--ink-muted); margin-bottom: 4px; }
+    .script-text { font-size: 0.95rem; line-height: 1.8; color: var(--ink); min-height: 6.6em; }
+    .fit-chip { padding: 1px 9px; border-radius: 99px; font-size: 0.72rem; font-weight: 800; border: 1.5px solid currentColor; }
+    .fit-ok { color: var(--emerald); }
+    .fit-over { color: var(--rose); }
+    .strip { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; margin-top: 14px; }
+    .strip button {
+      height: 26px; border-radius: 5px; border: 1.5px solid var(--rc); background: var(--rs); padding: 0;
+      font-family: inherit; font-size: 0.64rem; font-weight: 800; color: var(--rc); cursor: pointer; opacity: 0.55;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .strip button.done { opacity: 0.9; }
+    .strip button.now { opacity: 1; transform: translateY(-3px); box-shadow: 0 4px 10px -4px rgba(15, 23, 42, 0.4); }
+    .strip-axis { display: flex; justify-content: space-between; font-size: 0.7rem; font-weight: 800; color: var(--ink-muted); margin-top: 4px; }
+    .play-note { margin-top: 10px; font-size: 0.8rem; color: var(--ink-muted); }
+
+    /* =====================================================================
+       STEP 2：台本チェッカー
+    ===================================================================== */
+    .script-input {
+      width: 100%; min-height: 120px; resize: vertical; padding: 12px 14px; border-radius: 12px;
+      border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink);
+      font-family: inherit; font-size: 0.95rem; line-height: 1.8;
+    }
+    .script-input:focus { outline: 2px solid var(--accent-border); border-color: var(--accent); }
+    .check-layout { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 10px; margin-top: 12px; align-items: stretch; }
+    .verdict { padding: 12px 14px; border-radius: 12px; border: 2px solid var(--border-strong); background: var(--surface-soft); font-size: 0.86rem; color: var(--ink-sub); line-height: 1.6; }
+    .verdict strong { display: block; font-size: 0.95rem; color: var(--ink); margin-bottom: 2px; }
+    .verdict.is-ok { border-color: var(--emerald); background: var(--emerald-soft); }
+    .verdict.is-warn { border-color: var(--amber); background: var(--amber-soft); }
+    .verdict.is-bad { border-color: var(--rose); background: var(--rose-soft); }
+    .meter { position: relative; margin: 40px 0 4px; }
+    .meter-title { position: absolute; top: -34px; left: 0; font-size: 0.78rem; font-weight: 800; color: var(--ink-muted); }
+    .m-track { display: flex; height: 36px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-strong); }
+    .m-zone {
+      display: flex; align-items: center; justify-content: center; font-size: 0.76rem; font-weight: 800;
+      white-space: nowrap; overflow: hidden; border-right: 1px solid var(--surface); opacity: 0.6; transition: opacity 0.3s;
+    }
+    .m-zone:last-child { border-right: 0; }
+    .m-zone.cur { opacity: 1; box-shadow: inset 0 0 0 2px currentColor; }
+    .z-short { background: var(--amber-soft); color: var(--amber); }
+    .z-ok { background: var(--emerald-soft); color: var(--emerald); }
+    .z-best { background: color-mix(in srgb, var(--emerald) 26%, var(--surface)); color: var(--emerald); }
+    .z-long { background: var(--rose-soft); color: var(--rose); }
+    .m-pin { position: absolute; top: -30px; transform: translateX(-50%); transition: left 0.35s var(--ease); z-index: 2; }
+    .m-pin span { display: inline-block; padding: 1px 9px; border-radius: 99px; background: var(--ink); color: var(--surface); font-size: 0.76rem; font-weight: 800; white-space: nowrap; }
+    .m-pin::after { content: ""; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%); border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid var(--ink); }
+    .gauge-axis { position: relative; height: 18px; font-size: 0.7rem; font-weight: 800; color: var(--ink-muted); }
+    .gauge-axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .read-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); border: 1px solid var(--accent-border); }
+    .read-track { flex: 1; min-width: 160px; height: 12px; border-radius: 99px; background: var(--surface); border: 1px solid var(--border-strong); overflow: hidden; }
+    .read-fill { height: 100%; width: 0%; background: var(--accent); }
+    .read-msg { font-size: 0.84rem; font-weight: 800; color: var(--ink); min-width: 9em; }
+
+    /* =====================================================================
+       STEP 3：割り振りボード
+    ===================================================================== */
+    .board { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+    .cell {
+      position: relative; min-height: 78px; padding: 16px 5px 6px; border-radius: 10px; border: 1.5px solid var(--rc);
+      background: var(--rs); color: var(--ink); font-family: inherit; font-size: 0.72rem; font-weight: 700; line-height: 1.35;
+      cursor: pointer; text-align: center; transition: transform 0.2s var(--ease), box-shadow 0.2s;
+    }
+    .cell .c-no { position: absolute; top: 3px; left: 6px; font-size: 0.66rem; font-weight: 800; color: var(--rc); }
+    .cell:hover { transform: translateY(-2px); }
+    .cell.sel { box-shadow: 0 0 0 3px color-mix(in srgb, var(--rc) 45%, transparent); transform: translateY(-2px); }
+    .timebar { display: flex; height: 30px; margin-top: 12px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-strong); }
+    .timebar div {
+      display: flex; align-items: center; justify-content: center; background: var(--rs); color: var(--rc);
+      font-size: 0.72rem; font-weight: 800; border-right: 1.5px solid var(--surface); white-space: nowrap; overflow: hidden;
+    }
+    .time-axis { display: flex; justify-content: space-between; font-size: 0.7rem; font-weight: 800; color: var(--ink-muted); margin-top: 3px; }
+    .cell-detail { margin-top: 14px; padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface-soft); font-size: 0.88rem; color: var(--ink-sub); }
+    .cell-detail h4 { margin: 0 0 6px; font-size: 1rem; color: var(--ink); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cell-detail p { margin: 4px 0 0; }
+    .alloc-sum { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    /* =====================================================================
+       STEP 4：遅れたときのコマ送り
+    ===================================================================== */
+    .frame-ctrl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .frame-dots { display: flex; gap: 5px; flex-wrap: wrap; }
+    .fdot {
+      width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--border-strong); background: var(--surface);
+      font-family: inherit; font-weight: 800; font-size: 0.78rem; cursor: pointer; color: var(--ink-muted);
+      transition: all 0.18s var(--ease);
+    }
+    .fdot.done { border-color: var(--accent); color: var(--accent); }
+    .fdot.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    [data-theme="dark"] .fdot.active { color: #0b1120; }
+    .actor-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 12px; }
+    .actor {
+      text-align: center; padding: 8px 4px 6px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--surface);
+      font-size: 0.74rem; font-weight: 700; color: var(--ink-muted); line-height: 1.35; opacity: 0.45;
+      transition: all 0.3s var(--ease);
+    }
+    .actor .a-ic { display: block; font-size: 1.35rem; line-height: 1.35; }
+    .actor.on { opacity: 1; border-color: var(--accent); background: var(--accent-soft); color: var(--ink); transform: translateY(-3px); }
+    .actor.warn { opacity: 1; border-color: var(--rose); background: var(--rose-soft); color: var(--ink); transform: translateY(-3px); }
+    .actor.ok { opacity: 1; border-color: var(--emerald); background: var(--emerald-soft); color: var(--ink); transform: translateY(-3px); }
+    .lanes { display: grid; gap: 10px; }
+    .lane { display: grid; grid-template-columns: 150px 1fr 92px; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface); }
+    .lane-name { font-size: 0.8rem; font-weight: 800; color: var(--ink); line-height: 1.4; }
+    .lane-name small { display: block; font-size: 0.7rem; font-weight: 700; color: var(--ink-muted); }
+    .lane-track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .lane-box {
+      min-height: 46px; padding: 4px; border-radius: 8px; border: 1.5px dashed var(--border-strong); background: var(--surface-soft);
+      font-size: 0.68rem; font-weight: 700; color: var(--ink-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.3;
+      transition: all 0.3s var(--ease);
+    }
+    .lane-box .lb-pic { font-size: 1rem; line-height: 1.2; }
+    .lane-box.shown { border-style: solid; border-color: var(--slate); background: var(--surface); color: var(--ink); }
+    .lane-box.match { border-style: solid; border-color: var(--emerald); background: var(--emerald-soft); color: var(--ink); }
+    .lane-box.miss { border-style: solid; border-color: var(--rose); background: var(--rose-soft); color: var(--ink); }
+    .lane-box.now { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+    .delay-chip { justify-self: end; padding: 3px 10px; border-radius: 99px; font-size: 0.76rem; font-weight: 800; border: 1.5px solid var(--border-strong); color: var(--ink-muted); background: var(--surface-soft); white-space: nowrap; }
+    .delay-chip.bad { border-color: var(--rose); color: var(--rose); background: var(--rose-soft); }
+    .delay-chip.good { border-color: var(--emerald); color: var(--emerald); background: var(--emerald-soft); }
+    .frame-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; align-items: start; }
+    .frame-text h4 { margin: 0 0 6px; font-size: 1.02rem; color: var(--ink); }
+    .frame-text p { margin: 0 0 8px; font-size: 0.88rem; color: var(--ink-sub); }
+    .voice-card { padding: 12px 14px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 0.84rem; color: var(--ink-sub); }
+    .voice-card .vc-row { padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .voice-card .vc-row:last-child { border-bottom: 0; }
+    .voice-card .vc-who { display: block; font-size: 0.72rem; font-weight: 800; color: var(--ink-muted); }
+    .voice-card .vc-say { color: var(--ink); font-weight: 700; }
+    .voice-card .vc-say.miss { color: var(--rose); }
+    .voice-card .vc-say.match { color: var(--emerald); }
+
+    /* =====================================================================
+       STEP 5：チェックリスト
+    ===================================================================== */
+    .check-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .check-group { padding: 14px 15px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface-soft); }
+    .check-group h4 { margin: 0 0 8px; font-size: 0.92rem; color: var(--ink); }
+    .check-item { display: flex; gap: 9px; align-items: flex-start; padding: 6px 0; font-size: 0.84rem; color: var(--ink-sub); line-height: 1.55; cursor: pointer; }
+    .check-item input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
+    .check-item.on span { color: var(--ink-muted); text-decoration: line-through; }
+    .check-meter { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .meter-track { flex: 1; min-width: 180px; height: 14px; border-radius: 99px; background: var(--surface-soft); border: 1px solid var(--border-strong); overflow: hidden; }
+    .meter-fill { height: 100%; width: 0%; background: var(--emerald); transition: width 0.4s var(--ease); }
+    .meter-msg { font-size: 0.88rem; font-weight: 800; color: var(--ink); }
+
+    footer.foot {
+      margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
+      text-align: center; font-size: 0.86rem; color: var(--ink-muted);
+    }
+    footer.foot a { color: var(--accent); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 820px) {
+      .pillars, .toc-grid, .select-grid, .play-layout, .check-layout, .frame-grid, .check-groups { grid-template-columns: 1fr; }
+      .board { grid-template-columns: repeat(5, 1fr); }
+      .strip { grid-template-columns: repeat(10, 1fr); }
+      .lane { grid-template-columns: 1fr; }
+      .delay-chip { justify-self: start; }
+      .actor-strip { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 24px 20px; }
+      .stage { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- 全ページ統一ヘッダー -->
+  <header class="topbar">
+    <div class="topbar-row1">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+        <a href="../index.html" class="brand">
+          <span class="brand-icon">🧭</span>
+          <span>agent-study</span>
+        </a>
+        <span class="page-chip">🎤 ペチャクチャ</span>
+      </div>
+      <div class="util-btns">
+        <a href="../md-viewer.html?doc=pecha-kucha%2FREADME.md" class="util-btn">📖 README</a>
+        <a href="../md-viewer.html?doc=pecha-kucha%2Fsources.md" class="util-btn">🔎 出典一覧</a>
+        <button type="button" class="util-btn" id="themeToggle">🌙 ダーク</button>
+      </div>
+    </div>
+    <div class="topbar-row2">
+      <nav class="guide-nav" aria-label="学習ガイド一覧">
+        <a href="../index.html">🏠 トップ</a>
+        <a href="../agent-guide/interactive-guide.html">1. エージェント</a>
+        <a href="../copilot-fusion/interactive-guide.html">2. Fusion</a>
+        <a href="../hook-guide/interactive-guide.html">3. フック</a>
+        <a href="../mcp-guide/interactive-guide.html">4. MCP</a>
+        <a href="../uml-guide/interactive-guide.html">5. UML・要求図</a>
+        <a href="../agent-skill/interactive-guide.html">6. スキル</a>
+        <a href="../ui-guide/interactive-guide.html">7. AI・UI設計</a>
+        <a href="../real-lite-mock/interactive-guide.html">8. リアルライトモック</a>
+        <a href="../knowledge-share/interactive-guide.html">9. ナレッジシェア</a>
+        <a href="../github-prj/interactive-guide.html">10. GitHub管理</a>
+        <a href="../parallel-ai-dev/interactive-guide.html">11. パラレルAI開発</a>
+        <a href="../work-tree/interactive-guide.html">12. Worktree解説</a>
+        <a href="../feedback-loop/interactive-guide.html">13. フィードバックループ</a>
+        <a href="../knowledge-input/interactive-guide.html">14. ナレッジインプット</a>
+        <a href="../info-visualize/interactive-guide.html">15. 情報の可視化</a>
+        <a href="interactive-guide.html" class="current">16. ペチャクチャ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ヒーロー -->
+    <section class="hero">
+      <span class="eyebrow">20 枚 × 20 秒、止めない・戻らない。6 分 40 秒で伝えきる発表の形式</span>
+      <h1>ペチャクチャ（PechaKucha 20×20）わかる動的ガイド</h1>
+      <p class="lead">
+        ペチャクチャは、2003 年に東京で生まれた短い発表の形式です。<strong>スライドは 20 枚、1 枚 20 秒で自動的に進み、合計 6 分 40 秒</strong>。時間を延ばす手段がないので、話は短く締まり、写真や図が主役になります。このページでは、<strong>自動送りの短さを台本つきで体験し、台本の長さを測り、20 枚の割り振りを見比べ、遅れたときの立て直しをコマ送りで確かめる</strong>ことができます。
+      </p>
+
+      <div class="pillars">
+        <div class="pillar-chip">
+          <strong>① ルールは 3 つ</strong>
+          <span>20 枚・20 秒・自動で進む</span>
+        </div>
+        <div class="pillar-chip">
+          <strong>② 一言から組み立てる</strong>
+          <span>素材を全部出してから 20 枚に割り振る</span>
+        </div>
+        <div class="pillar-chip">
+          <strong>③ 台本は 80〜100 字</strong>
+          <span>1 枚 1 メッセージ、スライドは絵が主役</span>
+        </div>
+        <div class="pillar-chip">
+          <strong>④ 遅れたら次の頭から</strong>
+          <span>前の枚に戻らず、つかみから話す</span>
+        </div>
+      </div>
+
+      <div class="figure-frame">
+        <img src="assets/pk-01-rule-scene.svg" alt="発表者がスクリーンの横で自分の声で話し、スライドは20秒ごとに自動で切り替わる。ルールの札：20枚、1枚20秒、止めない・戻らない。合計6分40秒" />
+      </div>
+
+      <div class="toc-grid">
+        <a class="toc-item" href="#step1"><span class="toc-no">1</span>20 枚 × 20 秒を、台本つきで流す</a>
+        <a class="toc-item" href="#step2"><span class="toc-no">2</span>台本チェッカー：20 秒に収まる？</a>
+        <a class="toc-item" href="#step3"><span class="toc-no">3</span>20 枚の割り振りを、型ごとに比べる</a>
+        <a class="toc-item" href="#step4"><span class="toc-no">4</span>遅れたとき：続ける人と合わせる人</a>
+        <a class="toc-item" href="#step5"><span class="toc-no">5</span>本番前チェックリスト</a>
+        <a class="toc-item" href="../md-viewer.html?doc=pecha-kucha%2F04_example-and-pitfalls.md"><span class="toc-no">📖</span>構成例とよくある失敗（04 章）</a>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 1：自動送りの体験
+    ================================================================ -->
+    <section class="lesson" id="step1">
+      <span class="lesson-kicker">STEP 1 — 20 枚 × 20 秒の自動送り</span>
+      <h2>20 枚を 20 秒ずつ流しながら、台本を声に出して読んでみる</h2>
+      <div class="story-box">
+        <strong>題材は「ベランダ菜園 1 年目でわかった、小さく試す楽しさ」（04 章の構成例・架空の発表）です。</strong>
+        「▶ スタート」を押すと、スライドが 20 秒ごとに自動で進みます。右の台本（どれも 80〜100 字）を声に出して読むと、20 秒が思ったより短いこと、そして <strong>スライドは待ってくれない</strong> ことが体でわかります。Ignite（1 枚 15 秒）に切り替えると、同じ台本では入りきらないことも確かめられます。
+      </div>
+
+      <div class="exp-card">
+        <div class="step-bar">
+          <div class="ctrl-row">
+            <span class="ctrl-name">形式</span>
+            <button type="button" class="seg-btn active" data-sec="20">ペチャクチャ（20 秒 × 20 枚）</button>
+            <button type="button" class="seg-btn" data-sec="15">Ignite（15 秒 × 20 枚）</button>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-name">速さ</span>
+            <button type="button" class="seg-btn active" data-speed="1">本番と同じ（読む練習）</button>
+            <button type="button" class="seg-btn" data-speed="5">5 倍速（流れを見るだけ）</button>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="play-layout">
+            <div>
+              <div class="screen" id="screen">
+                <span class="scr-role" id="scrRole"></span>
+                <div class="scr-pic" id="scrPic"></div>
+                <div class="scr-title" id="scrTitle"></div>
+                <span class="scr-no" id="scrNo"></span>
+                <div class="scr-bar" id="scrBar"></div>
+                <div class="scr-end"><span>おしまい</span><small id="scrEndMsg"></small></div>
+              </div>
+              <div class="ctrl-row" style="margin-top:12px;">
+                <button type="button" class="run-btn" id="playBtn">▶ スタート</button>
+                <button type="button" class="sub-btn" id="pauseBtn" disabled>⏸ 一時停止</button>
+                <button type="button" class="sub-btn" id="resetBtn">↺ 最初から</button>
+              </div>
+              <p class="play-note">※ 一時停止は練習用です。本番では止めることも、戻ることもできません。</p>
+            </div>
+            <div class="side-col">
+              <div class="stat-row">
+                <div class="stat-tile"><span class="sl">この枚の残り</span><span class="sv" id="slideLeft">20<small>秒</small></span></div>
+                <div class="stat-tile"><span class="sl">経過 ／ 合計</span><span class="sv" id="totalTime" style="font-size:1.2rem;">0:00 / 6:40</span></div>
+              </div>
+              <div class="script-card">
+                <div class="script-head"><span id="scriptHead">台本（01 枚目）</span><span class="fit-chip fit-ok" id="fitChip">20 秒に入る</span></div>
+                <div class="script-text" id="scriptText"></div>
+              </div>
+            </div>
+          </div>
+          <div class="strip" id="strip" aria-label="20 枚の進み具合（止まっているときは押すと移動できます）"></div>
+          <div class="strip-axis"><span>0:00</span><span id="axisMid">3:20</span><span id="axisEnd">6:40</span></div>
+        </div>
+        <div class="takeaway">
+          <span class="takeaway-head">💡 やってみるとわかること</span>
+          80〜100 字は、落ち着いて読むとちょうど 20 秒前後です。つかえると、もう次の枚に進みます。だからペチャクチャでは<strong>台本を 20 秒に収めること</strong>と、<strong>遅れたら前の枚に戻らないこと</strong>が大事になります（<a href="../md-viewer.html?doc=pecha-kucha%2F02_script-and-visuals.md">02 章</a>・<a href="../md-viewer.html?doc=pecha-kucha%2F03_rehearse-and-present.md">03 章</a>）。12〜14 枚目と 17 枚目は、同じ輪の図で「いまここ」だけを濃くしています。
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 2：台本チェッカー
+    ================================================================ -->
+    <section class="lesson" id="step2">
+      <span class="lesson-kicker">STEP 2 — 1 枚 20 秒で話せる量</span>
+      <h2>台本を入れて、20 秒に収まるかを測る</h2>
+      <div class="story-box">
+        <strong>聞き取りやすい速さで話すと、日本語はおよそ 1 秒に 4〜5 字。20 秒なら 80〜100 字が目安です。</strong>
+        書いた台本を下に入れると、文字数（空白を除く）と話す秒数の目安が出ます。感覚より短く感じるはずなので、<strong>必ず数えましょう</strong>。測ったら「20 秒で読んでみる」で、実際に声に出して確かめます。
+      </div>
+
+      <div class="exp-card">
+        <div class="step-bar">
+          <div class="ctrl-row">
+            <span class="ctrl-name">例を入れる</span>
+            <button type="button" class="seg-btn" data-sample="short">短すぎる例</button>
+            <button type="button" class="seg-btn active" data-sample="good">ちょうどよい例</button>
+            <button type="button" class="seg-btn" data-sample="long">長すぎる例</button>
+            <button type="button" class="seg-btn" data-sample="clear">空にする</button>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-name">話す速さ</span>
+            <button type="button" class="seg-btn" data-pace="4">ゆっくり（1 秒 4 字）</button>
+            <button type="button" class="seg-btn active" data-pace="4.5">ふつう（1 秒 4.5 字）</button>
+            <button type="button" class="seg-btn" data-pace="5">やや速め（1 秒 5 字）</button>
+          </div>
+        </div>
+        <div class="stage">
+          <label for="scriptInput" class="step-label" style="margin-bottom:6px;">✍️ 台本（1 枚分）</label>
+          <textarea id="scriptInput" class="script-input" placeholder="ここに 1 枚分の台本を入れてください"></textarea>
+          <div class="check-layout">
+            <div class="stat-tile"><span class="sl">文字数（空白を除く）</span><span class="sv" id="charCount">0<small>字</small></span></div>
+            <div class="stat-tile"><span class="sl">話す秒数の目安</span><span class="sv" id="secCount">0.0<small>秒</small></span></div>
+            <div class="verdict" id="verdict"><strong>台本を入れてください</strong>例のボタンでも試せます。</div>
+          </div>
+          <div class="meter" aria-hidden="true">
+            <span class="meter-title">1 枚の台本の文字数（目安）</span>
+            <div class="m-pin" id="mPin" style="left:0%;"><span id="mPinTxt">0 字</span></div>
+            <div class="m-track" id="mTrack">
+              <div class="m-zone z-short" data-a="0" data-b="75" style="width:50%;">短すぎ：後半に沈黙が残る</div>
+              <div class="m-zone z-ok" data-a="75" data-b="80" style="width:3.334%;"></div>
+              <div class="m-zone z-best" data-a="80" data-b="100" style="width:13.333%;">ちょうど</div>
+              <div class="m-zone z-ok" data-a="100" data-b="115" style="width:10%;">やや長い</div>
+              <div class="m-zone z-long" data-a="115" data-b="99999" style="width:23.333%;">長すぎ：言い終わらない</div>
+            </div>
+          </div>
+          <div class="gauge-axis" aria-hidden="true">
+            <span style="left:0%;transform:none;">0 字</span><span style="left:50%;">75</span><span style="left:53.33%;">80</span><span style="left:66.67%;">100</span><span style="left:76.67%;">115</span><span style="left:100%;transform:translateX(-100%);">150 字</span>
+          </div>
+          <div class="read-row">
+            <button type="button" class="run-btn" id="readBtn">🎙 20 秒で読んでみる</button>
+            <div class="read-track"><div class="read-fill" id="readFill"></div></div>
+            <span class="read-msg" id="readMsg">押すと 20 秒を計ります</span>
+          </div>
+        </div>
+        <div class="takeaway">
+          <span class="takeaway-head">💡 長すぎるときの直し方</span>
+          115 字を超えたら、<strong>2 枚に分ける</strong>か、<strong>言わないことを決める</strong>のどちらかです。最後の数秒は「次へ渡す」ための余白にしておくと、少し遅れても切り替わる前に言い終えられます（<a href="../md-viewer.html?doc=pecha-kucha%2F02_script-and-visuals.md">02 章 1 節</a>）。
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 3：割り振りボード
+    ================================================================ -->
+    <section class="lesson" id="step3">
+      <span class="lesson-kicker">STEP 3 — 20 枚の組み立て</span>
+      <h2>20 枚の割り振りを、話の型ごとに見比べる</h2>
+      <div class="story-box">
+        <strong>20 枚は「導入・背景・転換・具体例・まとめ」の 5 つの役目に割り振ると組み立てやすくなります。</strong>
+        話の型を切り替えると、<strong>どこを厚くするか</strong>が変わります。マスを押すと、その枚の役目とコツが出ます（体験談型は台本も出ます）。
+      </div>
+
+      <div class="exp-card">
+        <div class="step-bar">
+          <span class="step-label">👇 話の型を選ぶ（下のボードと時間の帯が切り替わります）</span>
+          <div class="select-grid" id="tplTabs">
+            <button type="button" class="sel-btn active" data-tpl="story"><span class="sel-title">体験談・作品紹介</span><span class="sel-sub">具体例を厚く（9 枚）</span></button>
+            <button type="button" class="sel-btn" data-tpl="self"><span class="sel-title">自己紹介</span><span class="sel-sub">これまでと好きなことを厚く</span></button>
+            <button type="button" class="sel-btn" data-tpl="report"><span class="sel-title">活動報告</span><span class="sel-sub">やったことを 1 件 2 枚ずつ</span></button>
+            <button type="button" class="sel-btn" data-tpl="propose"><span class="sel-title">提案</span><span class="sel-sub">困りごと（背景）を厚く</span></button>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="role-legend">
+            <span class="role-intro"><i></i>導入</span>
+            <span class="role-back"><i></i>背景</span>
+            <span class="role-turn"><i></i>転換</span>
+            <span class="role-case"><i></i>具体例</span>
+            <span class="role-sum"><i></i>まとめ</span>
+          </div>
+          <div class="board" id="board"></div>
+          <div class="timebar" id="timebar"></div>
+          <div class="time-axis"><span>0:00</span><span>3:20</span><span>6:40</span></div>
+          <div class="cell-detail" id="cellDetail"></div>
+        </div>
+        <div class="takeaway">
+          <span class="takeaway-head">💡 どの型でも変わらないこと</span>
+          2 枚目で「持ち帰ってほしい一言」を先に言い、最後の 2 枚でもう一度言う。転換の 1 枚は写真だけ。具体例には気づきを 1 つ添える。割り振りは決まりではなく、迷ったときの出発点です（<a href="../md-viewer.html?doc=pecha-kucha%2F01_build-20-slides.md">01 章</a>）。
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 4：遅れたときのコマ送り
+    ================================================================ -->
+    <section class="lesson" id="step4">
+      <span class="lesson-kicker">STEP 4 — 遅れたときの立て直し</span>
+      <h2>同じ台本で遅れた 2 人を、1 枚ずつコマ送りで比べる</h2>
+      <div class="story-box">
+        <strong>発表者 A と B は、同じ台本で 07〜11 枚目（ミニトマト〜記録ノート）を話します。</strong>
+        ただし 2 人とも、07 枚目は話がふくらんで 6 秒、09 枚目は 4 秒長くなります。<strong>A は前の枚の話を最後まで続け、B は切り替わったら残りを言わずに次の枚の「つかみ」から話します</strong>。⓪〜⑤ を順に進めて、聞き手に何が見え、何が聞こえるかを比べましょう（秒数は説明のための例です）。
+      </div>
+
+      <div class="exp-card">
+        <div class="step-bar">
+          <div class="frame-ctrl">
+            <button type="button" class="sub-btn" id="prevFrame">◀ 前へ</button>
+            <div class="frame-dots" id="frameDots"></div>
+            <button type="button" class="run-btn" id="nextFrame">次へ ▶</button>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="actor-strip" id="actorStrip"></div>
+          <div class="lanes" id="lanes"></div>
+          <div class="frame-grid">
+            <div class="frame-text" id="frameText"></div>
+            <div class="voice-card" id="voiceCard"></div>
+          </div>
+        </div>
+        <div class="takeaway">
+          <span class="takeaway-head">💡 ずれは「消す」もの</span>
+          B が言えなかったのは、07 枚目の 6 秒と 09 枚目の 4 秒だけです。聞き手はほとんど気づきません。A のように画面と話が食い違うほうが、ずっと目立ちます。<strong>各枚のつかみを覚えておけば、いつでも次の頭から入り直せます</strong>（<a href="../md-viewer.html?doc=pecha-kucha%2F03_rehearse-and-present.md">03 章 3 節</a>）。
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 5：チェックリスト
+    ================================================================ -->
+    <section class="lesson" id="step5">
+      <span class="lesson-kicker">STEP 5 — 本番前チェックリスト</span>
+      <h2>本番までに、これだけは確かめておく</h2>
+      <div class="story-box">
+        <strong>チェックした内容は、このブラウザに保存されます</strong>（次に開いたときも残ります）。発表のたびに「すべて外す」で最初からやり直せます。
+      </div>
+
+      <div class="exp-card">
+        <div class="stage">
+          <div class="check-meter">
+            <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
+            <span class="meter-msg" id="meterMsg"></span>
+            <button type="button" class="sub-btn" id="checkReset">↺ すべて外す</button>
+          </div>
+          <div class="check-groups" id="checkGroups"></div>
+        </div>
+        <div class="takeaway">
+          <span class="takeaway-head">💡 最後にひとこと</span>
+          ペチャクチャは、もともと人と出会うための気軽な夜から生まれた形式です。完璧さより、あなたの「好き」や「驚いた」が伝わることのほうが大事です。楽しんでください。
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>
+        詳しい解説は <a href="../md-viewer.html?doc=pecha-kucha%2FREADME.md">pecha-kucha/README.md</a>、出典は <a href="../md-viewer.html?doc=pecha-kucha%2Fsources.md">sources.md</a> にまとめています（読みやすいビューアで開きます）。スライドに載せる図の選び方は <a href="../info-visualize/interactive-guide.html">15. 情報の可視化</a> もあわせてご覧ください。
+      </p>
+      agent-study / pecha-kucha — ビルド・外部通信・外部ライブラリ不要で動作するガイドです（図も表示する場合はフォルダごと利用してください）。
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      /* 共通：ダークモード（他ガイドと設定を共有）＆進捗バー */
+      const THEME_KEY = "agent-study-theme";
+      const themeBtn = document.getElementById("themeToggle");
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+        themeBtn.textContent = isDark ? "☀️ ライト" : "🌙 ダーク";
+      }
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === "dark" || saved === "light") applyTheme(saved);
+      } catch (_) {}
+      themeBtn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+      });
+      const progressBar = document.getElementById("progressBar");
+      window.addEventListener("scroll", () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + "%" : "0%";
+      }, { passive: true });
+
+      const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const countChars = (s) => Array.from(String(s).replace(/\s/g, "")).length;
+      const fmtTime = (sec) => { const s = Math.max(0, Math.floor(sec)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+      const ROLE_CLASS = { "導入": "role-intro", "背景": "role-back", "転換": "role-turn", "具体例": "role-case", "まとめ": "role-sum" };
+      const ROLE_TIP = {
+        "導入": "誰が何の話をするかを伝え、持ち帰ってほしい一言を先に言う。自己紹介は短く（名乗りは 1 枚目の 20 秒で足りる）。",
+        "背景": "聞き手が「この話を聞く理由」を持てるようにする。きっかけや最初の失敗など、自分と重ねられる話を選ぶ。",
+        "転換": "雰囲気を変えて、本題に入る合図にする。大きな写真 1 枚と短い言葉だけ。文字はほとんど置かない。",
+        "具体例": "一言の「証拠」を見せる、いちばん厚い部分。1 枚 1 例。並べるだけにせず、それぞれに気づきを 1 つ添える。",
+        "まとめ": "具体例を一言につなげ、持ち帰ってもらう。最後の 2 枚で一言をもう一度言い、お礼で終える。"
+      };
+
+      /* 構成例（04 章と同じ 20 枚。台本はすべて 80〜100 字） */
+      const DECK = [
+        {"role": "導入", "pic": "🌱", "title": "ベランダ菜園 1 年目", "show": "プランターの前の自分の写真と、タイトル", "script": "こんにちは。去年の春から、自宅マンションの小さなベランダで野菜を育てています。きょうは6分40秒で、1年目にわかったことを、写真と一緒にお話しします。よろしくお願いします。"},
+        {"role": "導入", "pic": "💬", "title": "小さく試すと、失敗も楽しい", "show": "大きな一言だけ", "script": "最初に、きょうぜひ持ち帰ってほしい一言です。小さく試すと、失敗も楽しくなる。ベランダの野菜づくりで気づいたこの感覚が、いまは仕事の進め方にも、じわじわ効いています。"},
+        {"role": "背景", "pic": "🏢", "title": "始まりは空っぽのベランダ", "show": "空っぽのベランダの写真", "script": "始まりは、何もないベランダでした。在宅勤務が増えて、ふと外を見たとき、ここで何か育てられないかなと思ったんです。道具も知識も、本当にほぼゼロからのスタートでした。"},
+        {"role": "背景", "pic": "🥀", "title": "最初の失敗", "show": "枯れたバジルの写真", "script": "最初に買ったバジルの苗は、たった2週間で枯れました。張り切って、毎日水をあげすぎたのが原因です。もしまとめて10鉢買っていたら、きっと全部だめにしていたと思います。"},
+        {"role": "背景", "pic": "🪴", "title": "決めたルール：1 鉢ずつ", "show": "鉢が 1 つだけ置かれた写真と「1 鉢ずつ」", "script": "そこで決めたルールが、1鉢ずつ試すことです。新しい野菜も新しい土も、まず1鉢だけ。うまくいったら増やす。これなら、もし失敗しても、失うのはたった1鉢分だけで済みます。"},
+        {"role": "転換", "pic": "☀️", "title": "夏のベランダ", "show": "緑でいっぱいの 8 月のベランダ（写真 1 枚だけ）", "script": "そして、8月のベランダがこちらです。春には空っぽだった場所が、こんなに緑でいっぱいになりました。ここからは、育てながら気づいたことを、写真と一緒に順にご紹介していきます。"},
+        {"role": "具体例", "pic": "🍅", "title": "ミニトマト", "show": "赤いミニトマトの写真と「200 個」", "script": "1年目に一番うまくいったのはミニトマトです。1鉢から始めて、ひと夏のあいだに200個くらい採れました。朝起きて、赤くなった実を数えるのが、毎日の小さな楽しみになりました。"},
+        {"role": "具体例", "pic": "💧", "title": "水やりは朝だけ", "show": "朝の鉢と夕方の鉢を並べた写真", "script": "水やりは、最終的に朝の1回だけにしました。夕方にあげる鉢と1鉢ずつ比べてみたら、うちのベランダでは朝のほうが元気だったんです。一度比べておくと、もう迷わなくなります。"},
+        {"role": "具体例", "pic": "🧪", "title": "土を 1 鉢だけ変える", "show": "土を変えた鉢と、元の鉢を並べた写真", "script": "土も、同じように1鉢だけ変えて比べてみました。水はけのよい土にした鉢のほうが、葉の色がはっきり濃くなりました。比べる相手がいると、小さな違いでもちゃんと見えてくるんです。"},
+        {"role": "具体例", "pic": "🐛", "title": "虫との付き合い方", "show": "ネットをかけた鉢の写真", "script": "夏は、虫にもずいぶん悩まされました。薬に頼る前に、虫よけのネットを1鉢だけかけて試しました。かけた鉢はほとんど食べられず、いまは最初からネットをかけるようにしています。"},
+        {"role": "具体例", "pic": "📓", "title": "記録ノート", "show": "記録ノートの 1 ページ", "script": "試したことは、ノートに1行ずつ書いています。日付と、何を変えたか、どうなったか。たった3つですが、あとで見返すと、同じ失敗をくり返さずに済むので、とても助かっています。"},
+        {"role": "具体例", "pic": "🔁", "title": "試す → 見る → 直す", "show": "輪の図「試す → 見る → 直す」（全体）", "script": "こうして振り返ると、ずっと同じことをくり返していました。1鉢で試して、様子を見て、直して、また試す。図にするとこの輪です。この小さなループが、1年目の一番の収穫でした。"},
+        {"role": "具体例", "pic": "🔍", "title": "毎朝 5 分見る", "show": "同じ輪の図で「見る」だけ濃く", "script": "このループの中で特に大事なのは、見ることでした。毎朝5分、葉の色や土の湿り気を見るだけで、変化に早く気づけます。気づくのが早いほど、直すのもずっと楽になるんです。"},
+        {"role": "具体例", "pic": "🔧", "title": "直すのは 1 つずつ", "show": "同じ輪の図で「直す」だけ濃く", "script": "うまくいかないとき、直すのは1度に1つだけと決めています。水も土も置き場所も一緒に変えると、どれが効いたのかわからなくなるからです。地味なやり方ですが、結局これが一番の近道でした。"},
+        {"role": "具体例", "pic": "👨‍👩‍👧", "title": "家族の反応", "show": "ベランダをのぞく子どもの後ろ姿", "script": "いちばん意外だったのは家族の反応です。最初は冷ややかだったのに、収穫が始まると、子どもが毎朝ベランダをのぞくようになりました。いまでは、わが家に水やり当番がいます。"},
+        {"role": "まとめ", "pic": "💼", "title": "仕事でも同じ", "show": "仕事の机の写真", "script": "実はこの感覚は、仕事でもまったく同じでした。新しいやり方は、まず1つの案件で小さく試す。様子を見て、直して、広げる。大きく始めないので、失敗がそれほど怖くなくなりました。"},
+        {"role": "まとめ", "pic": "🔁", "title": "小さなループを回す", "show": "同じ輪の図（全体）", "script": "野菜でも仕事でも、試す、見る、直すの小さなループを回していると、失敗が次の材料に変わります。1回で当てなくていい、と思えるようになったのが、いちばん大きな変化です。"},
+        {"role": "まとめ", "pic": "🍆", "title": "2 年目に試すこと", "show": "ナスとピーマンの苗の写真", "script": "来年の2年目は、ナスとピーマンに挑戦するつもりです。もちろん、どちらもまずは1鉢ずつです。どんな失敗が待っているのか、正直に言うと、いまから少し楽しみにしています。"},
+        {"role": "まとめ", "pic": "💬", "title": "小さく試すと、失敗も楽しい", "show": "大きな一言（2 枚目と同じ）", "script": "最後にもう一度、きょうの一言です。小さく試すと、失敗も楽しくなる。何か新しいことを始めるときは、いきなり全部ではなく、まず1鉢分だけ、小さく試してみてください。"},
+        {"role": "まとめ", "pic": "🙏", "title": "ありがとうございました", "show": "とれたトマトの写真と「ありがとうございました」", "script": "きょうの話が、みなさんが何か新しいことを始めるきっかけになれば、とてもうれしいです。とれたトマトの写真は、このあとの懇親会でもお見せします。ありがとうございました。"}
+      ];
+      const RING_SLIDES = { 11: -1, 12: 1, 13: 2, 16: -1 }; // 0 始まりの枚番号 → 濃くする輪の位置（-1 は全体）
+
+      function ringSVG(hi) {
+        const nodes = [
+          { x: 110, y: 34, label: "試す", lx: 110, ly: 12, anchor: "middle" },
+          { x: 165, y: 130, label: "見る", lx: 190, ly: 135, anchor: "start" },
+          { x: 55, y: 130, label: "直す", lx: 30, ly: 135, anchor: "end" }
+        ];
+        let s = '<svg viewBox="-12 0 244 170" role="img" aria-label="試す・見る・直すの輪">';
+        s += '<circle cx="110" cy="98" r="64" fill="none" stroke="#fed7aa" stroke-width="8"/>';
+        nodes.forEach((n, i) => {
+          const on = hi === -1 || hi === i;
+          s += '<g opacity="' + (on ? 1 : 0.28) + '"><circle cx="' + n.x + '" cy="' + n.y + '" r="17" fill="#ffffff" stroke="' + (on ? "#ea580c" : "#94a3b8") + '" stroke-width="' + (hi === i ? 3.2 : 1.8) + '"/>' +
+            '<text x="' + n.lx + '" y="' + n.ly + '" text-anchor="' + n.anchor + '" font-size="15" font-weight="800" fill="#0f172a">' + n.label + "</text></g>";
+        });
+        s += '<text x="110" y="103" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">' + (hi === -1 ? "全体" : "いまここ") + "</text></svg>";
+        return s;
+      }
+
+      /* =================================================================
+         STEP 1：自動送りの体験
+      ================================================================= */
+      const screen = document.getElementById("screen");
+      const scrRole = document.getElementById("scrRole");
+      const scrPic = document.getElementById("scrPic");
+      const scrTitle = document.getElementById("scrTitle");
+      const scrNo = document.getElementById("scrNo");
+      const scrBar = document.getElementById("scrBar");
+      const scrEndMsg = document.getElementById("scrEndMsg");
+      const playBtn = document.getElementById("playBtn");
+      const pauseBtn = document.getElementById("pauseBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const slideLeft = document.getElementById("slideLeft");
+      const totalTime = document.getElementById("totalTime");
+      const scriptHead = document.getElementById("scriptHead");
+      const scriptText = document.getElementById("scriptText");
+      const fitChip = document.getElementById("fitChip");
+      const strip = document.getElementById("strip");
+      const axisMid = document.getElementById("axisMid");
+      const axisEnd = document.getElementById("axisEnd");
+
+      const P = { idx: 0, inSlide: 0, sec: 20, speed: 1, running: false, last: 0, timer: 0, ended: false };
+
+      DECK.forEach((d, i) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = ROLE_CLASS[d.role]; b.textContent = String(i + 1);
+        b.title = String(i + 1).padStart(2, "0") + " " + d.role + "：" + d.title;
+        b.addEventListener("click", () => { if (!P.running) { P.idx = i; P.inSlide = 0; P.ended = false; renderPlayer(); } });
+        strip.appendChild(b);
+      });
+
+      let shownKey = "";
+      function renderPlayer() {
+        const d = DECK[P.idx];
+        screen.classList.toggle("ended", P.ended);
+        const key = P.idx + "/" + P.sec;
+        if (key !== shownKey) {
+          shownKey = key;
+          scrRole.innerHTML = '<span class="role-chip ' + ROLE_CLASS[d.role] + '">' + esc(d.role) + "</span>";
+          scrPic.innerHTML = RING_SLIDES[P.idx] !== undefined ? ringSVG(RING_SLIDES[P.idx]) : esc(d.pic);
+          scrTitle.textContent = d.title;
+          scrNo.textContent = String(P.idx + 1).padStart(2, "0") + " / 20";
+          scriptText.textContent = d.script;
+        }
+        scrBar.style.width = Math.min(100, (P.inSlide / P.sec) * 100) + "%";
+        const left = P.ended ? 0 : Math.ceil(P.sec - P.inSlide);
+        slideLeft.innerHTML = left + "<small>秒</small>";
+        totalTime.textContent = fmtTime(P.idx * P.sec + P.inSlide) + " / " + fmtTime(20 * P.sec);
+        const n = countChars(d.script);
+        const capacity = Math.round(P.sec * 5);
+        scriptHead.textContent = "台本（" + String(P.idx + 1).padStart(2, "0") + " 枚目・" + n + " 字）";
+        const fits = n <= capacity;
+        fitChip.className = "fit-chip " + (fits ? "fit-ok" : "fit-over");
+        fitChip.textContent = fits ? P.sec + " 秒に入る" : P.sec + " 秒では入りきらない";
+        Array.from(strip.children).forEach((b, i) => {
+          b.classList.toggle("now", i === P.idx && !P.ended);
+          b.classList.toggle("done", i < P.idx || P.ended);
+        });
+        playBtn.disabled = P.running;
+        pauseBtn.disabled = !P.running;
+        playBtn.textContent = P.ended ? "▶ もう一度" : (P.idx === 0 && P.inSlide === 0 ? "▶ スタート" : "▶ 再開");
+        if (P.ended) {
+          scrEndMsg.textContent = "20 枚 × " + P.sec + " 秒 ＝ " + fmtTime(20 * P.sec) + "。" + (P.sec === 15 ? "Ignite では台本を 60〜75 字に削る必要があります。" : "これで 1 人分の発表です。");
+        }
+      }
+      // 経過時間は performance.now() の差で測る（タブを切り替えても実時間どおりに進む）
+      function tick() {
+        if (!P.running) return;
+        const now = performance.now();
+        P.inSlide += ((now - P.last) / 1000) * P.speed;
+        P.last = now;
+        while (P.inSlide >= P.sec) {
+          if (P.idx >= 19) { P.inSlide = P.sec; P.running = false; P.ended = true; clearInterval(P.timer); break; }
+          P.inSlide -= P.sec; P.idx += 1;
+        }
+        renderPlayer();
+      }
+      function start() {
+        if (P.ended) { P.idx = 0; P.inSlide = 0; P.ended = false; }
+        P.running = true; P.last = performance.now(); renderPlayer();
+        clearInterval(P.timer); P.timer = setInterval(tick, 100);
+      }
+      function pause() { P.running = false; clearInterval(P.timer); renderPlayer(); }
+      playBtn.addEventListener("click", start);
+      pauseBtn.addEventListener("click", pause);
+      resetBtn.addEventListener("click", () => { pause(); P.idx = 0; P.inSlide = 0; P.ended = false; renderPlayer(); });
+      document.querySelectorAll("[data-sec]").forEach((btn) => btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-sec]").forEach((b) => b.classList.toggle("active", b === btn));
+        pause(); P.sec = Number(btn.dataset.sec); P.idx = 0; P.inSlide = 0; P.ended = false;
+        axisMid.textContent = fmtTime(10 * P.sec); axisEnd.textContent = fmtTime(20 * P.sec);
+        renderPlayer();
+      }));
+      document.querySelectorAll("[data-speed]").forEach((btn) => btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-speed]").forEach((b) => b.classList.toggle("active", b === btn));
+        P.speed = Number(btn.dataset.speed);
+      }));
+      renderPlayer();
+
+      /* =================================================================
+         STEP 2：台本チェッカー
+      ================================================================= */
+      const SAMPLES = {
+        short: "ミニトマトがよく育ちました。200個くらい採れました。毎朝数えるのが楽しみです。",
+        good: DECK[6] ? DECK[6].script : "",
+        long: "1年目に一番うまくいったのはミニトマトです。最初はホームセンターで買った苗を1鉢だけ育て始めたのですが、ひと夏のあいだに200個くらい採れました。毎朝起きて、赤くなった実を数えるのが本当に楽しみで、多い日には20個近く採れた日もあって、家族みんなで驚いたのをよく覚えています。",
+        clear: ""
+      };
+      const scriptInput = document.getElementById("scriptInput");
+      const charCount = document.getElementById("charCount");
+      const secCount = document.getElementById("secCount");
+      const verdict = document.getElementById("verdict");
+      const mPin = document.getElementById("mPin");
+      const mPinTxt = document.getElementById("mPinTxt");
+      const mZones = Array.from(document.querySelectorAll("#mTrack .m-zone"));
+      let pace = 4.5;
+      function renderCheck() {
+        const n = countChars(scriptInput.value);
+        const sec = n / pace;
+        charCount.innerHTML = n + "<small>字</small>";
+        secCount.innerHTML = sec.toFixed(1) + "<small>秒</small>";
+        mPin.style.left = Math.min(100, (n / 150) * 100) + "%";
+        mPinTxt.textContent = n + " 字";
+        mZones.forEach((z) => z.classList.toggle("cur", n > 0 && n >= Number(z.dataset.a) && n < Number(z.dataset.b)));
+        let cls = "", head = "", body = "";
+        if (n === 0) { head = "台本を入れてください"; body = "例のボタンでも試せます。"; }
+        else if (n < 75) { cls = "is-warn"; head = "短すぎる（" + n + " 字）"; body = "20 秒の後半に沈黙が残ります。あと " + (80 - n) + " 字ほど、エピソードや気づきを足しましょう。"; }
+        else if (n < 80) { cls = "is-ok"; head = "ほぼちょうど（" + n + " 字）"; body = "少しゆとりがあります。最後に 2〜3 秒の間ができても大丈夫です。"; }
+        else if (n <= 100) { cls = "is-ok"; head = "ちょうどよい（" + n + " 字）"; body = "落ち着いて読んで 20 秒前後です。声に出して確かめましょう。"; }
+        else if (n <= 115) { cls = "is-warn"; head = "少し長い（" + n + " 字）"; body = "早口になりがちです。言わなくても伝わる言葉を削りましょう。"; }
+        else { cls = "is-bad"; head = "長すぎる（" + n + " 字）"; body = "20 秒では言い終わりません。2 枚に分けるか、言わないことを決めます（あと " + (n - 100) + " 字ほど）。"; }
+        verdict.className = "verdict " + cls;
+        verdict.innerHTML = "<strong>" + esc(head) + "</strong>" + esc(body);
+      }
+      document.querySelectorAll("[data-sample]").forEach((btn) => btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-sample]").forEach((b) => b.classList.toggle("active", b === btn));
+        scriptInput.value = SAMPLES[btn.dataset.sample];
+        renderCheck();
+      }));
+      document.querySelectorAll("[data-pace]").forEach((btn) => btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-pace]").forEach((b) => b.classList.toggle("active", b === btn));
+        pace = Number(btn.dataset.pace);
+        renderCheck();
+      }));
+      scriptInput.addEventListener("input", () => {
+        document.querySelectorAll("[data-sample]").forEach((b) => b.classList.remove("active"));
+        renderCheck();
+      });
+      scriptInput.value = SAMPLES.good;
+      renderCheck();
+
+      const readBtn = document.getElementById("readBtn");
+      const readFill = document.getElementById("readFill");
+      const readMsg = document.getElementById("readMsg");
+      let readTimer = 0, readStart = 0;
+      function readTick() {
+        const t = (performance.now() - readStart) / 1000;
+        readFill.style.width = Math.min(100, (t / 20) * 100) + "%";
+        if (t < 20) {
+          readMsg.textContent = "残り " + Math.ceil(20 - t) + " 秒 — 声に出して";
+        } else {
+          clearInterval(readTimer);
+          readMsg.textContent = "⏰ 20 秒！ 次の枚に切り替わりました";
+          readBtn.disabled = false; readBtn.textContent = "🎙 もう一度";
+        }
+      }
+      readBtn.addEventListener("click", () => {
+        clearInterval(readTimer); readStart = performance.now(); readBtn.disabled = true;
+        readTick(); readTimer = setInterval(readTick, 100);
+      });
+
+      /* =================================================================
+         STEP 3：割り振りボード
+      ================================================================= */
+      const SHORT = ["ベランダ菜園1年目", "小さく試すと楽しい", "空っぽのベランダ", "最初の失敗", "1鉢ずつ試す", "夏のベランダ", "ミニトマト", "水やりは朝", "土を変える", "虫とネット", "記録ノート", "試す→見る→直す", "毎朝5分見る", "1つずつ直す", "家族の反応", "仕事でも同じ", "ループを回す", "2年目の挑戦", "一言をもう一度", "ありがとう"];
+      function expand(sections) {
+        const out = [];
+        sections.forEach(([role, titles]) => titles.forEach((t) => out.push({ role, title: t })));
+        return out;
+      }
+      const TEMPLATES = {
+        story: DECK.map((d, i) => ({ role: d.role, title: SHORT[i], full: d })),
+        self: expand([
+          ["導入", ["名前と一言", "きょうの一言"]],
+          ["背景", ["生まれた町", "学生時代", "最初の仕事", "転機", "いまの仕事", "チームでの役目"]],
+          ["転換", ["いまの自分（写真）"]],
+          ["具体例", ["好きなこと①", "好きなこと②", "得意なこと", "最近ハマった物", "休日の過ごし方", "失敗談", "大事にしていること"]],
+          ["まとめ", ["一緒にやりたいこと", "話しかけてほしい話題", "一言をもう一度", "ありがとう"]]
+        ]),
+        report: expand([
+          ["導入", ["チーム紹介", "1 年の一言"]],
+          ["背景", ["始めたときの課題", "決めた目標"]],
+          ["転換", ["数字で見る 1 年"]],
+          ["具体例", ["やったこと①", "①の学び", "やったこと②", "②の学び", "やったこと③", "③の学び", "やったこと④", "④の学び", "うまくいかなかった事", "そこからの学び"]],
+          ["まとめ", ["1 年の学び", "支えてくれた人", "来年の目標", "一言をもう一度", "ありがとう"]]
+        ]),
+        propose: expand([
+          ["導入", ["自己紹介", "提案の一言"]],
+          ["背景", ["いまの困りごと", "困っている人", "数字で見る困りごと", "これまでの対策", "なぜいまなのか"]],
+          ["転換", ["アイデアの一言"]],
+          ["具体例", ["どう動くか①", "どう動くか②", "使う場面", "試作の様子", "試した結果", "使った人の声", "心配な点と対策"]],
+          ["まとめ", ["必要なもの", "進め方", "お願いしたいこと", "一言をもう一度", "ありがとう"]]
+        ])
+      };
+      const board = document.getElementById("board");
+      const timebar = document.getElementById("timebar");
+      const cellDetail = document.getElementById("cellDetail");
+      let curTpl = "story", curCell = 6;
+      function renderBoard() {
+        const slides = TEMPLATES[curTpl];
+        board.innerHTML = "";
+        slides.forEach((s, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "cell " + ROLE_CLASS[s.role] + (i === curCell ? " sel" : "");
+          b.innerHTML = '<span class="c-no">' + String(i + 1).padStart(2, "0") + "</span>" + esc(s.title);
+          b.addEventListener("click", () => { curCell = i; renderBoard(); });
+          board.appendChild(b);
+        });
+        // 役目ごとの連続区間を時間の帯にする
+        const runs = [];
+        slides.forEach((s) => {
+          const last = runs[runs.length - 1];
+          if (last && last.role === s.role) last.n += 1; else runs.push({ role: s.role, n: 1 });
+        });
+        timebar.innerHTML = runs.map((r) =>
+          '<div class="' + ROLE_CLASS[r.role] + '" style="flex:' + r.n + ';">' + (r.n >= 2 ? esc(r.role) + " " + r.n : r.role.slice(0, 1)) + "</div>").join("");
+        const s = slides[curCell];
+        let html = "<h4>" + String(curCell + 1).padStart(2, "0") + " 枚目　" + esc(s.title) + ' <span class="role-chip ' + ROLE_CLASS[s.role] + '">' + esc(s.role) + "</span></h4>" +
+          "<p><strong>この役目のコツ：</strong>" + esc(ROLE_TIP[s.role]) + "</p>";
+        if (s.full) {
+          html += "<p><strong>見せるもの：</strong>" + esc(s.full.show) + "</p><p><strong>台本（" + countChars(s.full.script) + " 字）：</strong>" + esc(s.full.script) + "</p>";
+        }
+        const counts = runs.reduce((acc, r) => { acc[r.role] = (acc[r.role] || 0) + r.n; return acc; }, {});
+        html += '<div class="alloc-sum">' + ["導入", "背景", "転換", "具体例", "まとめ"].map((r) =>
+          '<span class="role-chip ' + ROLE_CLASS[r] + '">' + r + " " + (counts[r] || 0) + " 枚・" + fmtTime((counts[r] || 0) * 20) + "</span>").join("") + "</div>";
+        cellDetail.innerHTML = html;
+      }
+      document.querySelectorAll("#tplTabs .sel-btn").forEach((btn) => btn.addEventListener("click", () => {
+        document.querySelectorAll("#tplTabs .sel-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        curTpl = btn.dataset.tpl;
+        curCell = TEMPLATES[curTpl].findIndex((s) => s.role === "具体例");
+        renderBoard();
+      }));
+      renderBoard();
+
+      /* =================================================================
+         STEP 4：遅れたときのコマ送り
+         07〜11 枚目（DECK[6]〜DECK[10]）。07 枚目は +6 秒、09 枚目は +4 秒かかる例。
+         A は前の枚を最後まで話す、B は切り替わったら次の枚の頭から話す。
+      ================================================================= */
+      const SL = [6, 7, 8, 9, 10].map((i) => DECK[i]);
+      const tail = (s) => "…" + s.split("。").filter(Boolean).slice(-1)[0] + "。";
+      const head = (s) => s.split("。")[0] + "。";
+      const ACTORS = [
+        { id: "scr", ic: "🖼️", name: "スライド（自動）" },
+        { id: "a", ic: "🗣️", name: "発表者 A（続ける）" },
+        { id: "b", ic: "🗣️", name: "発表者 B（頭から合わせる）" },
+        { id: "aud", ic: "👥", name: "聞き手" }
+      ];
+      const A_OVER = [6, 6, 10, 10, 10]; // A：各枚の終わりに残っていたずれ（秒）
+      const B_DROP = [6, 0, 4, 0, 0];    // B：各枚で言わずに捨てた秒数
+      // 各コマ：shown=画面に出た枚数、aTalk=A が話している枚（0 始まり、5 は終了後）、aDelay/bDelay=ずれ（秒）
+      const FRAMES = [
+        { shown: 0, aTalk: -1, bTalk: -1, aDelay: 0, bDelay: 0, on: { a: "on", b: "on" },
+          title: "⓪ 準備：同じ台本、同じつまずき",
+          text: "A も B も、07〜11 枚目を同じ台本で話します。ただし 07 枚目（ミニトマト）は話がふくらんで <strong>26 秒</strong>、09 枚目（土）は <strong>24 秒</strong>かかってしまいます。違うのは、遅れたときの動き方だけです。",
+          voices: null },
+        { shown: 1, aTalk: 0, bTalk: 0, aDelay: 0, bDelay: 0, on: { scr: "on", a: "on", b: "on", aud: "on" },
+          title: "① 0〜20 秒：07 枚目（ミニトマト）",
+          text: "画面も 2 人の話も 07 枚目です。でも 20 秒たった時点で、2 人とも話が <strong>6 秒分</strong>残っています。",
+          voices: { a: [0, "mid"], b: [0, "mid"] } },
+        { shown: 2, aTalk: 0, bTalk: 1, aDelay: 6, bDelay: 0, on: { scr: "on", a: "warn", b: "ok", aud: "on" },
+          title: "② 20 秒：自動で 08 枚目（水やり）へ",
+          text: "<strong>A</strong> は 07 枚目の残りを話し続けます。聞き手は水やりの写真を見ながら、トマトの話を聞くことになります。<strong>B</strong> は残りの 6 秒分を捨て、08 枚目のつかみから話し始めます。",
+          voices: { a: [0, "tail"], b: [1, "head"] } },
+        { shown: 3, aTalk: 1, bTalk: 2, aDelay: 6, bDelay: 0, on: { scr: "on", a: "warn", b: "ok", aud: "on" },
+          title: "③ 40 秒：09 枚目（土）へ",
+          text: "<strong>A</strong> のずれは消えず、まだ 08 枚目の話をしています。<strong>B</strong> は 09 枚目のつかみから。ここで 2 人とも、09 枚目の話が 4 秒ふくらみます。",
+          voices: { a: [1, "tail"], b: [2, "head"] } },
+        { shown: 4, aTalk: 2, bTalk: 3, aDelay: 10, bDelay: 0, on: { scr: "on", a: "warn", b: "ok", aud: "warn" },
+          title: "④ 60 秒：10 枚目（虫）へ",
+          text: "<strong>A</strong> のずれは 6 秒 ＋ 4 秒で <strong>10 秒</strong>にふくらみました。画面と話の食い違いに、聞き手も気づき始めます。<strong>B</strong> はまた 4 秒分を捨て、10 枚目の頭から。ずれは 0 秒のままです。",
+          voices: { a: [2, "tail"], b: [3, "head"] } },
+        { shown: 5, aTalk: 5, bTalk: 4, aDelay: 10, bDelay: 0, on: { scr: "on", a: "warn", b: "ok", aud: "on" },
+          title: "⑤ 100 秒：11 枚目（記録ノート）が終わる",
+          text: "スライドは 100 秒ちょうどで終わります。<strong>A</strong> は画面が終わったあとも、<strong>10 秒</strong>話し続けることになります。<strong>B</strong> は時間どおりに言い終えました。B が言えなかったのは 07 枚目の 6 秒と 09 枚目の 4 秒だけで、話の筋は通っています。",
+          voices: { a: [4, "mid"], b: [4, "tail"] } }
+      ];
+      const actorStrip = document.getElementById("actorStrip");
+      const lanes = document.getElementById("lanes");
+      const frameText = document.getElementById("frameText");
+      const voiceCard = document.getElementById("voiceCard");
+      const frameDots = document.getElementById("frameDots");
+      const prevFrame = document.getElementById("prevFrame");
+      const nextFrame = document.getElementById("nextFrame");
+      const MARKS = ["⓪", "①", "②", "③", "④", "⑤"];
+      let fi = 0;
+      FRAMES.forEach((_, i) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "fdot"; b.textContent = MARKS[i];
+        b.setAttribute("aria-label", "コマ " + MARKS[i]);
+        b.addEventListener("click", () => { fi = i; renderFrame(); });
+        frameDots.appendChild(b);
+      });
+      function laneRow(name, sub, cells, chip) {
+        return '<div class="lane"><div class="lane-name">' + name + "<small>" + sub + '</small></div><div class="lane-track">' + cells + "</div>" + chip + "</div>";
+      }
+      function renderFrame() {
+        const f = FRAMES[fi];
+        actorStrip.innerHTML = ACTORS.map((a) =>
+          '<div class="actor ' + (f.on[a.id] || "") + '"><span class="a-ic">' + a.ic + "</span>" + esc(a.name) + "</div>").join("");
+        const nowIdx = f.shown - 1;
+        // 画面の行
+        const scrCells = SL.map((s, i) => {
+          const cls = i < f.shown ? "shown" + (i === nowIdx ? " now" : "") : "";
+          return '<div class="lane-box ' + cls + '"><span class="lb-pic">' + (i < f.shown ? esc(s.pic) : "") + "</span>" + String(i + 7).padStart(2, "0") + "</div>";
+        }).join("");
+        function talkCells(talk, who) {
+          return SL.map((s, i) => {
+            if (i >= f.shown || talk < 0) return '<div class="lane-box"></div>';
+            if (i === nowIdx) {
+              const t = talk >= 5 ? 4 : talk;
+              const match = talk === nowIdx;
+              return '<div class="lane-box now ' + (match ? "match" : "miss") + '">話：' + String(t + 7).padStart(2, "0") + (talk >= 5 ? "<br>（まだ話す）" : "") + "</div>";
+            }
+            if (who === "a") return A_OVER[i] > 0 ? '<div class="lane-box miss">はみ出し<br>' + A_OVER[i] + " 秒</div>" : '<div class="lane-box match">済</div>';
+            return B_DROP[i] > 0 ? '<div class="lane-box match">済<br>（' + B_DROP[i] + " 秒捨てた）</div>" : '<div class="lane-box match">済</div>';
+          }).join("");
+        }
+        const chip = (d) => '<span class="delay-chip ' + (fi === 0 ? "" : d > 0 ? "bad" : "good") + '">ずれ ' + d + " 秒</span>";
+        lanes.innerHTML =
+          laneRow("🖼️ 画面", "20 秒で自動", scrCells, '<span class="delay-chip">' + fmtTime(f.shown === 0 ? 0 : (f.shown === 5 ? 100 : (f.shown - 1) * 20)) + "</span>") +
+          laneRow("🗣️ A の話", "前の枚を続ける", talkCells(f.aTalk, "a"), chip(f.aDelay)) +
+          laneRow("🗣️ B の話", "次の頭から合わせる", talkCells(f.bTalk, "b"), chip(f.bDelay));
+        frameText.innerHTML = "<h4>" + esc(f.title) + "</h4><p>" + f.text + "</p>";
+        if (!f.voices) {
+          voiceCard.innerHTML = '<div class="vc-row"><span class="vc-who">07 枚目の台本（' + countChars(SL[0].script) + ' 字）</span><span class="vc-say">' + esc(SL[0].script) + "</span></div>";
+        } else {
+          const say = (who, v) => {
+            const s = SL[v[0]];
+            const text = v[1] === "head" ? head(s.script) : v[1] === "tail" ? tail(s.script) : s.script.slice(0, 26) + "…";
+            const match = fi === 5 && who === "A" ? false : v[0] === nowIdx;
+            return '<div class="vc-row"><span class="vc-who">' + who + " の声（" + String(v[0] + 7).padStart(2, "0") + ' 枚目の話）</span><span class="vc-say ' + (match ? "match" : "miss") + '">「' + esc(text) + "」</span></div>";
+          };
+          const shownNow = f.shown >= 5 && fi === 5 ? "（画面は終了）" : "";
+          voiceCard.innerHTML =
+            '<div class="vc-row"><span class="vc-who">聞き手に見えている画面</span><span class="vc-say">' + esc(SL[nowIdx].pic + " " + String(nowIdx + 7).padStart(2, "0") + " 枚目：" + SL[nowIdx].title) + esc(shownNow) + "</span></div>" +
+            say("A", f.voices.a) + say("B", f.voices.b);
+        }
+        Array.from(frameDots.children).forEach((b, i) => {
+          b.classList.toggle("active", i === fi);
+          b.classList.toggle("done", i < fi);
+        });
+        prevFrame.disabled = fi === 0;
+        nextFrame.disabled = fi === FRAMES.length - 1;
+      }
+      prevFrame.addEventListener("click", () => { if (fi > 0) { fi -= 1; renderFrame(); } });
+      nextFrame.addEventListener("click", () => { if (fi < FRAMES.length - 1) { fi += 1; renderFrame(); } });
+      renderFrame();
+
+      /* =================================================================
+         STEP 5：チェックリスト（このブラウザに保存）
+      ================================================================= */
+      const CHECK_KEY = "agent-study-pecha-kucha-checklist-v1";
+      const CHECKS = [
+        ["📅 1 週間前まで", [
+          "枚数・秒数・動画の可否・使う PC を主催者に確かめた",
+          "持ち帰ってほしい一言を 1 文で書いた",
+          "20 枚そろい、全枚の台本が 80〜100 字に収まっている",
+          "出してはいけない情報（社外秘・個人情報・許可のない写真や画面）が写っていない"
+        ]],
+        ["🌙 前日まで", [
+          "20 秒の自動送りに設定し、通し練習を 3 回した",
+          "各枚の「つかみ」の一言を、画面を見ただけで言える",
+          "予備（PDF か画像）を、USB メモリやクラウドに置いた",
+          "動画は音なし・自動再生・20 秒以内になっている"
+        ]],
+        ["🎤 当日", [
+          "会場の PC・プロジェクターで 1 回流し、縦横比と書体を確かめた",
+          "開始の合図（誰が何を押すか）を主催者と決めた",
+          "最後の枚のあとの画面を確かめた",
+          "深呼吸した"
+        ]]
+      ];
+      const checkGroups = document.getElementById("checkGroups");
+      const meterFill = document.getElementById("meterFill");
+      const meterMsg = document.getElementById("meterMsg");
+      let checked = {};
+      try { checked = JSON.parse(localStorage.getItem(CHECK_KEY) || "{}") || {}; } catch (_) { checked = {}; }
+      const total = CHECKS.reduce((a, g) => a + g[1].length, 0);
+      function saveChecks() { try { localStorage.setItem(CHECK_KEY, JSON.stringify(checked)); } catch (_) {} }
+      function renderChecks() {
+        checkGroups.innerHTML = CHECKS.map((g, gi) =>
+          '<div class="check-group"><h4>' + esc(g[0]) + "</h4>" + g[1].map((t, ti) => {
+            const id = gi + "-" + ti;
+            const on = !!checked[id];
+            return '<label class="check-item' + (on ? " on" : "") + '"><input type="checkbox" data-id="' + id + '"' + (on ? " checked" : "") + "><span>" + esc(t) + "</span></label>";
+          }).join("") + "</div>").join("");
+        const done = Object.keys(checked).filter((k) => checked[k]).length;
+        meterFill.style.width = (done / total) * 100 + "%";
+        meterMsg.textContent = done === total ? "✅ 準備完了！ 楽しんできてください" : done + " / " + total + " 項目（あと " + (total - done) + "）";
+        checkGroups.querySelectorAll("input[type=checkbox]").forEach((cb) => cb.addEventListener("change", () => {
+          checked[cb.dataset.id] = cb.checked; saveChecks(); renderChecks();
+        }));
+      }
+      document.getElementById("checkReset").addEventListener("click", () => { checked = {}; saveChecks(); renderChecks(); });
+      renderChecks();
+    })();
+  </script>
+</body>
+</html>

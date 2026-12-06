@@ -272,13 +272,14 @@
         <a href="feedback-loop/interactive-guide.html">13. フィードバックループ</a>
         <a href="knowledge-input/interactive-guide.html">14. ナレッジインプット</a>
         <a href="info-visualize/interactive-guide.html">15. 情報の可視化</a>
+        <a href="pecha-kucha/interactive-guide.html">16. ペチャクチャ</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <span class="hero-badge">ブラウザで開くだけ・外部通信ゼロで学べる 15 の体験ガイド</span>
+      <span class="hero-badge">ブラウザで開くだけ・外部通信ゼロで学べる 16 の体験ガイド</span>
       <h1>絵と動きでわかる、AI エージェント＆UI 設計の学び場</h1>
       <p class="lead">
         難しい専門用語やプログラムをいきなり読む必要はありません。
@@ -292,17 +293,17 @@
       <div class="filter-box">
         <span class="filter-label">🔎 いま知りたいテーマで絞り込む（どの順番から読んでも大丈夫です）</span>
         <div class="filter-row" id="filterRow">
-          <button type="button" class="filter-btn active" data-cat="all">🌈 すべて見る（15こ）</button>
+          <button type="button" class="filter-btn active" data-cat="all">🌈 すべて見る（16こ）</button>
           <button type="button" class="filter-btn" data-cat="run">🤖 ① AI を賢く動かす（4つ）</button>
           <button type="button" class="filter-btn" data-cat="ops">🛡️ ② 守る・つなぐ・育てる（7つ）</button>
-          <button type="button" class="filter-btn" data-cat="design">🎨 ③ 人に伝わる設計・試作（4つ）</button>
+          <button type="button" class="filter-btn" data-cat="design">🎨 ③ 人に伝わる設計・試作（5つ）</button>
         </div>
       </div>
     </section>
 
     <div class="section-head">
-      <h2>📚 15 のインタラクティブ学習ガイド</h2>
-      <span class="section-count" id="shownCount">全 15 ガイドを表示中</span>
+      <h2>📚 16 のインタラクティブ学習ガイド</h2>
+      <span class="section-count" id="shownCount">全 16 ガイドを表示中</span>
     </div>
 
     <section class="card-grid" id="cardGrid" aria-label="学習ガイド一覧">
@@ -679,6 +680,31 @@
           </div>
         </div>
       </article>
+
+      <article class="guide-card" data-cat="design" style="--card-color:#c2410c;">
+        <a class="card-illus" href="pecha-kucha/interactive-guide.html">
+          <img src="pecha-kucha/assets/pk-01-rule-scene.svg" alt="発表者がスクリーンの横で自分の声で話し、スライドは20秒ごとに自動で切り替わる。ルールの札：20枚、1枚20秒、止めない・戻らない。合計6分40秒" />
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-no">ガイド 16</span>
+            <span class="card-cat">人に伝わる設計・試作</span>
+          </div>
+          <h3 class="card-title">ペチャクチャ（20 枚 × 20 秒の発表の作り方）</h3>
+          <p class="card-desc">
+            スライドは 20 枚、1 枚 20 秒で自動で進む。止めない、戻らない。<strong>持ち帰ってほしい一言から 20 枚を組み立て、1 枚 80〜100 字の台本と絵が主役のスライドで、6 分 40 秒を話しきる</strong>ための入門ガイドです。
+          </p>
+          <ul class="learn-list">
+            <li>20 枚 × 20 秒の自動送りを、台本を声に出しながら体験</li>
+            <li>台本の文字数と秒数のチェッカー、4 つの型の割り振りボード</li>
+            <li>遅れたときに「続ける人」と「次の頭から合わせる人」のコマ送り比較</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn-primary" href="pecha-kucha/interactive-guide.html">▶ 動かして学ぶ</a>
+            <a class="btn-secondary" href="md-viewer.html?doc=pecha-kucha%2FREADME.md">📖 Markdown 資料</a>
+          </div>
+        </div>
+      </article>
     </section>
 
     <div class="section-head" style="margin-top:52px;">
@@ -758,6 +784,20 @@
           実行記録を貯め、気づきを AI に戻して同じミスをなくし、ルールやノウハウを整理して入れ、結果を見える化する——AI アプリを育て続ける一連の流れを学ぶルートです。
         </p>
       </div>
+
+      <div class="course-card">
+        <h3>🎤 人に伝わる発表コース</h3>
+        <div class="course-flow">
+          <a class="course-pill" href="info-visualize/interactive-guide.html">15. 情報の可視化</a>
+          <span class="course-arrow">→</span>
+          <a class="course-pill" href="ui-guide/interactive-guide.html">7. AI・UI設計</a>
+          <span class="course-arrow">→</span>
+          <a class="course-pill" href="pecha-kucha/interactive-guide.html">16. ペチャクチャ</a>
+        </div>
+        <p style="margin:0;font-size:0.88rem;color:var(--ink-sub);">
+          何を見せたいかで図を選び、読みやすい文字と配色を押さえ、20 枚 × 20 秒の短い発表で話しきる——学んだことや作ったものを人に伝えるためのルートです。
+        </p>
+      </div>
     </section>
 
     <footer class="foot">
@@ -798,7 +838,7 @@
             if (match) count++;
           });
           shownCount.textContent = cat === "all"
-            ? "全 15 ガイドを表示中"
+            ? "全 16 ガイドを表示中"
             : count + " 件のおすすめガイドを表示中";
         });
       });

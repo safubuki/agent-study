@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 462" role="img" aria-label="同じミニトマトの話の、悪いスライドと良いスライドの比較。悪い例は、句読点つきの長い見出し、文字の壁、小さな写真、口で言えば済む注釈があり、読むのに忙しく話が届かない。良い例は、短い見出し「ミニトマト」、大きな写真、大きな数字「200個」だけで、絵を見ながら話を聞ける。" font-family="BIZ UDPGothic, Yu Gothic UI, Meiryo, sans-serif" data-figure-type="before-after" data-audit-profile="ui-mock">
+  <title>スライドは「読ませる」より「見せる」</title>
+  <rect x="0.5" y="0.5" width="959" height="461" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="480" y="36" font-size="18" font-weight="800" fill="#0f172a" text-anchor="middle">スライドは「読ませる」より「見せる」</text>
+  <rect x="30" y="72" width="440" height="372" rx="14" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <path d="M 30 106 V 86 A 14 14 0 0 1 44 72 H 456 A 14 14 0 0 1 470 86 V 106 Z" fill="#dc2626"/>
+  <circle cx="54" cy="89" r="9" fill="#ffffff"/><path d="M 50.5 85.5 L 57.5 92.5 M 57.5 85.5 L 50.5 92.5" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+  <text x="72" y="94" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="start">悪い例：文字で埋めたスライド</text>
+  <rect x="56" y="122" width="388" height="218" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="72" y="152" font-size="13.5" font-weight="800" fill="#0f172a" text-anchor="start">ミニトマトについて、育て方と結果をまとめました。</text>
+  <rect x="72" y="170" width="270" height="5" rx="2.5" fill="#cbd5e1"/><rect x="72" y="183.5" width="250" height="5" rx="2.5" fill="#cbd5e1"/><rect x="72" y="197" width="262" height="5" rx="2.5" fill="#cbd5e1"/><rect x="72" y="210.5" width="236" height="5" rx="2.5" fill="#cbd5e1"/><rect x="72" y="224" width="268" height="5" rx="2.5" fill="#cbd5e1"/><rect x="72" y="237.5" width="244" height="5" rx="2.5" fill="#cbd5e1"/><rect x="72" y="251" width="256" height="5" rx="2.5" fill="#cbd5e1"/><rect x="72" y="264.5" width="220" height="5" rx="2.5" fill="#cbd5e1"/><rect x="72" y="278" width="248" height="5" rx="2.5" fill="#cbd5e1"/>
+  <rect x="356" y="170" width="70" height="48" rx="2.88" fill="#ecfccb"/><path d="M 356 218 L 378.4 193.04 L 392.4 204.56 L 403.6 196.88 L 426 218 Z" fill="#a3e635"/><path d="M 356 218 L 370 203.6 L 385.4 218 Z" fill="#d9f99d"/><circle cx="412" cy="182.48" r="4.8" fill="#fbbf24"/>
+  <text x="72" y="324" font-size="11" font-weight="400" fill="#94a3b8" text-anchor="start">※詳しい数字は別の資料を参照してください</text>
+  <rect x="390" y="314" width="42" height="16" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="64" cy="366" r="3" fill="#dc2626"/>
+  <text x="74" y="370" font-size="12.5" font-weight="700" fill="#b91c1c" text-anchor="start">読むのに忙しく、話が届かない</text>
+  <circle cx="64" cy="390" r="3" fill="#dc2626"/>
+  <text x="74" y="394" font-size="12.5" font-weight="400" fill="#b91c1c" text-anchor="start">見出しが長く、句読点で目が止まる</text>
+  <circle cx="64" cy="414" r="3" fill="#dc2626"/>
+  <text x="74" y="418" font-size="12.5" font-weight="400" fill="#b91c1c" text-anchor="start">写真が小さく、主役がいない</text>
+  <rect x="490" y="72" width="440" height="372" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <path d="M 490 106 V 86 A 14 14 0 0 1 504 72 H 916 A 14 14 0 0 1 930 86 V 106 Z" fill="#16a34a"/>
+  <circle cx="514" cy="89" r="9" fill="#ffffff"/><path d="M 509.5 89 L 513 92.5 L 519 85.5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="532" y="94" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="start">良い例：絵で見せるスライド</text>
+  <rect x="516" y="122" width="388" height="218" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="536" y="160" font-size="22" font-weight="800" fill="#0f172a" text-anchor="start">ミニトマト</text>
+  <rect x="536" y="178" width="210" height="140" rx="8.4" fill="#ecfccb"/><path d="M 536 318 L 603.2 245.2 L 645.2 278.8 L 678.8 256.4 L 746 318 Z" fill="#a3e635"/><path d="M 536 318 L 578 276 L 624.2 318 Z" fill="#d9f99d"/><circle cx="704" cy="214.4" r="14" fill="#fbbf24"/>
+  <text x="770" y="248" font-size="34" font-weight="800" fill="#c2410c" text-anchor="start">200 個</text>
+  <text x="772" y="272" font-size="13" font-weight="400" fill="#475569" text-anchor="start">ひと夏で</text>
+  <rect x="850" y="314" width="42" height="16" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="524" cy="366" r="3" fill="#16a34a"/>
+  <text x="534" y="370" font-size="12.5" font-weight="700" fill="#15803d" text-anchor="start">絵を見ながら、話を聞ける</text>
+  <circle cx="524" cy="390" r="3" fill="#16a34a"/>
+  <text x="534" y="394" font-size="12.5" font-weight="400" fill="#15803d" text-anchor="start">見出しは短く、一目で読める</text>
+  <circle cx="524" cy="414" r="3" fill="#16a34a"/>
+  <text x="534" y="418" font-size="12.5" font-weight="400" fill="#15803d" text-anchor="start">数字は 1 つ。強く記憶に残る</text>
+</svg>

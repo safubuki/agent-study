@@ -207,18 +207,26 @@
     .step-label { display: block; font-size: 0.82rem; font-weight: 800; color: var(--ink-muted); margin-bottom: 10px; }
 
     .select-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .select-grid.six { grid-template-columns: repeat(6, 1fr); }
+    .select-grid.six { grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .select-grid.four { grid-template-columns: repeat(4, 1fr); }
     .sel-btn {
-      text-align: left; padding: 10px 12px; border-radius: 12px;
+      text-align: left; padding: 11px 13px; border-radius: 12px;
       border: 2px solid var(--border-strong); background: var(--surface);
       color: var(--ink); font-family: inherit; cursor: pointer;
       box-shadow: var(--btn-shadow); transition: all 0.2s var(--ease);
+      display: flex; flex-direction: column; gap: 3px;
     }
     .sel-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
     .sel-btn.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
-    .sel-btn .sel-title { display: block; font-size: 0.85rem; font-weight: 800; margin-bottom: 2px; line-height: 1.35; }
-    .sel-btn .sel-sub { display: block; font-size: 0.74rem; color: var(--ink-muted); line-height: 1.38; }
+    .sel-btn .sel-title { display: block; font-size: 0.86rem; font-weight: 800; line-height: 1.38; }
+    .sel-btn .sel-sub { display: block; font-size: 0.76rem; color: var(--ink-muted); line-height: 1.48; }
+    .sel-lv-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .sel-lv-tag {
+      padding: 1px 7px; border-radius: 99px; font-size: 0.68rem; font-weight: 800;
+      background: var(--surface-soft); color: var(--ink-muted); border: 1px solid var(--border-strong); white-space: nowrap;
+    }
+    .sel-btn.active .sel-lv-tag { background: var(--accent); color: #fff; border-color: var(--accent); }
+    [data-theme="dark"] .sel-btn.active .sel-lv-tag { color: #0b1120; }
 
     .stage { padding: 24px; }
     .takeaway { padding: 18px 24px; background: var(--surface-soft); border-top: 1px solid var(--border); font-size: 0.93rem; }
@@ -258,7 +266,13 @@
     /* =====================================================================
        STEP 1：同じミスのシミュレーター（積み上げ縦棒）
     ===================================================================== */
-    .sim-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; align-items: start; }
+    .sim-guide {
+      margin-bottom: 14px; padding: 11px 15px; border-radius: 12px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      font-size: 0.83rem; color: var(--ink-sub); line-height: 1.6;
+    }
+    .sim-guide strong { color: var(--ink); }
+    .sim-layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; align-items: start; }
     .chart-card {
       position: relative; padding: 14px 16px 10px; border-radius: 14px;
       background: var(--surface); border: 1.5px solid var(--border);
@@ -277,7 +291,7 @@
     #simChart .col-g.is-hover .seg { filter: brightness(1.12); }
     #simChart .col-g.is-hover .col-bg { fill: var(--surface-soft); }
     .chart-tip {
-      position: absolute; pointer-events: none; z-index: 5; min-width: 150px;
+      position: absolute; pointer-events: none; z-index: 5; min-width: 165px;
       padding: 8px 11px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-strong);
       box-shadow: 0 8px 22px -8px rgba(15, 23, 42, 0.35); font-size: 0.78rem; line-height: 1.55; color: var(--ink-sub);
       opacity: 0; transform: translateY(4px); transition: opacity 0.12s, transform 0.12s;
@@ -300,29 +314,31 @@
     .stat-tile .sv { display: block; font-size: 1.55rem; font-weight: 800; color: var(--ink); line-height: 1.25; margin-top: 2px; }
     .stat-tile .sv small { font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); margin-left: 2px; }
     .stat-tile.wide { grid-column: 1 / -1; }
-    .cost-dots { display: flex; gap: 5px; margin-top: 6px; }
+    .cost-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+    .cost-dots { display: flex; gap: 5px; }
     .cost-dots span { width: 14px; height: 14px; border-radius: 4px; background: var(--surface-soft); border: 1px solid var(--border-strong); }
     .cost-dots span.on { background: var(--amber); border-color: var(--amber); }
+    .cost-lbl { font-size: 0.8rem; font-weight: 800; color: var(--ink); }
     .sim-msg {
       padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); border: 1px solid var(--accent-border);
-      font-size: 0.86rem; color: var(--ink-sub); line-height: 1.65;
+      font-size: 0.85rem; color: var(--ink-sub); line-height: 1.65;
     }
     .sim-msg strong { color: var(--ink); }
-    .level-note { padding: 12px 14px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 0.84rem; color: var(--ink-sub); }
-    .level-note strong { display: block; color: var(--ink); font-size: 0.9rem; margin-bottom: 2px; }
+    .level-note { padding: 12px 14px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 0.83rem; color: var(--ink-sub); line-height: 1.62; }
+    .level-note strong { display: block; color: var(--ink); font-size: 0.9rem; margin-bottom: 3px; }
 
     /* =====================================================================
        STEP 2：はしご診断
     ===================================================================== */
     .ex-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .ex-chip {
-      padding: 6px 12px; border-radius: 99px; border: 1.5px dashed var(--border-strong); background: var(--surface);
+      padding: 7px 13px; border-radius: 99px; border: 1.5px dashed var(--border-strong); background: var(--surface);
       font-family: inherit; font-size: 0.8rem; font-weight: 700; color: var(--ink-sub); cursor: pointer;
       transition: all 0.18s var(--ease);
     }
     .ex-chip:hover { border-color: var(--accent); color: var(--accent); }
     .ex-chip.active { border-style: solid; border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-    .diag-two { display: grid; grid-template-columns: 1.08fr 1fr; gap: 18px; align-items: start; }
+    .diag-two { display: grid; grid-template-columns: 1.12fr 1fr; gap: 18px; align-items: start; }
     .diag-list { display: grid; gap: 10px; }
     .diag-row {
       display: flex; flex-direction: column; gap: 9px;
@@ -330,48 +346,56 @@
     }
     .diag-q { font-size: 0.9rem; font-weight: 800; color: var(--ink); }
     .yn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .yn-group.three { grid-template-columns: 1fr; gap: 7px; }
     .yn-btn {
       padding: 9px 13px; border-radius: 9px; border: 1.5px solid var(--border-strong);
       background: var(--surface); color: var(--ink-sub); font-family: inherit;
-      font-size: 0.82rem; font-weight: 700; cursor: pointer; text-align: left; line-height: 1.45;
+      font-size: 0.82rem; font-weight: 700; cursor: pointer; text-align: left; line-height: 1.48;
       transition: all 0.18s var(--ease);
     }
+    .yn-btn small { display: block; font-size: 0.72rem; font-weight: 600; opacity: 0.82; margin-top: 2px; }
     .yn-btn:hover { border-color: var(--ink-muted); color: var(--ink); }
     .yn-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 800; }
     [data-theme="dark"] .yn-btn.active { color: #0b1120; }
-    .ladder-wrap { display: grid; grid-template-columns: 26px 1fr; gap: 8px; }
+    .ladder-wrap { display: grid; grid-template-columns: 28px 1fr; gap: 8px; }
     .ladder-axis {
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
       font-size: 0.66rem; font-weight: 800; color: var(--ink-muted); line-height: 1.2; text-align: center;
       background: linear-gradient(0deg, var(--surface-soft), var(--accent-soft)); border-radius: 99px; padding: 8px 0;
     }
     .ladder-axis .ax-arrow { flex: 1; width: 2px; margin: 6px 0; background: linear-gradient(0deg, var(--border-strong), var(--accent)); border-radius: 2px; }
-    .ladder-mini { display: flex; flex-direction: column-reverse; gap: 6px; }
+    .ladder-mini { display: flex; flex-direction: column-reverse; gap: 7px; }
     .rung {
       display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 10px;
-      padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface);
-      font-size: 0.84rem; color: var(--ink-muted); transition: all 0.25s var(--ease);
+      padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface);
+      font-size: 0.83rem; color: var(--ink-muted); transition: all 0.25s var(--ease);
     }
     .rung .rn {
       width: 26px; height: 26px; border-radius: 50%; background: var(--surface-soft); color: var(--ink-muted);
       display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem;
     }
-    .rung .rtag { font-size: 0.72rem; font-weight: 800; }
+    .rung-main { line-height: 1.38; }
+    .rung-main strong { display: block; font-size: 0.84rem; color: inherit; }
+    .rung-main small { display: block; font-size: 0.72rem; font-weight: 600; color: var(--ink-muted); }
+    .rung .rtag { font-size: 0.72rem; font-weight: 800; white-space: nowrap; }
     .rung.on { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); font-weight: 800; transform: translateX(4px); }
     .rung.on .rn { background: var(--accent); color: #fff; }
     [data-theme="dark"] .rung.on .rn { color: #0b1120; }
     .rung.on .rtag { color: var(--accent); }
     .rung.keep { border-style: dashed; border-color: var(--accent-border); color: var(--ink-sub); }
     .rung.keep .rtag { color: var(--ink-muted); }
-    .diag-result { margin-top: 12px; padding: 16px 18px; border-radius: 14px; border: 2px solid var(--accent-border); background: var(--accent-soft); }
+    .diag-result { margin-top: 14px; padding: 16px 18px; border-radius: 14px; border: 2px solid var(--accent-border); background: var(--accent-soft); }
     .diag-result h4 { margin: 0 0 6px; font-size: 1.02rem; color: var(--ink); }
-    .diag-result p { margin: 0 0 8px; font-size: 0.87rem; color: var(--ink-sub); }
-    .place-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+    .diag-result p { margin: 0 0 8px; font-size: 0.87rem; color: var(--ink-sub); line-height: 1.65; }
+    .place-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
     .place-chip { padding: 3px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink-sub); }
-    .ex-line { font-size: 0.84rem; font-weight: 700; color: var(--ink); }
+    .ex-line {
+      padding: 9px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-strong);
+      font-size: 0.83rem; font-weight: 700; color: var(--ink); line-height: 1.55;
+    }
 
     /* =====================================================================
-       STEP 3：レビュー指摘ループのコマ送り
+       STEP 3：レビュー指摘ループのコマ送り（意味のある状態モーション）
     ===================================================================== */
     .frame-ctrl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .frame-dots { display: flex; gap: 5px; flex-wrap: wrap; }
@@ -391,23 +415,45 @@
     }
     .actor .a-ic { display: block; font-size: 1.3rem; line-height: 1.35; }
     .actor.on { opacity: 1; border-color: var(--accent); background: var(--accent-soft); color: var(--ink); transform: translateY(-3px); box-shadow: 0 6px 14px -8px rgba(14, 116, 144, 0.6); }
-    .hop {
-      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
-      padding: 10px 14px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border);
-      margin-bottom: 14px; font-size: 0.84rem; font-weight: 800; color: var(--ink);
+    .actor.warn { opacity: 1; border-color: var(--amber); background: var(--amber-soft); color: var(--ink); transform: translateY(-3px); }
+    .hop-stage {
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px;
+      padding: 13px 16px; border-radius: 14px; background: var(--surface-soft);
+      border: 1.5px solid var(--border); margin-bottom: 14px;
     }
-    .hop-line { position: relative; height: 2px; background: var(--border-strong); margin-right: 8px; }
-    .hop-line::after {
+    .hop-stage.is-warn { border-color: var(--amber); background: var(--amber-soft); }
+    .hop-stage.is-ok { border-color: var(--emerald); background: var(--emerald-soft); }
+    .hop-node {
+      padding: 5px 11px; border-radius: 9px; background: var(--surface);
+      border: 1.5px solid var(--border-strong); font-size: 0.8rem; font-weight: 800; color: var(--ink);
+      white-space: nowrap;
+    }
+    .hop-track { position: relative; height: 38px; display: flex; align-items: center; justify-content: center; }
+    .hop-rail {
+      position: absolute; left: 0; right: 10px; top: 50%; height: 3px;
+      background: var(--border-strong); transform: translateY(-50%); border-radius: 99px;
+    }
+    .hop-rail::after {
       content: ""; position: absolute; right: -8px; top: -5px;
       border-left: 9px solid var(--border-strong); border-top: 6px solid transparent; border-bottom: 6px solid transparent;
     }
-    .hop-dot {
-      position: absolute; top: -6px; left: 0; width: 14px; height: 14px; border-radius: 50%;
-      background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
-      animation: hopmove 1.8s var(--ease) infinite;
+    .hop-stage.is-warn .hop-rail { background: color-mix(in srgb, var(--amber) 50%, var(--border-strong)); }
+    .hop-stage.is-warn .hop-rail::after { border-left-color: var(--amber); }
+    .hop-stage.is-ok .hop-rail { background: color-mix(in srgb, var(--emerald) 55%, var(--border-strong)); }
+    .hop-stage.is-ok .hop-rail::after { border-left-color: var(--emerald); }
+    .hop-packet {
+      position: relative; z-index: 2; padding: 4px 12px; border-radius: 99px;
+      font-size: 0.76rem; font-weight: 800; white-space: nowrap;
+      background: var(--accent); color: #fff; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
+      animation: hopSlide 0.7s var(--ease) forwards;
     }
-    @keyframes hopmove { 0% { left: 0; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { left: calc(100% - 14px); opacity: 0; } }
-    .hop-what { position: absolute; left: 50%; top: -24px; transform: translateX(-50%); font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); white-space: nowrap; }
+    [data-theme="dark"] .hop-packet { color: #0b1120; }
+    .hop-stage.is-warn .hop-packet { background: var(--amber); color: #fff; }
+    .hop-stage.is-ok .hop-packet { background: var(--emerald); color: #fff; }
+    @keyframes hopSlide {
+      0% { transform: translateX(-54px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
     .frame-grid { display: grid; grid-template-columns: 1fr 1.18fr; gap: 16px; align-items: start; }
     .frame-text h4 { margin: 0 0 8px; font-size: 1.05rem; color: var(--ink); }
     .frame-text p { margin: 0 0 10px; font-size: 0.88rem; color: var(--ink-sub); }
@@ -515,7 +561,7 @@
     footer.foot a { color: var(--accent); font-weight: 700; text-decoration: none; }
 
     @media (prefers-reduced-motion: reduce) {
-      .hop-dot { animation: none; left: calc(50% - 7px); }
+      .hop-packet { animation: none !important; }
     }
     @media (max-width: 820px) {
       .pillars, .toc-grid, .select-grid, .select-grid.six, .select-grid.four,
@@ -523,8 +569,7 @@
         grid-template-columns: 1fr;
       }
       .actor-strip { grid-template-columns: repeat(4, 1fr); }
-      .hop { grid-template-columns: 1fr; gap: 6px; }
-      .hop-line { margin: 26px 10px 8px 0; }
+      .hop-stage { grid-template-columns: 1fr; gap: 8px; text-align: center; }
       .who-grid { grid-template-columns: repeat(2, 1fr); }
       .lf-cell:not(:last-child)::after { right: 50%; top: auto; bottom: -12px; transform: translateX(50%) rotate(90deg); }
       .hero { padding: 24px 20px; }
@@ -546,8 +591,8 @@
         <span class="page-chip">🔁 フィードバックループ</span>
       </div>
       <div class="util-btns">
-        <a href="README.md" class="util-btn">📖 README</a>
-        <a href="sources.md" class="util-btn">🔎 出典一覧</a>
+        <a href="../md-viewer.html?doc=feedback-loop%2FREADME.md" class="util-btn">📖 README</a>
+        <a href="../md-viewer.html?doc=feedback-loop%2Fsources.md" class="util-btn">🔎 出典一覧</a>
         <button type="button" class="util-btn" id="themeToggle">🌙 ダーク</button>
       </div>
     </div>
@@ -576,28 +621,28 @@
   <main id="top">
     <!-- ヒーロー -->
     <section class="hero">
-      <span class="eyebrow">貯めて終わりにしない！ 気づきを AI に戻して、同じミスを二度と起こさない</span>
+      <span class="eyebrow">貯めて終わりにしない！ 現場の気づきを仕組みへ戻し、同じミスを防ぐ</span>
       <h1>フィードバックループ（Feedback Loop）わかる動的ガイド</h1>
       <p class="lead">
-        実行の失敗・レビューの指摘・不具合・利用者の声を、<strong>次に AI が読む場所と、次に確かめる場所に戻し、同じ問題をくり返さない自己改善のループ</strong>を、いきなりクラウドではなく<strong>今ある GitHub と手元の道具から小さく回す</strong>ための体験ガイドです。6 つのステップで、触りながら仕組みをつかめます。
+        AI 実行の失敗・コードレビューの指摘・不具合・利用者の声といった現場の気づきを、<strong>「次に AI が読む指示」と「次に自動で検査するテスト」へ還元し、同じミスを繰り返さない改善サイクル</strong>を構築する実践ガイドです。大掛かりなクラウド基盤をいきなり作るのではなく、<strong>手元の GitHub から無理なく小さく回し始める手順</strong>を 6 つのステップで体験できます。
       </p>
 
       <div class="pillars">
         <div class="pillar-chip">
-          <strong>① ループは 5 つの部品</strong>
-          <span>気づく → 記録 → 直す → 確かめる → 仕組みに</span>
+          <strong>① ループは 5 工程</strong>
+          <span>気づく → 記録 → 対策 → 検証 → 仕組み化</span>
         </div>
         <div class="pillar-chip">
-          <strong>② 強さは「はしご」で選ぶ</strong>
-          <span>くり返したら 1 段上げる</span>
+          <strong>② 強さは「はしご」で選択</strong>
+          <span>再発したら対策レベルを 1 段上げる</span>
         </div>
         <div class="pillar-chip">
-          <strong>③ 伝える＋確かめる</strong>
-          <span>指示に 1 行、テストに 1 つ</span>
+          <strong>③ 伝える＋検証する</strong>
+          <span>指示に 1 行、テスト・評価に 1 件</span>
         </div>
         <div class="pillar-chip">
-          <strong>④ 人の仕事はマージだけ</strong>
-          <span>集める・まとめるは自動に</span>
+          <strong>④ 人の役割は最終判断</strong>
+          <span>収集・要約は自動化し、採用を人が決定</span>
         </div>
       </div>
 
@@ -606,12 +651,12 @@
       </div>
 
       <div class="toc-grid">
-        <a class="toc-item" href="#step1"><span class="toc-no">1</span>同じミスは減る？ シミュレーター</a>
-        <a class="toc-item" href="#step2"><span class="toc-no">2</span>はしご診断：何段目まで上げる？</a>
-        <a class="toc-item" href="#step3"><span class="toc-no">3</span>レビュー指摘ループをコマ送り</a>
-        <a class="toc-item" href="#step4"><span class="toc-no">4</span>4 つのループを見比べる</a>
-        <a class="toc-item" href="#step5"><span class="toc-no">5</span>自動化の段階：誰がするか</a>
-        <a class="toc-item" href="#step6"><span class="toc-no">6</span>すぐ使える雛形 11 種</a>
+        <a class="toc-item" href="#step1"><span class="toc-no">1</span>再発防止のはしご：効果シミュレーター</a>
+        <a class="toc-item" href="#step2"><span class="toc-no">2</span>はしご診断：何段目の対策を選ぶ？</a>
+        <a class="toc-item" href="#step3"><span class="toc-no">3</span>レビュー指摘ループをコマ送りで追う</a>
+        <a class="toc-item" href="#step4"><span class="toc-no">4</span>4 つのフィードバックループを比較</a>
+        <a class="toc-item" href="#step5"><span class="toc-no">5</span>自動化の 4 段階：人の出番はどう減る？</a>
+        <a class="toc-item" href="#step6"><span class="toc-no">6</span>すぐ使える実践テンプレート 11 種</a>
       </div>
     </section>
 
@@ -619,45 +664,68 @@
          STEP 1：同じミスのシミュレーター
     ================================================================ -->
     <section class="lesson" id="step1">
-      <span class="lesson-kicker">STEP 1 — 再発防止のはしご</span>
-      <h2>対策の強さを選んで、同じミスが減るか試す</h2>
+      <span class="lesson-kicker">STEP 1 — 再発防止のはしご（6 段階の対策レベル）</span>
+      <h2>対策の強さを切り替えて、同じミスの減り方を比べる</h2>
       <div class="story-box">
-        <strong>同じ「単位の書き忘れ」が、毎週 5〜6 回起きています。</strong>
-        3 週目に対策を入れます。どの強さ（はしごの段）で手を打つかで、その後の週がどう変わるかを、1 週ずつ進めて見てみましょう。橙は<strong>すり抜けた（そのまま先へ進んだ）</strong>ミス、青は<strong>止めた（テストやチェックで止めた）</strong>ミスです。
+        <strong>前提シナリオ：AI による「寸法の単位の書き忘れ」が、毎週 5〜6 回発生しています。</strong>
+        3 週目のタイミングで対策を入れたとき、<strong>どの強さ（レベル 0〜5）を選ぶかによって 3〜10 週目の結果がどう変わるか</strong>を比較してみましょう。下の 6 つの対策レベルをクリックすると、グラフが即座に切り替わります。
       </div>
 
       <div class="exp-card">
         <div class="step-bar">
-          <span class="step-label">👇 ① 対策の強さ（はしごの段）を選ぶ　② 右下の「▶ 1 週すすめる」を押す</span>
+          <span class="step-label">👇 ① 3 週目に入れる対策レベルを選んで比較（クリックすると下のグラフが即座に切り替わります）</span>
           <div class="select-grid six" id="levelTabs">
-            <button type="button" class="sel-btn" data-lv="0"><span class="sel-title">0 気をつける</span><span class="sel-sub">口で言うだけ</span></button>
-            <button type="button" class="sel-btn" data-lv="1"><span class="sel-title">1 書き残す</span><span class="sel-sub">教訓カード</span></button>
-            <button type="button" class="sel-btn active" data-lv="2"><span class="sel-title">2 AI に伝える</span><span class="sel-sub">スキル・指示に 1 行</span></button>
-            <button type="button" class="sel-btn" data-lv="3"><span class="sel-title">3 毎回試す</span><span class="sel-sub">評価・回帰テスト</span></button>
-            <button type="button" class="sel-btn" data-lv="4"><span class="sel-title">4 機械で止める</span><span class="sel-sub">必須チェック・フック</span></button>
-            <button type="button" class="sel-btn" data-lv="5"><span class="sel-title">5 起こらない形に</span><span class="sel-sub">ツールの作りを変える</span></button>
+            <button type="button" class="sel-btn" data-lv="0">
+              <span class="sel-lv-head"><span class="sel-title">0. 口頭で注意するだけ</span><span class="sel-lv-tag">効果：極小</span></span>
+              <span class="sel-sub">「次は気をつけよう」と確認するのみ（仕組みなし）</span>
+            </button>
+            <button type="button" class="sel-btn" data-lv="1">
+              <span class="sel-lv-head"><span class="sel-title">1. メモ・教訓に書き残す</span><span class="sel-lv-tag">効果：小</span></span>
+              <span class="sel-sub">教訓カードへ記録（人は読めるが AI は自動参照しない）</span>
+            </button>
+            <button type="button" class="sel-btn active" data-lv="2">
+              <span class="sel-lv-head"><span class="sel-title">2. AI の指示・スキルに追記</span><span class="sel-lv-tag">基本の第一歩</span></span>
+              <span class="sel-sub">スキルや指示ファイルに 1 行追記して AI へ毎回伝える</span>
+            </button>
+            <button type="button" class="sel-btn" data-lv="3">
+              <span class="sel-lv-head"><span class="sel-title">3. テスト・評価ケースを追加</span><span class="sel-lv-tag">検知できる</span></span>
+              <span class="sel-sub">回帰テストや評価ケースを足し、マージ前に気づける状態に</span>
+            </button>
+            <button type="button" class="sel-btn" data-lv="4">
+              <span class="sel-lv-head"><span class="sel-title">4. 機械チェックで強制ブロック</span><span class="sel-lv-tag">流出ゼロ</span></span>
+              <span class="sel-sub">必須ステータスチェック・フック・lint で違反を自動停止</span>
+            </button>
+            <button type="button" class="sel-btn" data-lv="5">
+              <span class="sel-lv-head"><span class="sel-title">5. そもそも起きない設計に変える</span><span class="sel-lv-tag">根本解決</span></span>
+              <span class="sel-sub">API や型定義を見直し、単位なしでは呼べない構造にする</span>
+            </button>
           </div>
         </div>
 
         <div class="stage">
+          <div class="sim-guide">
+            <strong>📊 グラフの見方：</strong>
+            <span style="color:var(--s-slip);font-weight:800;">■ 橙（すり抜けた）</span>＝気づかれず本番や次工程へ流出してしまったミス、
+            <span style="color:var(--s-stop);font-weight:800;">■ 青（事前に止めた）</span>＝AI はミスしかけたが、テストや機械チェックが事前に食い止めた件数です。上のレベル 0〜5 を切り替えるか、1 週ずつ再生して違いを確かめてみてください。
+          </div>
           <div class="sim-layout">
             <div class="chart-card" id="chartCard">
               <div class="chart-ctrl">
-                <button type="button" class="run-btn" id="simStep">▶ 1 週すすめる</button>
-                <button type="button" class="sub-btn" id="simAll">⏩ 10 週目まで</button>
-                <button type="button" class="sub-btn" id="simReset">↺ 最初から</button>
-                <span class="week-chip" id="weekChip">2 週目</span>
+                <button type="button" class="run-btn" id="simReplay">▶ 1 週目から再生</button>
+                <button type="button" class="sub-btn" id="simStep">＋ 1 週すすめる</button>
+                <button type="button" class="sub-btn" id="simReset">↺ 対策直前（2 週目）へ</button>
+                <span class="week-chip" id="weekChip">10 週目 / 10</span>
               </div>
-              <div class="chart-title">週ごとの「同じミス」の回数</div>
+              <div class="chart-title">週ごとの「単位の書き忘れ」発生件数（3 週目に対策を導入）</div>
               <div class="chart-legend">
-                <span><span class="lg-sw" style="background:var(--s-slip)"></span>すり抜けた</span>
-                <span><span class="lg-sw" style="background:var(--s-stop)"></span>止めた</span>
-                <span class="img-note">※ イメージです（実測値ではありません）</span>
+                <span><span class="lg-sw" style="background:var(--s-slip)"></span>すり抜けた（流出）</span>
+                <span><span class="lg-sw" style="background:var(--s-stop)"></span>テスト・チェックで事前に止めた</span>
+                <span class="img-note">※ 仕組みの違いを示すイメージ値です</span>
               </div>
               <svg id="simChart" viewBox="0 0 560 250" role="img" aria-label="週ごとの同じミスの回数の積み上げ縦棒グラフ"></svg>
               <div class="chart-tip" id="chartTip" role="status"></div>
               <details class="table-view">
-                <summary>表で見る</summary>
+                <summary>数値の表で確認する</summary>
                 <table class="tv-table" id="simTable"></table>
               </details>
             </div>
@@ -666,28 +734,35 @@
               <div class="sim-msg" id="simMsg"></div>
               <div class="stat-row">
                 <div class="stat-tile">
-                  <span class="sl"><span class="lg-sw" style="background:var(--s-slip)"></span>すり抜けた</span>
+                  <span class="sl"><span class="lg-sw" style="background:var(--s-slip)"></span>すり抜けた合計</span>
                   <span class="sv" id="statSlip">0<small>回</small></span>
-                  <span class="img-note">対策を入れた 3 週目からの合計</span>
+                  <span class="img-note">対策後の 3〜10 週目合計</span>
                 </div>
                 <div class="stat-tile">
-                  <span class="sl"><span class="lg-sw" style="background:var(--s-stop)"></span>止めた</span>
+                  <span class="sl"><span class="lg-sw" style="background:var(--s-stop)"></span>事前に止めた合計</span>
                   <span class="sv" id="statStop">0<small>回</small></span>
-                  <span class="img-note">対策を入れた 3 週目からの合計</span>
+                  <span class="img-note">対策後の 3〜10 週目合計</span>
                 </div>
                 <div class="stat-tile wide">
-                  <span class="sl">対策の手間</span>
-                  <div class="cost-dots" id="costDots"></div>
+                  <span class="sl">対策の実装コスト（手間）</span>
+                  <div class="cost-row">
+                    <div class="cost-dots" id="costDots"></div>
+                    <span class="cost-lbl" id="costLbl"></span>
+                  </div>
                 </div>
               </div>
               <div class="level-note" id="levelNote"></div>
             </div>
           </div>
+          <details class="table-view" style="margin-top:14px;">
+            <summary>🖼️ 補足図解：対策レベルごとの再発推移カーブ一覧を見る（fl-04）</summary>
+            <div class="figure-frame" style="margin:8px 0 0;"><img src="assets/fl-04-recurrence-curves.svg" alt="対策の強さごとの再発推移カーブの比較図" /></div>
+          </details>
         </div>
 
         <div class="takeaway">
-          <span class="takeaway-head">💡 ここがポイント</span>
-          2 段（AI に伝える）だけでも減りますが、ゼロにはなりにくい。3 段で「すり抜け」に気づけるようになり、4 段で止まり、5 段では起きなくなります。上に行くほど確実ですが、手間も増えます。<strong>「減ったが、まだ出る」なら、次の週に 1 段上げる</strong>のが基本です（<a href="01_recurrence-prevention.md">01 章</a>・図 <a href="assets/fl-04-recurrence-curves.svg">fl-04</a>）。
+          <span class="takeaway-head">💡 STEP 1 の要点</span>
+          レベル 2（AI の指示に追記）だけでも発生件数は減りますが、指示はあくまで助言のためゼロにはなりにくいのが現実です。レベル 3 でテストによる検知が可能になり、レベル 4 で流出をゼロに止め、レベル 5 で発生自体をなくせます。上位ほど確実ですが開発コストも増えるため、<strong>「減ったが再発している」と分かったタイミングで 1 段上げる</strong>のが実践的な進め方です（詳しくは <a href="../md-viewer.html?doc=feedback-loop%2F01_recurrence-prevention.md">01 章：再発防止のはしご</a>）。
         </div>
       </div>
     </section>
@@ -696,16 +771,15 @@
          STEP 2：はしご診断
     ================================================================ -->
     <section class="lesson" id="step2">
-      <span class="lesson-kicker">STEP 2 — 段の決め方</span>
-      <h2>はしご診断：この問題は「何段目」まで上げる？</h2>
+      <span class="lesson-kicker">STEP 2 — 適切な対策レベルの決め方</span>
+      <h2>はしご診断：この問題は「何段目」まで対策すべき？</h2>
       <div class="story-box">
-        <strong>全部を最上段にする必要はありません。</strong>
-        初めての問題は「2 段＋3 段」が基本。くり返したら 1 段上げる。被害が大きいものは最初から 4〜5 段。機械で判定できないもの（好みや書き方）は 2 段止まり。3 つの質問に答えるか、例を選んでみてください。
+        <strong>この診断で分かること：</strong>すべての問題に最上段（レベル 5）の作り込みをすると開発が止まってしまいます。基本は<strong>「初発ならレベル 2＋3」「再発したらレベル 4 へ昇格」「重大事故につながるなら最初からレベル 4〜5」「機械判定できない好みはレベル 2 止まり」</strong>です。下の 3 つの質問に自分のケースで答えるか、よくある具体例ボタンを選んで、右側のはしごのどこが推奨されるか試してみてください。
       </div>
 
       <div class="exp-card">
         <div class="step-bar">
-          <span class="step-label">👇 よくある例を選ぶ（質問に自分で答えてもかまいません）</span>
+          <span class="step-label">👇 よくある具体例から試す（クリックすると下の Q1〜Q3 と推奨レベルが連動します）</span>
           <div class="ex-chips" id="exChips"></div>
         </div>
 
@@ -713,24 +787,25 @@
           <div class="diag-two">
             <div class="diag-list" id="ladderQs">
               <div class="diag-row" data-q="times">
-                <span class="diag-q">Q1. この問題は何回目？</span>
-                <div class="yn-group">
-                  <button type="button" class="yn-btn active" data-v="first">初めて起きた</button>
-                  <button type="button" class="yn-btn" data-v="again">くり返した（2 段では止まらなかった）</button>
+                <span class="diag-q">Q1. この問題はどのくらいの頻度で起きていますか？</span>
+                <div class="yn-group three">
+                  <button type="button" class="yn-btn active" data-v="first">今回が初めて起きた<small>まずは軽い対策＋テストで様子を見たい</small></button>
+                  <button type="button" class="yn-btn" data-v="again">2〜3 回くり返している<small>AI への指示（レベル 2）だけでは防ぎきれなかった</small></button>
+                  <button type="button" class="yn-btn" data-v="often">何度も頻発し、確認や手戻りの負担が大きい<small>チェックで毎回止めるより、根本から起きなくしたい</small></button>
                 </div>
               </div>
               <div class="diag-row" data-q="harm">
-                <span class="diag-q">Q2. 起きたときの被害は？</span>
+                <span class="diag-q">Q2. もしすり抜けた場合、どの程度の被害が出ますか？</span>
                 <div class="yn-group">
-                  <button type="button" class="yn-btn active" data-v="normal">ふつう（直せば済む）</button>
-                  <button type="button" class="yn-btn" data-v="big">大きい（データ消失・機密・安全・お客様への出荷）</button>
+                  <button type="button" class="yn-btn active" data-v="normal">通常レベル<small>やり直しや修正で回復できる</small></button>
+                  <button type="button" class="yn-btn" data-v="big">重大な影響がある<small>データ消失・機密漏えい・安全基準違反・顧客出荷不良</small></button>
                 </div>
               </div>
               <div class="diag-row" data-q="judge">
-                <span class="diag-q">Q3. 機械で「だめ」と判定できる？</span>
+                <span class="diag-q">Q3. プログラム（機械）で明確に NG 判定できますか？</span>
                 <div class="yn-group">
-                  <button type="button" class="yn-btn active" data-v="yes">できる（単位の有無・禁止の書き方・大きすぎるファイル）</button>
-                  <button type="button" class="yn-btn" data-v="no">できない（設計の好み・文章の書き方）</button>
+                  <button type="button" class="yn-btn active" data-v="yes">判定できる<small>単位の有無・数値範囲・禁止構文・ファイルサイズなど</small></button>
+                  <button type="button" class="yn-btn" data-v="no">判定しにくい<small>設計の美しさ・命名の好み・文章のニュアンスなど</small></button>
                 </div>
               </div>
             </div>
@@ -749,8 +824,8 @@
         </div>
 
         <div class="takeaway">
-          <span class="takeaway-head">💡 2 段と 4 段の違い</span>
-          AI への指示（<code>AGENTS.md</code>・スキルなど）は、どれだけ強く書いても<strong>助言</strong>です。必ず守らせたいことは 4 段（機械）で止め、指示には「なぜそうするか」を 1 行だけ添えます。どこに書くかの細かい判断は <a href="../agent-skill/02_layered-rules.md">agent-skill/02</a> と <a href="../knowledge-input/README.md">ナレッジインプット</a> へ。
+          <span class="takeaway-head">💡 レベル 2（指示）とレベル 4（機械チェック）の役割分担</span>
+          AI への指示ファイル（<code>AGENTS.md</code>・スキル等）はどれだけ強く書いても<strong>助言</strong>に留まります。絶対に守らせたい制約はレベル 4（lint・必須チェック・フック）で機械的に止め、指示ファイルには「なぜそうするか」の理由を 1 行だけ残すのがベストです。配置先の詳しい指針は <a href="../md-viewer.html?doc=agent-skill%2F02_layered-rules.md">agent-skill/02（階層ルール）</a> と <a href="../md-viewer.html?doc=knowledge-input%2FREADME.md">14. ナレッジインプット</a> もご覧ください。
         </div>
       </div>
     </section>
@@ -759,11 +834,11 @@
          STEP 3：レビュー指摘ループのコマ送り
     ================================================================ -->
     <section class="lesson" id="step3">
-      <span class="lesson-kicker">STEP 3 — 代表的なループ B</span>
-      <h2>レビュー指摘ループをコマ送りで見る：同じ指摘を二度と受けない</h2>
+      <span class="lesson-kicker">STEP 3 — 代表的なフィードバックループ（レビュー指摘）</span>
+      <h2>レビュー指摘ループをコマ送りで追う：同じ指摘を二度と受けない流れ</h2>
       <div class="story-box">
-        <strong>レビューの指摘は、放っておくと PR の中に埋もれます。</strong>
-        週 1 回集めて、くり返しているものを「次に AI が読む指示」に戻すと、<strong>作る AI と見る AI の両方</strong>に効きます。「単位がない」という 1 つの指摘が、5 件 → 1 件に減るまでを、登場人物と実際のデータで追ってみましょう。
+        <strong>PR のレビュー指摘は、放置すると過去のやり取りに埋もれてしまいます。</strong>
+        週 1 回まとめて集計し、繰り返されている指摘を「次に AI が読む指示ファイル」へ反映すると、<strong>コードを書く AI とレビューする AI の両方</strong>に効くようになります。「数値に単位がない」という指摘が 5 件 → 1 件へ減るまでの流れを、登場人物と実データで追ってみましょう。
       </div>
 
       <div class="figure-frame">
@@ -779,7 +854,7 @@
             <div class="frame-dots" id="fDots"></div>
           </div>
           <div class="actor-strip" id="actorStrip"></div>
-          <div class="hop" id="hop"></div>
+          <div class="hop-stage" id="hop"></div>
           <div class="frame-grid">
             <div class="frame-text" id="frameText"></div>
             <div id="frameData"></div>
@@ -787,8 +862,8 @@
         </div>
 
         <div class="takeaway">
-          <span class="takeaway-head">💡 ここがポイント</span>
-          人がするのは ⑤ の「採用（マージ）」だけ。③④ を Actions にすれば、月曜にまとめが届き、人は残すかどうかを決めるだけになります（STEP 5・<a href="03_github-automation.md">03 章</a>）。レビューでは「単位がない」のように<strong>何が問題かを短く</strong>書いてもらうと、集めやすくなります。
+          <span class="takeaway-head">💡 STEP 3 の要点</span>
+          人が判断するのは ⑤ の「採用（PR のマージ）」だけです。③④ の収集・集計を GitHub Actions に任せておけば、毎週月曜日にまとめ Issue が届き、担当者は「教訓として残すかどうか」を決めるだけでループが回り続けます（詳しくは STEP 5 および <a href="../md-viewer.html?doc=feedback-loop%2F03_github-automation.md">03 章：GitHub 自動化</a>）。
         </div>
       </div>
     </section>
@@ -797,11 +872,11 @@
          STEP 4：4 つのループ
     ================================================================ -->
     <section class="lesson" id="step4">
-      <span class="lesson-kicker">STEP 4 — 4 つの代表的なループ</span>
-      <h2>どこで気づき、どこへ戻すか：4 つのループを見比べる</h2>
+      <span class="lesson-kicker">STEP 4 — 現場の 4 つのフィードバックループ</span>
+      <h2>どこで気づき、どこへ還元するか：4 つのループを見比べる</h2>
       <div class="story-box">
-        <strong>きっかけは 4 つ、行き先は 1 つ。</strong>
-        実行の失敗・レビューの指摘・不具合・利用者の声。どのループも「気づく → 記録する → 直す → 確かめる」の同じ形で、行き先は同じ「教訓・ルール・評価ケース」です。
+        <strong>入口は 4 種類ありますが、還元先（出口）は 1 つに集約します。</strong>
+        「実行の失敗」「レビューの指摘」「不具合報告」「利用者の声」——どのループも「気づく → 記録する → 対策する → 効果を確認する」の共通サイクルで回り、すべて同じ「教訓カード・ルール・評価ケース」の棚へ蓄積されます。
       </div>
 
       <div class="figure-frame">
@@ -810,12 +885,12 @@
 
       <div class="exp-card">
         <div class="step-bar">
-          <span class="step-label">👇 ループを選ぶと、4 つの段階と実際のデータが切り替わります</span>
+          <span class="step-label">👇 ループの種類を選ぶと、4 つの工程と扱うデータの具体例が切り替わります</span>
           <div class="select-grid four" id="loopTabs">
-            <button type="button" class="sel-btn active" data-lp="0"><span class="sel-title">A. 実行の失敗</span><span class="sel-sub">AI アプリが止まった</span></button>
-            <button type="button" class="sel-btn" data-lp="1"><span class="sel-title">B. レビューの指摘</span><span class="sel-sub">PR のコメント</span></button>
-            <button type="button" class="sel-btn" data-lp="2"><span class="sel-title">C. 不具合</span><span class="sel-sub">bug の Issue</span></button>
-            <button type="button" class="sel-btn" data-lp="3"><span class="sel-title">D. 利用者の声</span><span class="sel-sub">👎 とひとこと</span></button>
+            <button type="button" class="sel-btn active" data-lp="0"><span class="sel-title">A. 実行の失敗ループ</span><span class="sel-sub">AI アプリのエラー・やり直し</span></button>
+            <button type="button" class="sel-btn" data-lp="1"><span class="sel-title">B. レビュー指摘ループ</span><span class="sel-sub">PR に付いた改善コメント</span></button>
+            <button type="button" class="sel-btn" data-lp="2"><span class="sel-title">C. 不具合（Bug）ループ</span><span class="sel-sub">障害・バグ報告の Issue</span></button>
+            <button type="button" class="sel-btn" data-lp="3"><span class="sel-title">D. 利用者の声ループ</span><span class="sel-sub">画面の 👍／👎 とコメント</span></button>
           </div>
         </div>
         <div class="stage">
@@ -823,8 +898,8 @@
           <div class="loop-point" id="loopPoint"></div>
         </div>
         <div class="takeaway">
-          <span class="takeaway-head">🧹 おまけ：棚卸しループ（月 1 回、減らす）</span>
-          4 つのループが回ると教訓は増えます。月に 1 回、教訓カードを見直し、機械で止められたもの・3 か月効いていないもの・重なっているものを外します。<strong>増やすループと減らすループの両方</strong>があって、はじめて長く回ります（<a href="01_recurrence-prevention.md#5-減らすのも再発防止">01 章 5 節</a>）。
+          <span class="takeaway-head">🧹 忘れてはいけない「棚卸しループ」（月 1 回、不要な教訓を減らす）</span>
+          4 つのループが回り続けると教訓カードや指示が肥大化します。月に 1 回ほど棚卸しを行い、すでに機械チェックへ昇格できたもの・3 か月以上効果がないもの・内容が重複しているものを整理・廃止します。<strong>「増やすループ」と「減らすループ」の両輪</strong>があって初めて運用が長続きします（<a href="../md-viewer.html?doc=feedback-loop%2F01_recurrence-prevention.md#5-減らすのも再発防止">01 章 5 節</a>）。
         </div>
       </div>
     </section>
@@ -833,21 +908,21 @@
          STEP 5：自動化の段階
     ================================================================ -->
     <section class="lesson" id="step5">
-      <span class="lesson-kicker">STEP 5 — 手 → 手元 → GitHub → クラウド</span>
-      <h2>自動化の段階を切り替えて、「人の出番」が減るのを見る</h2>
+      <span class="lesson-kicker">STEP 5 — 手動 → ローカル自動化 → GitHub 自動化 → クラウド常時運用</span>
+      <h2>自動化の段階を切り替えて、「人の負担」がどう減るかを見る</h2>
       <div class="story-box">
-        <strong>最初から自動にしなくてかまいません。</strong>
-        まず手で 1 周回し、手順が決まったところから自動にします。段階が上がるほど、オレンジの「人」が減っていきます。<strong>最後に残るのは「採用（マージ）」だけ</strong>。それが「意識しなくても回る」状態です。
+        <strong>最初からすべてを自動化する必要はありません。</strong>
+        まずは手動で 1〜2 周回して手順を固め、定型化した部分から順に AI や GitHub Actions へ任せていきます。段階が上がるほどオレンジ色の「人」の作業が減り、<strong>最終的に人が担うのは「採用の意思決定（マージ）」だけ</strong>になります。
       </div>
 
       <div class="exp-card">
         <div class="step-bar">
-          <span class="step-label">👇 段階を選ぶと、誰が何をするかと図が切り替わります</span>
+          <span class="step-label">👇 自動化の段階を選ぶと、工程ごとの担当（人／AI／機械）と構成図が切り替わります</span>
           <div class="select-grid four" id="autoTabs">
-            <button type="button" class="sel-btn active" data-au="0"><span class="sel-title">① 手で回す</span><span class="sel-sub">週 1 回 30 分</span></button>
-            <button type="button" class="sel-btn" data-au="1"><span class="sel-title">② 手元で自動</span><span class="sel-sub">スキル /weekly-lessons</span></button>
-            <button type="button" class="sel-btn" data-au="2"><span class="sel-title">③ GitHub で自動</span><span class="sel-sub">Actions ＋ Issue ＋ PR</span></button>
-            <button type="button" class="sel-btn" data-au="3"><span class="sel-title">④ クラウドで常時</span><span class="sel-sub">記録と採点を毎日</span></button>
+            <button type="button" class="sel-btn active" data-au="0"><span class="sel-title">① 手動で回す</span><span class="sel-sub">週 1 回 30 分・手順固め</span></button>
+            <button type="button" class="sel-btn" data-au="1"><span class="sel-title">② ローカルで半自動</span><span class="sel-sub">スキル /weekly-lessons</span></button>
+            <button type="button" class="sel-btn" data-au="2"><span class="sel-title">③ GitHub で自動運用</span><span class="sel-sub">Actions ＋ Issue ＋ PR</span></button>
+            <button type="button" class="sel-btn" data-au="3"><span class="sel-title">④ クラウドで常時稼働</span><span class="sel-sub">全件トレースと自動採点</span></button>
           </div>
         </div>
         <div class="stage">
@@ -859,8 +934,8 @@
           <div class="opt-card" id="autoDetail"></div>
         </div>
         <div class="takeaway">
-          <span class="takeaway-head">⚠ どの段階でも変わらないもの</span>
-          5 つの部品、再発防止のはしご、<strong>採用は人が決める</strong>こと、教訓カードと評価ケースの形。困りごとが出たら 1 段だけ進み、③のまま十分なら無理に進む必要はありません（<a href="04_grow-to-cloud.md">04 章</a>）。
+          <span class="takeaway-head">🔒 どの段階に進んでも変えない原則</span>
+          「5 つの工程」「再発防止のはしご」「<strong>最終採用は人が判断する</strong>こと」「教訓カードと評価ケースの形式」はすべての段階で共通です。課題が出てきたら 1 段だけ拡張し、③（GitHub 自動化）で十分に回っているなら無理にクラウド化する必要はありません（<a href="../md-viewer.html?doc=feedback-loop%2F04_grow-to-cloud.md">04 章：クラウドへの発展</a>）。
         </div>
       </div>
     </section>
@@ -869,11 +944,11 @@
          STEP 6：コピペ雛形
     ================================================================ -->
     <section class="lesson" id="step6">
-      <span class="lesson-kicker">STEP 6 — 今日からすぐ試せる道具箱</span>
+      <span class="lesson-kicker">STEP 6 — 今日からすぐ試せる実践テンプレート集</span>
       <h2>コピペで使える 11 種の雛形</h2>
       <div class="story-box">
-        <strong>最初に要るのは ①〜③ だけ：</strong>
-        「① 教訓カード」の置き場を作り、「② 集めるコマンド」で先週の指摘を集め、「③ プロンプト」で AI にくり返している指摘を聞きます。手順が固まったら ④ スキル、チームで回すなら ⑤〜⑨ の GitHub の仕組みを足します。
+        <strong>最初に用意するのは「1. 教訓カード」「2. 収集コマンド」「3. 要約プロンプト」の 3 つだけで十分です。</strong>
+        まずは先週のレビュー指摘を集めて AI に傾向を要約させてみましょう。手順が定着したら「4. スキル化」、チーム全体で自動運用する段階になったら「5〜9. GitHub Actions・チェック・テンプレート」を順に追加します。
       </div>
 
       <div class="exp-card">
@@ -881,17 +956,17 @@
           <div class="prompt-wrap">
             <div class="prompt-head">
               <div class="prompt-tabs" id="tplTabs">
-                <button type="button" class="prompt-tab active" data-tpl="0">① 教訓カード</button>
-                <button type="button" class="prompt-tab" data-tpl="1">② 集める（bash）</button>
-                <button type="button" class="prompt-tab" data-tpl="2">② 集める（PowerShell）</button>
-                <button type="button" class="prompt-tab" data-tpl="3">③ まとめるプロンプト</button>
-                <button type="button" class="prompt-tab" data-tpl="4">④ スキル weekly-lessons</button>
-                <button type="button" class="prompt-tab" data-tpl="5">⑤ review-digest.mjs</button>
-                <button type="button" class="prompt-tab" data-tpl="6">⑥ weekly-lessons.yml</button>
-                <button type="button" class="prompt-tab" data-tpl="7">⑥+ Claude で PR 下書き</button>
-                <button type="button" class="prompt-tab" data-tpl="8">⑦ eval-gate.yml</button>
-                <button type="button" class="prompt-tab" data-tpl="9">⑧ bug-followup.yml</button>
-                <button type="button" class="prompt-tab" data-tpl="10">⑨ PR テンプレート</button>
+                <button type="button" class="prompt-tab active" data-tpl="0">1. 教訓カード</button>
+                <button type="button" class="prompt-tab" data-tpl="1">2a. 収集（bash）</button>
+                <button type="button" class="prompt-tab" data-tpl="2">2b. 収集（PowerShell）</button>
+                <button type="button" class="prompt-tab" data-tpl="3">3. 要約プロンプト</button>
+                <button type="button" class="prompt-tab" data-tpl="4">4. スキル weekly-lessons</button>
+                <button type="button" class="prompt-tab" data-tpl="5">5. review-digest.mjs</button>
+                <button type="button" class="prompt-tab" data-tpl="6">6a. weekly-lessons.yml</button>
+                <button type="button" class="prompt-tab" data-tpl="7">6b. AI で PR 下書き追加</button>
+                <button type="button" class="prompt-tab" data-tpl="8">7. eval-gate.yml</button>
+                <button type="button" class="prompt-tab" data-tpl="9">8. bug-followup.yml</button>
+                <button type="button" class="prompt-tab" data-tpl="10">9. PR テンプレート</button>
               </div>
               <button type="button" class="sub-btn" id="copyTplBtn">📋 コピー</button>
             </div>
@@ -902,7 +977,7 @@
 
         <div class="takeaway">
           <span class="takeaway-head">🎉 おつかれさまでした！</span>
-          詳しい解説は <a href="README.md">feedback-loop/README.md</a>、出典は <a href="sources.md">sources.md</a> にまとめています。記録を貯める仕組みは <a href="../knowledge-share/interactive-guide.html">9. ナレッジシェア</a>、戻した教訓やルールを AI が使いやすい形に整理する方法は <a href="../knowledge-input/interactive-guide.html">14. ナレッジインプット</a> へ。
+          詳しい解説は <a href="../md-viewer.html?doc=feedback-loop%2FREADME.md">feedback-loop/README.md</a>、参考にした出典は <a href="../md-viewer.html?doc=feedback-loop%2Fsources.md">sources.md</a> にまとめています（読みやすいビューアで開きます）。実行記録の蓄積方法は <a href="../knowledge-share/interactive-guide.html">9. ナレッジシェア</a>、蓄積したルールや教訓の整理方法は <a href="../knowledge-input/interactive-guide.html">14. ナレッジインプット</a> もあわせてご活用ください。
         </div>
       </div>
     </section>
@@ -1107,12 +1182,22 @@ jobs:
 
   <script>
     (function () {
-      /* 共通：ダークモード＆進捗バー */
+      /* 共通：ダークモード（他ガイドと設定を共有）＆進捗バー */
+      const THEME_KEY = "agent-study-theme";
       const themeBtn = document.getElementById("themeToggle");
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+        themeBtn.textContent = isDark ? "☀️ ライト" : "🌙 ダーク";
+      }
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === "dark" || saved === "light") applyTheme(saved);
+      } catch (_) {}
       themeBtn.addEventListener("click", () => {
-        const dark = document.documentElement.getAttribute("data-theme") === "dark";
-        document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
-        themeBtn.textContent = dark ? "🌙 ダーク" : "☀️ ライト";
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
       });
 
       const progressBar = document.getElementById("progressBar");
@@ -1126,25 +1211,32 @@ jobs:
 
       /* =================================================================
          STEP 1：同じミスのシミュレーター
-         1・2 週目は対策なし。3 週目に対策を入れ、10 週目まで進める（イメージの値）
+         1・2 週目は対策前。3 週目に対策を導入し、10 週目までの変化を比較（イメージ値）
       ================================================================= */
       const BASE = [6, 5];
+      const COST_LABELS = [
+        "ほぼなし（口頭のみ）",
+        "小（文書・指示への追記）",
+        "中（テスト・評価ケースの追加）",
+        "大（CI・フック・lint の構築）",
+        "最大（API・型・権限の再設計）"
+      ];
       const LEVELS = [
-        { name: "0 気をつける", cost: 0, att: [6, 5, 6, 7, 6, 5, 6, 6], stop: [0, 0, 0, 0, 0, 0, 0, 0],
-          note: "「次は気をつけよう」と言っただけ。人も AI も忘れるので、同じミスは減りません。" },
-        { name: "1 書き残す", cost: 1, att: [5, 5, 6, 5, 4, 6, 5, 5], stop: [0, 0, 0, 0, 0, 0, 0, 0],
-          note: "教訓カードに書いた。人は読めますが、AI は読まないので、ほとんど変わりません。" },
-        { name: "2 AI に伝える", cost: 1, att: [4, 3, 3, 2, 2, 3, 2, 2], stop: [0, 0, 0, 0, 0, 0, 0, 0],
-          note: "スキルや指示に 1 行足した。AI が読むので減りますが、助言なので、ゼロにはなりにくい。" },
-        { name: "3 毎回試す", cost: 2, att: [4, 3, 2, 2, 2, 1, 2, 1], stop: [3, 3, 1, 2, 2, 1, 1, 1],
-          note: "2 段に加えて、評価ケース・回帰テストを足した。ミスが起きても、多くはマージ前に気づけます。" },
-        { name: "4 機械で止める", cost: 3, att: [4, 3, 2, 2, 2, 1, 2, 1], stop: [4, 3, 2, 2, 2, 1, 2, 1],
-          note: "必須チェック・フック・ツールの入口で、機械が止める。AI がまちがえても、先へは進めません。" },
-        { name: "5 起こらない形に", cost: 4, att: [0, 0, 0, 0, 0, 0, 0, 0], stop: [0, 0, 0, 0, 0, 0, 0, 0],
-          note: "ツールの作りを変え、そもそも間違えようがない形にした（例：単位を型にする）。手間はいちばん大きい。" }
+        { name: "0. 口頭で注意するだけ", cost: 0, att: [6, 5, 6, 7, 6, 5, 6, 6], stop: [0, 0, 0, 0, 0, 0, 0, 0],
+          note: "「次は気をつけよう」と口頭で確認しただけの状態です。人も AI も時間が経つと忘れるため、同じミスはほとんど減りません。" },
+        { name: "1. メモ・教訓に書き残す", cost: 1, att: [5, 5, 6, 5, 4, 6, 5, 5], stop: [0, 0, 0, 0, 0, 0, 0, 0],
+          note: "教訓カードや議事録へ記録した状態です。人は後から見返せますが、AI は作業時に自動で読まないため、発生件数はほぼ変わりません。" },
+        { name: "2. AI の指示・スキルに追記", cost: 1, att: [4, 3, 3, 2, 2, 3, 2, 2], stop: [0, 0, 0, 0, 0, 0, 0, 0],
+          note: "スキルや指示ファイルに 1 行追記した状態です。AI が作業時に参照するため件数は大きく減りますが、あくまで「助言」なのでゼロにはなりにくいのが現実です。" },
+        { name: "3. テスト・評価ケースを追加", cost: 2, att: [4, 3, 2, 2, 2, 1, 2, 1], stop: [3, 3, 1, 2, 2, 1, 1, 1],
+          note: "レベル 2 の指示に加えて、回帰テスト（過去の不具合を再確認するテスト）や評価ケースを足した状態です。AI がミスしても、多くはマージ前に検知できます。" },
+        { name: "4. 機械チェックで強制ブロック", cost: 3, att: [4, 3, 2, 2, 2, 1, 2, 1], stop: [4, 3, 2, 2, 2, 1, 2, 1],
+          note: "必須ステータスチェック・フック（処理への自動介入）・lint（構文自動検査）で違反を機械的に止めます。AI が間違えても次工程へ流出させません。" },
+        { name: "5. そもそも起きない設計に変える", cost: 4, att: [0, 0, 0, 0, 0, 0, 0, 0], stop: [0, 0, 0, 0, 0, 0, 0, 0],
+          note: "ツールや API の型定義を見直し、単位なしの数値を受け付けない構造へ変えた状態です。開発の手間は最大ですが、ミス自体が二度と発生しなくなります。" }
       ];
       let level = 2;
-      let shown = 2;           // 表示している週の数（1〜10）
+      let shown = 10;          // 初期表示から 10 週目まで表示し、レベル切替で違いがすぐ分かるようにする
       let simTimer = null;
 
       function weekData(lv) {
@@ -1157,6 +1249,7 @@ jobs:
       const svg = document.getElementById("simChart");
       const tip = document.getElementById("chartTip");
       const chartCard = document.getElementById("chartCard");
+      const simReplayBtn = document.getElementById("simReplay");
       const SVGNS = "http://www.w3.org/2000/svg";
       const X0 = 40, X1 = 548, Y0 = 26, Y1 = 206, YMAX = 8, BAND = (X1 - X0) / 10, BW = 22, GAP = 2;
       const yOf = (v) => Y1 - (v / YMAX) * (Y1 - Y0);
@@ -1191,7 +1284,7 @@ jobs:
         // 対策を入れた位置（2 週目と 3 週目の間）
         const xm = X0 + 2 * BAND;
         svg.appendChild(el("line", { x1: xm, x2: xm, y1: Y0 - 8, y2: Y1, stroke: "var(--accent)", "stroke-width": 1.5 }));
-        svg.appendChild(el("text", { x: xm + 6, y: Y0 - 12, "font-size": 11.5, "font-weight": 800, fill: "var(--ink)" }, "▼ ここで対策（" + LEVELS[level].name + "）"));
+        svg.appendChild(el("text", { x: xm + 6, y: Y0 - 12, "font-size": 11.5, "font-weight": 800, fill: "var(--ink)" }, "▼ 3 週目から対策（" + LEVELS[level].name + "）"));
 
         data.forEach((d, i) => {
           const g = el("g", { class: "col-g", "data-i": i });
@@ -1212,12 +1305,12 @@ jobs:
             if (d.att === 0) {
               g.appendChild(el("text", { x: bx + BAND / 2, y: Y1 - 6, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "var(--ink-muted)" }, "0"));
             }
-            // 最新の週だけ、すり抜けの数を直接ラベル
+            // 最新の週だけ、すり抜けの件数を直接ラベル表示
             if (i === shown - 1 && d.att > 0) {
               const topY = yOf(d.att) - (d.slip > 0 && d.stop > 0 ? GAP : 0);
               const lastCols = i >= 8;
               g.appendChild(el("text", { x: lastCols ? bx + BAND / 2 + BW / 2 + 2 : bx + BAND / 2, y: topY - 7, "text-anchor": lastCols ? "end" : "middle",
-                "font-size": 11.5, "font-weight": 800, fill: "var(--ink)" }, "すり抜け " + d.slip));
+                "font-size": 11.5, "font-weight": 800, fill: "var(--ink)" }, "流出 " + d.slip));
             }
           }
           const hit = el("rect", { class: "col-hit", x: bx, y: Y0 - 4, width: BAND, height: Y1 - Y0 + 26, tabindex: i < shown ? 0 : -1,
@@ -1240,9 +1333,9 @@ jobs:
         tip.textContent = "";
         const h = document.createElement("div");
         h.className = "tt-h";
-        h.textContent = (i + 1) + " 週目" + (i < 2 ? "（対策なし）" : "");
+        h.textContent = (i + 1) + " 週目" + (i < 2 ? "（対策前）" : "（対策後）");
         tip.appendChild(h);
-        [["var(--s-slip)", d.slip, "すり抜けた"], ["var(--s-stop)", d.stop, "止めた"]].forEach(([c, v, label]) => {
+        [["var(--s-slip)", d.slip, "すり抜けた（流出）"], ["var(--s-stop)", d.stop, "事前に止めた"]].forEach(([c, v, label]) => {
           const row = document.createElement("div");
           row.className = "tt-row";
           const k = document.createElement("span"); k.className = "tt-key"; k.style.background = c;
@@ -1255,7 +1348,7 @@ jobs:
         const cardRect = chartCard.getBoundingClientRect();
         const scale = svgRect.width / 560;
         let left = svgRect.left - cardRect.left + (X0 + (i + 0.5) * BAND) * scale + 14;
-        if (left + 170 > cardRect.width) left -= 190;
+        if (left + 195 > cardRect.width) left -= 210;
         tip.style.left = left + "px";
         tip.style.top = (svgRect.top - cardRect.top + 40 * scale) + "px";
         tip.classList.add("show");
@@ -1276,42 +1369,65 @@ jobs:
         document.getElementById("statStop").innerHTML = stopSum + "<small>回</small>";
         const L = LEVELS[level];
         document.getElementById("costDots").innerHTML = [0, 1, 2, 3].map((k) => '<span class="' + (k < L.cost ? "on" : "") + '"></span>').join("");
-        document.getElementById("levelNote").innerHTML = "<strong>はしご " + esc(L.name) + "</strong>" + esc(L.note);
+        document.getElementById("costLbl").textContent = COST_LABELS[L.cost];
+        document.getElementById("levelNote").innerHTML = "<strong>レベル " + esc(L.name) + "</strong>" + esc(L.note);
+
         const cur = data[shown - 1];
         let msg;
         if (shown <= 2) {
-          msg = "<strong>" + shown + " 週目（対策なし）</strong>：同じミスが " + cur.att + " 回。まだ何もしていません。「▶ 1 週すすめる」で、3 週目に対策を入れます。";
+          msg = "<strong>" + shown + " 週目（対策前）</strong>：同じミスが " + cur.att + " 回発生しています。「＋ 1 週すすめる」または「▶ 1 週目から再生」を押すと、3 週目に対策を入れた後の変化を確認できます。";
+        } else if (shown === 10) {
+          if (slipSum === 0 && stopSum === 0) {
+            msg = "<strong>対策後（3〜10 週目）のまとめ</strong>：設計自体を見直したため、<strong>ミスの発生が 0 回</strong>になりました。チェックや修正の手戻りも根本から解消されます。";
+          } else if (slipSum === 0) {
+            msg = "<strong>対策後（3〜10 週目）のまとめ</strong>：AI は合計 " + stopSum + " 回ミスしかけましたが、機械チェックがすべて事前に止め、<strong>流出（すり抜け）を 0 回</strong>に抑えられました。";
+          } else if (stopSum === 0) {
+            msg = "<strong>対策後（3〜10 週目）のまとめ</strong>：合計 <strong>" + slipSum + " 回</strong>がすり抜けてしまいました。自動チェックで止める仕組みがないため、ミスがそのまま流出しています。";
+          } else {
+            msg = "<strong>対策後（3〜10 週目）のまとめ</strong>：テストが " + stopSum + " 回を事前に食い止めましたが、<strong>" + slipSum + " 回</strong>はすり抜けました。流出をゼロにしたい場合はレベル 4 以上へ引き上げます。";
+          }
         } else if (cur.att === 0) {
-          msg = "<strong>" + shown + " 週目</strong>：同じミスは 0 回。作りを変えたので、そもそも起きません。";
+          msg = "<strong>" + shown + " 週目</strong>：同じミスは 0 回です。構造を変えたため、そもそもミスが起きなくなっています。";
         } else if (cur.stop === 0) {
-          msg = "<strong>" + shown + " 週目</strong>：AI が同じミスを " + cur.att + " 回。止める仕組みがないので、" + cur.slip + " 回すり抜けました。";
+          msg = "<strong>" + shown + " 週目</strong>：AI が同じミスを " + cur.att + " 回起こし、止める仕組みがないため " + cur.slip + " 回そのまま流出しました。";
         } else if (cur.slip === 0) {
-          msg = "<strong>" + shown + " 週目</strong>：AI は " + cur.att + " 回まちがえましたが、" + cur.stop + " 回とも止めました。すり抜けは 0 回。";
+          msg = "<strong>" + shown + " 週目</strong>：AI は " + cur.att + " 回間違えましたが、" + cur.stop + " 回すべてを機械チェックが事前に止め、流出は 0 回でした。";
         } else {
-          msg = "<strong>" + shown + " 週目</strong>：AI が " + cur.att + " 回まちがえ、" + cur.stop + " 回は止めましたが、" + cur.slip + " 回すり抜けました。";
+          msg = "<strong>" + shown + " 週目</strong>：AI が " + cur.att + " 回間違え、" + cur.stop + " 回はテストで止めましたが、" + cur.slip + " 回がすり抜けました。";
         }
         document.getElementById("simMsg").innerHTML = msg;
         // 表ビュー
         document.getElementById("simTable").innerHTML =
-          "<tr><th>週</th><th>すり抜けた</th><th>止めた</th></tr>" +
-          data.slice(0, shown).map((d) => "<tr><td>" + d.week + " 週目" + (d.week <= 2 ? "（対策なし）" : "") + "</td><td>" + d.slip + "</td><td>" + d.stop + "</td></tr>").join("");
+          "<tr><th>週</th><th>すり抜けた（流出）</th><th>事前に止めた</th></tr>" +
+          data.slice(0, shown).map((d) => "<tr><td>" + d.week + " 週目" + (d.week <= 2 ? "（対策前）" : "") + "</td><td>" + d.slip + "</td><td>" + d.stop + "</td></tr>").join("");
         document.getElementById("simStep").disabled = shown >= 10;
-        document.getElementById("simAll").disabled = shown >= 10;
       }
 
-      function stopSimTimer() { if (simTimer) { clearInterval(simTimer); simTimer = null; } }
+      function stopSimTimer() {
+        if (simTimer) { clearInterval(simTimer); simTimer = null; }
+        simReplayBtn.textContent = "▶ 1 週目から再生";
+      }
       document.getElementById("simStep").addEventListener("click", () => { stopSimTimer(); if (shown < 10) { shown++; renderSim(); } });
-      document.getElementById("simAll").addEventListener("click", () => {
-        stopSimTimer();
+      simReplayBtn.addEventListener("click", () => {
+        if (simTimer) { stopSimTimer(); return; }
         if (reduceMotion) { shown = 10; renderSim(); return; }
-        simTimer = setInterval(() => { if (shown >= 10) { stopSimTimer(); return; } shown++; renderSim(); }, 380);
+        shown = 1;
+        renderSim();
+        simReplayBtn.textContent = "⏹ 再生を止める";
+        simTimer = setInterval(() => {
+          if (shown >= 10) { stopSimTimer(); return; }
+          shown++;
+          renderSim();
+        }, 340);
       });
       document.getElementById("simReset").addEventListener("click", () => { stopSimTimer(); shown = 2; renderSim(); });
       document.querySelectorAll("#levelTabs .sel-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
+          stopSimTimer();
           document.querySelectorAll("#levelTabs .sel-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           level = Number(btn.dataset.lv);
+          if (shown <= 2) shown = 10; // 対策直前で止まっていた場合も、レベル切替の効果がすぐ見えるようにする
           hideTip();
           renderSim();
         });
@@ -1321,48 +1437,102 @@ jobs:
       /* =================================================================
          STEP 2：はしご診断
       ================================================================= */
-      const RUNGS = ["気をつける", "書き残す", "AI に伝える", "毎回試す", "機械で止める", "起こらない形に"];
-      const RUNG_EX = ["口で言う", "教訓カード", "スキル・指示に 1 行", "評価ケース・回帰テスト", "必須チェック・フック・lint", "ツール・型・権限の作り"];
+      const RUNGS = [
+        "口頭で注意する",
+        "メモ・教訓に書き残す",
+        "AI の指示・スキルに追記",
+        "テスト・評価ケースを追加",
+        "機械チェックで強制ブロック",
+        "起きない設計へ変える"
+      ];
+      const RUNG_EX = [
+        "「気をつけよう」と確認するだけ",
+        "教訓カード・議事録への記録",
+        "スキル・指示ファイルへ 1 行追記",
+        "回帰テスト・自動評価ケースの追加",
+        "必須チェック・フック・lint で自動停止",
+        "API の型定義・権限・承認フローの見直し"
+      ];
       const dState = { times: "first", harm: "normal", judge: "yes" };
       const EXAMPLES = [
-        { label: "🧊 面取りのあと、面の番号が変わって止まった（初めて）", s: { times: "first", harm: "normal", judge: "yes" },
-          line: "例：スキルの落とし穴に「面取りのあとは cad.list_faces で面の番号を取り直す」＋ 評価ケース bracket-hole-after-chamfer" },
-        { label: "🔩 CAD API の数値に単位がない（5 回目）", s: { times: "again", harm: "normal", judge: "yes" },
-          line: "例：単位のない数値を受け付けない型にし、回帰テストを必須チェックにする。指示の行は理由だけに短くする" },
-        { label: "🙈 エラーを握りつぶす（2 回目）", s: { times: "again", harm: "normal", judge: "yes" },
-          line: "例：空の catch を lint で禁止し、PR の必須チェックで止める" },
-        { label: "🔐 ログに顧客名が残りそう", s: { times: "first", harm: "big", judge: "yes" },
-          line: "例：記録する前に必ず伏せ字の関数を通す作りにし、顧客名の形をチェックでも止める" },
-        { label: "📦 お客様に出す図面の最終判断", s: { times: "first", harm: "big", judge: "no" },
-          line: "例：AI は下書きまで。出荷は人の承認を必ず通す手順にする" },
-        { label: "🎨 変数名がチームの好みと違う", s: { times: "first", harm: "normal", judge: "no" },
-          line: "例：常時の指示に、良い例と悪い例を 1 つずつ添える" }
+        { label: "🧊 面取り後に面の番号が変わってエラー（初めて）", s: { times: "first", harm: "normal", judge: "yes" },
+          line: "スキルの落とし穴へ「面取りのあとは cad.list_faces で面の番号を取り直す」と追記し、評価ケース bracket-hole-after-chamfer を追加します。" },
+        { label: "🔩 CAD API の数値に単位がない（何度も頻発）", s: { times: "often", harm: "normal", judge: "yes" },
+          line: "単位なしの数値を受け付けない型定義へ変更し（レベル 5）、回帰テストを必須チェックにします（レベル 4）。指示ファイルには理由だけを短く残します。" },
+        { label: "🙈 エラーを空の catch で握りつぶす（2〜3 回再発）", s: { times: "again", harm: "normal", judge: "yes" },
+          line: "空の catch ブロックを lint（自動構文検査）で禁止し、PR の必須チェックでマージを止めるようにします。" },
+        { label: "🔐 ログに顧客名が残りそう（機密漏えいリスク）", s: { times: "first", harm: "big", judge: "yes" },
+          line: "ログ出力前に必ず伏せ字処理を通す構造へ変更し、顧客名パターンを検出した時点で自動チェックでも停止させます。" },
+        { label: "📦 顧客へ提出する図面の最終判断（重大影響）", s: { times: "first", harm: "big", judge: "no" },
+          line: "AI の担当は下書き作成までに限定し、顧客提出前には必ず担当者の承認ステップを通す運用手順にします。" },
+        { label: "🎨 変数名がチームの命名傾向と合わない（好み）", s: { times: "first", harm: "normal", judge: "no" },
+          line: "常時の指示ファイルに、チームが望む「良い例」と避けたい「悪い例」を 1 組添えて伝えます。" }
       ];
       let exActive = 0;
 
       function decide(s) {
         if (s.harm === "big") {
-          if (s.judge === "yes") return { on: [4, 5], keep: [2], title: "最初から 4〜5 段：機械で止める・起こらない形に",
-            body: "被害が大きいものは、AI の判断に任せません。まず機械で止め（4 段）、できれば起こらない形（5 段）にします。指示（2 段）には「なぜ」を 1 行だけ残します。",
-            places: ["テスト・必須チェック・フック", "ツール・アプリの作り", "指示に理由を 1 行"] };
-          return { on: [5], keep: [2], title: "5 段：そもそも AI だけで決めない形に",
-            body: "機械で判定できないのに被害が大きいなら、AI に任せる範囲そのものを変えます（権限を外す、人の承認を必ず通す、など）。指示には理由を 1 行残します。",
-            places: ["権限・手順の作り", "人の承認を通す", "指示に理由を 1 行"] };
+          if (s.judge === "yes") {
+            return {
+              on: [4, 5], keep: [2],
+              title: "最初からレベル 4〜5：機械チェックで確実に止め、根本設計も見直す",
+              body: "すり抜けた際の被害が大きい問題は、AI の判断任せにしてはいけません。まず機械チェック（レベル 4）で確実にブロックし、可能であればミス自体が起きない設計（レベル 5）へ改善します。指示ファイル（レベル 2）には「なぜ禁止なのか」という理由だけを 1 行残します。",
+              places: ["必須チェック・テスト・フック", "ツールや API の型・設計見直し", "指示ファイルに理由を 1 行"]
+            };
+          }
+          return {
+            on: [5], keep: [2],
+            title: "レベル 5：AI だけで完結させない運用・承認フローへ見直す",
+            body: "機械で自動判定できないにもかかわらず被害が大きい業務は、AI に任せる範囲そのものを見直します。実行権限を外す、AI は下書きまでにして必ず人の承認を通す、といった仕組み（レベル 5）で安全を守ります。指示ファイルには理由を 1 行残します。",
+            places: ["権限・業務フローの見直し", "人の最終承認を必須化", "指示ファイルに理由を 1 行"]
+          };
         }
         if (s.times === "first") {
-          if (s.judge === "yes") return { on: [2, 3], keep: [], title: "2 段＋3 段：AI に伝えて、毎回試す（基本形）",
-            body: "初めての問題の基本形です。スキルや指示に 1 行足し（2 段）、同じ場面の評価ケースかテストを 1 つ足します（3 段）。直したら、確かめる場所も作ります。",
-            places: ["スキルの落とし穴", "パス限定の指示", "評価ケース・回帰テスト"] };
-          return { on: [2], keep: [], title: "2 段：例を添えて AI に伝える",
-            body: "設計の好みや文章の書き方のように、機械では判定できないものは 2 段止まり。良い例と悪い例を 1 つずつ添えて伝えます。",
-            places: ["常時の指示（例つき）", "スキルの例"] };
+          if (s.judge === "yes") {
+            return {
+              on: [2, 3], keep: [],
+              title: "レベル 2＋3：AI へ伝えつつ、テストで毎回確認する（基本形）",
+              body: "初めて起きた問題への標準的な対応です。スキルや指示ファイルに注意点を 1 行追記し（レベル 2）、同じ場面を再現する評価ケースや回帰テストを 1 件追加します（レベル 3）。直して終わりにせず、再発に気づける仕組みを同時に用意します。",
+              places: ["スキルの落とし穴へ追記", "対象フォルダ限定の指示", "評価ケース・回帰テストを追加"]
+            };
+          }
+          return {
+            on: [2], keep: [],
+            title: "レベル 2：良い例・悪い例を添えて AI へ伝える",
+            body: "設計の好みや文章のトーンのように機械では白黒つけられない内容は、レベル 2 で対応します。抽象的な注意文よりも、「良い例」と「悪い例」を 1 つずつ並べて伝えるほうが AI に正確に届きます。",
+            places: ["常時の指示（具体例つき）", "スキルのサンプル例"]
+          };
         }
-        if (s.judge === "yes") return { on: [4], keep: [2, 3], title: "1 段上げて 4 段：機械で止める",
-          body: "2 段では止まらず、しかも機械で判定できる。lint・テスト・必須チェック・フックで止めます。機械が止めるので、指示の行は理由だけに短くできます。",
-          places: ["lint・テスト・必須チェック", "フック", "指示は理由だけに短く"] };
-        return { on: [2], keep: [], title: "2 段のまま、伝え方を変える",
-          body: "機械で判定できないので 4 段にはできません。指示を、その場面だけに効く場所（パス限定の指示・スキル）へ移し、例を足します。それでも続くなら、作り（5 段）で避けられないかを考えます。",
-          places: ["パス限定の指示へ移す", "スキルに例を足す", "5 段の案を考える"] };
+        if (s.times === "often") {
+          if (s.judge === "yes") {
+            return {
+              on: [4, 5], keep: [2],
+              title: "レベル 4〜5：チェックで止めつつ、起きない設計へ根本改善する",
+              body: "何度も頻発して手戻りの負担が大きくなっています。当面の流出は機械チェック（レベル 4）で防ぎつつ、API の型定義やツールの入力形式を見直して「そもそも間違えられない構造」（レベル 5）へ改善する投資対効果が高い状態です。",
+              places: ["API・型・入力形式の見直し", "lint・必須チェック・フック", "指示ファイルは理由だけに短縮"]
+            };
+          }
+          return {
+            on: [5], keep: [2],
+            title: "レベル 5：テンプレート化や確認フローの組み込みで根本対策する",
+            body: "機械判定できない問題が何度も繰り返されている場合、文章の指示を増やすだけでは改善しにくくなります。定型テンプレートや選択肢を用意してブレを減らす、あるいは中間確認をプロセスへ組み込むなど、仕組み自体（レベル 5）を見直しましょう。",
+            places: ["定型テンプレート・選択肢の導入", "中間確認ステップの組み込み", "指示ファイルは理由だけに短縮"]
+          };
+        }
+        if (s.judge === "yes") {
+          return {
+            on: [4], keep: [2, 3],
+            title: "1 段上げてレベル 4：機械チェックで強制ブロックする",
+            body: "レベル 2 の指示だけでは防ぎきれず、しかも機械で明確に判定できる問題です。lint・回帰テストの必須チェック・フックを導入して違反を自動で止めましょう。機械が確実に守るため、指示ファイルの文章は理由だけに短く整理できます。",
+            places: ["lint・テスト・必須チェック", "フックによる自動停止", "指示ファイルは理由だけに短縮"]
+          };
+        }
+        return {
+          on: [2], keep: [],
+          title: "レベル 2 のまま、指示の置き場所と具体例を見直す",
+          body: "機械判定が難しいためレベル 4 には上げられません。常時の指示に埋もれている可能性があるので、対象フォルダや作業時にだけ読まれる場所（パス限定指示・専用スキル）へ移し、具体例を補強してください。それでも頻発する場合はテンプレート化などレベル 5 を検討します。",
+          places: ["パス限定指示へ移動", "スキルへ具体例を追加", "継続するならレベル 5 を検討"]
+        };
       }
 
       function renderLadder() {
@@ -1373,15 +1543,15 @@ jobs:
         const r = decide(dState);
         document.getElementById("ladderMini").innerHTML = RUNGS.map((name, i) => {
           const cls = r.on.includes(i) ? "on" : (r.keep.includes(i) ? "keep" : "");
-          const tag = r.on.includes(i) ? "★ ここまで上げる" : (r.keep.includes(i) ? "理由を残す" : "");
-          return '<div class="rung ' + cls + '"><span class="rn">' + i + '</span><span>' + name +
-            ' <span style="font-weight:400;font-size:0.76rem;color:var(--ink-muted);">' + RUNG_EX[i] + '</span></span><span class="rtag">' + tag + '</span></div>';
+          const tag = r.on.includes(i) ? "★ 推奨レベル" : (r.keep.includes(i) ? "理由のみ残す" : "");
+          return '<div class="rung ' + cls + '"><span class="rn">' + i + '</span><span class="rung-main"><strong>' + name +
+            '</strong><small>' + RUNG_EX[i] + '</small></span><span class="rtag">' + tag + '</span></div>';
         }).join("");
         const ex = exActive >= 0 ? EXAMPLES[exActive] : null;
         document.getElementById("ladderResult").innerHTML =
           "<h4>" + r.title + "</h4><p>" + r.body + "</p>" +
           '<div class="place-chips">' + r.places.map((p) => '<span class="place-chip">📍 ' + p + "</span>").join("") + "</div>" +
-          (ex ? '<div class="ex-line">' + esc(ex.line) + "</div>" : "");
+          (ex ? '<div class="ex-line">📌 選択中の具体例での対策イメージ：' + esc(ex.line) + "</div>" : "");
         document.querySelectorAll("#exChips .ex-chip").forEach((c, i) => c.classList.toggle("active", i === exActive));
       }
 
@@ -1395,7 +1565,7 @@ jobs:
       document.querySelectorAll("#ladderQs .yn-btn").forEach((b) => {
         b.addEventListener("click", () => {
           dState[b.closest(".diag-row").dataset.q] = b.dataset.v;
-          exActive = EXAMPLES.findIndex((ex) => ex.s.times === dState.times && ex.s.harm === dState.harm && ex.s.judge === dState.judge);
+          exActive = -1; // 手動回答時は無関係な具体例チップの選択を外し、回答に対する純粋な診断結果のみを表示
           renderLadder();
         });
       });
@@ -1405,7 +1575,7 @@ jobs:
          STEP 3：レビュー指摘ループのコマ送り
       ================================================================= */
       const ACTORS = [
-        { id: "dev", ic: "🧑‍💻", name: "人（書く・決める）" },
+        { id: "dev", ic: "🧑‍💻", name: "人（判断・採用）" },
         { id: "maker", ic: "🤖", name: "作る AI" },
         { id: "pr", ic: "🔀", name: "PR" },
         { id: "rev", ic: "🧐", name: "見る人・AI" },
@@ -1419,63 +1589,71 @@ jobs:
       const A = (s) => '<span class="c-add">' + s + "</span>";
       const W = (s) => '<span class="c-warn">' + s + "</span>";
       const FRAMES = [
-        { on: ["card", "inst"], from: "🧑‍💻 人", to: "🗂️ 教訓カード・📄 指示ファイル", what: "置き場所を決める",
-          title: "⓪ 準備：戻す先を決めておく",
-          text: "教訓カードの置き場（<code>feedback/lessons/</code>）と、教訓を効かせる指示ファイルを決めておきます。ここが、このあと何度も戻ってくる「行き先」です。",
-          count: ["「単位がない」の指摘", "0 件"], head: "リポジトリの置き場所",
+        { on: ["card", "inst"], warn: [], mode: "",
+          from: "🧑‍💻 開発チーム", to: "🗂️ 教訓カード・📄 指示ファイル", what: "ルールと教訓の置き場所を決定",
+          title: "⓪ 準備：教訓を戻す先をあらかじめ決めておく",
+          text: "教訓カードの置き場所（<code>feedback/lessons/</code>）と、教訓を反映する指示ファイルを最初に決めておきます。ここが、このあと繰り返し学びを蓄積していく「行き先」になります。",
+          count: ["「単位がない」の指摘", "0 件（開始前）"], head: "リポジトリのフォルダ構成",
           code: "my-cad-ai-app/\n├─ feedback/lessons/                " + D("← 教訓カード（1 教訓 1 ファイル）") +
-            "\n├─ .github/\n│  ├─ copilot-instructions.md       " + D("← 常時の指示") +
-            "\n│  └─ instructions/\n│     └─ cad-api.instructions.md    " + D("← applyTo: \"src/cad/**\"") +
+            "\n├─ .github/\n│  ├─ copilot-instructions.md       " + D("← 常時の指示ファイル") +
+            "\n│  └─ instructions/\n│     └─ cad-api.instructions.md    " + D("← applyTo: \"src/cad/**\"（フォルダ限定）") +
             "\n└─ src/cad/                         " + D("← CAD API を呼ぶコード") },
-        { on: ["dev", "maker", "pr"], from: "🤖 作る AI", to: "🔀 PR #41", what: "コードを書いて出す",
-          title: "① 作る：AI と人がコードを書き、PR を出す",
-          text: "AI（Copilot・Claude Code）と人が、穴をあける機能を書いて PR #41 を出しました。AI は、数値を単位なしで渡しています。",
-          count: ["「単位がない」の指摘", "0 件（まだ誰も気づいていない）"], head: "src/cad/hole.ts（PR #41）",
-          code: K("export async function") + " addHole(face) {\n  return cad.createHole({\n    face,\n    diameter: " + W("20") + ",      " + D("// ← 単位がない") + "\n    through: true,\n  });\n}" },
-        { on: ["rev", "pr"], from: "🧐 見る人・AI", to: "🔀 PR #41", what: "行にコメント",
-          title: "② 指摘：レビューで「単位がない」と言われる",
-          text: "レビューで指摘が付きました。GitHub の API で取り出すと、1 件はこの形です。同じ週に、#44・#47 でも同じ趣旨の指摘が付きました。",
-          count: ["「単位がない」の指摘", "今週 5 件"], head: "API で取り出した 1 件（JSON）",
+        { on: ["dev", "maker", "pr"], warn: [], mode: "",
+          from: "🤖 作る AI", to: "🔀 PR #41", what: "単位が抜けたコードで PR を作成",
+          title: "① 作成：AI と人がコードを書き、PR を出す",
+          text: "AI（Copilot や Claude Code）と人が穴あけ機能を実装して PR #41 を出しました。この時点では、AI が数値を単位なしで渡してしまっています。",
+          count: ["「単位がない」の指摘", "0 件（まだ気づかれていない）"], head: "src/cad/hole.ts（PR #41）",
+          code: K("export async function") + " addHole(face) {\n  return cad.createHole({\n    face,\n    diameter: " + W("20") + ",      " + D("// ← 単位が抜けている") + "\n    through: true,\n  });\n}" },
+        { on: [], warn: ["rev", "pr"], mode: "is-warn",
+          from: "🧐 見る人・AI", to: "🔀 PR #41", what: "⚠️ レビューで「単位がない」と指摘",
+          title: "② 指摘：コードレビューで「単位がない」と指摘される",
+          text: "レビューで指摘が付きました。GitHub の API から取得すると、1 件のコメントは下のような JSON 形式になります。同じ週に PR #44・#47 でも同種の指摘が発生しました。",
+          count: ["「単位がない」の指摘", "今週 5 件発生"], head: "API で取得した 1 件（JSON）",
           code: "{\n  " + K("\"pr\"") + ": \"41\",\n  " + K("\"path\"") + ": \"src/cad/hole.ts\",\n  " + K("\"line\"") + ": 88,\n  " + K("\"user\"") + ": \"tanaka\",\n  " + K("\"body\"") + ": " + W("\"diameter に単位がありません。mm を明示してください\"") + ",\n  " + K("\"url\"") + ": \"https://github.com/my-org/my-cad-ai-app/pull/41#discussion_r1234567\"\n}" },
-        { on: ["act"], from: "⚙️ Actions（毎週月曜 9:00）", to: "📄 review-comments.jsonl", what: "先週の指摘を全部集める",
-          title: "③ 集める：先週の指摘を全部集める",
-          text: "月曜の朝に Actions が動き、先週の指摘を 1 行 1 件で集めます。手で回すなら、<code>gh</code> コマンド 1 行です（雛形②）。",
-          count: ["集めた指摘", "全 23 件"], head: "集めた結果（review-comments.jsonl）",
+        { on: ["act"], warn: [], mode: "",
+          from: "⚙️ Actions（毎週月曜 9:00）", to: "📄 review-comments.jsonl", what: "先週のレビュー指摘を一括収集",
+          title: "③ 収集：先週 1 週間分のレビュー指摘をすべて集める",
+          text: "毎週月曜の朝に GitHub Actions が自動起動し、先週の指摘を 1 行 1 件の形式で収集します。手動で試す場合も <code>gh</code> コマンド 1 行で実行できます（STEP 6 雛形 2a / 2b）。",
+          count: ["収集した指摘", "合計 23 件"], head: "収集結果（review-comments.jsonl）",
           code: D("$ gh api \"repos/my-org/my-cad-ai-app/pulls/comments?since=2026-11-23T00:00:00Z&per_page=100\" --paginate --jq '…' > review-comments.jsonl") +
             "\n" + D("$ wc -l review-comments.jsonl") + "\n23 review-comments.jsonl\n" + D("$ head -3 review-comments.jsonl") +
             "\n{\"pr\":\"41\",\"path\":\"src/cad/hole.ts\",\"body\":\"" + W("diameter に単位がありません") + "…\"}" +
             "\n{\"pr\":\"43\",\"path\":\"src/io/export.ts\",\"body\":\"catch で何もせずに握りつぶしています\"}" +
             "\n{\"pr\":\"44\",\"path\":\"src/cad/fillet.ts\",\"body\":\"" + W("radius に単位がありません") + "\"}" },
-        { on: ["act", "issue"], from: "⚙️ review-digest.mjs", to: "📋 まとめ Issue #50", what: "数えて、まとめる",
-          title: "④ まとめる：くり返している指摘を数える",
-          text: "スクリプトが数えてまとめ Issue を作り、その末尾の「お願い」に沿って AI（Copilot か Claude）が、くり返している指摘と反映先の案を出します。1 回だけの指摘は様子見です。",
-          count: ["くり返している指摘", "3 種（1 位は 5 件）"], head: "まとめ Issue #50（AI の案）",
-          html: '<table><tr><th>#</th><th>くり返している指摘</th><th>件数</th><th>案：はしごの段と反映先</th></tr>' +
-            '<tr class="top"><td>1</td><td>CAD API に渡す数値に単位がない</td><td class="n">5</td><td>2 段：<code>src/cad/</code> 用の指示／4 段：単位のない値を拒む型</td></tr>' +
-            '<tr><td>2</td><td>面の番号を固定の値で使っている</td><td class="n">3</td><td>2 段：スキルの落とし穴／3 段：評価ケース</td></tr>' +
-            '<tr><td>3</td><td>エラーを握りつぶしている</td><td class="n">2</td><td>2 段：常時の指示（様子見）</td></tr></table>' },
-        { on: ["dev", "card", "inst"], from: "🧑‍💻 人（PR をマージ）", to: "📄 指示ファイル・🗂️ 教訓カード", what: "残すものを決める",
-          title: "⑤ 採用（人）：残すものを決めてマージする",
-          text: "AI が作った教訓の PR を人が見て、残すものを決めます。1 位の指摘は、<code>src/cad/</code> を扱うときだけ効く指示に 1 行足し、教訓カード L-013 に「なぜ」と「どこに効かせたか」を残します。",
+        { on: ["act", "issue"], warn: [], mode: "",
+          from: "⚙️ review-digest.mjs", to: "📋 まとめ Issue #50", what: "頻出指摘を集計し改善案を起票",
+          title: "④ 集計：繰り返されている指摘を数えて優先順位をつける",
+          text: "集計スクリプトがまとめ Issue を作成し、末尾の指示に沿って AI（Copilot や Claude）が「頻出している指摘と反映先の案」を整理します。1 回限りの指摘はすぐルール化せず様子を見ます。",
+          count: ["繰り返している指摘", "3 種類（1 位は 5 件）"], head: "まとめ Issue #50（AI による改善案）",
+          html: '<table><tr><th>順位</th><th>繰り返している指摘</th><th>件数</th><th>改善案：対策レベルと反映先</th></tr>' +
+            '<tr class="top"><td>1</td><td>CAD API に渡す数値に単位がない</td><td class="n">5</td><td>レベル 2：<code>src/cad/</code> 用の指示／レベル 4：単位なしを拒む型</td></tr>' +
+            '<tr><td>2</td><td>面の番号を固定値で使っている</td><td class="n">3</td><td>レベル 2：スキルの落とし穴／レベル 3：評価ケース</td></tr>' +
+            '<tr><td>3</td><td>エラーを握りつぶしている</td><td class="n">2</td><td>レベル 2：常時の指示（まずは様子見）</td></tr></table>' },
+        { on: ["dev", "card", "inst"], warn: [], mode: "is-ok",
+          from: "🧑‍💻 人（PR をマージ）", to: "📄 指示ファイル・🗂️ 教訓カード", what: "✓ 教訓を採用してルールへ反映",
+          title: "⑤ 採用（人の判断）：残すべき教訓を選んでマージする",
+          text: "AI が下書きした教訓の PR を人が確認し、採用する内容を決めます。1 位の指摘は <code>src/cad/</code> を扱うときだけ読まれる指示ファイルに 1 行追記し、教訓カード L-013 に背景と反映先を記録します。",
           count: ["採用した教訓", "1 件（L-013）"], head: ".github/instructions/cad-api.instructions.md（差分）",
           code: " ---\n applyTo: \"src/cad/**\"\n ---\n - CAD API の呼び出しは src/cad/client.ts を通す\n" +
             A("+- CAD API に数値を渡すときは、必ず単位を付ける（例：{ value: 20, unit: \"mm\" }）。") + "\n" +
             A("+  数値だけだと CAD 側の既定の単位で解釈され、寸法が変わることがある（教訓 L-013）") +
-            "\n\n" + D("# Claude Code なら .claude/rules/cad-api.md（paths: [\"src/cad/**\"]）に同じ内容") },
-        { on: ["maker", "rev", "inst"], from: "📄 指示ファイル", to: "🤖 作る AI ／ 🧐 見る AI", what: "両方が同じ指示を読む",
-          title: "⑥ 効く：作る AI も、見る AI も同じ指示を読む",
-          text: "次の PR から、作る AI は <code>src/cad/</code> を触るときにこの指示を読み、単位を付けて書きます。見る AI（Copilot のコードレビュー）も同じ指示を読むので、単位が抜けていれば指摘します。",
-          count: ["次の PR #52", "単位つき ✓"], head: "src/cad/slot.ts（翌週の PR #52）",
-          code: "return cad.createSlot({\n  face,\n  width:  " + A("{ value: 8, unit: \"mm\" }") + ",   " + D("// ✓ 指示どおり単位つき") +
+            "\n\n" + D("# Claude Code の場合は .claude/rules/cad-api.md（paths: [\"src/cad/**\"]）に同じ内容を記載") },
+        { on: ["maker", "rev", "inst"], warn: [], mode: "is-ok",
+          from: "📄 指示ファイル", to: "🤖 作る AI ／ 🧐 見る AI", what: "✓ 作成・レビューの両 AI が新ルールを参照",
+          title: "⑥ 効果発揮：作る AI と見る AI の両方が同じ指示を読む",
+          text: "次の PR から、コードを書く AI は <code>src/cad/</code> を編集する際にこの指示を読んで単位を付けます。レビューする AI（Copilot コードレビュー等）も同じ指示を参照するため、抜け漏れがあれば自動で指摘します。",
+          count: ["次の PR #52", "単位あり ✓"], head: "src/cad/slot.ts（翌週の PR #52）",
+          code: "return cad.createSlot({\n  face,\n  width:  " + A("{ value: 8, unit: \"mm\" }") + ",   " + D("// ✓ 指示どおり単位付きで生成") +
             "\n  length: " + A("{ value: 30, unit: \"mm\" }") + ",\n});" },
-        { on: ["act", "issue"], from: "⚙️ Actions（翌週の月曜）", to: "📋 まとめ Issue #53", what: "同じ指摘を数え直す",
-          title: "⑦ 確かめる：翌週、同じ指摘が減ったか",
-          text: "翌週のまとめで、「単位がない」の指摘を数えます。5 件 → 1 件。まだ 1 件出ているので、次もくり返したら 1 段上げて、<strong>単位のない値を受け付けない型やチェック（4 段）</strong>にします。",
-          count: ["「単位がない」の指摘", "5 件 → 1 件"], head: "まとめ Issue #53（翌週）",
+        { on: ["act", "issue"], warn: [], mode: "is-ok",
+          from: "⚙️ Actions（翌週の月曜）", to: "📋 まとめ Issue #53", what: "✓ 同じ指摘が 5 件 → 1 件へ減少を確認",
+          title: "⑦ 効果確認：翌週の集計で同じ指摘が減ったかを確かめる",
+          text: "翌週の集計で「単位がない」の件数を比較すると、5 件から 1 件へ減りました。まだ 1 件残っているため、翌々週も繰り返すようなら対策を 1 段上げ、<strong>単位なしを受け付けない型や必須チェック（レベル 4）</strong>へ移行します。",
+          count: ["「単位がない」の指摘", "5 件 → 1 件に減少"], head: "まとめ Issue #53（翌週の結果）",
           html: '<div class="wk-bars">' +
             '<div class="wk-bar"><span>先週</span><div class="wk-track"><div class="wk-fill" style="width:100%"></div></div><span>5 件</span></div>' +
             '<div class="wk-bar"><span>今週</span><div class="wk-track"><div class="wk-fill" id="wkNow" style="width:100%"></div></div><span>1 件</span></div>' +
-            '</div><div style="font-size:0.78rem;color:var(--ink-muted);">次にくり返したら → はしご 4 段（機械で止める）へ</div>' }
+            '</div><div style="font-size:0.78rem;color:var(--ink-muted);">※ 次も再発する場合は → レベル 4（機械チェックで強制ブロック）へ引き上げます</div>' }
       ];
       let frame = 0;
       let fTimer = null;
@@ -1487,10 +1665,17 @@ jobs:
 
       function renderFrame() {
         const f = FRAMES[frame];
-        actorStrip.querySelectorAll(".actor").forEach((n) => n.classList.toggle("on", f.on.includes(n.dataset.id)));
+        actorStrip.querySelectorAll(".actor").forEach((n) => {
+          n.classList.toggle("on", f.on.includes(n.dataset.id));
+          n.classList.toggle("warn", f.warn.includes(n.dataset.id));
+        });
         fDots.querySelectorAll(".fdot").forEach((d, i) => { d.classList.toggle("active", i === frame); d.classList.toggle("done", i < frame); });
-        document.getElementById("hop").innerHTML =
-          '<span>' + f.from + '</span><div class="hop-line"><span class="hop-what">' + f.what + '</span><span class="hop-dot"></span></div><span>' + f.to + "</span>";
+        const hop = document.getElementById("hop");
+        hop.className = "hop-stage" + (f.mode ? " " + f.mode : "");
+        hop.innerHTML =
+          '<span class="hop-node">' + f.from + '</span>' +
+          '<div class="hop-track"><span class="hop-rail"></span><span class="hop-packet">' + f.what + '</span></div>' +
+          '<span class="hop-node">' + f.to + "</span>";
         document.getElementById("frameText").innerHTML =
           "<h4>" + f.title + "</h4><p>" + f.text + "</p>" +
           '<span class="count-chip">' + f.count[0] + '：<span class="cc-n">' + f.count[1] + "</span></span>";
@@ -1525,92 +1710,102 @@ jobs:
       ================================================================= */
       const LOOPS = [
         { cells: [
-            ["気づく", "AI アプリの実行が止まった・やり直した", "\"outcome\": \"failure\"\n\"error\": \"ReferenceNotFound\""],
-            ["記録する", "run.json・steps.jsonl を GitHub に送る（ナレッジシェア）", "runs/2026-11/\n  20261128-091522_a1b2/"],
-            ["直す", "上位の失敗の生ログを読み、教訓カード → スキルの落とし穴に 1 行。くり返すならツールで止める", "+ 面取りのあとは\n  cad.list_faces で\n  面の番号を取り直す"],
-            ["確かめる", "スキルの版ごとに失敗率を比べる", "@1.3.0 失敗 6/20\n@1.4.0 失敗 1/20（例）"]
+            ["気づく", "AI アプリの実行がエラーで停止した・やり直しが発生した", "\"outcome\": \"failure\"\n\"error\": \"ReferenceNotFound\""],
+            ["記録する", "run.json と steps.jsonl を GitHub へ送信（ナレッジシェア）", "runs/2026-11/\n  20261128-091522_a1b2/"],
+            ["対策する", "上位の失敗ログを確認し、教訓カード作成 → スキルの落とし穴へ 1 行追記（頻発時はツール側で制御）", "+ 面取りのあとは\n  cad.list_faces で\n  面の番号を取り直す"],
+            ["効果を確認する", "スキルのバージョンごとに失敗率を比較する", "@1.3.0 失敗 6/20\n@1.4.0 失敗 1/20（例）"]
           ],
-          point: "<strong>ナレッジシェアで作った仕組みが、そのまま「気づく・記録する」になります。</strong>週 1 回、集計スクリプトで「どこで・何回・なぜ」を表にし、上位から直します（<a href=\"../knowledge-share/README.md\" style=\"color:var(--accent);font-weight:800;\">ナレッジシェア</a>）。" },
+          point: "<strong>「ナレッジシェア」で作ったログ送信の仕組みが、そのまま「気づく・記録する」の工程になります。</strong>週 1 回、集計スクリプトで「どこで・何回・なぜ失敗したか」を一覧化し、影響の大きい上位から改善します（詳しくは <a href=\"../md-viewer.html?doc=knowledge-share%2FREADME.md\" style=\"color:var(--accent);font-weight:800;\">9. ナレッジシェア</a>）。" },
         { cells: [
-            ["気づく", "PR に付いたレビューコメント", "\"body\": \"diameter に\n 単位がありません\""],
-            ["記録する", "GitHub の PR（そのまま残る）。週 1 回 API で集める", "pulls/comments\n  ?since=…"],
-            ["直す", "常時の指示・パス限定の指示・スキルに 1 行", "applyTo: \"src/cad/**\"\n+ 数値には必ず単位"],
-            ["確かめる", "翌週の同じ指摘の件数", "単位がない\n5 件 → 1 件"]
+            ["気づく", "PR に寄せられたコードレビューの指摘コメント", "\"body\": \"diameter に\n 単位がありません\""],
+            ["記録する", "GitHub の PR に履歴が残るため、週 1 回 API でまとめて抽出する", "pulls/comments\n  ?since=…"],
+            ["対策する", "常時の指示・フォルダ限定の指示・スキルへ 1 行追記する", "applyTo: \"src/cad/**\"\n+ 数値には必ず単位"],
+            ["効果を確認する", "翌週の集計で同じ指摘の件数が減ったかを確認する", "単位がない\n5 件 → 1 件"]
           ],
-          point: "<strong>作る AI と見る AI の両方が、同じ指示ファイルを読みます。</strong>同じ教訓が「書くときの注意」と「レビューの観点」の両方に効きます（STEP 3 のコマ送り）。" },
+          point: "<strong>コードを書く AI とレビューする AI の両方が、同じ指示ファイルを参照します。</strong>1 つの教訓を反映するだけで「生成時の予防」と「レビュー時の検出」の両方に効くのが大きな利点です（STEP 3 のコマ送りもご参照ください）。" },
         { cells: [
-            ["気づく", "不具合の Issue（再現手順と期待した結果）", "#58 面取りのあとの\n穴あけで落ちる"],
-            ["記録する", "GitHub の Issue に bug ラベル", "label: bug"],
-            ["直す", "コードを直し、その不具合が起きたら落ちるテストを 1 つ足す", "evals/regression/\n  hole-after-chamfer\n  .test.mjs"],
-            ["確かめる", "テスト・評価が毎回 CI で合格（必須チェック）", "eval-gate ✓\n（ほぼ 100% 合格を保つ）"]
+            ["気づく", "不具合報告の Issue（再現手順と期待される動作）", "#58 面取りのあとの\n穴あけで落ちる"],
+            ["記録する", "GitHub の Issue に bug ラベルを付けて管理する", "label: bug"],
+            ["対策する", "原因コードを修正し、同じ不具合が起きたら失敗する回帰テストを 1 件追加する", "evals/regression/\n  hole-after-chamfer\n  .test.mjs"],
+            ["効果を確認する", "追加したテスト・評価が毎回 CI（必須チェック）で合格し続ける", "eval-gate ✓\n（ほぼ 100% 合格を維持）"]
           ],
-          point: "<strong>直す PR には、再現するテストか評価ケースを必ず 1 つ足す。</strong>Issue を閉じたら Actions が「再発防止の宿題」を書き込みます（雛形⑧）。" },
+          point: "<strong>不具合を修正する PR には、同じ問題を再現するテストか評価ケースを必ず 1 件添えます。</strong>Issue を閉じたタイミングで GitHub Actions が「再発防止チェックリスト」を自動投稿する仕組みも有効です（STEP 6 雛形 8）。" },
         { cells: [
-            ["気づく", "画面の「👍／👎」とひとこと", "👎「穴の位置が\n中央からずれている」"],
-            ["記録する", "run.json の feedback 欄に一緒に残す", "\"feedback\": {\n \"rating\": \"down\", … }"],
-            ["直す", "感想どおりではなく、同じ実行の steps.jsonl を読んで原因を探し、A と同じ先へ", "steps.jsonl の\n i:6 で面を取り違え"],
-            ["確かめる", "スキルの版ごとの「👎」の割合", "@1.3.0 👎 18%\n@1.4.0 👎 7%（例）"]
+            ["気づく", "アプリ画面の「👍／👎」ボタンと利用者のコメント", "👎「穴の位置が\n中央からずれている」"],
+            ["記録する", "実行ログ run.json の feedback 欄に評価とコメントを紐づけて保存する", "\"feedback\": {\n \"rating\": \"down\", … }"],
+            ["対策する", "感想の言葉を鵜呑みにせず、同じ実行の steps.jsonl で真因を特定し、ルールやスキルへ反映する", "steps.jsonl の\n i:6 で面を取り違え"],
+            ["効果を確認する", "スキルのバージョンごとに「👎」の割合が下がったかを比較する", "@1.3.0 👎 18%\n@1.4.0 👎 7%（例）"]
           ],
-          point: "<strong>感想の言葉どおりに直さない。</strong>生ログを読んで本当の原因を探します。「👎」の割合を版ごとに見れば、直した効果も確かめられます。" }
+          point: "<strong>利用者の感想どおりに表面的な修正を行うのではなく、生ログ（steps.jsonl）から根本原因を特定します。</strong>「👎」の割合をバージョンごとに追えば、改善の効果も定量的に確かめられます。" }
       ];
-      let pulseTimer = null, pulseIdx = 0;
-      function renderLoop(idx) {
+      let pulseTimers = [];
+      function clearPulseTimers() {
+        pulseTimers.forEach((id) => clearTimeout(id));
+        pulseTimers = [];
+      }
+      function renderLoop(idx, animate) {
+        clearPulseTimers();
         const L = LOOPS[idx];
         document.getElementById("loopFlow").innerHTML = L.cells.map((c, i) =>
           '<div class="lf-cell"><div class="lf-h"><span class="lf-n">' + (i + 1) + "</span>" + c[0] + "</div>" + esc(c[1]) +
           '<code class="lf-code">' + esc(c[2]) + "</code></div>").join("");
         document.getElementById("loopPoint").innerHTML = L.point;
-        pulseIdx = 0;
-        if (!reduceMotion) {
-          if (pulseTimer) clearInterval(pulseTimer);
-          const tick = () => {
-            const cells = document.querySelectorAll("#loopFlow .lf-cell");
-            cells.forEach((c, i) => c.classList.toggle("pulse", i === pulseIdx));
-            pulseIdx = (pulseIdx + 1) % cells.length;
-          };
-          tick();
-          pulseTimer = setInterval(tick, 1300);
+        // タブ切り替え時のみ 1 → 2 → 3 → 4 の順に 1 周だけハイライトし、その後は落ち着いた静止状態にする
+        if (animate && !reduceMotion) {
+          const cells = document.querySelectorAll("#loopFlow .lf-cell");
+          cells.forEach((cell, i) => {
+            pulseTimers.push(setTimeout(() => {
+              cells.forEach((c, j) => c.classList.toggle("pulse", j === i));
+            }, i * 480));
+          });
+          pulseTimers.push(setTimeout(() => {
+            cells.forEach((c) => c.classList.remove("pulse"));
+          }, cells.length * 480 + 420));
         }
       }
       document.querySelectorAll("#loopTabs .sel-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll("#loopTabs .sel-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
-          renderLoop(Number(btn.dataset.lp));
+          renderLoop(Number(btn.dataset.lp), true);
         });
       });
-      renderLoop(0);
+      renderLoop(0, false);
 
       /* =================================================================
-         STEP 5：自動化の段階（誰がするか）
+         STEP 5：自動化の段階（誰が担当するか）
       ================================================================= */
       const WHO = { human: ["人", "who-human"], ai: ["AI", "who-ai"], machine: ["機械", "who-machine"] };
-      const TASKS = ["集める", "数える・まとめる", "案を出す", "確かめる", "採用する"];
+      const TASKS = ["収集する", "集計・要約", "改善案の作成", "効果確認", "採用の決定"];
       const AUTO = [
         { img: "assets/fl-05-review-loop.svg", alt: "レビュー指摘ループの形：作る→PR→指摘→毎週まとめる→採用する→教訓",
-          trigger: ["human", "人が思い出して始める"],
-          tasks: [["human", "gh コマンド 1 行"], ["ai", "人が貼って AI に聞く"], ["ai", "プロンプト③で表と案"], ["human", "翌週に数え直す"], ["human", "教訓カードと PR を出す"]],
-          title: "① 手で回す（週 1 回 30 分）", badge: "最初の 1 か月",
-          summary: "コマンド 1 行で先週の指摘を集め、AI に「くり返している指摘トップ 3」を聞きます。手順を決めるための時期です。",
-          point: "・まず 1 周回して、手順を決める<br>・教訓カードは 1 教訓 1 ファイル<br>・トップ 1 だけ直せば十分", next: "・手順が 2〜3 回同じになった<br>・毎週のコマンドとプロンプトが決まった" },
+          trigger: ["human", "人が思い出して開始"],
+          tasks: [["human", "gh コマンド 1 行で抽出"], ["ai", "人が渡して AI に要約依頼"], ["ai", "要約プロンプトで表と案を作成"], ["human", "翌週に件数を数え直す"], ["human", "教訓カードと PR を作成"]],
+          title: "① 手動で回す（週 1 回・30 分）", badge: "最初の 1 か月",
+          summary: "コマンド 1 行で先週の指摘を抽出し、AI に「繰り返している指摘トップ 3」を要約してもらいます。まずは運用手順を固めるための時期です。",
+          point: "・最初に 1 周回して、自チームに合う手順を固める<br>・教訓カードは「1 教訓 1 ファイル」で管理する<br>・まずは最上位 1 件だけ改善できれば十分",
+          next: "・2〜3 回まわして毎週の手順が安定してきた<br>・使うコマンドと要約プロンプトが定型化した" },
         { img: "assets/fl-07-automation-levels.svg", alt: "自動化の4段階：手で回す→手元で自動→GitHubで自動→クラウドで常時",
-          trigger: ["human", "人が /weekly-lessons と呼ぶ"],
-          tasks: [["ai", "スキルが gh で集める"], ["ai", "スキルが数える"], ["ai", "表と差分の案"], ["ai", "次の週に数え直す"], ["human", "「採用」と言ってマージ"]],
-          title: "② 手元で自動（手順をスキルに）", badge: "手順が固まったら",
-          summary: "①の手順をスキルにして AI に任せます。人が呼んだときだけ動く手動専用（disable-model-invocation: true）にしておくと、勝手に動きません。",
-          point: "・人は「呼ぶ」と「採用する」だけ<br>・全文の書き直しはさせず、足す行だけ<br>・マージはしない、と落とし穴に書く", next: "・チームの誰でも回せるようにしたい<br>・呼び忘れる週が出てきた" },
+          trigger: ["human", "人が /weekly-lessons を実行"],
+          tasks: [["ai", "スキルが gh コマンドで収集"], ["ai", "スキルが傾向を集計"], ["ai", "一覧表と差分案を自動生成"], ["ai", "翌週に件数を再集計"], ["human", "内容を確認して採用・マージ"]],
+          title: "② ローカルで半自動（手順をスキル化）", badge: "手順が固まったら",
+          summary: "段階 ① で固まった手順をスキルとして定義し、AI へ実行を任せます。手動起動専用（disable-model-invocation: true）にしておくと、意図しないタイミングで勝手に動くのを防げます。",
+          point: "・人の作業は「スキルを呼ぶ」と「採用を決める」だけ<br>・全文の書き換えは禁止し、追記行のみを提案させる<br>・「自動マージしない」とスキルの注意事項に明記する",
+          next: "・特定の担当者だけでなくチーム全員で回したい<br>・忙しい週に呼び出しを忘れるケースが出てきた" },
         { img: "assets/fl-08-github-wiring.svg", alt: "GitHubの配線：毎週・教訓を変えるPR・不具合を閉じた、の3つのきっかけから自動の処理が動き、最後は人が採用する",
-          trigger: ["machine", "毎週月曜に自動（schedule）"],
-          tasks: [["machine", "Actions が gh で集める"], ["machine", "review-digest.mjs"], ["ai", "Copilot・Claude が PR を下書き"], ["machine", "eval-gate が PR ごと"], ["human", "マージだけ"]],
-          title: "③ GitHub で自動（人はマージだけ）", badge: "チームで回すとき",
-          summary: "Actions が毎週まとめ Issue を作り、AI が教訓の PR を下書きします。回帰テストは必須チェックで毎回回ります。",
-          point: "・weekly-lessons・eval-gate・bug-followup の 3 本<br>・GITHUB_TOKEN で作った PR では、別のワークフローは起動しない<br>・教訓の PR は CODEOWNERS で人のレビューを必須に", next: "・記録が毎日数百件を超える<br>・利用者が社外にもいる<br>・モデルを替えるたびに影響を確かめたい" },
+          trigger: ["machine", "毎週月曜に自動起動（schedule）"],
+          tasks: [["machine", "Actions が gh で自動収集"], ["machine", "review-digest.mjs で集計"], ["ai", "Copilot・Claude が PR を下書き"], ["machine", "eval-gate が PR ごとに検査"], ["human", "内容を確認してマージのみ"]],
+          title: "③ GitHub で自動運用（人はマージだけ）", badge: "チーム運用へ広げるとき",
+          summary: "GitHub Actions が毎週まとめ Issue を自動作成し、AI が教訓の PR を下書きします。追加した回帰テストは必須ステータスチェックとして毎回自動実行されます。",
+          point: "・weekly-lessons / eval-gate / bug-followup の 3 本を配置<br>・標準の GITHUB_TOKEN で作った PR では別ワークフローが起動しない点に注意<br>・教訓ファイルの PR は CODEOWNERS（担当者承認必須設定）で人の確認を必須化",
+          next: "・実行ログが毎日数百件を超える規模になった<br>・利用者が社外や他部署へ大きく広がった<br>・AI モデルを切り替えるたびに品質影響を定量比較したい" },
         { img: "assets/fl-09-cloud-loop.svg", alt: "クラウドで常時回るループ：本番で使う→全部を記録→見える化→点を付ける→評価データに足す→評価して配る",
-          trigger: ["machine", "常時（毎日・自動）"],
-          tasks: [["machine", "全部の呼び出しをトレース"], ["machine", "見える化・アラート"], ["ai", "自動採点・AI の採点"], ["machine", "評価データで比べて配る"], ["human", "評価データの選別と採用"]],
-          title: "④ クラウドで常時（サービスになったら）", badge: "利用者が増えたら",
-          summary: "本番の記録と採点を常時にし、失敗したトレースを評価データに足し、新しい版は評価データで比べてから配ります。",
-          point: "・Langfuse など（自分のサーバーでも動かせる）<br>・記録の前に伏せ字、保存期間を決める<br>・自動採点も毎週何件かは人が読む", next: "・何を残すかを決めるのは、ここでも人<br>・詳しくは 04 章" }
+          trigger: ["machine", "常時稼働（毎日・自動）"],
+          tasks: [["machine", "全呼び出しをトレース記録"], ["machine", "ダッシュボード可視化・通知"], ["ai", "自動採点・LLM による評価"], ["machine", "評価データで品質比較し配信"], ["human", "評価データの選別と最終採用"]],
+          title: "④ クラウドで常時稼働（サービス展開時）", badge: "利用規模が大きくなったら",
+          summary: "本番環境での全実行をトレース（処理の追跡記録）として蓄積し、自動採点と異常検知を常時回します。失敗ケースを評価データへ組み込み、新しい版は品質比較に合格してから配信します。",
+          point: "・Langfuse などの観測基盤を活用（社内サーバーでの自前運用も可能）<br>・記録前の機密マスキング（伏せ字処理）と保存期間を必ず設計する<br>・自動採点に任せきりにせず、毎週数件は人が目視確認して基準を保つ",
+          next: "・クラウド化しても「どの教訓や評価を残すか」の最終判断は人が担います<br>・詳しい構成と導入判断は <a href=\"../md-viewer.html?doc=feedback-loop%2F04_grow-to-cloud.md\" style=\"color:var(--accent);font-weight:800;\">04 章：クラウドへの発展</a> をご覧ください" }
       ];
       function renderAuto(idx) {
         const a = AUTO[idx];
@@ -1621,13 +1816,14 @@ jobs:
           a.tasks.map((t, i) => cellHtml(TASKS[i], t[0], t[1])).join("");
         const nHuman = [a.trigger].concat(a.tasks).filter((t) => t[0] === "human").length;
         document.getElementById("hmBoxes").innerHTML = [0, 1, 2, 3, 4, 5].map((k) => '<span class="' + (k < nHuman ? "on" : "") + '"></span>').join("");
-        document.getElementById("hmText").textContent = nHuman + " / 6";
+        document.getElementById("hmText").textContent = nHuman + " / 6 工程";
         const img = document.getElementById("autoImg");
         img.src = a.img; img.alt = a.alt;
+        const rightTitle = idx < 3 ? "▶ 次の段階へ進む合図" : "⚠️ クラウド運用時の注意点";
         document.getElementById("autoDetail").innerHTML =
           '<div class="opt-top"><h4 style="margin:0;font-size:1.05rem;">' + a.title + '</h4><span class="opt-badge">' + a.badge + "</span></div>" +
           '<p style="margin:0;font-size:0.88rem;color:var(--ink-sub);">' + a.summary + "</p>" +
-          '<div class="opt-cols"><div class="opt-col"><strong>🔄 この段階のポイント</strong>' + a.point + '</div><div class="opt-col"><strong>▶ 次へ進む合図</strong>' + a.next + "</div></div>";
+          '<div class="opt-cols"><div class="opt-col"><strong>🔄 この段階のポイント</strong>' + a.point + '</div><div class="opt-col"><strong>' + rightTitle + '</strong>' + a.next + "</div></div>";
       }
       document.querySelectorAll("#autoTabs .sel-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1639,20 +1835,20 @@ jobs:
       renderAuto(0);
 
       /* =================================================================
-         STEP 6：雛形＆コピー（本文はページ内の <script type="text/plain">）
+         STEP 6：コピペ雛形（本文はページ内の <script type="text/plain">）
       ================================================================= */
       const TPL_WHERE = [
-        "置き場所：feedback/lessons/L-012.md（1 教訓 1 ファイル）— 01 章 4 節",
-        "Git Bash / macOS / Linux で実行（gh にログイン済み）— 03 章 雛形②",
-        "PowerShell で実行（gh にログイン済み）— 03 章 雛形②",
-        "review-comments.jsonl を渡して AI に聞く — 03 章 雛形③",
-        "置き場所：.github/skills/weekly-lessons/SKILL.md（Claude Code は .claude/skills/）— 03 章 雛形④",
-        "置き場所：.github/scripts/review-digest.mjs（Node.js 18 以降、追加ライブラリ不要）— 03 章 雛形⑤",
-        "置き場所：.github/workflows/weekly-lessons.yml（先に lessons ラベルを作る）— 03 章 雛形⑥",
-        "⑥ の jobs.digest.steps の最後に足す（ANTHROPIC_API_KEY が必要）— 03 章",
-        "置き場所：.github/workflows/eval-gate.yml（paths で絞らない）— 03 章 雛形⑦",
-        "置き場所：.github/workflows/bug-followup.yml — 03 章 雛形⑧",
-        "置き場所：.github/pull_request_template.md — 03 章 雛形⑨"
+        "置き場所：feedback/lessons/L-012.md（1 教訓 1 ファイルで管理）— 01 章 4 節",
+        "実行環境：Git Bash / macOS / Linux（GitHub CLI「gh」ログイン済み）— 03 章 雛形 2a",
+        "実行環境：Windows PowerShell（GitHub CLI「gh」ログイン済み）— 03 章 雛形 2b",
+        "使い方：収集した review-comments.jsonl を添付して AI に要約を依頼 — 03 章 雛形 3",
+        "置き場所：.github/skills/weekly-lessons/SKILL.md（Claude Code は .claude/skills/）— 03 章 雛形 4",
+        "置き場所：.github/scripts/review-digest.mjs（Node.js 18 以降・追加ライブラリ不要）— 03 章 雛形 5",
+        "置き場所：.github/workflows/weekly-lessons.yml（事前に lessons ラベルを作成）— 03 章 雛形 6a",
+        "使い方：6a の jobs.digest.steps 末尾に追記（シークレット ANTHROPIC_API_KEY が必要）— 03 章 雛形 6b",
+        "置き場所：.github/workflows/eval-gate.yml（paths 条件で絞らず常時実行）— 03 章 雛形 7",
+        "置き場所：.github/workflows/bug-followup.yml — 03 章 雛形 8",
+        "置き場所：.github/pull_request_template.md — 03 章 雛形 9"
       ];
       const TEMPLATES = TPL_WHERE.map((_, i) => document.getElementById("tpl-src-" + i).textContent.replace(/^\n/, "").replace(/\s+$/, ""));
       const tplPre = document.getElementById("tplPre");
@@ -1677,7 +1873,7 @@ jobs:
           copyTplBtn.textContent = "✅ コピーしました！";
           setTimeout(() => { copyTplBtn.textContent = "📋 コピー"; }, 1800);
         } catch {
-          copyTplBtn.textContent = "⚠️ 手動で選択コピーしてください";
+          copyTplBtn.textContent = "⚠️ 手動で選択してコピーしてください";
           setTimeout(() => { copyTplBtn.textContent = "📋 コピー"; }, 2200);
         }
       });

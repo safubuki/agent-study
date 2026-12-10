@@ -445,15 +445,10 @@
       position: relative; z-index: 2; padding: 4px 12px; border-radius: 99px;
       font-size: 0.76rem; font-weight: 800; white-space: nowrap;
       background: var(--accent); color: #fff; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
-      animation: hopSlide 0.7s var(--ease) forwards;
     }
     [data-theme="dark"] .hop-packet { color: #0b1120; }
     .hop-stage.is-warn .hop-packet { background: var(--amber); color: #fff; }
     .hop-stage.is-ok .hop-packet { background: var(--emerald); color: #fff; }
-    @keyframes hopSlide {
-      0% { transform: translateX(-54px); opacity: 0; }
-      100% { transform: translateX(0); opacity: 1; }
-    }
     .frame-grid { display: grid; grid-template-columns: 1fr 1.18fr; gap: 16px; align-items: start; }
     .frame-text h4 { margin: 0 0 8px; font-size: 1.05rem; color: var(--ink); }
     .frame-text p { margin: 0 0 10px; font-size: 0.88rem; color: var(--ink-sub); }
@@ -649,7 +644,7 @@
       </div>
 
       <div class="figure-frame">
-        <img src="assets/fl-01-loop-anatomy.svg" alt="フィードバックループの5つの部品：気づく・記録する・直す・確かめる・仕組みにする" />
+        <img src="assets/fl-01-loop-anatomy.svg" alt="フィードバックループの 5 つの部品：気づく・記録する（自動）、直す（案は AI、採用は人）、確かめる（自動）、仕組みにする（決めるのは人）" />
       </div>
 
       <div class="toc-grid">
@@ -758,7 +753,7 @@
           </div>
           <details class="table-view" style="margin-top:14px;">
             <summary>🖼️ 補足図解：対策レベルごとの再発推移カーブ一覧を見る（fl-04）</summary>
-            <div class="figure-frame" style="margin:8px 0 0;"><img src="assets/fl-04-recurrence-curves.svg" alt="対策の強さごとの再発推移カーブの比較図" /></div>
+            <div class="figure-frame" style="margin:8px 0 0;"><img src="assets/fl-04-recurrence-curves.svg" alt="同じ指摘が出た回数のイメージ：0 段 気をつけるは減らない、2 段 AI に伝えるは減るがゼロになりにくい、4 段 機械で止めるはゼロになる" /></div>
           </details>
         </div>
 
@@ -821,7 +816,7 @@
           </div>
           <div class="diag-result" id="ladderResult"></div>
           <div class="figure-frame" style="margin-bottom:0;">
-            <img src="assets/fl-10-one-lesson-many-places.svg" alt="1つの教訓を、スキルの落とし穴・常時の指示・評価ケース・テストに配る" />
+            <img src="assets/fl-10-one-lesson-many-places.svg" alt="1 つの教訓 L-013 を、Copilot 用と Claude Code 用の指示（2 段）、回帰テスト（3 段）、入口のチェック（4 段）の 4 つのファイルに置く" />
           </div>
         </div>
 
@@ -844,7 +839,7 @@
       </div>
 
       <div class="figure-frame">
-        <img src="assets/fl-05-review-loop.svg" alt="レビュー指摘ループ：作る→PR→指摘→毎週まとめる→人が採用→教訓。教訓は作るAIと見るAIの両方が読む" />
+        <img src="assets/fl-05-review-loop.svg" alt="レビュー指摘ループの 8 コマ：準備・作る・指摘・集める・まとめる・採用・効く・確かめる。作る AI も見る AI も同じ指示を読む" />
       </div>
 
       <div class="exp-card">
@@ -882,7 +877,7 @@
       </div>
 
       <div class="figure-frame">
-        <img src="assets/fl-06-four-loops.svg" alt="4つのループ（実行の失敗・レビューの指摘・不具合・利用者の声）が、1つの教訓置き場に集まりAIアプリに戻る" />
+        <img src="assets/fl-06-four-loops.svg" alt="4 つのループ（実行の失敗・レビューの指摘・不具合・利用者の声）から、週 1 回集めて教訓カードにまとめ、伝える・確かめる・止める場所に戻す流れ" />
       </div>
 
       <div class="exp-card">
@@ -1780,28 +1775,28 @@ jobs:
       const WHO = { human: ["人", "who-human"], ai: ["AI", "who-ai"], machine: ["機械", "who-machine"] };
       const TASKS = ["収集する", "集計・要約", "改善案の作成", "効果確認", "採用の決定"];
       const AUTO = [
-        { img: "assets/fl-05-review-loop.svg", alt: "レビュー指摘ループの形：作る→PR→指摘→毎週まとめる→採用する→教訓",
+        { img: "assets/fl-05-review-loop.svg", alt: "レビュー指摘ループの 8 コマ：手で回すときも、この順で進める",
           trigger: ["human", "人が思い出して開始"],
           tasks: [["human", "gh コマンド 1 行で抽出"], ["ai", "人が渡して AI に要約依頼"], ["ai", "要約プロンプトで表と案を作成"], ["human", "翌週に件数を数え直す"], ["human", "教訓カードと PR を作成"]],
           title: "① 手動で回す（週 1 回・30 分）", badge: "最初の 1 か月",
           summary: "コマンド 1 行で先週の指摘を抽出し、AI に「繰り返している指摘トップ 3」を要約してもらいます。まずは運用手順を固めるための時期です。",
           point: "・最初に 1 周回して、自チームに合う手順を固める<br>・教訓カードは「1 教訓 1 ファイル」で管理する<br>・まずは最上位 1 件だけ改善できれば十分",
           next: "・2〜3 回まわして毎週の手順が安定してきた<br>・使うコマンドと要約プロンプトが定型化した" },
-        { img: "assets/fl-07-automation-levels.svg", alt: "自動化の4段階：手で回す→手元で自動→GitHubで自動→クラウドで常時",
+        { img: "assets/fl-07-automation-levels.svg", alt: "自動化の 4 段階ごとの担当表：段階が進むと人のマスが減り、採用だけはいつも人",
           trigger: ["human", "人が /weekly-lessons を実行"],
           tasks: [["ai", "スキルが gh コマンドで収集"], ["ai", "スキルが傾向を集計"], ["ai", "一覧表と差分案を自動生成"], ["ai", "翌週に件数を再集計"], ["human", "内容を確認して採用・マージ"]],
           title: "② ローカルで半自動（手順をスキル化）", badge: "手順が固まったら",
           summary: "段階 ① で固まった手順をスキルとして定義し、AI へ実行を任せます。手動起動専用（disable-model-invocation: true）にしておくと、意図しないタイミングで勝手に動くのを防げます。",
           point: "・人の作業は「スキルを呼ぶ」と「採用を決める」だけ<br>・全文の書き換えは禁止し、追記行のみを提案させる<br>・「自動マージしない」とスキルの注意事項に明記する",
           next: "・特定の担当者だけでなくチーム全員で回したい<br>・忙しい週に呼び出しを忘れるケースが出てきた" },
-        { img: "assets/fl-08-github-wiring.svg", alt: "GitHubの配線：毎週・教訓を変えるPR・不具合を閉じた、の3つのきっかけから自動の処理が動き、最後は人が採用する",
+        { img: "assets/fl-08-github-wiring.svg", alt: "GitHub の 3 本のワークフロー：きっかけ → ワークフロー → 出てくるもの → 人がすること",
           trigger: ["machine", "毎週月曜に自動起動（schedule）"],
           tasks: [["machine", "Actions が gh で自動収集"], ["machine", "review-digest.mjs で集計"], ["ai", "Copilot・Claude が PR を下書き"], ["machine", "eval-gate が PR ごとに検査"], ["human", "内容を確認してマージのみ"]],
           title: "③ GitHub で自動運用（人はマージだけ）", badge: "チーム運用へ広げるとき",
           summary: "GitHub Actions が毎週まとめ Issue を自動作成し、AI が教訓の PR を下書きします。追加した回帰テストは必須ステータスチェックとして毎回自動実行されます。",
           point: "・weekly-lessons / eval-gate / bug-followup の 3 本を配置<br>・標準の GITHUB_TOKEN で作った PR では別ワークフローが起動しない点に注意<br>・教訓ファイルの PR は CODEOWNERS（担当者承認必須設定）で人の確認を必須化",
           next: "・実行ログが毎日数百件を超える規模になった<br>・利用者が社外や他部署へ大きく広がった<br>・AI モデルを切り替えるたびに品質影響を定量比較したい" },
-        { img: "assets/fl-09-cloud-loop.svg", alt: "クラウドで常時回るループ：本番で使う→全部を記録→見える化→点を付ける→評価データに足す→評価して配る",
+        { img: "assets/fl-09-cloud-loop.svg", alt: "クラウドの 3 画面：トレースの一覧 → 1 本のトレース → 評価データで比べて配る",
           trigger: ["machine", "常時稼働（毎日・自動）"],
           tasks: [["machine", "全呼び出しをトレース記録"], ["machine", "ダッシュボード可視化・通知"], ["ai", "自動採点・LLM による評価"], ["machine", "評価データで品質比較し配信"], ["human", "評価データの選別と最終採用"]],
           title: "④ クラウドで常時稼働（サービス展開時）", badge: "利用規模が大きくなったら",

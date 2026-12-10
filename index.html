@@ -273,13 +273,14 @@
         <a href="knowledge-input/interactive-guide.html">14. ナレッジインプット</a>
         <a href="info-visualize/interactive-guide.html">15. 情報の可視化</a>
         <a href="pecha-kucha/interactive-guide.html">16. ペチャクチャ</a>
+        <a href="relighting/interactive-guide.html">17. リライティング</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <span class="hero-badge">ブラウザで開くだけ・外部通信ゼロで学べる 16 の体験ガイド</span>
+      <span class="hero-badge">ブラウザで開くだけ・外部通信ゼロで学べる 17 の体験ガイド</span>
       <h1>絵と動きでわかる、AI エージェント＆UI 設計の学び場</h1>
       <p class="lead">
         難しい専門用語やプログラムをいきなり読む必要はありません。
@@ -293,17 +294,17 @@
       <div class="filter-box">
         <span class="filter-label">🔎 いま知りたいテーマで絞り込む（どの順番から読んでも大丈夫です）</span>
         <div class="filter-row" id="filterRow">
-          <button type="button" class="filter-btn active" data-cat="all">🌈 すべて見る（16こ）</button>
+          <button type="button" class="filter-btn active" data-cat="all">🌈 すべて見る（17こ）</button>
           <button type="button" class="filter-btn" data-cat="run">🤖 ① AI を賢く動かす（4つ）</button>
           <button type="button" class="filter-btn" data-cat="ops">🛡️ ② 守る・つなぐ・育てる（7つ）</button>
-          <button type="button" class="filter-btn" data-cat="design">🎨 ③ 人に伝わる設計・試作（5つ）</button>
+          <button type="button" class="filter-btn" data-cat="design">🎨 ③ 人に伝わる設計・試作（6つ）</button>
         </div>
       </div>
     </section>
 
     <div class="section-head">
-      <h2>📚 16 のインタラクティブ学習ガイド</h2>
-      <span class="section-count" id="shownCount">全 16 ガイドを表示中</span>
+      <h2>📚 17 のインタラクティブ学習ガイド</h2>
+      <span class="section-count" id="shownCount">全 17 ガイドを表示中</span>
     </div>
 
     <section class="card-grid" id="cardGrid" aria-label="学習ガイド一覧">
@@ -705,6 +706,31 @@
           </div>
         </div>
       </article>
+
+      <article class="guide-card" data-cat="design" style="--card-color:#b45309;">
+        <a class="card-illus" href="relighting/interactive-guide.html">
+          <img src="relighting/assets/rl-01-alley-scene.svg" alt="雨上がりの夜の路地。窓の灯り・自販機・街灯・看板・玄関灯・遠くの街灯の 6 つの灯りに番号が付き、灯りのパネルで灯りごとに点灯・消灯と明るさを変えられる" />
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-no">ガイド 17</span>
+            <span class="card-cat">人に伝わる設計・試作</span>
+          </div>
+          <h3 class="card-title">リライティング（写真の灯りをあとから消す・点ける）</h3>
+          <p class="card-desc">
+            AI で描いた 1 枚の写真から、灯りを 1 つずつ消したり、明るさや色を変えたり、光の玉で照らし直したりする技術の入門ガイドです。<strong>「その灯りだけ消した写真」との引き算で光を取り出し、調整して足し戻す</strong>しくみを、ブラウザの中で実際に計算しながら学べます。
+          </p>
+          <ul class="learn-list">
+            <li>灯りのオン・オフ・明るさ・色を切り替えて、その 1 点の計算を見る</li>
+            <li>AI のクセ（ずれ・暗くなる・点々）の掃除と、暗く＝リニア／明るく＝HDR の比べっこ</li>
+            <li>深度マップと法線マップで光の玉を置き、雨・霧・防犯カメラ風に仕上げる</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn-primary" href="relighting/interactive-guide.html">▶ 動かして学ぶ</a>
+            <a class="btn-secondary" href="md-viewer.html?doc=relighting%2FREADME.md">📖 Markdown 資料</a>
+          </div>
+        </div>
+      </article>
     </section>
 
     <div class="section-head" style="margin-top:52px;">
@@ -838,7 +864,7 @@
             if (match) count++;
           });
           shownCount.textContent = cat === "all"
-            ? "全 16 ガイドを表示中"
+            ? "全 17 ガイドを表示中"
             : count + " 件のおすすめガイドを表示中";
         });
       });

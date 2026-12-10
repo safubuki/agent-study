@@ -5,11 +5,11 @@ AI コーディングエージェント（Claude Code や GitHub Copilot）を�
 ![3つの仕組みの全体像](assets/three-pillars-overview.svg)
 
 > [!TIP]
-> **まずはここから！絵でわかる学習ポータル（全 16 ガイドへ簡単ジャンプ）**
+> **まずはここから！絵でわかる学習ポータル（全 17 ガイドへ簡単ジャンプ）**
 > - **[🏠 学習ポータル（index.html）](index.html)**（ブラウザで開くだけ・外部依存なし。各テーマで何が学べるかを優しいベクターイラストで紹介し、動的ガイド・Markdown資料へ 1 クリックで移動できます）
 >
-> **動かしてすぐ分かる！ブラウザで開く動的インタラクティブガイド（全 16 本・HTML 単一ファイル・外部依存なし）**
-> - [1. エージェント](agent-guide/interactive-guide.html) ／ [2. Copilot Fusion](copilot-fusion/interactive-guide.html) ／ [3. フック](hook-guide/interactive-guide.html) ／ [4. MCP](mcp-guide/interactive-guide.html) ／ [5. UML・要求図](uml-guide/interactive-guide.html) ／ [6. エージェントスキル](agent-skill/interactive-guide.html) ／ [7. AI・UI設計](ui-guide/interactive-guide.html) ／ [8. リアルライトモック](real-lite-mock/interactive-guide.html) ／ [9. ナレッジシェア](knowledge-share/interactive-guide.html) ／ [10. GitHub プロジェクト管理](github-prj/interactive-guide.html) ／ [11. パラレル AI 開発](parallel-ai-dev/interactive-guide.html) ／ [12. Git Worktree 解説](work-tree/interactive-guide.html) ／ [13. フィードバックループ](feedback-loop/interactive-guide.html) ／ [14. ナレッジインプット](knowledge-input/interactive-guide.html) ／ [15. 情報の可視化](info-visualize/interactive-guide.html) ／ [16. ペチャクチャ](pecha-kucha/interactive-guide.html)
+> **動かしてすぐ分かる！ブラウザで開く動的インタラクティブガイド（全 17 本・HTML 単一ファイル・外部依存なし）**
+> - [1. エージェント](agent-guide/interactive-guide.html) ／ [2. Copilot Fusion](copilot-fusion/interactive-guide.html) ／ [3. フック](hook-guide/interactive-guide.html) ／ [4. MCP](mcp-guide/interactive-guide.html) ／ [5. UML・要求図](uml-guide/interactive-guide.html) ／ [6. エージェントスキル](agent-skill/interactive-guide.html) ／ [7. AI・UI設計](ui-guide/interactive-guide.html) ／ [8. リアルライトモック](real-lite-mock/interactive-guide.html) ／ [9. ナレッジシェア](knowledge-share/interactive-guide.html) ／ [10. GitHub プロジェクト管理](github-prj/interactive-guide.html) ／ [11. パラレル AI 開発](parallel-ai-dev/interactive-guide.html) ／ [12. Git Worktree 解説](work-tree/interactive-guide.html) ／ [13. フィードバックループ](feedback-loop/interactive-guide.html) ／ [14. ナレッジインプット](knowledge-input/interactive-guide.html) ／ [15. 情報の可視化](info-visualize/interactive-guide.html) ／ [16. ペチャクチャ](pecha-kucha/interactive-guide.html) ／ [17. リライティング](relighting/interactive-guide.html)
 >
 > **AI の契約や外部パッケージなしでも、今すぐ手元で試せます（Node.js のみ・約1秒）**
 > - **フックの動きを試す**：`node hook-guide/scripts/test-hooks-locally.js`（模擬入力で各イベントのブロック／自動整形／差し戻しを一括検証）
@@ -37,6 +37,7 @@ AI コーディングエージェント（Claude Code や GitHub Copilot）を�
 | **⑭ ルール・顧客別ルール・ノウハウを AI アプリに入れる** | [knowledge-input/](knowledge-input/README.md) ／ [動的版（仕分けクイズ・1 束の組み立てと検査・入れ方のコマ送り）](knowledge-input/interactive-guide.html) | 4 種類に仕分け、カードにそろえ、アプリが選んで注入し、必ず守るものはコードで検査する仕組みと、DB・クラウドへの育て方 |
 | **⑮ 情報の見せ方を選ぶ** | [info-visualize/](info-visualize/README.md) ／ [動的カタログ（12 分類・56 種・部品展開グラフ・連動ダッシュボード）](info-visualize/interactive-guide.html) | 何を見せたいかで選ぶ分類、読み取りやすさの順、木とグラフの使い分け、CAD の部品構成から発想した部品展開グラフ |
 | **⑯ 20 枚 × 20 秒の短い発表をする** | [pecha-kucha/](pecha-kucha/README.md) ／ [動的版（自動送り体験・台本チェッカー・割り振りボード・遅れたときのコマ送り）](pecha-kucha/interactive-guide.html) | ペチャクチャのルールと生まれ、一言からの 20 枚の組み立て、1 枚 80〜100 字の台本と絵が主役のスライド、練習と遅れたときの立て直し |
+| **⑰ 1 枚の写真の灯りをあとから変える** | [relighting/](relighting/README.md) ／ [動的版（灯りのオン・オフと色・引き算・AI のクセの掃除・光の玉・雨と霧）](relighting/interactive-guide.html) | 「その灯りだけ消した写真」との引き算で光を取り出し、明るさや色を変えて足し戻すリライティングのしくみ、リニアと HDR の使い分け、深度と法線での光の玉 |
 
 > [!NOTE]
 > **このリポジトリの設計方針**
@@ -66,6 +67,7 @@ AI コーディングエージェント（Claude Code や GitHub Copilot）を�
 | **[knowledge-input/](knowledge-input/README.md)** | **ナレッジインプット**<br/>（4 種類の情報・渡し方・カードと注入・検査・入れ方の流れ・DB へ） | [00 全体像](knowledge-input/00_four-kinds-of-knowledge.md) ／ [01 4 つの渡し方](knowledge-input/01_four-ways-to-deliver.md) ／ [04 DB・クラウドへ](knowledge-input/04_grow-to-db.md) | — | [02 構造とコード](knowledge-input/02_structure-the-knowledge.md) ／ [03 入れ方の流れ](knowledge-input/03_input-workflow.md) | [仕分け・1 束の組み立て・雛形コピー](knowledge-input/interactive-guide.html) | [README](knowledge-input/README.md) |
 | **[info-visualize/](info-visualize/README.md)** | **情報の可視化カタログ**<br/>（12 分類・読み取りやすさ・木とグラフ・部品展開グラフ・ダッシュボード） | [00 選び方](info-visualize/00_how-to-choose.md) ／ [01 数](info-visualize/01_numbers.md) ／ [02 構造](info-visualize/02_structures.md) ／ [03 出来事と考え](info-visualize/03_events-and-ideas.md) | — | [04 応用](info-visualize/04_applied.md) | [56 種の動くカタログ](info-visualize/interactive-guide.html) | [README](info-visualize/README.md) |
 | **[pecha-kucha/](pecha-kucha/README.md)** | **ペチャクチャ（PechaKucha 20×20）**<br/>（ルールと生まれ・20 枚の組み立て・台本とスライド・練習と本番） | [00 ペチャクチャとは](pecha-kucha/00_what-is-pechakucha.md) ／ [01 20 枚の組み立て](pecha-kucha/01_build-20-slides.md) ／ [02 台本とスライド](pecha-kucha/02_script-and-visuals.md) ／ [03 練習と本番](pecha-kucha/03_rehearse-and-present.md) | — | [04 構成例とよくある失敗](pecha-kucha/04_example-and-pitfalls.md) | [自動送り体験・台本チェッカー](pecha-kucha/interactive-guide.html) | [README](pecha-kucha/README.md) |
+| **[relighting/](relighting/README.md)** | **リライティング（写真の照明を後から変える）**<br/>（光の取り出し・暗くする／明るくする計算・光の玉と雨・霧・カメラ） | [00 リライティングとは](relighting/00_what-is-relighting.md) ／ [01 光の取り出し方](relighting/01_extract-light-layers.md) ／ [02 暗くする・明るくする](relighting/02_dim-and-brighten.md) ／ [03 光の玉・雨・霧・カメラ](relighting/03_light-orb-rain-camera.md) | — | [04 自分で試すには](relighting/04_try-it-yourself.md) | [灯りのオン・オフと光の玉](relighting/interactive-guide.html) | [README](relighting/README.md) |
 
 ---
 
@@ -73,7 +75,7 @@ AI コーディングエージェント（Claude Code や GitHub Copilot）を�
 
 ```text
 agent-study/
-├─ index.html                ← 🏠 学習ポータル（絵でわかる全体案内＆全 16 ガイドへジャンプ）
+├─ index.html                ← 🏠 学習ポータル（絵でわかる全体案内＆全 17 ガイドへジャンプ）
 ├─ README.md                 ← この全体案内
 ├─ assets/                   ← 全体像のベクター図＆ポータル用イラスト（assets/portal/）
 ├─ agent-guide/              ← ① サブエージェント（AI の分担・親子構成）
@@ -162,6 +164,11 @@ agent-study/
 │   ├─ 00〜04 *.md / sources.md       … ルールと生まれ・20 枚の組み立て・台本とスライド・練習と本番・構成例とよくある失敗
 │   ├─ assets/                        … SVG ベクター図解（9 枚）
 │   └─ interactive-guide.html         … 自動送り体験・台本チェッカー・割り振りボード・遅れたときのコマ送り・チェックリスト
+│
+├─ relighting/               ← ⑰ リライティング（写真の灯りをあとから消す・点ける＋動的版）
+│   ├─ 00〜04 *.md / sources.md       … 光は足し算・光の取り出し方と掃除・暗くする／明るくする計算・光の玉と雨・霧・自分で試す
+│   ├─ assets/                        … SVG ベクター図解（14 枚）
+│   └─ interactive-guide.html         … 路地をブラウザで描き、灯りのオン・オフと色・引き算・光の玉・雨と霧を実際に計算
 │
 └─ scripts/                  ← 一括検証（npm test）と SVG 図の共通描画キット
 ```

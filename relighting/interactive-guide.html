@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>リライティング わかる動的ガイド — relighting</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-sub: #334155;
+      --ink-muted: #475569;
+
+      --accent: #b45309;
+      --accent-hover: #92400e;
+      --accent-soft: #fffbeb;
+      --accent-border: #fcd34d;
+
+      --blue: #1d4ed8;    --blue-soft: #eff6ff;
+      --emerald: #047857; --emerald-soft: #ecfdf5;
+      --violet: #6d28d9;  --violet-soft: #f5f3ff;
+      --amber: #b45309;   --amber-soft: #fffbeb;
+      --rose: #be123c;    --rose-soft: #fff1f2;
+      --teal: #0f766e;    --teal-soft: #f0fdfa;
+      --slate: #475569;   --slate-soft: #f1f5f9;
+
+      /* グラフ（STEP 4）の色：dataviz の検証済みパレットから */
+      --viz-result: #257de0;
+      --viz-ideal: #191919;
+      --viz-photo: #9ca3af;
+      --viz-grid: #e5e7eb;
+
+      --card-shadow: 0 4px 24px -8px rgba(15, 23, 42, 0.08);
+      --btn-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      --primary-shadow: 0 6px 18px -4px rgba(180, 83, 9, 0.34);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+      --font-mono: "Cascadia Code", "Fira Code", Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --ink: #f8fafc;
+      --ink-sub: #cbd5e1;
+      --ink-muted: #94a3b8;
+
+      --accent: #fbbf24;
+      --accent-hover: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent-border: rgba(251, 191, 36, 0.38);
+
+      --blue: #60a5fa;    --blue-soft: rgba(59, 130, 246, 0.16);
+      --emerald: #34d399; --emerald-soft: rgba(16, 185, 129, 0.16);
+      --violet: #a78bfa;  --violet-soft: rgba(139, 92, 246, 0.16);
+      --amber: #fbbf24;   --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #fb7185;    --rose-soft: rgba(244, 63, 94, 0.16);
+      --teal: #2dd4bf;    --teal-soft: rgba(20, 184, 166, 0.16);
+      --slate: #94a3b8;   --slate-soft: rgba(148, 163, 184, 0.14);
+
+      --viz-result: #338ced;
+      --viz-ideal: #efefef;
+      --viz-photo: #6b7280;
+      --viz-grid: #273244;
+
+      --card-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.5);
+      --btn-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: var(--font-sans); font-size: 16px; line-height: 1.85;
+      background: var(--bg); color: var(--ink);
+      transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+    }
+    .progress-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--accent); z-index: 200; }
+
+    /* =====================================================================
+       全ページ共通ヘッダー
+    ===================================================================== */
+    header.topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-row1 {
+      max-width: 1040px; margin: 0 auto; padding: 10px 20px 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; color: var(--ink); text-decoration: none; white-space: nowrap; }
+    .brand-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #0f766e); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem;
+    }
+    .page-chip { border-radius: 99px; font-weight: 800; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); white-space: nowrap; }
+    .util-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .util-btn {
+      border-radius: 8px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink-sub);
+      font-family: inherit; font-weight: 700; cursor: pointer; box-shadow: var(--btn-shadow); text-decoration: none; white-space: nowrap;
+    }
+    .util-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .topbar-row2 { border-top: 1px solid var(--border); background: color-mix(in srgb, var(--surface-soft) 72%, transparent); }
+    .guide-nav { max-width: 1040px; margin: 0 auto; padding: 6px 20px; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: thin; }
+    .guide-nav a { border-radius: 8px; color: var(--ink-muted); text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: background 0.15s, color 0.15s; }
+    .guide-nav a:hover { color: var(--ink); background: var(--surface); }
+    .guide-nav a.current { color: #fff; background: var(--accent); }
+    [data-theme="dark"] .guide-nav a.current { color: #0b1120; }
+    header.topbar, header.topbar * {
+      font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif !important;
+      letter-spacing: 0 !important;
+    }
+    header.topbar .topbar-row1 { min-height: 48px; box-sizing: border-box; }
+    header.topbar .brand { font-size: 15px !important; line-height: 1.3 !important; }
+    header.topbar .page-chip { font-size: 12px !important; line-height: 1.4 !important; padding: 3px 10px !important; }
+    header.topbar .util-btn { font-size: 12.5px !important; line-height: 1.3 !important; padding: 6px 11px !important; }
+    header.topbar .guide-nav { gap: 4px !important; min-height: 42px; box-sizing: border-box; }
+    header.topbar .guide-nav a { font-size: 13px !important; line-height: 1.4 !important; padding: 5px 11px !important; font-weight: 700 !important; }
+
+    /* =====================================================================
+       レイアウト共通部品
+    ===================================================================== */
+    main { max-width: 1000px; margin: 0 auto; padding: 34px 20px 96px; }
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 34px 32px; margin-bottom: 52px; box-shadow: var(--card-shadow); }
+    .eyebrow { display: inline-block; font-size: 0.82rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+    .hero h1 { margin: 0 0 14px; font-size: clamp(1.55rem, 3vw, 2.08rem); line-height: 1.38; }
+    .hero p.lead { margin: 0 0 20px; color: var(--ink-sub); max-width: 800px; }
+    .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
+    .pillar-chip { padding: 12px 14px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.5; }
+    .pillar-chip strong { display: block; color: var(--ink); font-size: 0.88rem; margin-bottom: 2px; }
+    .pillar-chip span { color: var(--ink-muted); font-size: 0.78rem; }
+    .figure-frame { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: #ffffff; margin: 18px 0 22px; padding: 8px; }
+    .figure-frame img { display: block; width: 100%; height: auto; }
+    .toc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .toc-item {
+      display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--ink);
+      text-decoration: none; font-size: 0.85rem; font-weight: 700; transition: all 0.2s var(--ease);
+    }
+    .toc-item:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); transform: translateX(2px); }
+    .toc-no {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; background: var(--accent); color: #fff;
+      font-size: 0.76rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+    }
+    [data-theme="dark"] .toc-no { color: #0b1120; }
+
+    section.lesson { margin-bottom: 68px; scroll-margin-top: 112px; }
+    .lesson-kicker { font-size: 0.8rem; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; display: block; margin-bottom: 4px; }
+    .lesson h2 { margin: 0 0 12px; font-size: clamp(1.32rem, 2.3vw, 1.62rem); line-height: 1.38; }
+    .story-box { padding: 15px 20px; border-radius: 14px; background: var(--surface-soft); border-left: 4px solid var(--accent); margin-bottom: 18px; font-size: 0.94rem; color: var(--ink-sub); }
+    .story-box strong { color: var(--ink); }
+    .story-box p { margin: 0; }
+    .story-box p + p { margin-top: 6px; }
+    .exp-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: var(--card-shadow); }
+    .step-bar { padding: 14px 22px; background: var(--surface-soft); border-bottom: 1px solid var(--border); }
+    .step-label { display: block; font-size: 0.8rem; font-weight: 800; color: var(--ink-muted); margin-bottom: 8px; }
+    .ctrl-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ctrl-row + .ctrl-row { margin-top: 10px; }
+    .ctrl-name { font-size: 0.78rem; font-weight: 800; color: var(--ink-muted); min-width: 4.5em; }
+    .seg-btn {
+      padding: 6px 13px; border-radius: 99px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink-sub);
+      font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.18s var(--ease); line-height: 1.5;
+    }
+    .seg-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .seg-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    [data-theme="dark"] .seg-btn.active { color: #0b1120; }
+    .seg-btn.toggle.active::before { content: "✓ "; }
+    .stage { padding: 22px 24px; }
+    .takeaway { padding: 18px 24px; background: var(--surface-soft); border-top: 1px solid var(--border); font-size: 0.93rem; }
+    .takeaway-head { font-size: 0.8rem; font-weight: 800; color: var(--accent); display: block; margin-bottom: 4px; }
+    .takeaway a, .story-box a { color: var(--accent); font-weight: 800; }
+    .takeaway p { margin: 0; }
+    .takeaway p + p { margin-top: 6px; }
+    .sub-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 10px;
+      border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink);
+      font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; box-shadow: var(--btn-shadow);
+    }
+    .sub-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .run-btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; border-radius: 10px;
+      border: 2px solid var(--accent); background: var(--accent); color: #fff; font-family: inherit;
+      font-size: 0.85rem; font-weight: 800; cursor: pointer; box-shadow: var(--primary-shadow); transition: all 0.2s var(--ease);
+    }
+    [data-theme="dark"] .run-btn { color: #0b1120; }
+    .run-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .stat-tile { padding: 10px 13px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+    .stat-tile .sl { display: block; font-size: 0.74rem; font-weight: 700; color: var(--ink-muted); line-height: 1.4; }
+    .stat-tile .sv { display: block; font-size: 1.3rem; font-weight: 800; color: var(--ink); line-height: 1.3; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .stat-tile .sv small { font-size: 0.76rem; font-weight: 700; color: var(--ink-muted); margin-left: 3px; }
+    .stat-tile.good { border-color: var(--emerald); background: var(--emerald-soft); }
+    .stat-tile.bad { border-color: var(--rose); background: var(--rose-soft); }
+    .hint { font-size: 0.8rem; color: var(--ink-muted); margin: 8px 0 0; }
+    .num { font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-size: 0.92em; }
+
+    /* =====================================================================
+       写真ビューア（キャンバス）
+    ===================================================================== */
+    .viewer { position: relative; border-radius: 14px; overflow: hidden; background: #05070c; border: 1px solid #1f2937; line-height: 0; }
+    .viewer canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; cursor: crosshair; touch-action: none; }
+    .viewer .loading {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #cbd5e1;
+      font-size: 0.92rem; font-weight: 700; line-height: 1.6; background: #05070c; text-align: center; padding: 20px;
+    }
+    .viewer .tag {
+      position: absolute; left: 10px; top: 10px; padding: 2px 10px; border-radius: 99px; background: rgba(15, 23, 42, 0.72);
+      color: #f8fafc; font-size: 0.74rem; font-weight: 800; line-height: 1.6; pointer-events: none;
+    }
+    .viewer .tag.right { left: auto; right: 10px; }
+    .viewer .pin {
+      position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
+      border: 2px solid #fde68a; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.55); pointer-events: none; display: none;
+    }
+    .viewer .pin::after { content: ""; position: absolute; left: 8px; top: 8px; width: 2px; height: 2px; background: #fde68a; border-radius: 50%; }
+    .viewer .bubble {
+      position: absolute; padding: 2px 9px; border-radius: 8px; background: rgba(15, 23, 42, 0.8); color: #fff;
+      font-size: 0.72rem; font-weight: 800; line-height: 1.6; pointer-events: none; white-space: nowrap; transform: translate(-50%, -150%);
+    }
+
+    /* STEP 1：灯りのパネル */
+    .relight-layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; align-items: start; }
+    .lamp-list { display: grid; gap: 8px; }
+    .lamp {
+      display: grid; grid-template-columns: 26px 1fr auto; gap: 4px 10px; align-items: center;
+      padding: 8px 10px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .lamp.off { background: var(--surface-soft); }
+    .lamp .lno {
+      width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 800; color: #111827; border: 2px solid rgba(0, 0, 0, 0.15);
+    }
+    .lamp.off .lno { filter: grayscale(1) brightness(0.55); color: #e5e7eb; }
+    .lamp .lname { font-size: 0.86rem; font-weight: 800; line-height: 1.35; }
+    .lamp .lname small { display: block; font-size: 0.7rem; font-weight: 700; color: var(--ink-muted); }
+    .switch {
+      position: relative; width: 52px; height: 28px; border-radius: 99px; border: 1.5px solid var(--border-strong);
+      background: var(--surface-soft); cursor: pointer; padding: 0; font-family: inherit;
+    }
+    .switch::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+      background: #94a3b8; transition: left 0.2s var(--ease), background 0.2s;
+    }
+    .switch.on { background: var(--accent-soft); border-color: var(--accent); }
+    .switch.on::after { left: 27px; background: var(--accent); }
+    .lamp .lslider { grid-column: 2 / 4; display: flex; align-items: center; gap: 8px; }
+    .lamp input[type=range] { flex: 1; accent-color: var(--accent); min-width: 0; }
+    .lamp .kval { font-size: 0.76rem; font-weight: 800; color: var(--ink-muted); min-width: 4.2em; text-align: right; font-variant-numeric: tabular-nums; }
+    .inspect {
+      margin-top: 14px; padding: 12px 16px; border-radius: 12px; border: 1.5px dashed var(--border-strong);
+      background: var(--surface-soft); font-size: 0.86rem; color: var(--ink-sub); line-height: 1.75;
+    }
+    .inspect strong { color: var(--ink); }
+    .formula { font-family: var(--font-mono); font-size: 0.84rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-top: 6px; overflow-x: auto; white-space: nowrap; line-height: 1.7; }
+    .formula .hl { color: var(--accent); font-weight: 800; }
+
+    /* STEP 2：3 枚並び */
+    .trio { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 8px; align-items: center; }
+    .trio .op { font-size: 1.5rem; font-weight: 800; color: var(--ink-muted); text-align: center; }
+    .trio figure { margin: 0; }
+    .trio figcaption { font-size: 0.78rem; font-weight: 800; color: var(--ink-muted); text-align: center; margin-top: 4px; line-height: 1.45; }
+    .readout { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: var(--accent-soft); border: 1px solid var(--accent-border); font-size: 0.88rem; color: var(--ink); }
+
+    /* STEP 3 */
+    .clean-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; align-items: start; }
+    .fix-list { display: grid; gap: 8px; }
+    .fix {
+      text-align: left; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--border-strong); background: var(--surface);
+      color: var(--ink); font-family: inherit; cursor: pointer; display: grid; grid-template-columns: 22px 1fr; gap: 2px 10px; align-items: start;
+      transition: all 0.18s var(--ease);
+    }
+    .fix:hover { border-color: var(--accent); }
+    .fix .box { grid-row: 1 / 3; width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--border-strong); margin-top: 2px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800; color: #fff; }
+    .fix.on { border-color: var(--emerald); background: var(--emerald-soft); }
+    .fix.on .box { background: var(--emerald); border-color: var(--emerald); }
+    .fix .ft { font-size: 0.88rem; font-weight: 800; line-height: 1.4; }
+    .fix .fs { font-size: 0.76rem; color: var(--ink-muted); line-height: 1.5; }
+    .garbage { margin-top: 10px; }
+    .garbage-track { height: 14px; border-radius: 99px; background: var(--surface-soft); border: 1px solid var(--border-strong); overflow: hidden; }
+    .garbage-fill { height: 100%; width: 0%; background: var(--rose); transition: width 0.35s var(--ease), background 0.35s; }
+    .garbage-label { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800; color: var(--ink-muted); margin-bottom: 4px; }
+
+    /* STEP 4：グラフ */
+    .viz-root { color: var(--ink); }
+    .viz-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.8rem; color: var(--ink-sub); margin: 4px 0 8px; }
+    .viz-legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .viz-legend svg { flex-shrink: 0; }
+    .chart-wrap { position: relative; }
+    .chart-wrap svg.chart { display: block; width: 100%; height: auto; }
+    .chart-tip {
+      position: absolute; pointer-events: none; padding: 6px 10px; border-radius: 8px; background: var(--surface);
+      border: 1px solid var(--border-strong); box-shadow: var(--card-shadow); font-size: 0.76rem; line-height: 1.6; color: var(--ink); display: none; white-space: nowrap;
+    }
+    .strip-row { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; align-items: center; margin-top: 6px; font-size: 0.76rem; font-weight: 800; color: var(--ink-muted); }
+    .strip-row canvas { width: 100%; height: 22px; border-radius: 6px; border: 1px solid var(--border-strong); display: block; }
+    .method-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .method {
+      text-align: left; padding: 9px 11px; border-radius: 12px; border: 2px solid var(--border-strong); background: var(--surface);
+      color: var(--ink); font-family: inherit; cursor: pointer; transition: all 0.18s var(--ease);
+    }
+    .method:hover { border-color: var(--accent); }
+    .method.active { border-color: var(--accent); background: var(--accent-soft); }
+    .method .mt { display: block; font-size: 0.84rem; font-weight: 800; line-height: 1.4; }
+    .method .ms { display: block; font-size: 0.73rem; color: var(--ink-muted); line-height: 1.45; margin-top: 2px; }
+    .verdict { margin-top: 12px; padding: 11px 14px; border-radius: 12px; border: 2px solid var(--border-strong); background: var(--surface-soft); font-size: 0.88rem; color: var(--ink-sub); line-height: 1.65; }
+    .verdict strong { color: var(--ink); }
+    .verdict.ok { border-color: var(--emerald); background: var(--emerald-soft); }
+    .verdict.bad { border-color: var(--rose); background: var(--rose-soft); }
+    .verdict.warn { border-color: var(--amber); background: var(--amber-soft); }
+    .k-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+    .k-slider { display: grid; grid-template-columns: auto 1fr 4.2em; gap: 8px; align-items: center; font-size: 0.8rem; font-weight: 800; color: var(--ink-sub); }
+    .k-slider input { accent-color: var(--accent); }
+    .k-slider .kv { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-muted); }
+    .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.2); vertical-align: -1px; }
+
+    /* STEP 5・6 */
+    .orb-layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; align-items: start; }
+    .panel { display: grid; gap: 12px; }
+    .panel h4 { margin: 0 0 6px; font-size: 0.86rem; color: var(--ink); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--border-strong); cursor: pointer; padding: 0; }
+    .swatch.active { box-shadow: 0 0 0 3px var(--accent); border-color: var(--surface); }
+    .swatch.sm { width: 26px; height: 26px; }
+    .seg-select {
+      padding: 5px 10px; border-radius: 99px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink);
+      font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .range-row { display: grid; grid-template-columns: 5.5em 1fr 3.4em; gap: 8px; align-items: center; font-size: 0.8rem; font-weight: 800; color: var(--ink-sub); }
+    .range-row input { accent-color: var(--accent); }
+    .range-row .rv { text-align: right; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+    .note-card { padding: 10px 13px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 0.82rem; color: var(--ink-sub); line-height: 1.65; }
+    .note-card strong { color: var(--ink); }
+    .fx-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .fx-grid .fix { grid-template-columns: 22px 1fr; }
+
+    /* STEP 7 */
+    .try-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .code-card { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); }
+    .code-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: var(--surface-soft); border-bottom: 1px solid var(--border); font-size: 0.8rem; font-weight: 800; color: var(--ink-sub); }
+    .code-card pre { margin: 0; padding: 12px 14px; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.6; overflow-x: auto; color: var(--ink); background: var(--surface); white-space: pre; font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
+    .num, .formula { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
+    .copy-btn { padding: 3px 10px; border-radius: 8px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink-sub); font-family: inherit; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .copy-btn.done { border-color: var(--emerald); color: var(--emerald); }
+    .prompt-text { white-space: pre-wrap !important; font-family: var(--font-sans) !important; font-size: 0.84rem !important; line-height: 1.75 !important; }
+
+    footer.foot { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; font-size: 0.86rem; color: var(--ink-muted); }
+    footer.foot a { color: var(--accent); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .pillars, .toc-grid, .relight-layout, .clean-layout, .orb-layout, .try-grid, .method-grid, .k-sliders { grid-template-columns: 1fr; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+      .fx-grid { grid-template-columns: 1fr 1fr; }
+      .trio { grid-template-columns: 1fr; }
+      .trio .op { line-height: 1; }
+      .hero { padding: 24px 20px; }
+      .stage { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- 全ページ共通ヘッダー -->
+  <header class="topbar">
+    <div class="topbar-row1">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+        <a href="../index.html" class="brand">
+          <span class="brand-icon">🧭</span>
+          <span>agent-study</span>
+        </a>
+        <span class="page-chip">💡 リライティング</span>
+      </div>
+      <div class="util-btns">
+        <a href="../md-viewer.html?doc=relighting%2FREADME.md" class="util-btn">📖 README</a>
+        <a href="../md-viewer.html?doc=relighting%2Fsources.md" class="util-btn">🔎 出典一覧</a>
+        <button type="button" class="util-btn" id="themeToggle">🌙 ダーク</button>
+      </div>
+    </div>
+    <div class="topbar-row2">
+      <nav class="guide-nav" aria-label="学習ガイド一覧">
+        <a href="../index.html">🏠 トップ</a>
+        <a href="../agent-guide/interactive-guide.html">1. エージェント</a>
+        <a href="../copilot-fusion/interactive-guide.html">2. Fusion</a>
+        <a href="../hook-guide/interactive-guide.html">3. フック</a>
+        <a href="../mcp-guide/interactive-guide.html">4. MCP</a>
+        <a href="../uml-guide/interactive-guide.html">5. UML・要求図</a>
+        <a href="../agent-skill/interactive-guide.html">6. スキル</a>
+        <a href="../ui-guide/interactive-guide.html">7. AI・UI設計</a>
+        <a href="../real-lite-mock/interactive-guide.html">8. リアルライトモック</a>
+        <a href="../knowledge-share/interactive-guide.html">9. ナレッジシェア</a>
+        <a href="../github-prj/interactive-guide.html">10. GitHub管理</a>
+        <a href="../parallel-ai-dev/interactive-guide.html">11. パラレルAI開発</a>
+        <a href="../work-tree/interactive-guide.html">12. Worktree解説</a>
+        <a href="../feedback-loop/interactive-guide.html">13. フィードバックループ</a>
+        <a href="../knowledge-input/interactive-guide.html">14. ナレッジインプット</a>
+        <a href="../info-visualize/interactive-guide.html">15. 情報の可視化</a>
+        <a href="../pecha-kucha/00_turtle/interactive-guide.html">16. ペチャクチャ</a>
+        <a href="interactive-guide.html" class="current">17. リライティング</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ヒーロー -->
+    <section class="hero">
+      <span class="eyebrow">3D モデルを作らずに、1 枚の写真の「灯り」を消したり点けたりする</span>
+      <h1>リライティング（写真の照明を後から変える）わかる動的ガイド</h1>
+      <p class="lead">
+        リライティングは、<strong>撮った後（描いた後）の写真の照明を、あとから変える</strong>技術です。話題になった「雨の路地」のデモでは、AI で作った 1 枚の写真から、灯りを 1 つずつ消したり、明るくしたり、新しい光の玉で照らしたりしていました。
+        このページでは、ブラウザの中に<strong>写真の代わりの路地</strong>を用意し、デモと同じ手順（<strong>灯りを 1 つ消した写真との引き算 → 式で合成</strong>）を、実際に計算しながら体験できます。
+      </p>
+
+      <div class="pillars">
+        <div class="pillar-chip"><strong>① 光は足し算</strong><span>写真 ＝ 灯りのない絵 ＋ 灯りごとの光</span></div>
+        <div class="pillar-chip"><strong>② 引き算で光を取り出す</strong><span>写真 − 1 つ消した写真 ＝ その灯りの光</span></div>
+        <div class="pillar-chip"><strong>③ 暗くするときと明るくするときで計算を分ける</strong><span>暗くする＝リニアで引く／明るくする＝HDR で足す</span></div>
+        <div class="pillar-chip"><strong>④ 奥行きが分かれば新しい光も足せる</strong><span>深度と法線で 3D 位置と面の向きを出す</span></div>
+      </div>
+
+      <div class="figure-frame">
+        <img src="assets/rl-00-overview.svg" alt="ひとことで言うと：全部点灯の写真から自販機だけ消した写真を引くと、自販機の光（ライトレイヤー）だけが残る。その光に倍率をかけて足し戻すと、0 倍で消す、0.5 倍で暗く、2 倍で明るく、色の倍率を変えると暖色にできる。灯りごとに取り出すので 1 つずつ別々に調整できる" />
+      </div>
+
+      <div class="toc-grid">
+        <a class="toc-item" href="#step1"><span class="toc-no">1</span>灯りを、ひとつずつ消してみる</a>
+        <a class="toc-item" href="#step2"><span class="toc-no">2</span>光は「引き算」で取り出す</a>
+        <a class="toc-item" href="#step3"><span class="toc-no">3</span>AI のクセを掃除する</a>
+        <a class="toc-item" href="#step4"><span class="toc-no">4</span>暗くする・明るくするの計算</a>
+        <a class="toc-item" href="#step5"><span class="toc-no">5</span>光の玉で照らし直す</a>
+        <a class="toc-item" href="#step6"><span class="toc-no">6</span>雨・霧・カメラで仕上げる</a>
+        <a class="toc-item" href="#step7"><span class="toc-no">7</span>自分で作るには</a>
+        <a class="toc-item" href="../md-viewer.html?doc=relighting%2F00_what-is-relighting.md"><span class="toc-no">📖</span>読み物：リライティングとは（00 章）</a>
+        <a class="toc-item" href="../md-viewer.html?doc=relighting%2F01_extract-light-layers.md"><span class="toc-no">📖</span>読み物：光の取り出し方（01 章）</a>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 1：灯りのオン・オフ
+    ================================================================ -->
+    <section class="lesson" id="step1">
+      <span class="lesson-kicker">STEP 1 — まず遊んでみる</span>
+      <h2>灯りを、ひとつずつ消してみる</h2>
+      <div class="story-box">
+        <p>下の路地には灯りが 6 つあります。右のスイッチで消したり点けたり、スライダーで明るさ（倍率 <span class="num">k</span>）を変えてみてください。<strong>灯りを消すと、その灯りが当てていた光だけが消えます</strong>。壁や路面の照り返し、水たまりへの映り込みも一緒に消えます。</p>
+        <p>この絵は、ブラウザが最初に 1 回だけ描いた「写真」です。そのあとは 3D の計算をせず、<strong>写真と「灯りごとの光」の足し算・引き算だけ</strong>で表示を変えています（しくみは STEP 2 から）。</p>
+      </div>
+      <div class="exp-card">
+        <div class="step-bar">
+          <span class="step-label">まとめて切り替える</span>
+          <div class="ctrl-row">
+            <button type="button" class="seg-btn active" data-preset="all">全部点灯（元の写真）</button>
+            <button type="button" class="seg-btn" data-preset="street">街灯だけ消す</button>
+            <button type="button" class="seg-btn" data-preset="none">全部消す</button>
+            <button type="button" class="seg-btn" data-preset="warm">窓と玄関だけ</button>
+            <button type="button" class="seg-btn" data-preset="bright">街灯を 2 倍に</button>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-name">色を変える</span>
+            <select id="colPick" class="seg-select" aria-label="色を変える灯り"></select>
+            <span class="chips" id="colChips"></span>
+          </div>
+          <p class="hint" id="colNote">灯りを選んで色を押すと、その灯りの光の赤・緑・青に、それぞれ倍率をかけます。</p>
+        </div>
+        <div class="stage">
+          <div class="relight-layout">
+            <div>
+              <div class="viewer" id="v1">
+                <canvas id="c1" width="640" height="360" aria-label="灯りを切り替えられる雨の路地"></canvas>
+                <div class="loading" id="loading1">路地を描いています…（最初の 1 回だけ、1〜2 秒かかります）</div>
+                <span class="tag" id="tag1">元の写真と同じ</span>
+                <div class="pin" id="pin1"></div>
+              </div>
+              <p class="hint">絵の上をクリックすると、その 1 点で何が計算されたかが下に出ます。</p>
+            </div>
+            <div class="lamp-list" id="lampList"></div>
+          </div>
+          <div class="inspect" id="inspect1">
+            <strong>この 1 点の計算</strong>：絵の上をクリックしてください（たとえば街灯の下の路面）。
+          </div>
+        </div>
+        <div class="takeaway">
+          <span class="takeaway-head">ここで分かること</span>
+          <p>全部点灯（すべて <span class="num">k = 1</span>）なら、表示は元の写真と <strong>1 画素も違いません</strong>。消した灯りの分だけ、その灯りの光を引いています。色を変えると、その灯りの光の赤・緑・青に別々の倍率をかけるので、壁の照り返しや路面の映り込みの色も一緒に変わります（ただし、オレンジの街灯を青白くするような、元の光にない色はうまく出ません）。白熱電球（窓・玄関）は暗くすると赤みが増し、ナトリウム灯（街灯）は点けると赤から橙へゆっくり変わります。蛍光灯（自販機）と看板は、点けるときに数回チラつきます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 2：引き算で光を取り出す
+    ================================================================ -->
+    <section class="lesson" id="step2">
+      <span class="lesson-kicker">STEP 2 — ライトレイヤーのつくり方</span>
+      <h2>光は「引き算」で取り出す：写真 − 1 つ消した写真 ＝ その灯りの光</h2>
+      <div class="story-box">
+        <p>光は足し算です。懐中電灯を 2 本当てれば、1 本ずつの明るさを足した明るさになります。だから写真は「灯りのない絵」に「灯りごとの光」を足したものと考えられます。</p>
+        <p>デモの作者は、画像 AI に<strong>「この灯りだけ消して、ほかは何も変えないで」</strong>と頼んだ写真を、灯りごとに 1 枚ずつ作りました。元の写真からそれを引くと、<strong>その灯りの光だけ（ライトレイヤー）</strong>が残ります。</p>
+      </div>
+      <div class="exp-card">
+        <div class="step-bar">
+          <span class="step-label">どの灯りの光を取り出す？</span>
+          <div class="ctrl-row" id="pick2"></div>
+          <div class="ctrl-row">
+            <span class="ctrl-name">光の見せ方</span>
+            <button type="button" class="seg-btn active" data-gain="1">そのまま</button>
+            <button type="button" class="seg-btn" data-gain="4">4 倍に明るくして見る</button>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="trio">
+            <figure><div class="viewer"><canvas id="c2a" width="640" height="360"></canvas></div><figcaption>元の写真（全部点灯）</figcaption></figure>
+            <div class="op">−</div>
+            <figure><div class="viewer"><canvas id="c2b" width="640" height="360"></canvas></div><figcaption id="cap2b">「この灯りだけ消して」と頼んだ写真</figcaption></figure>
+            <div class="op">＝</div>
+            <figure><div class="viewer"><canvas id="c2c" width="640" height="360"></canvas></div><figcaption id="cap2c">その灯りの光（ライトレイヤー）</figcaption></figure>
+          </div>
+          <div class="readout" id="readout2">3 枚のどれかの上にマウスを乗せる（タップする）と、その 1 点の引き算が出ます。</div>
+          <div class="ctrl-row" style="margin-top:14px">
+            <button type="button" class="run-btn" id="sumCheck">全部消した写真に、6 枚の光を全部足してみる</button>
+            <span class="hint" id="sumMsg" style="margin:0">足し算で、元の写真に戻るかを確かめます。</span>
+          </div>
+        </div>
+        <div class="takeaway">
+          <span class="takeaway-head">ここで分かること</span>
+          <p>ライトレイヤーは「その灯りが当てている光」を描いた透明なシートのようなものです。灯りのまわりだけでなく、<strong>向かいの壁や、濡れた路面の縦長の映り込み</strong>にも光が残ります。引き算は 1 画素ずつ行い、計算は<strong>リニア（光の量そのもの）</strong>の数字で行います（理由は STEP 4）。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 3：AI のクセを掃除する
+    ================================================================ -->
+    <section class="lesson" id="step3">
+      <span class="lesson-kicker">STEP 3 — 前処理（Python でやる掃除）</span>
+      <h2>AI のクセを掃除する：ずれ・暗くなる・ゴマ塩ノイズ</h2>
+      <div class="story-box">
+        <p>STEP 2 は理想の場合でした。実際に画像 AI が描き直した写真には、<strong>小さなクセ</strong>が入ります。投稿では 3 つ挙げられていました。①全体が 1 画素未満だけずれる、②編集のたびに全体が 3〜5% 暗くなる、③細かい所の描き直しで点々のノイズが散る。</p>
+        <p>ここでは、街灯を消した写真にこの 3 つのクセをわざと入れてあります。<strong>掃除を 1 つずつ ON にして</strong>、引き算の結果がきれいになるのを見てください。</p>
+      </div>
+      <div class="exp-card">
+        <div class="step-bar">
+          <span class="step-label">見る画像</span>
+          <div class="ctrl-row">
+            <button type="button" class="seg-btn active" data-view3="diff">引き算の結果（街灯の光）</button>
+            <button type="button" class="seg-btn" data-view3="ai">AI が描いた「街灯を消した写真」</button>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="clean-layout">
+            <div>
+              <div class="viewer"><canvas id="c3" width="640" height="360"></canvas><span class="tag" id="tag3">掃除前</span></div>
+              <p class="hint">引き算の結果は、見やすいように 3 倍の明るさで表示しています。点線の枠は、明るさをそろえるときに比べる範囲（街灯の光が届かない所）です。</p>
+            </div>
+            <div class="panel">
+              <div class="fix-list">
+                <button type="button" class="fix" data-fix="align"><span class="box">1</span><span class="ft">位置を合わせる</span><span class="fs">1 画素未満のずれを探して戻す（本番は skimage の phase_cross_correlation）</span></button>
+                <button type="button" class="fix" data-fix="gain"><span class="box">2</span><span class="ft">明るさをそろえる</span><span class="fs">光が届かない所で「画素ごとの比」の中央値をとり、全体にかける</span></button>
+                <button type="button" class="fix" data-fix="noise"><span class="box">3</span><span class="ft">ゴマ塩ノイズを消す</span><span class="fs">つながった点の塊ごとに光の量を数え、小さい塊を捨てる</span></button>
+              </div>
+              <div class="garbage">
+                <div class="garbage-label"><span>取り出した光に混ざったゴミ</span><span id="garbageVal">—</span></div>
+                <div class="garbage-track"><div class="garbage-fill" id="garbageFill"></div></div>
+              </div>
+              <div class="stat-row" style="grid-template-columns:1fr 1fr">
+                <div class="stat-tile"><span class="sl">見つけたずれ</span><span class="sv" id="s3shift">—</span></div>
+                <div class="stat-tile"><span class="sl">明るさの比</span><span class="sv" id="s3gain">—</span></div>
+                <div class="stat-tile"><span class="sl">捨てた小さな塊（点・ずれの残り）</span><span class="sv" id="s3noise">—</span></div>
+                <div class="stat-tile"><span class="sl">わざと入れたクセ</span><span class="sv" style="font-size:0.84rem;line-height:1.55">右 0.6・上 0.4 画素<br>4〜5% 暗く／点 90 個</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="takeaway">
+          <span class="takeaway-head">ここで分かること</span>
+          <p>掃除しないと、<strong>建物の輪郭がすべて光って見え（ずれ）</strong>、<strong>街の全体がうっすら残り（暗くなる）</strong>、<strong>関係ない場所に点が散ります（ノイズ）</strong>。このまま灯りを消すと、輪郭が黒く縁取られたり、絵全体が少し暗くなったりします。3 つとも掃除すると、ほぼ街灯の光だけが残ります（細い輪郭が少し残るのは、ずれを完全には戻しきれないためです。本物の画像でも同じことが起きます）。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 4：暗くする・明るくするの計算
+    ================================================================ -->
+    <section class="lesson" id="step4">
+      <span class="lesson-kicker">STEP 4 — 表示の式と落とし穴</span>
+      <h2>暗くするときはリニアで引き、明るくするときは HDR で足す</h2>
+      <div class="story-box">
+        <p>ここでは路面の 1 列だけを取り出して、明るさを線で見ます。左寄りに街灯の光、右寄りに自販機の光があり、真ん中で<strong>2 つの光が重なっています</strong>。下の地面は、ほかの灯りでうっすら照らされています。</p>
+        <p>投稿の式はこうでした。<strong>暗くする・消す：<span class="num">D = max(P + Σ min(k−1, 0)·L, 0)</span></strong>（リニアのまま引く）。<strong>明るくする：Reinhard（K=0.97）で HDR に広げてから足し、戻す</strong>。ほかのやり方と比べてみましょう。</p>
+      </div>
+      <div class="exp-card viz-root">
+        <div class="step-bar">
+          <span class="step-label">計算のしかた</span>
+          <div class="method-grid" id="methods">
+            <button type="button" class="method active" data-m="post"><span class="mt">投稿のやり方</span><span class="ms">暗くする＝リニアで引く／明るくする＝HDR で足す</span></button>
+            <button type="button" class="method" data-m="linear"><span class="mt">全部リニアで</span><span class="ms">明るくするときもそのまま足す</span></button>
+            <button type="button" class="method" data-m="srgb"><span class="mt">sRGB の数字のまま</span><span class="ms">画像の 0〜255 をそのまま足し引き</span></button>
+            <button type="button" class="method" data-m="hdr"><span class="mt">消すのも HDR で</span><span class="ms">投稿が書いていた落とし穴</span></button>
+          </div>
+          <div class="k-sliders" style="margin-top:12px">
+            <label class="k-slider"><span><i class="dot" style="background:#f97316"></i> 街灯の倍率</span><input type="range" id="k4a" min="0" max="2" step="0.05" value="0" /><span class="kv" id="k4av">0.00</span></label>
+            <label class="k-slider"><span><i class="dot" style="background:#bfdbfe"></i> 自販機の倍率</span><input type="range" id="k4b" min="0" max="2" step="0.05" value="0" /><span class="kv" id="k4bv">0.00</span></label>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="viz-legend" aria-hidden="true">
+            <span><svg width="26" height="10"><line x1="1" y1="5" x2="25" y2="5" style="stroke:var(--viz-photo)" stroke-width="2" stroke-linecap="round" /></svg>元の写真 P（全部点灯）</span>
+            <span><svg width="26" height="10"><line x1="1" y1="5" x2="25" y2="5" style="stroke:var(--viz-ideal)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" /></svg>本来の光の量（答え）</span>
+            <span><svg width="26" height="10"><line x1="1" y1="5" x2="25" y2="5" style="stroke:var(--viz-result)" stroke-width="2" stroke-linecap="round" /></svg>計算した結果 D</span>
+          </div>
+          <div class="chart-wrap" id="chartWrap">
+            <svg class="chart" id="chart4" viewBox="0 0 900 330" role="img" aria-label="路面の 1 列の明るさ。元の写真、本来の光の量、計算した結果の 3 本の線"></svg>
+            <div class="chart-tip" id="tip4"></div>
+          </div>
+          <div class="strip-row"><span>計算した結果</span><canvas id="strip4r" width="600" height="22"></canvas></div>
+          <div class="strip-row"><span>本来の見え方</span><canvas id="strip4i" width="600" height="22"></canvas></div>
+          <div class="verdict" id="verdict4"></div>
+        </div>
+        <div class="takeaway">
+          <span class="takeaway-head">ここで分かること</span>
+          <p>画像の数字（sRGB）は、人の目に合わせて目盛りが曲げてあります。光の足し算・引き算が正しく成り立つのは、<strong>目盛りをまっすぐに戻したリニア</strong>の数字だけです。明るくするときは、画面の上限（1.0）でつぶれないよう、いったん<strong>天井のない入れ物（HDR）</strong>に広げてから足します。ただし<strong>消すときまで HDR でやると、重なった所で引きすぎて真っ黒</strong>になります。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 5：光の玉
+    ================================================================ -->
+    <section class="lesson" id="step5">
+      <span class="lesson-kicker">STEP 5 — 深度マップと法線マップ</span>
+      <h2>写真に奥行きを足すと、新しい光の玉でも照らせる</h2>
+      <div class="story-box">
+        <p>ライトレイヤーは「もともとあった灯り」にしか使えません。新しい光を足すには、<strong>写真の 1 画素ごとに「カメラから何 m 先か」（深度マップ）と「面がどちらを向いているか」（法線マップ）</strong>が必要です。デモでは、これも画像 AI に描かせていました。</p>
+        <p>深度が分かれば、画素ごとの 3D の位置が分かります（焦点距離とカメラの高さを使って逆算します）。<strong>絵の上をクリック（ドラッグ）すると、そこに光の玉を置けます</strong>。</p>
+      </div>
+      <div class="exp-card">
+        <div class="step-bar">
+          <span class="step-label">表示</span>
+          <div class="ctrl-row">
+            <button type="button" class="seg-btn active" data-view5="photo">写真＋光の玉</button>
+            <button type="button" class="seg-btn" data-view5="depth">深度マップ</button>
+            <button type="button" class="seg-btn" data-view5="normal">法線マップ</button>
+            <button type="button" class="seg-btn" data-view5="orb">光の玉の光だけ</button>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="orb-layout">
+            <div>
+              <div class="viewer"><canvas id="c5" width="640" height="360" aria-label="光の玉を置ける路地"></canvas><span class="tag" id="tag5">クリック・ドラッグで光の玉を動かす</span><div class="bubble" id="bubble5" style="display:none"></div></div>
+              <p class="hint" id="hint5">深度マップは近いほど白く、法線マップは面の向きを色で表します（右向き＝赤み、上向き＝緑み、こちら向き＝青み）。</p>
+            </div>
+            <div class="panel">
+              <div>
+                <h4>光の玉の色</h4>
+                <div class="chips" id="orbColors"></div>
+              </div>
+              <div class="range-row"><span>明るさ</span><input type="range" id="orbI" min="0.5" max="8" step="0.1" value="3" /><span class="rv" id="orbIv">3.0</span></div>
+              <div class="range-row"><span>浮かす高さ</span><input type="range" id="orbH" min="0.2" max="2.5" step="0.05" value="0.6" /><span class="rv" id="orbHv">0.6 m</span></div>
+              <div class="fix-list">
+                <button type="button" class="fix on" data-orb="shadow"><span class="box">✓</span><span class="ft">影（コンタクトシャドウ）</span><span class="fs">光の玉へ 18 歩たどり、途中で物に当たれば影</span></button>
+                <button type="button" class="fix on" data-orb="spec"><span class="box">✓</span><span class="ft">濡れた路面のテカリ</span><span class="fs">GGX（粗さ 0.09）＋ 縦にのびる映り込み</span></button>
+                <button type="button" class="fix" data-orb="dark"><span class="box"></span><span class="ft">もとの灯りを全部消す</span><span class="fs">光の玉だけで照らす</span></button>
+              </div>
+              <div class="note-card" id="note5">玉の位置：まだ置いていません。</div>
+            </div>
+          </div>
+        </div>
+        <div class="takeaway">
+          <span class="takeaway-head">ここで分かること</span>
+          <p>3D モデルは 1 つもありません。それでも、画素ごとに<strong>位置（深度から）と向き（法線から）</strong>が分かれば、光の玉までの距離と角度から明るさを計算できます。影は、画素から玉に向かって深度マップの上を少しずつたどり、途中で手前の物（自販機や電柱）にぶつかったら影にします。ただし写真に写っていない裏側は分からないので、<strong>カメラの位置は動かせません</strong>。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 6：雨・霧・カメラ
+    ================================================================ -->
+    <section class="lesson" id="step6">
+      <span class="lesson-kicker">STEP 6 — 本物らしく見せる仕上げ</span>
+      <h2>雨・霧・カメラのクセで仕上げる</h2>
+      <div class="story-box">
+        <p>最後に、人の目が「本物だ」と感じる細かいクセを足します。逆光の雨粒だけが光る、遠くほど霧が濃い、写真にはザラつきと周辺の暗さがある、などです。<strong>STEP 1 で選んだ灯りの状態</strong>のまま重ねます（灯りを消すと、その灯りで光っていた雨粒も消えます）。</p>
+      </div>
+      <div class="exp-card">
+        <div class="step-bar">
+          <span class="step-label">重ねる仕上げ（いくつでも）</span>
+          <div class="fx-grid" id="fxList">
+            <button type="button" class="fix" data-fx="rain"><span class="box"></span><span class="ft">雨</span><span class="fs">8 層・ピントでボケる・逆光だけ光る</span></button>
+            <button type="button" class="fix" data-fx="fog"><span class="box"></span><span class="ft">霧</span><span class="fs">遠いほど濃い・灯りがにじむ</span></button>
+            <button type="button" class="fix" data-fx="ripple"><span class="box"></span><span class="ft">水たまりの波紋</span><span class="fs">映り込みをゆがませる</span></button>
+            <button type="button" class="fix" data-fx="photo"><span class="box"></span><span class="ft">写真モード</span><span class="fs">ザラつき・周辺減光・光のにじみ</span></button>
+            <button type="button" class="fix" data-fx="cctv"><span class="box"></span><span class="ft">防犯カメラ</span><span class="fs">低い解像度・ゆがみ・走査線</span></button>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="viewer"><canvas id="c6" width="640" height="360" aria-label="雨・霧・カメラの仕上げを重ねた路地"></canvas><span class="tag" id="tag6">仕上げなし</span></div>
+          <p class="hint">雨は静止画です（動画では 1 コマごとに雨筋の位置を変えます）。STEP 1 に戻って灯りを消すと、こちらにも反映されます。</p>
+        </div>
+        <div class="takeaway">
+          <span class="takeaway-head">ここで分かること</span>
+          <p>雨粒は、光を<strong>進む向きに強く散らす</strong>性質があります（Henyey-Greenstein の位相関数で表します）。だから、灯りを背にした雨粒（逆光）だけがキラッと光ります。ピントの位置（約 6 m）から外れた雨粒は、太く淡くボケます。こうした「見慣れた物理のクセ」があると、人は本物の映像だと感じやすくなります。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 7：自分で作るには
+    ================================================================ -->
+    <section class="lesson" id="step7">
+      <span class="lesson-kicker">STEP 7 — 自分の絵でやってみる</span>
+      <h2>自分で作るには：小さく始めて、1 段ずつ足す</h2>
+      <div class="story-box">
+        <p>最初から雨や光の玉まで作る必要はありません。<strong>「1 つの灯りのオン・オフ」</strong>だけなら、画像 2 枚と数十行のコードで作れます。下の図の段を、1 段ずつ上がっていきましょう。</p>
+      </div>
+      <div class="figure-frame"><img src="assets/rl-12-try-ladder.svg" alt="自分で試す 5 段のはしご。1 段目：画像 2 枚で 1 つの灯りのオンオフ。2 段目：明るさのスライダー。3 段目：灯りを増やし、掃除を入れる。4 段目：深度と法線で光の玉。5 段目：雨・霧・カメラと動画の書き出し" /></div>
+      <div class="try-grid">
+        <div class="code-card">
+          <div class="code-head"><span>① 画像 AI に頼む文（灯りごとに新しいチャットで）</span><button type="button" class="copy-btn" data-copy="p1">コピー</button></div>
+          <pre class="prompt-text" id="p1">この画像の、右奥にある街灯（オレンジ色の灯り）だけを消してください。
+街灯が消えたことで暗くなる路面・壁・映り込み・光のにじみも、自然に消してください。
+それ以外（建物の形、路面の模様、雨、色合い、構図、画像の大きさ）は、何も変えないでください。</pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>② コーディング AI（Claude Code など）に頼む文</span><button type="button" class="copy-btn" data-copy="p2">コピー</button></div>
+          <pre class="prompt-text" id="p2">all_on.png（全部点灯した写真）と、灯りを 1 つずつ消した off_1.png〜off_N.png があります。
+次の手順で、ブラウザで灯りを消したり点けたりできるページを作ってください。
+1. Python で前処理：sRGB をリニアに戻す → phase_cross_correlation（upsample_factor=50）で位置合わせ → 灯りの届かない範囲で画素ごとの比の中央値をとって明るさをそろえる → 引き算でライトレイヤーを作る → 小さい点の塊を消す。
+2. 表示：D = max(P + Σ min(k−1, 0)·L, 0) をリニアで計算する。k が 1 を超える灯りは、可逆な Reinhard（K=0.97）で HDR に広げてから足して戻す。
+3. 確認：全部 k=1 のとき元画像と完全に一致すること、全部 k=0 のとき Python で計算した「灯りなし」画像と ±1/255 以内で一致することをテストする。</pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>③ ライトレイヤーを作る（Python・最小の形）</span><button type="button" class="copy-btn" data-copy="p3">コピー</button></div>
+          <pre id="p3">import numpy as np, imageio.v3 as iio
+from scipy.ndimage import shift as move
+from skimage.registration import phase_cross_correlation
+from skimage.measure import label
+
+def to_linear(c):                      # sRGB(0〜1) → リニア
+    return np.where(c &lt;= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+P   = to_linear(iio.imread("all_on.png")[..., :3] / 255.0)
+OFF = to_linear(iio.imread("off_1.png")[..., :3] / 255.0)
+
+# ① 位置合わせ（1/50 画素まで探す）
+(dy, dx), _, _ = phase_cross_correlation(P.mean(2), OFF.mean(2), upsample_factor=50)
+OFF = move(OFF, (dy, dx, 0), order=1, mode="nearest")
+
+# ② 明るさ合わせ（灯りが届かない範囲 far で、比の中央値）
+far = np.zeros(P.shape[:2], bool); far[:, :400] = True   # 例：左側
+gain = np.median(P[far] / np.maximum(OFF[far], 1e-4), axis=0)
+OFF = OFF * gain
+
+# 引き算 → ライトレイヤー（負の値は 0 に）
+L = np.clip(P - OFF, 0, None)
+
+# ③ 小さい点の塊を捨てる（塊ごとの光の量で判定）
+lum = L.mean(2)
+lab = label(lum &gt; 0.004)
+energy = np.bincount(lab.ravel(), weights=lum.ravel())
+keep = energy &gt;= energy[1:].max() * 0.02
+keep[0] = True                          # しきい値より暗いすそ野は残す
+L[~keep[lab]] = 0
+np.save("light_1.npy", L.astype(np.float32))</pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>④ 表示の式（JavaScript・1 画素ぶん）</span><button type="button" class="copy-btn" data-copy="p4">コピー</button></div>
+          <pre id="p4">// P: 元の写真（リニア）, L: 灯りごとのライトレイヤー, k: 倍率
+const K = 0.97;
+const toHDR  = (d) =&gt; d / (1 - K * d);   // 画面 → HDR（天井のない入れ物）
+const toDisp = (h) =&gt; h / (1 + K * h);   // HDR → 画面（Reinhard）
+
+function relight(P, L, k) {
+  // 暗くする・消す：リニアのまま引く
+  let D = P;
+  for (let i = 0; i &lt; L.length; i++) D += Math.min(k[i] - 1, 0) * L[i];
+  D = Math.max(D, 0);
+  // 明るくする：HDR に広げてから足し、戻す
+  let H = toHDR(D);
+  for (let i = 0; i &lt; L.length; i++) H += Math.max(k[i] - 1, 0) * L[i];
+  return toDisp(H);                    // 全部 k ≤ 1 なら D と同じ
+}</pre>
+        </div>
+      </div>
+      <p class="hint">③は scikit-image・SciPy・imageio を使います（<span class="num">pip install scikit-image imageio</span>）。②の文をそのまま渡せば、エージェントが手順を補って作ってくれます。投稿者も「ポストをそのまま AI エージェントに渡せば再現できるはず」と書いていました。</p>
+    </section>
+
+    <footer class="foot">
+      <p>
+        詳しい解説は <a href="../md-viewer.html?doc=relighting%2FREADME.md">relighting/README.md</a>、出典は <a href="../md-viewer.html?doc=relighting%2Fsources.md">sources.md</a> にまとめています（読みやすいビューアで開きます）。
+      </p>
+      agent-study / relighting — ビルド・外部通信・外部ライブラリ不要で動作するガイドです（路地の絵はブラウザが描いた作例で、実在の場所や元のデモの画像ではありません）。
+    </footer>
+  </main>
+
+  <script>
+/* =====================================================================
+   路地のレンダラー（写真の代わり）＋ リライティングの計算
+   - 箱だけで作った雨上がりの路地を、レイキャストで描く
+   - 灯りごとの「光の量」を別々に持ち、写真 P と「1 つ消した写真」を作る
+   - そこから先は、投稿と同じ手順（引き算 → 式で合成）で計算する
+===================================================================== */
+const RL = (function () {
+  "use strict";
+  const W = 640, H = 360, F = 430, CX = 320, CY = 200, CAMY = 0.86;
+  const NL = 6, NLY = 7, N = W * H;
+
+  /* ---------- 乱数・ノイズ ---------- */
+  function hash2(x, y) {
+    let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263);
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+  }
+  function vnoise(x, y) {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const a = hash2(xi, yi), b = hash2(xi + 1, yi), c = hash2(xi, yi + 1), d = hash2(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+  function fbm(x, y) {
+    return 0.5 * vnoise(x, y) + 0.25 * vnoise(x * 2.03 + 7.1, y * 2.03 + 1.3) +
+      0.125 * vnoise(x * 4.11 + 3.7, y * 4.11 + 9.2) + 0.0625 * vnoise(x * 8.3 + 1.9, y * 8.3 + 5.5);
+  }
+  function smooth(a, b, x) { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+  let seed = 12345;
+  function rnd() { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; }
+
+  /* ---------- sRGB ⇄ リニア ---------- */
+  const DEC = new Float64Array(256);
+  for (let i = 0; i < 256; i++) { const c = i / 255; DEC[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function enc(x) { if (x <= 0) return 0; if (x >= 1) return 1; return x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055; }
+  function dec(c) { if (c <= 0) return 0; if (c >= 1) return 1; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function to8(x) { return Math.round(enc(x) * 255); }
+
+  /* ---------- 灯り（6 つ） ---------- */
+  const LIGHTS = [
+    { key: "window", no: 1, name: "窓の灯り", type: "白熱電球", kind: "incandescent", pos: [-2.42, 4.05, 9.45], col: [1.0, 0.55, 0.22], I: 3.0, axis: [1, -0.45, 0], pow: 2.0, halo: [0.25, 0.35] },
+    { key: "vending", no: 2, name: "自販機", type: "蛍光灯", kind: "fluorescent", pos: [1.72, 1.2, 6.8], col: [0.74, 0.88, 1.0], I: 3.0, axis: [-1, -0.25, 0], pow: 1.0, halo: [0.3, 0.45] },
+    { key: "street", no: 3, name: "街灯", type: "ナトリウム灯", kind: "sodium", pos: [1.35, 5.74, 21.06], col: [1.0, 0.47, 0.12], I: 62, axis: [0, -1, 0], cone: [0.3, 0.78], halo: [3.0, 0.6] },
+    { key: "sign", no: 4, name: "看板", type: "看板の照明", kind: "sign", pos: [-2.55, 3.4, 12.15], col: [1.0, 0.3, 0.42], I: 1.5, axis: [0, 0, -1], sym: true, halo: [0.35, 0.5] },
+    { key: "porch", no: 5, name: "玄関灯", type: "白熱電球", kind: "incandescent", pos: [2.42, 2.3, 15.2], col: [1.0, 0.66, 0.34], I: 1.6, axis: [-1, -0.7, 0], pow: 0.7, halo: [1.0, 0.3] },
+    { key: "led", no: 6, name: "遠くの街灯", type: "白色 LED", kind: "led", pos: [-1.95, 6.4, 46], col: [0.8, 0.9, 1.0], I: 80, axis: [0, -1, 0], cone: [0.25, 0.8], halo: [6.0, 0.7] },
+  ];
+  for (const L of LIGHTS) { const a = L.axis, n = Math.hypot(a[0], a[1], a[2]); L.ax = [a[0] / n, a[1] / n, a[2] / n]; }
+
+  /* ---------- シーン（箱） ---------- */
+  const BX = [];
+  function box(x0, x1, y0, y1, z0, z1, kind, p) { BX.push({ x0, x1, y0, y1, z0, z1, kind, p: p || {} }); }
+  // 左の建物（道に面した面の法線は +x）
+  const bl = (x, z0, z1, h, col, decals) => box(-12, x, 0, h, z0, z1, "bld", { side: 1, col, decals: decals || [] });
+  const br = (x, z0, z1, h, col, decals) => box(x, 12, 0, h, z0, z1, "bld", { side: -1, col, decals: decals || [] });
+  function winGrid(zs, ys) { const out = []; for (const y of ys) for (const z of zs) out.push({ t: "win", z0: z[0], z1: z[1], y0: y[0], y1: y[1] }); return out; }
+
+  bl(-2.6, 2, 11.2, 6.6, [0.42, 0.40, 0.36], [
+    { t: "shutter", z0: 3.8, z1: 8.4, y0: 0, y1: 2.6 },
+    { t: "door", z0: 8.8, z1: 9.9, y0: 0, y1: 2.1 },
+    { t: "winlit", li: 0, z0: 8.7, z1: 10.3, y0: 3.45, y1: 4.65 },
+    { t: "win", z0: 4.3, z1: 6.1, y0: 3.45, y1: 4.65 },
+    { t: "band", y0: 2.95, y1: 3.12 },
+  ].concat(winGrid([[4.3, 6.1], [8.7, 10.3]], [[5.4, 6.2]])));
+  bl(-3.0, 11.2, 18, 8.6, [0.33, 0.30, 0.28], [
+    { t: "shop", z0: 12.6, z1: 16.8, y0: 0.35, y1: 2.4 },
+    { t: "band", y0: 2.8, y1: 2.98 },
+  ].concat(winGrid([[12.4, 13.8], [14.6, 16.0], [16.4, 17.6]], [[3.5, 4.7], [6.1, 7.3]])));
+  bl(-2.7, 18, 27, 6.2, [0.47, 0.45, 0.41], [
+    { t: "door", z0: 19.0, z1: 20.0, y0: 0, y1: 2.1 },
+    { t: "shutter", z0: 21.0, z1: 25.5, y0: 0, y1: 2.5 },
+    { t: "band", y0: 2.9, y1: 3.05 },
+  ].concat(winGrid([[19.0, 20.6], [22.0, 23.6], [24.6, 26.2]], [[3.5, 4.6]])));
+  bl(-3.1, 27, 38, 9.4, [0.30, 0.31, 0.33], winGrid([[28, 29.6], [31, 32.6], [34, 35.6]], [[1.0, 2.2], [3.8, 5.0], [6.6, 7.8]]));
+  bl(-2.75, 38, 52, 7.0, [0.44, 0.40, 0.34], winGrid([[39, 40.8], [43, 44.8], [47, 48.8]], [[1.0, 2.2], [3.8, 5.0]]));
+  bl(-2.9, 52, 70, 8.0, [0.36, 0.35, 0.33], winGrid([[54, 56], [59, 61], [64, 66]], [[3.8, 5.0], [6.2, 7.2]]));
+  bl(-2.7, 70, 100, 6.5, [0.40, 0.38, 0.35], winGrid([[73, 75], [80, 82], [88, 90]], [[3.6, 4.8]]));
+  // 右の建物（道に面した面の法線は -x）
+  br(2.7, 3, 10, 6.0, [0.40, 0.42, 0.42], [
+    { t: "shop", z0: 3.6, z1: 5.2, y0: 0, y1: 2.3 },
+    { t: "band", y0: 2.75, y1: 2.9 },
+  ].concat(winGrid([[4.0, 5.6], [7.4, 9.0]], [[3.4, 4.6]])));
+  br(2.65, 10, 19.2, 7.2, [0.46, 0.43, 0.38], [
+    { t: "door", z0: 14.6, z1: 15.8, y0: 0, y1: 2.1 },
+    { t: "win", z0: 11.0, z1: 13.0, y0: 0.9, y1: 2.0 },
+    { t: "band", y0: 2.85, y1: 3.0 },
+  ].concat(winGrid([[11.0, 12.6], [13.4, 15.0], [16.6, 18.2]], [[3.4, 4.6], [5.5, 6.6]])));
+  br(2.85, 19.2, 30, 6.0, [0.35, 0.35, 0.36], [
+    { t: "shutter", z0: 22.5, z1: 27.5, y0: 0, y1: 2.6 },
+    { t: "band", y0: 2.95, y1: 3.1 },
+  ].concat(winGrid([[20, 21.6], [23, 24.6], [26, 27.6]], [[3.6, 4.7]])));
+  br(2.6, 30, 42, 8.6, [0.42, 0.38, 0.33], winGrid([[31, 32.6], [34.5, 36.1], [38, 39.6]], [[1.0, 2.2], [3.8, 5.0], [6.3, 7.5]]));
+  br(2.9, 42, 60, 6.2, [0.38, 0.38, 0.39], winGrid([[44, 46], [50, 52], [55, 57]], [[3.6, 4.8]]));
+  br(2.7, 60, 100, 7.0, [0.41, 0.39, 0.36], winGrid([[63, 65], [72, 74], [82, 84]], [[3.6, 4.8]]));
+  box(-14, 14, 0, 9, 100, 104, "bld", { side: 0, col: [0.34, 0.33, 0.32], decals: [] });
+  // ひさし・自販機・電柱・街灯・看板・玄関灯
+  box(-2.6, -1.95, 2.62, 2.8, 3.6, 8.6, "eave");
+  box(2.0, 2.7, 0, 1.83, 5.8, 7.8, "vend");
+  box(2.3, 2.62, 0, 9.4, 11.2, 11.52, "pole");
+  box(-2.62, -2.3, 0, 9.4, 30.1, 30.42, "pole");
+  box(2.3, 2.62, 0, 9.4, 55.0, 55.3, "pole");
+  box(2.3, 2.42, 0, 6.12, 21.0, 21.12, "metal");
+  box(1.3, 2.36, 6.0, 6.08, 21.0, 21.12, "metal");
+  box(1.08, 1.62, 5.84, 6.0, 20.92, 21.2, "lamp", { li: 2 });
+  box(-2.6, -2.48, 0, 6.8, 46.0, 46.12, "metal");
+  box(-2.54, -1.7, 6.72, 6.8, 46.0, 46.12, "metal");
+  box(-2.25, -1.62, 6.6, 6.72, 45.9, 46.22, "lamp", { li: 5 });
+  box(-3.0, -2.15, 2.4, 4.4, 12.5, 12.62, "sign", { li: 3 });
+  box(2.5, 2.65, 2.22, 2.42, 15.1, 15.3, "porch", { li: 4 });
+  BX.sort((a, b) => a.z0 - b.z0);
+  BX.forEach((b, i) => { b.id = i; });
+  const NB = BX.length;
+
+  /* ---------- 看板の文字（小さなテクスチャ） ---------- */
+  let SIGN = null;
+  function makeSignTex() {
+    const c = document.createElement("canvas"); c.width = 40; c.height = 104;
+    const g = c.getContext("2d");
+    g.fillStyle = "#000"; g.fillRect(0, 0, 40, 104);
+    g.fillStyle = "#fff"; g.font = "bold 34px 'Yu Gothic UI','Meiryo',sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("喫", 20, 30); g.fillText("茶", 20, 74);
+    const d = g.getImageData(0, 0, 40, 104).data; SIGN = new Float32Array(40 * 104);
+    for (let i = 0; i < SIGN.length; i++) SIGN[i] = d[i * 4] / 255;
+  }
+
+  /* ---------- 交差判定 ---------- */
+  let HT = 0, HB = -1, HA = 0, HS = 0;
+  function trace(ox, oy, oz, dx, dy, dz, tmax) {
+    HT = tmax; HB = -1;
+    if (Math.abs(dx) < 1e-9) dx = 1e-9; if (Math.abs(dy) < 1e-9) dy = 1e-9; if (Math.abs(dz) < 1e-9) dz = 1e-9;
+    const ix = 1 / dx, iy = 1 / dy, iz = 1 / dz;
+    const zlo = dz > 0 ? oz : oz + dz * tmax;
+    for (let i = 0; i < NB; i++) {
+      const b = BX[i];
+      const zhi = dz > 0 ? oz + dz * HT : oz;
+      if (b.z0 > zhi) break;
+      if (b.z1 < zlo) continue;
+      let t0 = 1e-4, t1 = HT, ax = -1, sg = 0, ta, tb;
+      ta = (b.x0 - ox) * ix; tb = (b.x1 - ox) * ix;
+      if (ta > tb) { const s = ta; ta = tb; tb = s; }
+      if (ta > t0) { t0 = ta; ax = 0; } if (tb < t1) t1 = tb; if (t0 > t1) continue;
+      ta = (b.y0 - oy) * iy; tb = (b.y1 - oy) * iy;
+      if (ta > tb) { const s = ta; ta = tb; tb = s; }
+      if (ta > t0) { t0 = ta; ax = 1; } if (tb < t1) t1 = tb; if (t0 > t1) continue;
+      ta = (b.z0 - oz) * iz; tb = (b.z1 - oz) * iz;
+      if (ta > tb) { const s = ta; ta = tb; tb = s; }
+      if (ta > t0) { t0 = ta; ax = 2; } if (tb < t1) t1 = tb; if (t0 > t1) continue;
+      if (ax < 0) continue;
+      if (t0 < HT) { HT = t0; HB = i; HA = ax; HS = ax === 0 ? -Math.sign(dx) : ax === 1 ? -Math.sign(dy) : -Math.sign(dz); }
+    }
+    return HB >= 0;
+  }
+  function occluded(ox, oy, oz, dx, dy, dz, tmax) {
+    if (Math.abs(dx) < 1e-9) dx = 1e-9; if (Math.abs(dy) < 1e-9) dy = 1e-9; if (Math.abs(dz) < 1e-9) dz = 1e-9;
+    const ix = 1 / dx, iy = 1 / dy, iz = 1 / dz;
+    const zlo = Math.min(oz, oz + dz * tmax), zhi = Math.max(oz, oz + dz * tmax);
+    for (let i = 0; i < NB; i++) {
+      const b = BX[i];
+      if (b.z0 > zhi) break;
+      if (b.z1 < zlo) continue;
+      if (b.kind === "lamp" || b.kind === "porch") continue;
+      let t0 = 1e-4, t1 = tmax, ta, tb;
+      ta = (b.x0 - ox) * ix; tb = (b.x1 - ox) * ix; if (ta > tb) { const s = ta; ta = tb; tb = s; }
+      if (ta > t0) t0 = ta; if (tb < t1) t1 = tb; if (t0 > t1) continue;
+      ta = (b.y0 - oy) * iy; tb = (b.y1 - oy) * iy; if (ta > tb) { const s = ta; ta = tb; tb = s; }
+      if (ta > t0) t0 = ta; if (tb < t1) t1 = tb; if (t0 > t1) continue;
+      ta = (b.z0 - oz) * iz; tb = (b.z1 - oz) * iz; if (ta > tb) { const s = ta; ta = tb; tb = s; }
+      if (ta > t0) t0 = ta; if (tb < t1) t1 = tb; if (t0 > t1) continue;
+      return true;
+    }
+    return false;
+  }
+
+  /* ---------- 材質 ---------- */
+  // 結果は次の変数に入れる
+  let MR = 0, MG = 0, MB = 0, MEL = -1, MER = 0, MEG = 0, MEB = 0, MWET = 0, MREG = 0, MPUD = 0;
+  function setA(r, g, b) { MR = r; MG = g; MB = b; }
+  function wallTone(col, u, v, k) {
+    const n = 0.82 + 0.32 * fbm(u * 0.7, v * 0.7);
+    const grime = 1 - 0.28 * fbm(u * 2.2 + 11, v * 0.18) * (v < 1.2 ? 1 : 0.55);
+    const f = n * grime * k;
+    setA(col[0] * f, col[1] * f, col[2] * f);
+  }
+  function material(b, x, y, z, ax, sg) {
+    MEL = -1; MER = MEG = MEB = 0; MWET = 0; MPUD = 0; MREG = b.id * 64;
+    const p = b.p;
+    switch (b.kind) {
+      case "bld": {
+        if (ax === 1) { setA(0.08, 0.08, 0.085); MREG += 1; return; }
+        const facade = ax === 0 && sg === p.side && p.side !== 0;
+        if (!facade) { wallTone(p.col, ax === 0 ? z : x, y, 0.78); MREG += 2; return; }
+        const u = z, v = y;
+        for (let k = 0; k < p.decals.length; k++) {
+          const d = p.decals[k];
+          if (v < d.y0 || v > d.y1) continue;
+          if (d.t !== "band" && (u < d.z0 || u > d.z1)) continue;
+          MREG += 3 + k;
+          if (d.t === "band") { wallTone(p.col, u, v, 0.62); return; }
+          const fr = 0.07, inFrame = (u - d.z0 < fr || d.z1 - u < fr || v - d.y0 < fr || d.y1 - v < fr);
+          if (d.t === "win" || d.t === "winlit") {
+            if (inFrame) { setA(0.22, 0.22, 0.22); return; }
+            const mull = Math.abs(u - (d.z0 + d.z1) / 2) < 0.03;
+            if (mull) { setA(0.2, 0.2, 0.2); return; }
+            setA(0.025, 0.028, 0.034);
+            if (d.t === "winlit") {
+              const cu = (u - d.z0) / (d.z1 - d.z0), cv = (v - d.y0) / (d.y1 - d.y0);
+              const curtain = 0.62 + 0.38 * (0.5 + 0.5 * Math.sin(cu * 38)) * (cu < 0.32 || cu > 0.68 ? 1 : 0.35);
+              const e = 0.7 * curtain * (0.75 + 0.25 * cv);
+              MEL = d.li + 1; MER = 1.0 * e; MEG = 0.62 * e; MEB = 0.3 * e;
+            }
+            return;
+          }
+          if (d.t === "shop") {
+            if (inFrame) { setA(0.16, 0.16, 0.17); return; }
+            setA(0.03, 0.032, 0.036); return;
+          }
+          if (d.t === "door") {
+            if (inFrame) { setA(0.1, 0.07, 0.05); return; }
+            const pane = v > 1.2 && v < 1.9 && u - d.z0 > 0.2 && d.z1 - u > 0.2;
+            if (pane) setA(0.03, 0.03, 0.035); else setA(0.17, 0.1, 0.055);
+            return;
+          }
+          if (d.t === "shutter") {
+            const s = (v * 11) % 1, stripe = s < 0.14 ? 0.62 : 1.0;
+            const box = d.y1 - v < 0.28 ? 0.7 : 1;
+            const n = 0.85 + 0.25 * fbm(u * 1.3, v * 0.6);
+            const rust = 1 - 0.3 * fbm(u * 3 + 5, v * 0.4) * (v < 0.6 ? 1 : 0.4);
+            const f = stripe * box * n * rust;
+            setA(0.36 * f, 0.38 * f, 0.4 * f); return;
+          }
+        }
+        MREG += 63;
+        wallTone(p.col, u, v, 1);
+        return;
+      }
+      case "eave": setA(0.24, 0.23, 0.22); return;
+      case "pole": { const n = 0.85 + 0.25 * fbm(y * 0.9, z * 3); setA(0.36 * n, 0.355 * n, 0.34 * n); return; }
+      case "metal": setA(0.1, 0.1, 0.11); return;
+      case "lamp": {
+        setA(0.12, 0.12, 0.13);
+        if (ax === 1 && sg < 0) { const L = LIGHTS[p.li]; MEL = p.li + 1; const e = 9; MER = L.col[0] * e; MEG = L.col[1] * e; MEB = L.col[2] * e; MREG += 1; }
+        return;
+      }
+      case "porch": { const L = LIGHTS[p.li]; setA(0.6, 0.55, 0.5); MEL = p.li + 1; const e = 5; MER = L.col[0] * e; MEG = L.col[1] * e; MEB = L.col[2] * e; return; }
+      case "sign": {
+        setA(0.12, 0.12, 0.12);
+        if (ax === 2) {
+          const u = (x - b.x0) / (b.x1 - b.x0), v = 1 - (y - b.y0) / (b.y1 - b.y0);
+          const border = u < 0.08 || u > 0.92 || v < 0.04 || v > 0.96;
+          setA(0.55, 0.52, 0.5);
+          MEL = p.li + 1; MREG += 2;
+          if (border) { MER = 0.72; MEG = 0.16; MEB = 0.27; return; }
+          const su = Math.min(39, Math.max(0, Math.floor(u * 40))), sv = Math.min(103, Math.max(0, Math.floor(v * 104)));
+          const t = SIGN ? SIGN[sv * 40 + su] : 0;
+          MER = 0.72 - 0.44 * t; MEG = 0.66 - 0.6 * t; MEB = 0.64 - 0.56 * t;
+          if (t > 0.5) MREG += 1;
+        }
+        return;
+      }
+      case "vend": {
+        const unit = z < 6.8 ? 0 : 1;
+        const body = unit === 0 ? [0.72, 0.72, 0.7] : [0.55, 0.07, 0.06];
+        setA(body[0], body[1], body[2]);
+        if (ax === 0 && sg < 0) {
+          const u = (z - (unit === 0 ? 5.8 : 6.8)) / 1.0, v = y;
+          MREG += 4 + unit;
+          if (u > 0.06 && u < 0.94 && v > 0.95 && v < 1.68) {
+            MEL = 2; MREG += 8;
+            const row = Math.floor((v - 0.95) / 0.245), cu = (u - 0.06) / 0.88 * 8, col = Math.floor(cu), fu = cu - col;
+            const fv = ((v - 0.95) / 0.245) % 1;
+            const can = fu > 0.18 && fu < 0.82 && fv > 0.12 && fv < 0.8;
+            const pal = [[1, 0.25, 0.2], [0.25, 0.5, 1], [1, 0.85, 0.3], [0.3, 0.85, 0.4], [1, 1, 1], [0.95, 0.5, 0.15]];
+            const cc = pal[(row * 3 + col * 5 + unit) % pal.length];
+            const e = 0.68;
+            if (can) { MER = cc[0] * e; MEG = cc[1] * e; MEB = cc[2] * e; } else { MER = 0.85 * e; MEG = 0.95 * e; MEB = 1.05 * e; }
+            return;
+          }
+          if (u > 0.1 && u < 0.9 && v > 0.55 && v < 0.85) { MEL = 2; MER = 0.5; MEG = 0.58; MEB = 0.66; MREG += 16; return; }
+          if (u > 0.3 && u < 0.7 && v > 0.12 && v < 0.3) { setA(0.03, 0.03, 0.03); MREG += 20; return; }
+        }
+        return;
+      }
+    }
+  }
+  function groundMaterial(x, z) {
+    MEL = -1; MER = MEG = MEB = 0; MREG = 30000;
+    const ax = Math.abs(x);
+    const n = 0.8 + 0.4 * fbm(x * 2.1, z * 2.1);
+    let r = 0.075 * n, g = 0.076 * n, b = 0.08 * n;
+    if (ax > 2.0 && ax < 2.12 && ax < 2.6) { const w = 0.42 * (0.7 + 0.3 * fbm(x * 6, z * 0.8)); r = w; g = w; b = w * 0.98; MREG += 1; }
+    const md = Math.hypot(x - 0.55, z - 12.5);
+    if (md < 0.32) { const ring = md > 0.28 ? 0.6 : 1; r = 0.09 * ring; g = 0.085 * ring; b = 0.08 * ring; MREG += 2; }
+    const pn = fbm(x * 0.42 + 3.3, z * 0.11 + 1.7);
+    const pud = smooth(0.53, 0.58, pn) * (ax < 2.0 ? 1 : 0.4);
+    MPUD = pud;
+    MWET = 0.45 + 0.55 * pud;
+    const dk = 1 - 0.45 * pud;
+    MR = r * dk; MG = g * dk; MB = b * dk;
+    if (pud > 0.5) MREG += 4;
+  }
+
+  /* ---------- 光の計算 ---------- */
+  const AMB = [0.016, 0.019, 0.028], FOGC = [0.005, 0.006, 0.0095], FOGD = 60;
+  function spot(L, dx, dy, dz) { // 灯り → 点 の向き
+    const c = dx * L.ax[0] + dy * L.ax[1] + dz * L.ax[2];
+    if (L.cone) return smooth(L.cone[0], L.cone[1], c);
+    if (L.sym) return 0.35 + 0.65 * Math.abs(c);
+    return c <= 0 ? 0 : Math.pow(c, L.pow);
+  }
+  function ggx(nh, a) { const a2 = a * a, d = nh * nh * (a2 - 1) + 1; return a2 / (Math.PI * d * d); }
+  function g1(x, a) { return 2 * x / (x + Math.sqrt(a * a + (1 - a * a) * x * x)); }
+  const VIS = new Uint8Array(NL);
+  const CAMVIS = new Uint8Array(NL);
+
+  // 光の暈（にじみ）：光源の方向とレイの方向の角度で決める
+  function addHalo(out, ox, oy, oz, dx, dy, dz, vis, mul) {
+    for (let i = 0; i < NL; i++) {
+      if (!vis[i]) continue;
+      const L = LIGHTS[i];
+      const vx = L.pos[0] - ox, vy = L.pos[1] - oy, vz = L.pos[2] - oz, d = Math.hypot(vx, vy, vz);
+      const c = (dx * vx + dy * vy + dz * vz) / d;
+      if (c < 0.6) continue;
+      const th2 = 2 * (1 - c) * d * d;           // (角度×距離)^2 ≒ レイと光源のずれ（m）^2
+      const rc = 0.13, rw = L.halo[1] * 2.6;
+      const amp = L.halo[0] / (1 + d * 0.12);
+      const q = 1 + th2 / (rc * rc);
+      const v = amp * (0.85 / (q * q) + 0.15 * Math.exp(-th2 / (rw * rw)));
+      const o = (i + 1) * 3;
+      out[o] += L.col[0] * v * mul; out[o + 1] += L.col[1] * v * mul; out[o + 2] += L.col[2] * v * mul;
+    }
+  }
+
+  // 1 本のレイを色付けする（primary のときは反射も計算）
+  const TMP = new Float32Array(21);
+  let INFO_Z = 0, INFO_NX = 0, INFO_NY = 0, INFO_NZ = 0, INFO_R = 0, INFO_G = 0, INFO_B = 0, INFO_WET = 0, INFO_HIT = 0;
+  function shadeRay(ox, oy, oz, dx, dy, dz, out, refl, primary) {
+    const tg = dy < 0 ? -oy / dy : 1e9;
+    const hitBox = trace(ox, oy, oz, dx, dy, dz, Math.min(tg, 400));
+    let t, nx = 0, ny = 0, nz = 0, isGround = false;
+    if (hitBox) {
+      t = HT; const b = BX[HB];
+      if (HA === 0) nx = HS; else if (HA === 1) ny = HS; else nz = HS;
+      material(b, ox + dx * t, oy + dy * t, oz + dz * t, HA, HS);
+    } else if (tg < 1e8) {
+      t = tg; ny = 1; isGround = true;
+      groundMaterial(ox + dx * t, oz + dz * t);
+    } else {
+      // 空
+      const h = Math.max(0, dy);
+      const k = Math.min(1, h * 2.2);
+      const cl = 0.75 + 0.5 * fbm(dx / (dy + 0.25) * 3, dz / (dy + 0.25) * 3);
+      out[0] += (0.016 * (1 - k) + 0.004 * k) * cl; out[1] += (0.018 * (1 - k) + 0.005 * k) * cl; out[2] += (0.026 * (1 - k) + 0.011 * k) * cl;
+      if (primary) { INFO_Z = 400; INFO_NX = 0; INFO_NY = 0; INFO_NZ = -1; INFO_R = INFO_G = INFO_B = 0; INFO_WET = 0; INFO_HIT = 0; }
+      return 40000;
+    }
+    const px = ox + dx * t, py = oy + dy * t, pz = oz + dz * t;
+    const reg = MREG;
+    const ar = MR, ag = MG, ab = MB, wet = isGround ? MWET : 0, pud = MPUD;
+    const el = MEL, er = MER, eg = MEG, eb = MEB;
+    if (primary) { INFO_Z = pz; INFO_NX = nx; INFO_NY = ny; INFO_NZ = nz; INFO_R = ar; INFO_G = ag; INFO_B = ab; INFO_WET = wet; INFO_HIT = 1; }
+    const T = Math.exp(-t / FOGD);
+    // 環境光（夜空）
+    const sky = 0.5 + 0.5 * Math.max(0, ny);
+    out[0] += (ar * AMB[0] * sky) * T + FOGC[0] * (1 - T);
+    out[1] += (ag * AMB[1] * sky) * T + FOGC[1] * (1 - T);
+    out[2] += (ab * AMB[2] * sky) * T + FOGC[2] * (1 - T);
+    // 自分で光る面
+    if (el > 0) { const o = el * 3; out[o] += er * T; out[o + 1] += eg * T; out[o + 2] += eb * T; }
+    // 灯りごとの直接光
+    const vx = -dx, vy = -dy, vz = -dz;
+    const nv = Math.max(1e-3, nx * vx + ny * vy + nz * vz);
+    const sox = px + nx * 2e-3, soy = py + ny * 2e-3, soz = pz + nz * 2e-3;
+    for (let i = 0; i < NL; i++) {
+      VIS[i] = 0;
+      const L = LIGHTS[i];
+      let lx = L.pos[0] - px, ly = L.pos[1] - py, lz = L.pos[2] - pz;
+      const d2 = lx * lx + ly * ly + lz * lz, d = Math.sqrt(d2);
+      lx /= d; ly /= d; lz /= d;
+      const nl = nx * lx + ny * ly + nz * lz;
+      const sp = spot(L, -lx, -ly, -lz);
+      const rad = L.I * sp / (d2 + 0.08);
+      const vis = !occluded(sox, soy, soz, lx, ly, lz, d - 0.05);
+      VIS[i] = vis ? 1 : 0;
+      if (!vis || rad < 1e-5) continue;
+      const o = (i + 1) * 3;
+      if (nl > 0 && el !== i + 1) {   // 光る面は、自分の灯りでは照らさない
+        const dif = rad * nl * T;
+        out[o] += ar * L.col[0] * dif; out[o + 1] += ag * L.col[1] * dif; out[o + 2] += ab * L.col[2] * dif;
+        if (wet > 0 && refl) {
+          let hx = lx + vx, hy = ly + vy, hz = lz + vz; const hn = Math.hypot(hx, hy, hz); hx /= hn; hy /= hn; hz /= hn;
+          const a = 0.05 + 0.16 * (1 - pud);
+          const vh = Math.max(0, vx * hx + vy * hy + vz * hz);
+          const Fr = 0.02 + 0.98 * Math.pow(1 - vh, 5);
+          const s = ggx(Math.max(0, hy), a) * g1(nl, a) * g1(nv, a) * Fr / (4 * nv) * rad * T * wet;
+          refl[o] += L.col[0] * s; refl[o + 1] += L.col[1] * s; refl[o + 2] += L.col[2] * s;
+        }
+      }
+    }
+    // 濡れた路面の映り込み（鏡のように反射したレイ）
+    if (wet > 0 && refl) {
+      const amp = 0.018 + 0.06 * (1 - pud);
+      const ex = amp * (fbm(px * 2.3 + 4.1, pz * 1.1) - 0.5), ez = amp * (fbm(px * 2.3 + 9.7, pz * 1.1 + 3.3) - 0.5);
+      const nn = Math.hypot(ex, 1, ez), qx = ex / nn, qy = 1 / nn, qz = ez / nn;
+      const dn = dx * qx + dy * qy + dz * qz;
+      let rdx = dx - 2 * dn * qx, rdy = dy - 2 * dn * qy, rdz = dz - 2 * dn * qz;
+      if (rdy < 0.002) rdy = 0.002;
+      const Fr = (0.02 + 0.98 * Math.pow(1 - nv, 5)) * wet;
+      TMP.fill(0);
+      const vis2 = VIS.slice();
+      shadeRay(px, 1e-3, pz, rdx, rdy, rdz, TMP, null, false);
+      addHalo(TMP, px, 0, pz, rdx, rdy, rdz, vis2, 1);
+      for (let k = 0; k < 21; k++) refl[k] += TMP[k] * Fr * T;
+    }
+    return reg;
+  }
+
+  /* ---------- 描画（全部の層を作る） ---------- */
+  const S = {}; // 結果
+  function render(onProgress) {
+    seed = 12345;
+    makeSignTex();
+    for (let i = 0; i < NL; i++) { const L = LIGHTS[i]; const dx = L.pos[0], dy = L.pos[1] - CAMY, dz = L.pos[2], d = Math.hypot(dx, dy, dz); CAMVIS[i] = occluded(0, CAMY, 0, dx / d, dy / d, dz / d, d - 0.3) ? 0 : 1; }
+    const LB = new Float32Array(N * 21), RB = new Float32Array(N * 21);
+    const REG = new Int32Array(N), Z = new Float32Array(N), NRM = new Float32Array(N * 3), ALB = new Float32Array(N * 3), WET = new Float32Array(N), GMASK = new Float32Array(N);
+    const acc = new Float32Array(21), racc = new Float32Array(21);
+    function samplePx(fx, fy, primaryInfo) {
+      acc.fill(0); racc.fill(0);
+      let dx = (fx - CX) / F, dy = -(fy - CY) / F, dz = 1; const n = Math.hypot(dx, dy, dz); dx /= n; dy /= n; dz /= n;
+      const reg = shadeRay(0, CAMY, 0, dx, dy, dz, acc, racc, true);
+      addHalo(acc, 0, CAMY, 0, dx, dy, dz, CAMVIS, 1);
+      return reg;
+    }
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const p = y * W + x;
+        REG[p] = samplePx(x + 0.5, y + 0.5);
+        LB.set(acc, p * 21); RB.set(racc, p * 21);
+        Z[p] = INFO_Z; NRM[p * 3] = INFO_NX; NRM[p * 3 + 1] = INFO_NY; NRM[p * 3 + 2] = INFO_NZ;
+        ALB[p * 3] = INFO_R; ALB[p * 3 + 1] = INFO_G; ALB[p * 3 + 2] = INFO_B; WET[p] = INFO_WET;
+        GMASK[p] = REG[p] >= 30000 && REG[p] < 40000 ? 1 : 0;
+      }
+    }
+    // ふち（物の境目）だけ 4 点で描き直してギザギザを減らす
+    const sub = [[0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]];
+    const sumL = new Float32Array(21), sumR = new Float32Array(21);
+    for (let y = 1; y < H - 1; y++) {
+      for (let x = 1; x < W - 1; x++) {
+        const p = y * W + x, r = REG[p];
+        if (r === REG[p - 1] && r === REG[p + 1] && r === REG[p - W] && r === REG[p + W]) continue;
+        sumL.fill(0); sumR.fill(0);
+        for (const s of sub) { samplePx(x + s[0], y + s[1]); for (let k = 0; k < 21; k++) { sumL[k] += acc[k]; sumR[k] += racc[k]; } }
+        for (let k = 0; k < 21; k++) { LB[p * 21 + k] = sumL[k] / 4; RB[p * 21 + k] = sumR[k] / 4; }
+      }
+    }
+    // 映り込みを横に少しだけぼかす
+    {
+      const row = new Float32Array(W), row2 = new Float32Array(W), m = new Float32Array(W), m2 = new Float32Array(W);
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) m[x] = GMASK[y * W + x];
+        blurCol(m, m2, W, 1.3);
+        for (let k = 0; k < 21; k++) {
+          for (let x = 0; x < W; x++) row[x] = RB[(y * W + x) * 21 + k] * GMASK[y * W + x];
+          blurCol(row, row2, W, 1.3);
+          for (let x = 0; x < W; x++) RB[(y * W + x) * 21 + k] = row2[x] / Math.max(1e-4, m2[x]);
+        }
+      }
+    }
+    // 映り込みを縦にのばす（濡れた路面の縦長の反射）
+    const col = new Float32Array(H), col2 = new Float32Array(H), msk = new Float32Array(H), msk2 = new Float32Array(H);
+    for (let x = 0; x < W; x++) {
+      for (let y = 0; y < H; y++) msk[y] = GMASK[y * W + x];
+      blurCol(msk, msk2, H, 5.5);
+      for (let k = 0; k < 21; k++) {
+        for (let y = 0; y < H; y++) col[y] = RB[(y * W + x) * 21 + k] * GMASK[y * W + x];
+        blurCol(col, col2, H, 5.5);
+        for (let y = 0; y < H; y++) { const p = y * W + x; if (GMASK[p] > 0) LB[p * 21 + k] += col2[y] / Math.max(1e-4, msk2[y]); }
+      }
+    }
+    // 電線（全部の画像に同じだけ入る）
+    const wire = wireMask();
+    for (let p = 0; p < N; p++) {
+      const a = wire[p]; if (a <= 0) continue;
+      for (let k = 0; k < 21; k++) LB[p * 21 + k] *= (1 - a);
+      LB[p * 21] += 0.003 * a; LB[p * 21 + 1] += 0.003 * a; LB[p * 21 + 2] += 0.004 * a;
+    }
+    // 層ごとに分ける
+    const LAY = [];
+    for (let k = 0; k < NLY; k++) {
+      const a = new Float32Array(N * 3);
+      for (let p = 0; p < N; p++) { a[p * 3] = LB[p * 21 + k * 3]; a[p * 3 + 1] = LB[p * 21 + k * 3 + 1]; a[p * 3 + 2] = LB[p * 21 + k * 3 + 2]; }
+      LAY.push(a);
+    }
+    S.LAY = LAY; S.Z = Z; S.NRM = NRM; S.ALB = ALB; S.WET = WET; S.GMASK = GMASK;
+    makePhotos();
+  }
+  function blurCol(src, dst, n, s) {
+    const a = Math.exp(-1 / s);
+    let v = src[0];
+    for (let i = 0; i < n; i++) { v = a * v + (1 - a) * src[i]; dst[i] = v; }
+    v = dst[n - 1];
+    for (let i = n - 1; i >= 0; i--) { v = a * v + (1 - a) * dst[i]; dst[i] = v; }
+  }
+  function project(x, y, z) { return [CX + F * x / z, CY - F * (y - CAMY) / z]; }
+  function wireMask() {
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d"); g.strokeStyle = "#fff"; g.lineCap = "round";
+    const spans = [
+      [[2.46, 8.9, 11.36], [-2.46, 8.9, 30.26], 0.55], [[2.46, 8.5, 11.36], [-2.46, 8.5, 30.26], 0.6], [[2.46, 8.1, 11.36], [-2.46, 8.1, 30.26], 0.7],
+      [[-2.46, 8.9, 30.26], [2.46, 8.9, 55.15], 0.5], [[-2.46, 8.5, 30.26], [2.46, 8.5, 55.15], 0.55],
+      [[2.46, 8.9, 11.36], [2.8, 7.4, 1.0], 0.5], [[2.46, 8.5, 11.36], [0.6, 9.8, 1.2], 0.6], [[2.46, 7.4, 11.36], [2.7, 6.2, 5.0], 0.2],
+      [[-2.46, 8.1, 30.26], [-3.4, 9.6, 1.5], 0.9],
+    ];
+    for (const s of spans) {
+      const [a, b, sag] = s; let prev = null;
+      for (let i = 0; i <= 60; i++) {
+        const t = i / 60;
+        const x = a[0] + (b[0] - a[0]) * t, z = a[2] + (b[2] - a[2]) * t, y = a[1] + (b[1] - a[1]) * t - sag * 4 * t * (1 - t);
+        if (z < 0.5) { prev = null; continue; }
+        const d = Math.hypot(x, y - CAMY, z);
+        const vis = !occluded(0, CAMY, 0, x / d, (y - CAMY) / d, z / d, d - 0.2);
+        const q = project(x, y, z);
+        if (prev && vis) { g.lineWidth = Math.max(0.8, Math.min(2.2, 12 / z)); g.beginPath(); g.moveTo(prev[0], prev[1]); g.lineTo(q[0], q[1]); g.stroke(); }
+        prev = vis ? q : null;
+      }
+    }
+    const d = g.getImageData(0, 0, W, H).data; const m = new Float32Array(N);
+    for (let p = 0; p < N; p++) m[p] = d[p * 4 + 3] / 255 * 0.92;
+    return m;
+  }
+
+  /* ---------- 「写真」をつくる（AI が作る画像の代わり） ---------- */
+  const Q = 4095, DQ = new Float64Array(Q + 1);
+  for (let i = 0; i <= Q; i++) DQ[i] = dec(i / Q);
+  const toQ = (x) => Math.round(enc(x) * Q);
+  function makePhotos() {
+    const L = S.LAY;
+    const sum = new Float32Array(N * 3);
+    for (let k = 0; k < NLY; k++) { const a = L[k]; for (let i = 0; i < N * 3; i++) sum[i] += a[i]; }
+    // 「写真」は 12 ビット相当で持つ（8 ビットだと、6 回の引き算で丸め誤差が目に見えるため）
+    const PQ = new Uint16Array(N * 3), OFFQ = [], AQ = new Uint16Array(N * 3);
+    for (let i = 0; i < N * 3; i++) { PQ[i] = toQ(sum[i]); AQ[i] = toQ(L[0][i]); }
+    for (let j = 0; j < NL; j++) { const o = new Uint16Array(N * 3), lj = L[j + 1]; for (let i = 0; i < N * 3; i++) o[i] = toQ(sum[i] - lj[i]); OFFQ.push(o); }
+    const PL = new Float32Array(N * 3); for (let i = 0; i < N * 3; i++) PL[i] = DQ[PQ[i]];
+    const LX = [];
+    for (let j = 0; j < NL; j++) {
+      const o = OFFQ[j], a = new Float32Array(N * 3);
+      for (let i = 0; i < N * 3; i++) { if (PQ[i] - o[i] <= 1) continue; a[i] = PL[i] - DQ[o[i]]; }   // 1 段階以下の差と負の差は 0（丸め誤差）
+      LX.push(a);
+    }
+    let clip = 0; for (let i = 0; i < N * 3; i++) if (sum[i] > 1) clip++;
+    S.SUM = sum; S.PQ = PQ; S.OFFQ = OFFQ; S.AQ = AQ; S.PL = PL; S.LX = LX; S.DQ = DQ; S.CLIP = clip;
+  }
+
+  /* ---------- 表示の式 ---------- */
+  const K = 0.97;
+  const toH = (d) => d / (1 - K * Math.min(d, 1));      // 可逆な Reinhard の逆（画面 → HDR）
+  const toD = (h) => h / (1 + K * h);                   // Reinhard（HDR → 画面）
+  // 白熱電球を暗くしたときの色（赤みが増す）
+  function tint(L, k) {
+    if (L.kind !== "incandescent" || k >= 1) return [1, 1, 1];
+    const t = Math.max(0, k);
+    return [1, 0.55 + 0.45 * Math.pow(t, 0.7), 0.25 + 0.75 * Math.pow(t, 0.9)];
+  }
+  // ks: 灯りごとの倍率（0 = 消灯、1 = そのまま、2 = 2 倍）。cols: 色の倍率（なくてもよい）
+  function compose(ks, out, cols) {
+    const P = S.PL, LX = S.LX;
+    const dim = [], bri = [];
+    for (let j = 0; j < NL; j++) {
+      const k = ks[j], tc = cols && cols[j] ? cols[j] : tint(LIGHTS[j], k);
+      if (k < 1 || tc[0] !== 1 || tc[1] !== 1 || tc[2] !== 1) dim.push([LX[j], Math.min(k, 1) * tc[0] - 1, Math.min(k, 1) * tc[1] - 1, Math.min(k, 1) * tc[2] - 1]);
+      if (k > 1) { const c = cols && cols[j] ? cols[j] : [1, 1, 1]; bri.push([LX[j], (k - 1) * c[0], (k - 1) * c[1], (k - 1) * c[2]]); }
+    }
+    for (let p = 0; p < N; p++) {
+      const i = p * 3;
+      let r = P[i], g = P[i + 1], b = P[i + 2];
+      for (const d of dim) { const a = d[0]; r += d[1] * a[i]; g += d[2] * a[i + 1]; b += d[3] * a[i + 2]; }
+      r = r < 0 ? 0 : r; g = g < 0 ? 0 : g; b = b < 0 ? 0 : b;
+      if (bri.length) {
+        let hr = toH(r), hg = toH(g), hb = toH(b);
+        for (const d of bri) { const a = d[0]; hr += d[1] * Math.max(0, a[i]); hg += d[2] * Math.max(0, a[i + 1]); hb += d[3] * Math.max(0, a[i + 2]); }
+        r = toD(hr); g = toD(hg); b = toD(hb);
+      }
+      out[i] = r; out[i + 1] = g; out[i + 2] = b;
+    }
+    return out;
+  }
+  function toImage(lin, img, gain) {
+    const d = img.data, gm = gain || 1;
+    for (let p = 0; p < N; p++) {
+      d[p * 4] = to8(lin[p * 3] * gm); d[p * 4 + 1] = to8(lin[p * 3 + 1] * gm); d[p * 4 + 2] = to8(lin[p * 3 + 2] * gm); d[p * 4 + 3] = 255;
+    }
+    return img;
+  }
+
+  return { W, H, F, CX, CY, CAMY, N, NL, LIGHTS, BX, S, render, spot, compose, toImage, enc, dec, DEC, to8, toH, toD, K, tint, fbm, hash2, rnd, setSeed: (s) => { seed = s; }, project };
+})();
+
+/* =====================================================================
+   ページの動き
+===================================================================== */
+(function () {
+  "use strict";
+  /* ---------- 共通：ダークモード（他ガイドと設定を共有）＆進捗バー ---------- */
+  const THEME_KEY = "agent-study-theme";
+  const themeBtn = document.getElementById("themeToggle");
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+    themeBtn.textContent = isDark ? "☀️ ライト" : "🌙 ダーク";
+  }
+  try { const saved = localStorage.getItem(THEME_KEY); if (saved === "dark" || saved === "light") applyTheme(saved); } catch (_) {}
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+    if (window.__rlChart) window.__rlChart();
+  });
+  const progressBar = document.getElementById("progressBar");
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + "%" : "0%";
+  }, { passive: true });
+
+  /* ---------- コピー ---------- */
+  document.querySelectorAll(".copy-btn").forEach((b) => b.addEventListener("click", () => {
+    const text = document.getElementById(b.dataset.copy).textContent;
+    const done = () => { b.textContent = "コピーしました"; b.classList.add("done"); setTimeout(() => { b.textContent = "コピー"; b.classList.remove("done"); }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => fallback());
+    else fallback();
+    function fallback() { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (_) {} t.remove(); }
+  }));
+
+  /* ---------- 便利関数 ---------- */
+  const W = RL.W, H = RL.H, N = RL.N, NL = RL.NL, LIGHTS = RL.LIGHTS, S = RL.S, F = RL.F, CX = RL.CX, CY = RL.CY, CAMY = RL.CAMY;
+  const lum = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+  const smoothT = (t) => { t = clamp01(t); return t * t * (3 - 2 * t); };
+  const f2 = (v) => v.toFixed(2), f3 = (v) => v.toFixed(3);
+  const LCSS = ["#fdba74", "#bfdbfe", "#fb923c", "#f9a8d4", "#fcd34d", "#e0f2fe"];
+  const NOTE = ["暗くすると赤みが増す", "点けるとチラつく", "点けると赤 → 橙（約 3 秒）", "点けるとチラつく", "暗くすると赤みが増す", "すぐ点く"];
+  function ctxOf(id) { return document.getElementById(id).getContext("2d"); }
+  function pxFromEvent(canvas, e) {
+    const r = canvas.getBoundingClientRect();
+    const x = Math.floor((e.clientX - r.left) / r.width * W), y = Math.floor((e.clientY - r.top) / r.height * H);
+    return { x: Math.max(0, Math.min(W - 1, x)), y: Math.max(0, Math.min(H - 1, y)), fx: (e.clientX - r.left) / r.width, fy: (e.clientY - r.top) / r.height };
+  }
+  function isNear(el) { const r = el.getBoundingClientRect(); return r.bottom > -300 && r.top < window.innerHeight + 300; }
+  function bytesFromQ(q, img) { const d = img.data, s = 255 / 4095; for (let p = 0; p < N; p++) { d[p * 4] = Math.round(q[p * 3] * s); d[p * 4 + 1] = Math.round(q[p * 3 + 1] * s); d[p * 4 + 2] = Math.round(q[p * 3 + 2] * s); d[p * 4 + 3] = 255; } return img; }
+
+  /* =================================================================
+     灯りの状態（STEP 1 が持ち、STEP 5・6 も使う）
+  ================================================================= */
+  const st = { on: LIGHTS.map(() => true), k: LIGHTS.map(() => 1), anim: LIGHTS.map(() => null), col: LIGHTS.map(() => null), ver: 0 };
+  // 色の倍率（赤・緑・青）
+  const COLS = [["そのまま", null, "#e5e7eb"], ["暖色", [1.0, 0.6, 0.3], "#ffb070"], ["青白", [0.6, 0.88, 1.3], "#9cc8ff"], ["緑", [0.45, 1.1, 0.55], "#8ef0a0"], ["ピンク", [1.2, 0.5, 0.95], "#ff9ad8"]];
+  function flicker(t) {
+    if (t < 0.05) return 1; if (t < 0.12) return 0.04; if (t < 0.17) return 0.9; if (t < 0.3) return 0.04;
+    if (t < 0.36) return 0.7; if (t < 0.44) return 0.08; return 0.85 + 0.15 * smoothT((t - 0.44) / 0.3);
+  }
+  function effective(now) {
+    const ks = [], cols = []; let animating = false;
+    for (let j = 0; j < NL; j++) {
+      if (!st.on[j]) { ks.push(0); cols.push(null); continue; }
+      let k = st.k[j], col = null; const a = st.anim[j];
+      if (a) {
+        const t = (now - a) / 1000, kind = LIGHTS[j].kind;
+        if (kind === "sodium" && t < 3) { const s = smoothT(t / 3); k *= 0.2 + 0.8 * s; col = [1, 0.3 + 0.7 * s, 0.4 + 0.6 * s]; animating = true; }
+        else if ((kind === "fluorescent" || kind === "sign") && t < 0.75) { k *= flicker(t); animating = true; }
+        else st.anim[j] = null;
+      }
+      if (st.col[j]) { const base = col || RL.tint(LIGHTS[j], k); col = base.map((v, i) => v * st.col[j][i]); }
+      ks.push(k); cols.push(col);
+    }
+    return { ks, cols, animating };
+  }
+  let baseCache = { ver: -1, dark: false, buf: new Float32Array(N * 3) };
+  function baseImage(dark) {
+    if (baseCache.ver === st.ver && baseCache.dark === dark && !st.anim.some(Boolean)) return baseCache.buf;
+    const e = effective(performance.now());
+    RL.compose(dark ? LIGHTS.map(() => 0) : e.ks, baseCache.buf, dark ? null : e.cols);
+    baseCache.ver = st.ver; baseCache.dark = dark;
+    return baseCache.buf;
+  }
+
+  /* =================================================================
+     STEP 1：灯りのオン・オフ
+  ================================================================= */
+  const c1 = document.getElementById("c1"), ctx1 = c1.getContext("2d"), img1 = ctx1.createImageData(W, H), out1 = new Float32Array(N * 3);
+  const lampList = document.getElementById("lampList");
+  lampList.innerHTML = LIGHTS.map((L, j) =>
+    '<div class="lamp" data-j="' + j + '">' +
+    '<span class="lno" style="background:' + LCSS[j] + '">' + L.no + "</span>" +
+    '<span class="lname">' + L.name + "<small>" + L.type + "・" + NOTE[j] + "</small></span>" +
+    '<button type="button" class="switch on" aria-pressed="true" aria-label="' + L.name + 'の点灯・消灯"></button>' +
+    '<div class="lslider"><input type="range" min="0" max="2" step="0.05" value="1" aria-label="' + L.name + 'の明るさの倍率" /><span class="kval">k = 1.00</span></div>' +
+    "</div>").join("");
+  const lampEls = Array.from(lampList.querySelectorAll(".lamp"));
+  function syncLamps() {
+    lampEls.forEach((el, j) => {
+      el.classList.toggle("off", !st.on[j]);
+      const sw = el.querySelector(".switch"); sw.classList.toggle("on", st.on[j]); sw.setAttribute("aria-pressed", st.on[j] ? "true" : "false");
+      el.querySelector("input").value = st.k[j];
+      el.querySelector(".kval").textContent = st.on[j] ? "k = " + f2(st.k[j]) : "k = 0（消灯）";
+    });
+  }
+  function setOn(j, on) {
+    if (on && !st.on[j]) st.anim[j] = performance.now();
+    if (!on) st.anim[j] = null;
+    st.on[j] = on;
+  }
+  function changed() { st.ver++; syncLamps(); kick1(); dirty5 = dirty6 = true; schedulePump(); document.querySelectorAll("[data-preset]").forEach((b) => b.classList.toggle("active", b.dataset.preset === presetName())); }
+  function presetName() {
+    if (st.col.some(Boolean)) return "";
+    const allOn = st.on.every(Boolean), ones = st.k.every((k) => k === 1);
+    if (allOn && ones) return "all";
+    if (st.on.every((o, j) => o === (j !== 2)) && st.k.every((k, j) => j === 2 || k === 1)) return "street";
+    if (st.on.every((o) => !o)) return "none";
+    if (st.on.every((o, j) => o === (j === 0 || j === 4)) && st.k[0] === 1 && st.k[4] === 1) return "warm";
+    if (allOn && st.k.every((k, j) => k === (j === 2 ? 2 : 1))) return "bright";
+    return "";
+  }
+  lampEls.forEach((el, j) => {
+    el.querySelector(".switch").addEventListener("click", () => { setOn(j, !st.on[j]); if (st.on[j] && st.k[j] === 0) st.k[j] = 1; changed(); });
+    el.querySelector("input").addEventListener("input", (e) => { st.k[j] = parseFloat(e.target.value); if (!st.on[j] && st.k[j] > 0) setOn(j, true); changed(); });
+  });
+  document.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => {
+    const p = b.dataset.preset;
+    for (let j = 0; j < NL; j++) {
+      let on = true, k = 1;
+      if (p === "street" && j === 2) on = false;
+      if (p === "none") on = false;
+      if (p === "warm") on = j === 0 || j === 4;
+      if (p === "bright" && j === 2) k = 2;
+      setOn(j, on); st.k[j] = k; st.col[j] = null;
+    }
+    syncCols();
+    changed();
+  }));
+  const colPick = document.getElementById("colPick"), colChips = document.getElementById("colChips");
+  colPick.innerHTML = LIGHTS.map((L, j) => '<option value="' + j + '"' + (j === 1 ? " selected" : "") + ">" + L.no + ". " + L.name + "</option>").join("");
+  colChips.innerHTML = COLS.map((c, i) => '<button type="button" class="swatch sm" data-col="' + i + '" style="background:' + c[2] + '" title="' + c[0] + '" aria-label="' + c[0] + '"></button>').join("");
+  function syncCols() {
+    const j = +colPick.value, cur = st.col[j];
+    colChips.querySelectorAll("[data-col]").forEach((b) => { const c = COLS[+b.dataset.col][1]; b.classList.toggle("active", (c === null && cur === null) || (c && cur && c.join() === cur.join())); });
+  }
+  function colNote(j, ci) {
+    const n = document.getElementById("colNote"), L = LIGHTS[j], c = COLS[ci];
+    if (!c[1]) { n.textContent = L.name + "の色を元に戻しました。"; return; }
+    let msg = L.name + "の光の赤・緑・青に、それぞれ " + c[1].join("・") + " 倍をかけています。照り返しや映り込みの色も一緒に変わります。";
+    if (L.kind === "sodium" && ci === 2) msg += "ただし街灯のオレンジの光には青がほとんど入っていないので、青白くしようとしても、あまり青くなりません（元の光にない色は作れません）。";
+    n.textContent = msg;
+  }
+  colPick.addEventListener("change", syncCols);
+  colChips.querySelectorAll("[data-col]").forEach((b) => b.addEventListener("click", () => {
+    const j = +colPick.value, ci = +b.dataset.col;
+    st.col[j] = COLS[ci][1]; if (!st.on[j]) setOn(j, true);
+    syncCols(); colNote(j, ci); changed();
+  }));
+  syncCols();
+  let anim1 = false;
+  function kick1() { if (!anim1) { anim1 = true; requestAnimationFrame(draw1); } }
+  function draw1() {
+    if (!S.PL) { anim1 = false; return; }
+    const e = effective(performance.now());
+    RL.compose(e.ks, out1, e.cols); RL.toImage(out1, img1); ctx1.putImageData(img1, 0, 0);
+    const exact = st.on.every(Boolean) && st.k.every((k) => k === 1) && !st.col.some(Boolean);
+    document.getElementById("tag1").textContent = exact ? "元の写真と同じ（全部 k = 1）" : e.animating ? "点灯中…" : "灯りを変えた表示";
+    if (pin1 >= 0) inspect1();
+    if (e.animating) requestAnimationFrame(draw1);
+    else { anim1 = false; baseCache.ver = -1; dirty5 = dirty6 = true; schedulePump(); }
+  }
+  let pin1 = -1;
+  c1.addEventListener("click", (e) => {
+    if (!S.PL) return;
+    const q = pxFromEvent(c1, e); pin1 = q.y * W + q.x;
+    const pin = document.getElementById("pin1"); pin.style.display = "block"; pin.style.left = (q.fx * 100) + "%"; pin.style.top = (q.fy * 100) + "%";
+    inspect1();
+  });
+  function inspect1() {
+    const p = pin1, i = p * 3, P = S.PL, e = effective(performance.now());
+    const pY = lum(P[i], P[i + 1], P[i + 2]), dY = lum(out1[i], out1[i + 1], out1[i + 2]);
+    const parts = [];
+    let fY = pY, bright = false;
+    for (let j = 0; j < NL; j++) {
+      const L = S.LX[j], lY = lum(L[i], L[i + 1], L[i + 2]);
+      if (lY < 0.0005) continue;
+      const k = e.ks[j];
+      parts.push({ j, lY, k });
+      if (k < 1) fY += (k - 1) * lY; else if (k > 1) bright = true;
+    }
+    fY = Math.max(0, fY);
+    const bytes = (r, g, b) => [r, g, b].map((v) => RL.to8(v)).join(", ");
+    let html = "<strong>この 1 点の計算</strong>（数字はリニア＝光の量。0 が真っ黒、1 が画面の上限）<br>";
+    html += "元の写真 P ＝ <span class='num'>" + f3(pY) + "</span>（画面の数字 R, G, B ＝ <span class='num'>" + bytes(P[i], P[i + 1], P[i + 2]) + "</span>）<br>";
+    if (!parts.length) html += "ここには、6 つの灯りの光がほとんど届いていません。灯りを消しても、この点はほぼ変わりません。";
+    else {
+      html += "ここに届いている光：" + parts.map((o) => "<span class='dot' style='background:" + LCSS[o.j] + "'></span> " + LIGHTS[o.j].name + " L ＝ <span class='num'>" + f3(o.lY) + "</span>（k ＝ " + f2(o.k) + "）").join("、");
+      const terms = parts.filter((o) => o.k < 1).map((o) => "(<span class='hl'>" + f2(o.k) + "</span> − 1) × " + f3(o.lY));
+      html += "<div class='formula'>D ＝ P ＋ Σ min(k − 1, 0) × L ＝ " + f3(pY) + (terms.length ? " ＋ " + terms.join(" ＋ ") : "") + " ＝ <span class='hl'>" + f3(fY) + "</span></div>";
+      if (bright) html += "k が 1 を超えた灯りは、このあと HDR に広げて足します（STEP 4）。";
+      if (parts.some((o) => o.k < 1 && LIGHTS[o.j].kind === "incandescent")) html += "白熱電球は暗くするほど赤みを増やしているので、色ごとの値は少し違います。";
+      if (parts.some((o) => st.col[o.j])) html += "色を変えた灯りは、赤・緑・青に別々の倍率をかけているので、この明るさの式とは少し違う値になります。";
+    }
+    html += "<br>表示 D ＝ <span class='num'>" + f3(dY) + "</span>（画面の数字 ＝ <span class='num'>" + bytes(out1[i], out1[i + 1], out1[i + 2]) + "</span>）";
+    if (S.PQ[i] >= 4095 || S.PQ[i + 1] >= 4095 || S.PQ[i + 2] >= 4095) html += "<br>※ この点は白飛び（画面の上限に張りついている）しているので、光を正確には分けられません。";
+    document.getElementById("inspect1").innerHTML = html;
+  }
+
+  /* =================================================================
+     STEP 2：引き算で光を取り出す
+  ================================================================= */
+  let j2 = 2, gain2 = 1, sumMode = false;
+  const pick2 = document.getElementById("pick2");
+  pick2.innerHTML = LIGHTS.map((L, j) => '<button type="button" class="seg-btn' + (j === j2 ? " active" : "") + '" data-j2="' + j + '"><span class="dot" style="background:' + LCSS[j] + '"></span> ' + L.no + ". " + L.name + "</button>").join("");
+  pick2.querySelectorAll("[data-j2]").forEach((b) => b.addEventListener("click", () => { j2 = +b.dataset.j2; sumMode = false; pick2.querySelectorAll("[data-j2]").forEach((x) => x.classList.toggle("active", x === b)); draw2(); }));
+  document.querySelectorAll("[data-gain]").forEach((b) => b.addEventListener("click", () => { gain2 = +b.dataset.gain; document.querySelectorAll("[data-gain]").forEach((x) => x.classList.toggle("active", x === b)); draw2(); }));
+  const ctx2a = ctxOf("c2a"), ctx2b = ctxOf("c2b"), ctx2c = ctxOf("c2c");
+  const img2a = ctx2a.createImageData(W, H), img2b = ctx2b.createImageData(W, H), img2c = ctx2c.createImageData(W, H);
+  let drawn2a = false;
+  function draw2() {
+    if (!S.PL) return;
+    if (!drawn2a) { ctx2a.putImageData(bytesFromQ(S.PQ, img2a), 0, 0); drawn2a = true; }
+    if (sumMode) {
+      ctx2b.putImageData(bytesFromQ(S.AQ, img2b), 0, 0);
+      const t = new Float32Array(N * 3);
+      for (let i = 0; i < N * 3; i++) { let v = S.DQ[S.AQ[i]]; for (let j = 0; j < NL; j++) v += S.LX[j][i]; t[i] = v; }
+      ctx2c.putImageData(RL.toImage(t, img2c), 0, 0);
+      document.getElementById("cap2b").textContent = "全部の灯りを消した写真（AI に別に頼んだもの）";
+      document.getElementById("cap2c").textContent = "全部消した写真 ＋ 6 枚の光";
+      return t;
+    }
+    ctx2b.putImageData(bytesFromQ(S.OFFQ[j2], img2b), 0, 0);
+    ctx2c.putImageData(RL.toImage(S.LX[j2], img2c, gain2), 0, 0);
+    document.getElementById("cap2b").textContent = "「" + LIGHTS[j2].name + "だけ消して」と頼んだ写真";
+    document.getElementById("cap2c").textContent = LIGHTS[j2].name + "の光（ライトレイヤー）" + (gain2 > 1 ? "・4 倍表示" : "");
+    return null;
+  }
+  ["c2a", "c2b", "c2c"].forEach((id) => {
+    const cv = document.getElementById(id);
+    const show = (e) => {
+      if (!S.PL) return;
+      const q = pxFromEvent(cv, e), i = (q.y * W + q.x) * 3, P = S.PL;
+      const pY = lum(P[i], P[i + 1], P[i + 2]);
+      if (sumMode) {
+        const aY = lum(S.DQ[S.AQ[i]], S.DQ[S.AQ[i + 1]], S.DQ[S.AQ[i + 2]]);
+        let lY = 0; for (let j = 0; j < NL; j++) lY += lum(S.LX[j][i], S.LX[j][i + 1], S.LX[j][i + 2]);
+        document.getElementById("readout2").innerHTML = "この点：全部消した写真 <span class='num'>" + f3(aY) + "</span> ＋ 6 枚の光の合計 <span class='num'>" + f3(lY) + "</span> ＝ <strong class='num'>" + f3(aY + lY) + "</strong>（元の写真は <span class='num'>" + f3(pY) + "</span>）";
+        return;
+      }
+      const o = S.OFFQ[j2], oY = lum(S.DQ[o[i]], S.DQ[o[i + 1]], S.DQ[o[i + 2]]), L = S.LX[j2], lY = lum(L[i], L[i + 1], L[i + 2]);
+      document.getElementById("readout2").innerHTML = "この点：元の写真 <span class='num'>" + f3(pY) + "</span> − " + LIGHTS[j2].name + "を消した写真 <span class='num'>" + f3(oY) + "</span> ＝ <strong>" + LIGHTS[j2].name + "の光 <span class='num'>" + f3(lY) + "</span></strong>" + (lY < 0.0005 ? "（この灯りの光は、ここには届いていません）" : "");
+    };
+    cv.addEventListener("pointermove", show); cv.addEventListener("pointerdown", show);
+  });
+  document.getElementById("sumCheck").addEventListener("click", () => {
+    if (!S.PL) return;
+    sumMode = true; pick2.querySelectorAll("[data-j2]").forEach((x) => x.classList.remove("active"));
+    const t = draw2();
+    let same = 0, sumErr = 0, maxErr = 0, big = 0;
+    for (let i = 0; i < N * 3; i++) {
+      const a = RL.to8(t[i]), b = Math.round(S.PQ[i] * 255 / 4095), d = Math.abs(a - b);
+      if (d === 0) same++; sumErr += d; if (d > maxErr) maxErr = d; if (d > 3) big++;
+    }
+    document.getElementById("sumMsg").innerHTML = "元の写真と比べると、<strong>" + (same / (N * 3) * 100).toFixed(1) + "%</strong> の値がぴったり一致（ずれの平均 " + (sumErr / (N * 3)).toFixed(2) + "/255）。4 段階以上ずれたのは " + big + " か所だけで、どれも白飛びした電球のすぐそばです。";
+  });
+
+  /* =================================================================
+     STEP 3：AI のクセを掃除する
+  ================================================================= */
+  const R3 = { x0: 6, x1: 186, y0: 6, y1: 354 };   // 明るさ・ずれを比べる範囲（街灯の光が届かない所）
+  let ai = null, fix3 = { align: false, gain: false, noise: false }, view3 = "diff";
+  function sampleB(src, x, y, c) {
+    if (x < 0) x = 0; if (y < 0) y = 0; if (x > W - 1.001) x = W - 1.001; if (y > H - 1.001) y = H - 1.001;
+    const xi = x | 0, yi = y | 0, fx = x - xi, fy = y - yi, p = (yi * W + xi) * 3 + c;
+    return src[p] * (1 - fx) * (1 - fy) + src[p + 3] * fx * (1 - fy) + src[p + W * 3] * (1 - fx) * fy + src[p + W * 3 + 3] * fx * fy;
+  }
+  function cubW(t) { // Catmull-Rom の重み（4 点）
+    const t2 = t * t, t3 = t2 * t;
+    return [-0.5 * t3 + t2 - 0.5 * t, 1.5 * t3 - 2.5 * t2 + 1, -1.5 * t3 + 2 * t2 + 0.5 * t, 0.5 * t3 - 0.5 * t2];
+  }
+  function shiftImg(src, sx, sy) {   // 中身を右へ sx・下へ sy 動かす（3 次補間）
+    const out = new Float32Array(N * 3);
+    const ix = Math.floor(-sx), fx = -sx - ix, iy = Math.floor(-sy), fy = -sy - iy, wx = cubW(fx), wy = cubW(fy);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      for (let c = 0; c < 3; c++) {
+        let v = 0;
+        for (let m = 0; m < 4; m++) {
+          const yy = Math.min(H - 1, Math.max(0, y + iy - 1 + m)); let r = 0;
+          for (let n = 0; n < 4; n++) { const xx = Math.min(W - 1, Math.max(0, x + ix - 1 + n)); r += src[(yy * W + xx) * 3 + c] * wx[n]; }
+          v += r * wy[m];
+        }
+        out[(y * W + x) * 3 + c] = v < 0 ? 0 : v;
+      }
+    }
+    return out;
+  }
+  function blurLum(src3) { // 明るさだけを取り出して、少しぼかす（ずれ探し用）
+    const a = new Float32Array(N), b = new Float32Array(N);
+    for (let p = 0; p < N; p++) b[p] = (src3[p * 3] + src3[p * 3 + 1] + src3[p * 3 + 2]) / 3;
+    const nine = new Float32Array(9);   // 3×3 の中央値で、点々を先に消しておく
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      let n = 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) nine[n++] = b[Math.min(H - 1, Math.max(0, y + dy)) * W + Math.min(W - 1, Math.max(0, x + dx))];
+      nine.sort(); a[y * W + x] = nine[4];
+    }
+    const k = [0.0545, 0.2442, 0.4026, 0.2442, 0.0545];
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let v = 0; for (let d = -2; d <= 2; d++) v += a[y * W + Math.min(W - 1, Math.max(0, x + d))] * k[d + 2]; b[y * W + x] = v; }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let v = 0; for (let d = -2; d <= 2; d++) v += b[Math.min(H - 1, Math.max(0, y + d)) * W + x] * k[d + 2]; a[y * W + x] = v; }
+    return a;
+  }
+  function sample1(a, x, y) {
+    if (x < 0) x = 0; if (y < 0) y = 0; if (x > W - 1.001) x = W - 1.001; if (y > H - 1.001) y = H - 1.001;
+    const xi = x | 0, yi = y | 0, fx = x - xi, fy = y - yi, p = yi * W + xi;
+    return a[p] * (1 - fx) * (1 - fy) + a[p + 1] * fx * (1 - fy) + a[p + W] * (1 - fx) * fy + a[p + W + 1] * fx * fy;
+  }
+  function initAI() {
+    if (ai) return ai;
+    const j = 2, sum = S.SUM, Lj = S.LAY[j + 1];
+    const P8 = new Uint8ClampedArray(N * 3), PLa = new Float32Array(N * 3), offE = new Float32Array(N * 3);
+    for (let i = 0; i < N * 3; i++) { P8[i] = RL.to8(sum[i]); PLa[i] = RL.DEC[P8[i]]; offE[i] = RL.enc(clamp01(sum[i] - Lj[i])); }
+    // クセ①：右へ 0.6、上へ 0.4 画素ずれる
+    const sh = shiftImg(offE, 0.6, -0.4);
+    // クセ②：全体が 4〜5% 暗くなる
+    const G = [0.955, 0.958, 0.963];
+    const rawL = new Float32Array(N * 3);
+    for (let i = 0; i < N * 3; i++) rawL[i] = RL.dec(sh[i]) * G[i % 3];
+    // クセ③：細かい所の描き直しで、点々が散る
+    RL.setSeed(777);
+    for (let n = 0; n < 90; n++) {
+      const cx = 8 + RL.rnd() * (W - 16), cy = 8 + RL.rnd() * (H - 16), r = 0.9 + RL.rnd() * 1.8, s = RL.rnd() < 0.75 ? -1 : 1, a = 0.02 + RL.rnd() * 0.07;
+      const tint = [0.7 + 0.3 * RL.rnd(), 0.7 + 0.3 * RL.rnd(), 0.7 + 0.3 * RL.rnd()];
+      for (let y = Math.floor(cy - r - 1); y <= cy + r + 1; y++) for (let x = Math.floor(cx - r - 1); x <= cx + r + 1; x++) {
+        const d = Math.hypot(x - cx, y - cy), w = Math.max(0, 1 - d / (r + 0.5)); if (w <= 0) continue;
+        const p = (y * W + x) * 3;
+        for (let c = 0; c < 3; c++) rawL[p + c] = Math.max(0, rawL[p + c] + s * a * w * tint[c]);
+      }
+    }
+    const OFF8 = new Uint8ClampedArray(N * 3), OFFL = new Float32Array(N * 3), OFFE = new Float32Array(N * 3);
+    for (let i = 0; i < N * 3; i++) { OFF8[i] = RL.to8(rawL[i]); OFFL[i] = RL.DEC[OFF8[i]]; OFFE[i] = OFF8[i] / 255; }
+    // ずれを探す（両方を少しぼかし、0.05 画素きざみの総当たりで、形の重なり具合＝正規化相互相関が最大の所。本番は phase_cross_correlation で 1/50 画素まで）
+    const P8E = new Float32Array(N * 3); for (let i = 0; i < N * 3; i++) P8E[i] = P8[i] / 255;
+    const PB = blurLum(P8E), OB = blurLum(OFFE);
+    const pv = []; let mp = 0;
+    for (let y = R3.y0 + 4; y < R3.y1 - 4; y += 2) for (let x = R3.x0 + 4; x < R3.x1 - 4; x += 2) { const v = PB[y * W + x]; pv.push(v); mp += v; }
+    mp /= pv.length;
+    function ncc(dx, dy) {
+      const ov = []; let mo = 0;
+      for (let y = R3.y0 + 4; y < R3.y1 - 4; y += 2) for (let x = R3.x0 + 4; x < R3.x1 - 4; x += 2) { const v = sample1(OB, x - dx, y - dy); ov.push(v); mo += v; }
+      mo /= ov.length;
+      let sab = 0, saa = 0, sbb = 0;
+      for (let k = 0; k < pv.length; k++) { const a = pv[k] - mp, b2 = ov[k] - mo; sab += a * b2; saa += a * a; sbb += b2 * b2; }
+      return sab / Math.sqrt(saa * sbb);
+    }
+    let best = -1e18, bdx = 0, bdy = 0;
+    for (let iy = -20; iy <= 20; iy++) for (let ix = -20; ix <= 20; ix++) { const v = ncc(ix * 0.05, iy * 0.05); if (v > best) { best = v; bdx = ix * 0.05; bdy = iy * 0.05; } }
+    const cx0 = bdx, cy0 = bdy;   // 見つけた所のまわりを 0.01 画素きざみで探し直す
+    for (let iy = -5; iy <= 5; iy++) for (let ix = -5; ix <= 5; ix++) { const dx = cx0 + ix * 0.01, dy = cy0 + iy * 0.01, v = ncc(dx, dy); if (v > best) { best = v; bdx = dx; bdy = dy; } }
+    const alE = shiftImg(OFFE, bdx, bdy), alL = new Float32Array(N * 3);
+    for (let i = 0; i < N * 3; i++) alL[i] = RL.dec(alE[i]);
+    // 明るさの比（光が届かない範囲で、画素ごとの比の中央値）
+    const gain = [0, 0, 0];
+    for (let c = 0; c < 3; c++) {
+      const rs = [];
+      for (let y = R3.y0; y < R3.y1; y++) for (let x = R3.x0; x < R3.x1; x++) { const i = (y * W + x) * 3 + c; if (PLa[i] > 0.01 && alL[i] > 0.005) rs.push(PLa[i] / alL[i]); }
+      rs.sort((a, b) => a - b); gain[c] = rs[rs.length >> 1];
+    }
+    ai = { P8, PLa, OFF8, OFFL, alL, shift: [-bdx, -bdy], gain };
+    return ai;
+  }
+  function diff3() {
+    const a = ai, base = fix3.align ? a.alL : a.OFFL, g = fix3.gain ? a.gain : [1, 1, 1];
+    const d = new Float32Array(N * 3);
+    for (let i = 0; i < N * 3; i++) { const v = a.PLa[i] - base[i] * g[i % 3]; d[i] = v > 0 ? v : 0; }
+    let removed = 0;
+    if (fix3.noise) {
+      const lm = new Float32Array(N), lab = new Int32Array(N);
+      for (let p = 0; p < N; p++) lm[p] = lum(d[p * 3], d[p * 3 + 1], d[p * 3 + 2]);
+      const energy = [0], stack = [];
+      let nl = 0;
+      for (let p0 = 0; p0 < N; p0++) {
+        if (lab[p0] || lm[p0] <= 0.008) continue;
+        nl++; let en = 0; lab[p0] = nl; stack.push(p0);
+        while (stack.length) {
+          const p = stack.pop(); en += lm[p]; const x = p % W;
+          const nb = [x > 0 ? p - 1 : -1, x < W - 1 ? p + 1 : -1, p - W, p + W];
+          for (const q of nb) if (q >= 0 && q < N && !lab[q] && lm[q] > 0.008) { lab[q] = nl; stack.push(q); }
+        }
+        energy.push(en);
+      }
+      let mx = 0; for (let k = 1; k < energy.length; k++) mx = Math.max(mx, energy[k]);
+      const drop = energy.map((e, k) => k > 0 && e < mx * 0.02);
+      for (let k = 1; k < energy.length; k++) if (drop[k]) removed++;
+      for (let p = 0; p < N; p++) if (drop[lab[p]]) { d[p * 3] = d[p * 3 + 1] = d[p * 3 + 2] = 0; }
+    }
+    return { d, removed };
+  }
+  const ctx3 = ctxOf("c3"), img3 = ctx3.createImageData(W, H);
+  function draw3() {
+    if (!S.PL) return;
+    initAI();
+    const r = diff3();
+    if (view3 === "diff") {
+      RL.toImage(r.d, img3, 3); ctx3.putImageData(img3, 0, 0);
+      if (fix3.gain || !fix3.align) { ctx3.save(); ctx3.setLineDash([5, 4]); ctx3.strokeStyle = "rgba(253,230,138,0.85)"; ctx3.lineWidth = 1.2; ctx3.strokeRect(R3.x0 + 0.5, R3.y0 + 0.5, R3.x1 - R3.x0, R3.y1 - R3.y0); ctx3.restore(); }
+    } else {
+      const dd = img3.data; for (let p = 0; p < N; p++) { dd[p * 4] = ai.OFF8[p * 3]; dd[p * 4 + 1] = ai.OFF8[p * 3 + 1]; dd[p * 4 + 2] = ai.OFF8[p * 3 + 2]; dd[p * 4 + 3] = 255; }
+      ctx3.putImageData(img3, 0, 0);
+    }
+    const nOn = (fix3.align ? 1 : 0) + (fix3.gain ? 1 : 0) + (fix3.noise ? 1 : 0);
+    document.getElementById("tag3").textContent = view3 === "ai" ? "AI が描いた写真（クセ入り）" : nOn === 0 ? "掃除前" : nOn === 3 ? "掃除が全部済んだ" : "掃除 " + nOn + " / 3";
+    // ゴミの割合：本当の街灯の光（STEP 2 のもの）との差
+    const T = S.LX[2]; let err = 0, tot = 0;
+    for (let i = 0; i < N * 3; i++) { err += Math.abs(r.d[i] - T[i]); tot += T[i]; }
+    const g = err / tot * 100;
+    document.getElementById("garbageVal").textContent = g.toFixed(0) + "%";
+    const fill = document.getElementById("garbageFill"); fill.style.width = Math.min(100, g) + "%";
+    fill.style.background = g > 30 ? "#e11d48" : g > 12 ? "#f59e0b" : "#10b981";
+    document.getElementById("s3shift").innerHTML = fix3.align ? "右 " + ai.shift[0].toFixed(2) + "・上 " + (-ai.shift[1]).toFixed(2) + "<small>画素</small>" : "<small>（未実行）</small>";
+    document.getElementById("s3gain").innerHTML = fix3.gain ? ((ai.gain[0] + ai.gain[1] + ai.gain[2]) / 3).toFixed(3) + "<small>倍</small>" : "<small>（未実行）</small>";
+    document.getElementById("s3noise").innerHTML = fix3.noise ? r.removed + "<small>個</small>" : "<small>（未実行）</small>";
+  }
+  document.querySelectorAll("[data-fix]").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.fix; fix3[k] = !fix3[k]; b.classList.toggle("on", fix3[k]); b.querySelector(".box").textContent = fix3[k] ? "✓" : ({ align: "1", gain: "2", noise: "3" })[k];
+    draw3();
+  }));
+  document.querySelectorAll("[data-view3]").forEach((b) => b.addEventListener("click", () => { view3 = b.dataset.view3; document.querySelectorAll("[data-view3]").forEach((x) => x.classList.toggle("active", x === b)); draw3(); }));
+
+  /* =================================================================
+     STEP 4：路面の 1 列のグラフ
+  ================================================================= */
+  const NP = 240, PX = [], PA = [], PL1 = [], PL2 = [];
+  const C_A = [0.86, 0.95, 1.12], C_1 = [0.95, 0.6, 0.28], C_2 = [0.7, 0.86, 1.0];
+  for (let n = 0; n < NP; n++) {
+    const x = n / (NP - 1); PX.push(x);
+    const a = 0.2 + 0.02 * Math.sin(x * 9), g1 = 0.8 * Math.exp(-Math.pow((x - 0.38) / 0.15, 2)), g2 = 0.68 * Math.exp(-Math.pow((x - 0.62) / 0.14, 2));
+    PA.push(C_A.map((c) => a * c)); PL1.push(C_1.map((c) => g1 * c)); PL2.push(C_2.map((c) => g2 * c));
+  }
+  let m4 = "post";
+  const k4a = document.getElementById("k4a"), k4b = document.getElementById("k4b");
+  function calc4(m, ka, kb) {
+    const res = [], truth = [], photo = [];
+    for (let n = 0; n < NP; n++) {
+      const r = [0, 0, 0], t = [0, 0, 0], ph = [0, 0, 0];
+      for (let c = 0; c < 3; c++) {
+        const A = PA[n][c], l1 = PL1[n][c], l2 = PL2[n][c], P = A + l1 + l2, O1 = A + l2, O2 = A + l1;
+        ph[c] = P; t[c] = A + ka * l1 + kb * l2;
+        let D;
+        if (m === "post") {
+          D = Math.max(0, P + Math.min(ka - 1, 0) * (P - O1) + Math.min(kb - 1, 0) * (P - O2));
+          if (ka > 1 || kb > 1) D = RL.toD(RL.toH(D) + Math.max(ka - 1, 0) * (P - O1) + Math.max(kb - 1, 0) * (P - O2));
+        } else if (m === "linear") {
+          D = clamp01(P + (ka - 1) * (P - O1) + (kb - 1) * (P - O2));
+        } else if (m === "srgb") {
+          const e = RL.enc, Ps = e(P);
+          D = RL.dec(clamp01(Ps + (ka - 1) * (Ps - e(O1)) + (kb - 1) * (Ps - e(O2))));
+        } else {
+          const h = RL.toH, Hp = h(P);
+          D = RL.toD(Math.max(0, Hp + (ka - 1) * (Hp - h(O1)) + (kb - 1) * (Hp - h(O2))));
+        }
+        r[c] = Math.min(1, D);
+      }
+      res.push(r); truth.push(t); photo.push(ph);
+    }
+    return { res, truth, photo };
+  }
+  const chart = document.getElementById("chart4"), tip4 = document.getElementById("tip4");
+  const CL = 60, CR = 884, CT = 18, CB = 282, YMAX = 1.4;
+  const sx = (x) => CL + x * (CR - CL), sy = (v) => CB - Math.min(v, YMAX) / YMAX * (CB - CT);
+  let last4 = null;
+  function drawChart() {
+    const ka = parseFloat(k4a.value), kb = parseFloat(k4b.value);
+    document.getElementById("k4av").textContent = f2(ka); document.getElementById("k4bv").textContent = f2(kb);
+    const r = calc4(m4, ka, kb); last4 = r;
+    const Y = (rgb) => lum(rgb[0], rgb[1], rgb[2]);
+    const path = (arr) => arr.map((v, n) => (n ? "L" : "M") + sx(PX[n]).toFixed(1) + " " + sy(Y(v)).toFixed(1)).join(" ");
+    let s = "";
+    // 目盛り（ヘアライン）
+    [0, 0.5, 1.0].forEach((v) => { s += '<line x1="' + CL + '" x2="' + CR + '" y1="' + sy(v) + '" y2="' + sy(v) + '" style="stroke:var(--viz-grid)" stroke-width="1" />'; s += '<text x="' + (CL - 8) + '" y="' + (sy(v) + 4) + '" text-anchor="end" font-size="12" style="fill:var(--ink-muted)">' + v.toFixed(1) + "</text>"; });
+    s += '<line x1="' + CL + '" x2="' + CR + '" y1="' + sy(1) + '" y2="' + sy(1) + '" style="stroke:var(--ink-muted)" stroke-width="1" />';
+    s += '<text x="' + (CR - 4) + '" y="' + (sy(1) - 6) + '" text-anchor="end" font-size="12" font-weight="700" style="fill:var(--ink-muted)">画面の上限 1.0（これより上は真っ白）</text>';
+    s += '<rect x="' + sx(0.45) + '" y="' + CT + '" width="' + (sx(0.55) - sx(0.45)) + '" height="' + (CB - CT) + '" style="fill:var(--ink-muted)" opacity="0.07" />';
+    s += '<text x="' + sx(0.5) + '" y="' + (CT + 14) + '" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--ink-muted)">2 つの光が重なる所</text>';
+    s += '<text x="' + sx(0.38) + '" y="' + (CB + 18) + '" text-anchor="middle" font-size="12" style="fill:var(--ink-muted)">街灯の下</text>';
+    s += '<text x="' + sx(0.64) + '" y="' + (CB + 18) + '" text-anchor="middle" font-size="12" style="fill:var(--ink-muted)">自販機の前</text>';
+    s += '<text x="' + CL + '" y="' + (CB + 36) + '" font-size="12" style="fill:var(--ink-muted)">路面の位置（左 → 右）</text>';
+    s += '<text x="14" y="' + ((CT + CB) / 2) + '" font-size="12" style="fill:var(--ink-muted)" transform="rotate(-90 14 ' + ((CT + CB) / 2) + ')" text-anchor="middle">明るさ（リニア）</text>';
+    s += '<line x1="' + CL + '" x2="' + CR + '" y1="' + CB + '" y2="' + CB + '" style="stroke:var(--viz-grid)" stroke-width="1" />';
+    s += '<path d="' + path(r.photo) + '" fill="none" style="stroke:var(--viz-photo)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />';
+    s += '<path d="' + path(r.truth) + '" fill="none" style="stroke:var(--viz-ideal)" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round" stroke-linecap="round" />';
+    s += '<path d="' + path(r.res) + '" fill="none" style="stroke:var(--viz-result)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />';
+    s += '<line id="xh4" x1="0" x2="0" y1="' + CT + '" y2="' + CB + '" style="stroke:var(--ink-muted)" stroke-width="1" visibility="hidden" />';
+    s += '<rect x="' + CL + '" y="' + CT + '" width="' + (CR - CL) + '" height="' + (CB - CT) + '" fill="transparent" id="hit4" />';
+    chart.innerHTML = s;
+    drawStrip("strip4r", r.res); drawStrip("strip4i", r.truth.map((v) => v.map((c) => Math.min(1, c))));
+    verdict4(r, ka, kb);
+    const hit = document.getElementById("hit4"), xh = document.getElementById("xh4");
+    hit.addEventListener("pointermove", (e) => {
+      const b = chart.getBoundingClientRect(), vx = (e.clientX - b.left) / b.width * 900, x = clamp01((vx - CL) / (CR - CL)), n = Math.round(x * (NP - 1));
+      xh.setAttribute("x1", sx(PX[n])); xh.setAttribute("x2", sx(PX[n])); xh.setAttribute("visibility", "visible");
+      tip4.style.display = "block";
+      tip4.innerHTML = "元の写真 <b class='num'>" + f3(Y(last4.photo[n])) + "</b><br>本来の光の量 <b class='num'>" + f3(Y(last4.truth[n])) + "</b><br>計算した結果 <b class='num'>" + f3(Y(last4.res[n])) + "</b>";
+      const wrap = document.getElementById("chartWrap").getBoundingClientRect();
+      let lx = e.clientX - wrap.left + 14; if (lx > wrap.width - 170) lx = e.clientX - wrap.left - 170;
+      tip4.style.left = lx + "px"; tip4.style.top = (e.clientY - wrap.top - 20) + "px";
+    });
+    hit.addEventListener("pointerleave", () => { tip4.style.display = "none"; xh.setAttribute("visibility", "hidden"); });
+  }
+  window.__rlChart = drawChart;
+  function drawStrip(id, arr) {
+    const cv = document.getElementById(id), g = cv.getContext("2d"), w = cv.width, h = cv.height, im = g.createImageData(w, h);
+    for (let x = 0; x < w; x++) {
+      const v = arr[Math.round(x / (w - 1) * (NP - 1))];
+      for (let y = 0; y < h; y++) { const p = (y * w + x) * 4; im.data[p] = RL.to8(v[0]); im.data[p + 1] = RL.to8(v[1]); im.data[p + 2] = RL.to8(v[2]); im.data[p + 3] = 255; }
+    }
+    g.putImageData(im, 0, 0);
+  }
+  function verdict4(r, ka, kb) {
+    const Y = (v) => lum(v[0], v[1], v[2]);
+    let maxE = 0, atX = 0, flat = 0, zero = 0;
+    for (let n = 0; n < NP; n++) {
+      const t = Math.min(1, Y(r.truth[n])), d = Y(r.res[n]), e = Math.abs(d - t);
+      if (e > maxE) { maxE = e; atX = PX[n]; }
+      if (r.res[n][0] >= 0.999 || r.res[n][1] >= 0.999 || r.res[n][2] >= 0.999) flat++;   // どれかの色が上限に張りついた
+      if (d <= 0.002 && t > 0.05) zero++;
+    }
+    const bright = ka > 1 || kb > 1, el = document.getElementById("verdict4");
+    const where = atX > 0.43 && atX < 0.57 ? "2 つの光が重なる所" : atX < 0.45 ? "街灯の下" : "自販機の前";
+    let cls = "ok", msg = "";
+    if (m4 === "post") {
+      if (bright) { cls = "ok"; msg = "<strong>なめらかに頭打ち。</strong>明るくした光は HDR で足してから戻すので、上限 1.0 の手前でなだらかに止まり、真っ白に張りつきません（上限に張りついた幅 " + (flat / NP * 100).toFixed(0) + "%）。本来の量（点線）は上限を超えますが、画面に出せるのは 1.0 までです。"; }
+      else { cls = "ok"; msg = "<strong>答えとぴったり重なります。</strong>最大のずれは " + maxE.toFixed(3) + "。リニアの数字なら、光は素直に足し引きできます。2 つの光が重なる所も正しく暗くなります。"; }
+    } else if (m4 === "linear") {
+      if (bright && flat > 2) { cls = "bad"; msg = "<strong>白飛び。</strong>そのまま足すと上限 1.0 を超えた分が切り捨てられ、" + (flat / NP * 100).toFixed(0) + "% の幅が平らな真っ白になります。明るさの差（グラデーション）が消えます。"; }
+      else if (bright) { cls = "warn"; msg = "まだ上限に届いていないので、そのまま足しても大丈夫です。倍率をもっと上げると、上限に張りついて真っ白になります。"; }
+      else { cls = "ok"; msg = "<strong>暗くするだけなら、これで正解です。</strong>投稿のやり方と同じ計算になります（最大のずれ " + maxE.toFixed(3) + "）。"; }
+    } else if (m4 === "srgb") {
+      if (maxE < 0.01) { cls = "warn"; msg = "倍率が 1 に近いので、まだずれは小さく見えます（最大 " + maxE.toFixed(3) + "）。倍率を 0 や 0.5 にしてみてください。"; }
+      else { cls = "bad"; msg = "<strong>答えとずれます。</strong>" + where + "で最大 " + maxE.toFixed(3) + " ずれました。sRGB の数字は目盛りが曲がっているので、引き算すると、重なった所に消したはずの光が残ったり、半分にしたつもりが暗くなりすぎたりします。"; }
+    } else {
+      if (zero > 2) { cls = "bad"; msg = "<strong>黒つぶれ（投稿が書いていた落とし穴）。</strong>HDR に広げると、明るい所の数字が大きくふくらみます。2 つの光の差をそれぞれ大きく測ったまま両方引くので、重なった所で引きすぎて 0（真っ黒）になりました（" + (zero / NP * 100).toFixed(0) + "% の幅）。"; }
+      else if (maxE > 0.02) { cls = "warn"; msg = "<strong>重なった所でずれます。</strong>" + where + "で最大 " + maxE.toFixed(3) + "。倍率を 0 に近づけると、真っ黒につぶれます。"; }
+      else { cls = "warn"; msg = "この倍率ではまだ目立ちません。2 つとも倍率を 0 に近づけてみてください。"; }
+    }
+    el.className = "verdict " + cls; el.innerHTML = msg;
+  }
+  document.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => { m4 = b.dataset.m; document.querySelectorAll("[data-m]").forEach((x) => x.classList.toggle("active", x === b)); drawChart(); }));
+  k4a.addEventListener("input", drawChart); k4b.addEventListener("input", drawChart);
+  drawChart();
+
+  /* =================================================================
+     STEP 5：光の玉
+  ================================================================= */
+  const c5 = document.getElementById("c5"), ctx5 = c5.getContext("2d"), img5 = ctx5.createImageData(W, H), out5 = new Float32Array(N * 3);
+  const ORB_COLORS = [["暖かい白", [1.0, 0.78, 0.5], "#ffd9a0"], ["青白", [0.62, 0.8, 1.0], "#bcd6ff"], ["ピンク", [1.0, 0.42, 0.72], "#ff9bd2"], ["みどり", [0.45, 1.0, 0.6], "#9dffb6"]];
+  let orbCol = 0, orbI = 3, orbH = 0.6, orb = null, orbBase = -1, view5 = "photo", opt5 = { shadow: true, spec: true, dark: false }, dirty5 = true;
+  document.getElementById("orbColors").innerHTML = ORB_COLORS.map((c, i) => '<button type="button" class="swatch' + (i === orbCol ? " active" : "") + '" data-oc="' + i + '" style="background:' + c[2] + '" title="' + c[0] + '" aria-label="' + c[0] + '"></button>').join("");
+  document.querySelectorAll("[data-oc]").forEach((b) => b.addEventListener("click", () => { orbCol = +b.dataset.oc; document.querySelectorAll("[data-oc]").forEach((x) => x.classList.toggle("active", x === b)); dirty5 = true; schedulePump(true); }));
+  document.getElementById("orbI").addEventListener("input", (e) => { orbI = +e.target.value; document.getElementById("orbIv").textContent = orbI.toFixed(1); dirty5 = true; schedulePump(true); });
+  document.getElementById("orbH").addEventListener("input", (e) => { orbH = +e.target.value; document.getElementById("orbHv").textContent = orbH.toFixed(1) + " m"; if (orbBase >= 0) placeOrb(orbBase); dirty5 = true; schedulePump(true); });
+  document.querySelectorAll("[data-orb]").forEach((b) => b.addEventListener("click", () => { const k = b.dataset.orb; opt5[k] = !opt5[k]; b.classList.toggle("on", opt5[k]); b.querySelector(".box").textContent = opt5[k] ? "✓" : ""; dirty5 = true; schedulePump(true); }));
+  document.querySelectorAll("[data-view5]").forEach((b) => b.addEventListener("click", () => { view5 = b.dataset.view5; document.querySelectorAll("[data-view5]").forEach((x) => x.classList.toggle("active", x === b)); dirty5 = true; schedulePump(true); }));
+  function posOf(p) { const z = S.Z[p], x = p % W, y = (p / W) | 0; return [((x + 0.5 - CX) / F) * z, CAMY - ((y + 0.5 - CY) / F) * z, z]; }
+  function placeOrb(p) {
+    if (S.Z[p] >= 399) return false;
+    orbBase = p;
+    const X = posOf(p), n = [S.NRM[p * 3], S.NRM[p * 3 + 1], S.NRM[p * 3 + 2]];
+    orb = [X[0] + n[0] * orbH, X[1] + n[1] * orbH, Math.max(1.6, X[2] + n[2] * orbH)];
+    const surf = n[1] > 0.5 ? (S.WET[p] > 0.8 ? "水たまり" : "濡れた路面") : n[2] < -0.5 ? "こちら向きの面" : n[0] > 0.5 ? "左の建物の壁（右向き）" : n[0] < -0.5 ? "右の建物の壁（左向き）" : "下向きの面";
+    document.getElementById("note5").innerHTML = "<strong>玉の位置</strong>（カメラから）：横 <span class='num'>" + orb[0].toFixed(1) + "</span> m・高さ <span class='num'>" + orb[1].toFixed(1) + "</span> m・奥 <span class='num'>" + orb[2].toFixed(1) + "</span> m<br>クリックした点：カメラから <span class='num'>" + X[2].toFixed(1) + "</span> m 先の<strong>" + surf + "</strong>（そこから面の向きへ " + orbH.toFixed(1) + " m 浮かせて置きました）";
+    return true;
+  }
+  function addOrb(out) {
+    if (!orb) return;
+    const O = orb, c = ORB_COLORS[orbCol][1], I = orbI, Z = S.Z, NR = S.NRM, AL = S.ALB, WT = S.WET;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const p = y * W + x, z = Z[p]; if (z >= 399) continue;
+      const X0 = ((x + 0.5 - CX) / F) * z, Y0 = CAMY - ((y + 0.5 - CY) / F) * z;
+      let lx = O[0] - X0, ly = O[1] - Y0, lz = O[2] - z; const d2 = lx * lx + ly * ly + lz * lz; if (d2 > 260) continue;
+      const d = Math.sqrt(d2); lx /= d; ly /= d; lz /= d;
+      const nx = NR[p * 3], ny = NR[p * 3 + 1], nz = NR[p * 3 + 2], nl = nx * lx + ny * ly + nz * lz; if (nl <= 0) continue;
+      const rad = I / (d2 + 0.04);
+      if (rad * nl < 2e-4) continue;
+      if (opt5.shadow) {
+        let hit = false;
+        const sx0 = X0 + nx * 0.03, sy0 = Y0 + ny * 0.03, sz0 = z + nz * 0.03;
+        for (let s = 1; s <= 18; s++) {
+          const t = s / 19, qx = sx0 + (O[0] - sx0) * t, qy = sy0 + (O[1] - sy0) * t, qz = sz0 + (O[2] - sz0) * t;
+          if (qz < 0.3) break;
+          const u = Math.round(CX + F * qx / qz - 0.5), v = Math.round(CY - F * (qy - CAMY) / qz - 0.5);
+          if (u < 0 || v < 0 || u >= W || v >= H) continue;
+          const zb = Z[v * W + u];
+          if (zb < qz - 0.06 && zb > qz - 1.5) { hit = true; break; }
+        }
+        if (hit) continue;
+      }
+      const i = p * 3, dif = rad * nl;
+      out[i] += AL[i] * c[0] * dif; out[i + 1] += AL[i + 1] * c[1] * dif; out[i + 2] += AL[i + 2] * c[2] * dif;
+      const wet = WT[p];
+      if (opt5.spec && wet > 0 && ny > 0.9) {
+        let vx = -X0, vy = CAMY - Y0, vz = -z; const vn = Math.hypot(vx, vy, vz); vx /= vn; vy /= vn; vz /= vn;
+        let hx = lx + vx, hy = ly + vy, hz = lz + vz; const hn = Math.hypot(hx, hy, hz); hx /= hn; hy /= hn; hz /= hn;
+        const ax = 0.05, az = 0.3, q = hx * hx / (ax * ax) + hz * hz / (az * az) + hy * hy;
+        const D = 1 / (Math.PI * ax * az * q * q), vh = vx * hx + vy * hy + vz * hz, Fr = 0.02 + 0.98 * Math.pow(1 - Math.max(0, vh), 5);
+        const s = D * Fr * rad * wet / (4 * Math.max(0.03, vy)) * 0.5;
+        out[i] += c[0] * s; out[i + 1] += c[1] * s; out[i + 2] += c[2] * s;
+      }
+    }
+    // 玉そのもの（光る球とにじみ）
+    const u = CX + F * O[0] / O[2], v = CY - F * (O[1] - CAMY) / O[2];
+    const ui = Math.round(u), vi = Math.round(v);
+    const hidden = ui >= 0 && vi >= 0 && ui < W && vi < H && Z[vi * W + ui] < O[2] - 0.15;
+    if (hidden) return;
+    const rc = F * 0.07 / O[2], R = Math.min(160, F * 1.4 / O[2]);
+    for (let y = Math.max(0, Math.floor(v - R)); y < Math.min(H, v + R); y++) for (let x = Math.max(0, Math.floor(u - R)); x < Math.min(W, u + R); x++) {
+      const r = Math.hypot(x + 0.5 - u, y + 0.5 - v); if (r > R) continue;
+      const p = (y * W + x) * 3, behind = Z[y * W + x] < O[2] - 0.15;
+      const core = r < rc ? 1.8 : r < rc + 1 ? 1.8 * (rc + 1 - r) : 0;
+      const qq = 1 + (r / (rc * 2.2)) * (r / (rc * 2.2));
+      const g = (behind ? 0.35 : 1) * (I / 3) * (0.55 / (qq * qq) + 0.06 * Math.exp(-(r * r) / (R * R * 0.25))) + (behind ? 0 : core);
+      out[p] += c[0] * g; out[p + 1] += c[1] * g; out[p + 2] += c[2] * g;
+    }
+  }
+  function draw5() {
+    if (!S.PL) return;
+    const tag = document.getElementById("tag5");
+    if (view5 === "depth") {
+      const d = img5.data; for (let p = 0; p < N; p++) { const z = S.Z[p], v = z >= 399 ? 0 : Math.round(255 * Math.pow(1 - Math.min(z, 60) / 60, 2.2)); d[p * 4] = d[p * 4 + 1] = d[p * 4 + 2] = v; d[p * 4 + 3] = 255; }
+      ctx5.putImageData(img5, 0, 0); tag.textContent = "深度マップ（白いほど近い・マウスで距離）"; return;
+    }
+    if (view5 === "normal") {
+      const d = img5.data; for (let p = 0; p < N; p++) { const sky = S.Z[p] >= 399; d[p * 4] = sky ? 128 : Math.round((S.NRM[p * 3] * 0.5 + 0.5) * 255); d[p * 4 + 1] = sky ? 128 : Math.round((S.NRM[p * 3 + 1] * 0.5 + 0.5) * 255); d[p * 4 + 2] = sky ? 255 : Math.round((-S.NRM[p * 3 + 2] * 0.5 + 0.5) * 255); d[p * 4 + 3] = 255; }
+      ctx5.putImageData(img5, 0, 0); tag.textContent = "法線マップ（色＝面の向き）"; return;
+    }
+    if (view5 === "orb") out5.fill(0);
+    else out5.set(baseImage(opt5.dark));
+    addOrb(out5);
+    RL.toImage(out5, img5); ctx5.putImageData(img5, 0, 0);
+    tag.textContent = view5 === "orb" ? "光の玉が足した光だけ" : "クリック・ドラッグで光の玉を動かす";
+  }
+  let drag5 = false;
+  function orbAt(e) { const q = pxFromEvent(c5, e); if (placeOrb(q.y * W + q.x)) { dirty5 = true; schedulePump(true); } }
+  c5.addEventListener("pointerdown", (e) => { if (!S.PL) return; drag5 = true; c5.setPointerCapture(e.pointerId); if (view5 === "photo" || view5 === "orb") orbAt(e); });
+  c5.addEventListener("pointermove", (e) => {
+    if (!S.PL) return;
+    const bub = document.getElementById("bubble5");
+    if (view5 === "depth" || view5 === "normal") {
+      const q = pxFromEvent(c5, e), p = q.y * W + q.x, z = S.Z[p];
+      const n = [S.NRM[p * 3], S.NRM[p * 3 + 1], S.NRM[p * 3 + 2]];
+      bub.style.display = "block"; bub.style.left = (q.fx * 100) + "%"; bub.style.top = (q.fy * 100) + "%";
+      bub.textContent = z >= 399 ? "空（とても遠い）" : view5 === "depth" ? "カメラから " + z.toFixed(1) + " m" : n[1] > 0.5 ? "上向き（地面）" : n[0] > 0.5 ? "右向き（左の壁）" : n[0] < -0.5 ? "左向き（右の壁）" : n[2] < -0.5 ? "こちら向き" : n[1] < -0.5 ? "下向き（ひさしの裏）" : "その他";
+    } else bub.style.display = "none";
+    if (drag5 && (view5 === "photo" || view5 === "orb")) orbAt(e);
+  });
+  c5.addEventListener("pointerup", () => { drag5 = false; });
+  c5.addEventListener("pointerleave", () => { document.getElementById("bubble5").style.display = "none"; });
+
+  /* =================================================================
+     STEP 6：雨・霧・カメラ
+  ================================================================= */
+  const c6 = document.getElementById("c6"), ctx6 = c6.getContext("2d"), img6 = ctx6.createImageData(W, H), f6 = new Float32Array(N * 3), t6 = new Float32Array(N * 3);
+  const fx = { rain: false, fog: false, ripple: false, photo: false, cctv: false };
+  let dirty6 = true, drops = null, ripple = null;
+  document.querySelectorAll("[data-fx]").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.fx; fx[k] = !fx[k]; b.classList.toggle("on", fx[k]); b.querySelector(".box").textContent = fx[k] ? "✓" : "";
+    const names = { rain: "雨", fog: "霧", ripple: "波紋", photo: "写真モード", cctv: "防犯カメラ" };
+    const on = Object.keys(fx).filter((x) => fx[x]).map((x) => names[x]);
+    document.getElementById("tag6").textContent = on.length ? on.join("＋") : "仕上げなし";
+    dirty6 = true; schedulePump(true);
+  }));
+  function gauss() { let u = 0, v = 0; while (u === 0) u = RL.rnd(); v = RL.rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  function makeDrops() {
+    RL.setSeed(4242); drops = [];
+    for (let l = 0; l < 8; l++) {
+      const z = 1.4 * Math.pow(1.52, l), n = 70 + l * 45;
+      for (let i = 0; i < n; i++) {
+        const u = RL.rnd() * W, v = RL.rnd() * H, lenM = 0.11 + RL.rnd() * 0.08;
+        const coc = 0.013 * F * Math.abs(1 / z - 1 / 6);          // ピント（6 m）から外れるほどボケる
+        drops.push({ u, v, z, len: F * lenM / z, w: Math.min(2.6, 0.5 + coc * 0.6), a: 1 / (1 + coc * 0.9), X: ((u - CX) / F) * z, Y: CAMY - ((v - CY) / F) * z });
+      }
+    }
+  }
+  function makeRipple() {
+    RL.setSeed(99); const rings = [];
+    for (let i = 0; i < 70; i++) rings.push([-1.9 + RL.rnd() * 3.8, 2.6 + Math.pow(RL.rnd(), 1.6) * 22, 0.04 + RL.rnd() * 0.3]);
+    ripple = new Int32Array(N).fill(-1);
+    for (let p = 0; p < N; p++) {
+      if (S.WET[p] < 0.6 || S.NRM[p * 3 + 1] < 0.9) continue;
+      const X = posOf(p); let s = 0;
+      for (const r of rings) { const d = Math.hypot(X[0] - r[0], X[2] - r[1]); const q = d - r[2]; if (Math.abs(q) > 0.12) continue; s += Math.sin(q * 70) * Math.exp(-(q * q) / 0.0016); }
+      if (s === 0) continue;
+      const x = p % W, y = (p / W) | 0, nx = Math.max(0, Math.min(W - 1, Math.round(x + s * 1.2))), ny = Math.max(0, Math.min(H - 1, Math.round(y + s * 3.0)));
+      ripple[p] = ny * W + nx;
+    }
+  }
+  function hg(cos, g) { return (1 - g * g) / (4 * Math.PI * Math.pow(1 + g * g - 2 * g * cos, 1.5)); }
+  function draw6() {
+    if (!S.PL) return;
+    const e = effective(performance.now()), ks = e.ks;
+    const base = baseImage(false);
+    // 波紋：水たまりの映り込みをゆがませる
+    if (fx.ripple) { if (!ripple) makeRipple(); for (let p = 0; p < N; p++) { const q = ripple[p] >= 0 ? ripple[p] : p; f6[p * 3] = base[q * 3]; f6[p * 3 + 1] = base[q * 3 + 1]; f6[p * 3 + 2] = base[q * 3 + 2]; } }
+    else f6.set(base);
+    // 霧：遠いほど濃く、灯りのまわりがにじむ
+    if (fx.fog) {
+      const vis = LIGHTS.map((L) => { const u = CX + F * L.pos[0] / L.pos[2], v = CY - F * (L.pos[1] - CAMY) / L.pos[2]; return [u, v, Math.hypot(L.pos[0], L.pos[1] - CAMY, L.pos[2])]; });
+      for (let p = 0; p < N; p++) {
+        const z = Math.min(S.Z[p], 120), T = Math.exp(-z / 26), i = p * 3, x = p % W, y = (p / W) | 0;
+        let r = 0.016, g = 0.018, b = 0.024;
+        for (let j = 0; j < NL; j++) {
+          if (ks[j] <= 0) continue;
+          const L = LIGHTS[j], q = vis[j], R = F * 2.4 / q[2], dd = ((x - q[0]) * (x - q[0]) + (y - q[1]) * (y - q[1])) / (R * R);
+          if (dd > 40) continue;
+          const a = ks[j] * Math.min(0.5, L.I * 0.012) / Math.pow(1 + dd, 1.3) * (1 - Math.exp(-Math.min(z, q[2]) / 14));
+          r += L.col[0] * a; g += L.col[1] * a; b += L.col[2] * a;
+        }
+        f6[i] = f6[i] * T + r * (1 - T * 0.5); f6[i + 1] = f6[i + 1] * T + g * (1 - T * 0.5); f6[i + 2] = f6[i + 2] * T + b * (1 - T * 0.5);
+      }
+    }
+    // 雨：8 層の雨筋。灯りを背にした雨粒（逆光）だけが強く光る
+    if (fx.rain) {
+      if (!drops) makeDrops();
+      for (const dr of drops) {
+        const pi = Math.min(H - 1, Math.max(0, dr.v | 0)) * W + Math.min(W - 1, Math.max(0, dr.u | 0));
+        if (S.Z[pi] < dr.z) continue;
+        let cr = 0.016, cg = 0.018, cb = 0.024;
+        const vx = -dr.X, vy = CAMY - dr.Y, vz = -dr.z, vn = Math.hypot(vx, vy, vz);
+        for (let j = 0; j < NL; j++) {
+          if (ks[j] <= 0) continue;
+          const L = LIGHTS[j]; let ax = dr.X - L.pos[0], ay = dr.Y - L.pos[1], az = dr.z - L.pos[2]; const d2 = ax * ax + ay * ay + az * az, d = Math.sqrt(d2);
+          ax /= d; ay /= d; az /= d;
+          const cos = (ax * vx + ay * vy + az * vz) / vn;
+          const s = ks[j] * L.I * RL.spot(L, ax, ay, az) * hg(cos, 0.75) / (d2 + 0.3) * 0.9;
+          cr += L.col[0] * s; cg += L.col[1] * s; cb += L.col[2] * s;
+        }
+        const fade = fx.fog ? Math.exp(-dr.z / 26) : 1, a = dr.a * fade;
+        const steps = Math.max(2, Math.ceil(dr.len));
+        const hw = Math.ceil(dr.w);
+        for (let s = 0; s <= steps; s++) {
+          const t = s / steps - 0.5, yy = Math.round(dr.v + t * dr.len), xx = dr.u + t * dr.len * 0.05;
+          const taper = Math.sin(Math.PI * (t + 0.5));            // 両端は細く淡く
+          if (yy < 0 || yy >= H) continue;
+          for (let w = -hw; w <= hw; w++) {
+            const x = Math.round(xx) + w; if (x < 0 || x >= W) continue;
+            const fall = Math.max(0, 1 - Math.abs(x - xx) / (dr.w + 0.5));
+            const k = fall * taper * a * 4.5 / Math.sqrt(steps), p = (yy * W + x) * 3;
+            f6[p] += cr * k; f6[p + 1] += cg * k; f6[p + 2] += cb * k;
+          }
+        }
+      }
+    }
+    // 写真モード：光のにじみ（ブルーム）・周辺減光・ザラつき
+    if (fx.photo) {
+      const w4 = W / 4, h4 = H / 4, bl = new Float32Array(w4 * h4 * 3), tmp = new Float32Array(w4 * h4 * 3);
+      for (let y = 0; y < h4; y++) for (let x = 0; x < w4; x++) for (let c = 0; c < 3; c++) {
+        let s = 0; for (let yy = 0; yy < 4; yy++) for (let xx = 0; xx < 4; xx++) s += Math.max(0, f6[((y * 4 + yy) * W + x * 4 + xx) * 3 + c] - 0.7);
+        bl[(y * w4 + x) * 3 + c] = s / 16;
+      }
+      for (let it = 0; it < 3; it++) {
+        for (let y = 0; y < h4; y++) for (let x = 0; x < w4; x++) for (let c = 0; c < 3; c++) { let s = 0, n = 0; for (let d = -3; d <= 3; d++) { const xx = x + d; if (xx < 0 || xx >= w4) continue; s += bl[(y * w4 + xx) * 3 + c]; n++; } tmp[(y * w4 + x) * 3 + c] = s / n; }
+        for (let y = 0; y < h4; y++) for (let x = 0; x < w4; x++) for (let c = 0; c < 3; c++) { let s = 0, n = 0; for (let d = -3; d <= 3; d++) { const yy = y + d; if (yy < 0 || yy >= h4) continue; s += tmp[(yy * w4 + x) * 3 + c]; n++; } bl[(y * w4 + x) * 3 + c] = s / n; }
+      }
+      RL.setSeed(31337);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const p = (y * W + x) * 3, nx = x / W * 2 - 1, ny = (y / H * 2 - 1) * 0.5625, vg = 1 - 0.55 * Math.pow(nx * nx + ny * ny, 1.1);
+        const bx = Math.min(w4 - 1, x / 4), by = Math.min(h4 - 1, y / 4);
+        for (let c = 0; c < 3; c++) {
+          let v = (f6[p + c] + sampleS(bl, w4, h4, bx, by, c) * 2.2) * vg;
+          v += Math.sqrt(Math.max(0, v)) * 0.03 * gauss() + 0.0025 * gauss();
+          f6[p + c] = Math.max(0, v);
+        }
+      }
+    }
+    RL.toImage(f6, img6);
+    // 防犯カメラ：640×360 → 低い解像度・樽型のゆがみ・色を抜く・走査線
+    if (fx.cctv) {
+      const src = new Uint8ClampedArray(img6.data), d = img6.data;
+      RL.setSeed(2024);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const nx = x / W * 2 - 1, ny = y / H * 2 - 1, r2 = nx * nx + ny * ny * 0.5625, k = 0.9 * (1 + 0.16 * r2);
+        const sxp = ((nx * k + 1) / 2) * W, syp = ((ny * k + 1) / 2) * H, o = (y * W + x) * 4;
+        if (sxp < 0 || syp < 0 || sxp >= W || syp >= H) { d[o] = d[o + 1] = d[o + 2] = 8; continue; }
+        const lx = Math.min(W - 2, (sxp / 2 | 0) * 2), ly = Math.min(H - 2, (syp / 2 | 0) * 2);
+        let r = 0, g = 0, b = 0; for (let yy = 0; yy < 2; yy++) for (let xx = 0; xx < 2; xx++) { const q = ((ly + yy) * W + lx + xx) * 4; r += src[q]; g += src[q + 1]; b += src[q + 2]; }
+        r /= 4; g /= 4; b /= 4;
+        const Y = 0.3 * r + 0.59 * g + 0.11 * b, mix = 0.15;
+        let R = Y + (r - Y) * mix, G = Y + (g - Y) * mix, B = Y + (b - Y) * mix;
+        R = (R - 128) * 1.18 + 132; G = (G - 128) * 1.18 + 140; B = (B - 128) * 1.18 + 128;
+        const sc = y % 3 === 0 ? 0.8 : 1, nz = gauss() * 7;
+        d[o] = (R + nz) * sc; d[o + 1] = (G + nz) * sc; d[o + 2] = (B + nz) * sc;
+      }
+    }
+    ctx6.putImageData(img6, 0, 0);
+    if (fx.cctv) {
+      ctx6.save(); ctx6.font = "bold 15px Consolas, monospace"; ctx6.fillStyle = "rgba(235,255,235,0.88)"; ctx6.textBaseline = "top";
+      ctx6.textAlign = "right"; ctx6.fillText("2026-12-10  23:41:07", W - 18, 14); ctx6.fillText("CAM 03  裏通り", W - 18, H - 30);
+      ctx6.textAlign = "left"; ctx6.fillStyle = "#ef4444"; ctx6.beginPath(); ctx6.arc(24, H - 22, 5, 0, Math.PI * 2); ctx6.fill(); ctx6.fillStyle = "rgba(235,255,235,0.88)"; ctx6.fillText("REC", 34, H - 30);
+      ctx6.restore();
+    }
+  }
+  function sampleS(buf, w, h, x, y, c) { const xi = Math.min(w - 2, x | 0), yi = Math.min(h - 2, y | 0), fx2 = x - xi, fy = y - yi, p = (yi * w + xi) * 3 + c; return buf[p] * (1 - fx2) * (1 - fy) + buf[p + 3] * fx2 * (1 - fy) + buf[p + w * 3] * (1 - fx2) * fy + buf[p + w * 3 + 3] * fx2 * fy; }
+
+  /* =================================================================
+     見えているキャンバスだけ描き直す
+  ================================================================= */
+  let pumpQueued = false;
+  function schedulePump(force) { if (force) forceNext = true; if (!pumpQueued) { pumpQueued = true; requestAnimationFrame(pump); } }
+  let forceNext = false;
+  function pump() {
+    pumpQueued = false; forceNext = false;
+    if (!S.PL) return;
+    if (dirty5 && isNear(c5)) { dirty5 = false; draw5(); }
+    if (dirty6 && isNear(c6)) { dirty6 = false; draw6(); }
+  }
+  window.addEventListener("scroll", () => { if (dirty5 || dirty6) schedulePump(); }, { passive: true });
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) schedulePump(); }, { rootMargin: "300px" });
+    io.observe(c5); io.observe(c6);
+  }
+
+  /* =================================================================
+     はじめに 1 回だけ路地を描く
+  ================================================================= */
+  function start() {
+    RL.render();
+    document.getElementById("loading1").style.display = "none";
+    syncLamps(); kick1(); draw2();
+    placeOrb(300 * W + 318);
+    setTimeout(() => { draw3(); dirty5 = dirty6 = true; schedulePump(); }, 30);
+  }
+  window.addEventListener("load", () => setTimeout(start, 60));
+})();
+  </script>
+</body>
+</html>

@@ -8,7 +8,7 @@
     :root {
       --bg: #f8fafc; --surface: #ffffff; --surface-soft: #f1f5f9; --border: #e2e8f0; --border-strong: #cbd5e1;
       --ink: #0f172a; --ink-sub: #334155; --ink-muted: #475569;
-      --accent: #a21caf; --accent-hover: #86198f; --accent-soft: #fdf4ff; --accent-border: #f0abfc;
+      --accent: #2f7a68; --accent-hover: #245f51; --accent-soft: #eef7f4; --accent-border: #9fd3c3;
       /* データの色（dataviz の検証済みパレット。系列は決まった順で使う） */
       --c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600; --c5: #ee7fac; --c6: #008a17; --c7: #6a4ce2; --c8: #ec4647;
       --s1: #cce3fd; --s2: #9dc8f7; --s3: #6aabf1; --s4: #338ced; --s5: #2370cd; --s6: #1757ac; --s7: #0e3d7e;
@@ -18,7 +18,7 @@
       --chart-bg: #ffffff;
       --card-shadow: 0 4px 24px -8px rgba(15, 23, 42, 0.08);
       --btn-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-      --primary-shadow: 0 6px 18px -4px rgba(162, 28, 175, 0.32);
+      --primary-shadow: 0 6px 18px -4px rgba(47, 122, 104, 0.30);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --font-sans: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
       --font-mono: "Cascadia Code", "Fira Code", Consolas, monospace;
@@ -26,7 +26,7 @@
     [data-theme="dark"] {
       --bg: #0b1120; --surface: #111827; --surface-soft: #1e293b; --border: #1e293b; --border-strong: #334155;
       --ink: #f8fafc; --ink-sub: #cbd5e1; --ink-muted: #94a3b8;
-      --accent: #e879f9; --accent-hover: #d946ef; --accent-soft: rgba(217, 70, 239, 0.16); --accent-border: rgba(232, 121, 249, 0.38);
+      --accent: #6fd1b6; --accent-hover: #93ddc8; --accent-soft: rgba(111, 209, 182, 0.14); --accent-border: rgba(111, 209, 182, 0.36);
       --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23; --c7: #9887ef; --c8: #eb6263;
       --s1: #10294f; --s2: #0f4a96; --s3: #1757ac; --s4: #2370cd; --s5: #338ced; --s6: #6aabf1; --s7: #b6d5f8;
       --mute: #4b5563; --grid: #263244; --axis: #475569; --bad: #f87171; --good: #4ade80;
@@ -163,6 +163,11 @@
     .pillar-chip span { color: var(--ink-muted); font-size: 0.78rem; }
     .figure-frame { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: #ffffff; margin: 18px 0 22px; padding: 8px; }
     .figure-frame img { display: block; width: 100%; height: auto; }
+    /* 冒頭の 13 分類の図：カードの上に透明なボタンを重ね、クリックでその分類へ移動する */
+    .cat-map { position: relative; }
+    .cat-map button { position: absolute; padding: 0; border: 0; background: transparent; border-radius: 7% / 8.2%; cursor: pointer; }
+    .cat-map button:hover, .cat-map button:focus-visible { background: rgba(47, 122, 104, 0.06); box-shadow: inset 0 0 0 1.5px #2f7a68; outline: none; }
+    .cat-map-hint { margin: 2px 0 4px; text-align: center; font-size: 0.8rem; color: #475569; }
     .toc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .toc-item { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); text-decoration: none; font-size: 0.85rem; font-weight: 700; transition: all 0.2s var(--ease); }
     .toc-item:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); transform: translateX(2px); }
@@ -445,7 +450,7 @@
       <span class="eyebrow">見て・触って・迷わず選べる。情報の可視化カタログ（外部ライブラリ不要・オフライン完結）</span>
       <h1>情報の可視化（Info Visualize）わかる動的カタログ</h1>
       <p class="lead">
-        棒グラフや折れ線グラフから、ツリー図・Obsidian のようなグラフビュー・Git のブランチグラフ・マインドマップ・分解図まで。<strong>「何を伝えたいか（目的）」で 12 分類に整理した全 56 種類の表現手法</strong>を、その場で動かせる実物デモで一覧化しました。左の常設メニューからいつでも別の分類へ切り替えられます。巻末には、CAD の部品構成から発想した<strong>「部品展開グラフ」</strong>と、複数グラフが連動するダッシュボードの応用例も用意しています。
+        棒グラフや折れ線グラフから、ツリー図・Obsidian のようなグラフビュー・Git のブランチグラフ・マインドマップ・分解図まで。<strong>「何を伝えたいか（目的）」で 13 分類に整理した全 71 種類の表現手法</strong>を、その場で操作できる実物デモで一覧化しました。システムの状態を見せる「状態・監視」や、ロボットの環境（地図・点群・経路）の見せ方も収録しています。左の常設メニューからいつでも別の分類へ切り替えられます。巻末には、CAD の部品構成から発想した<strong>「部品展開グラフ」</strong>と、複数グラフが連動するダッシュボードの応用例も用意しています。
       </p>
       <div class="pillars">
         <div class="pillar-chip"><strong>① グラフ名より「目的」で選ぶ</strong><span>比較・推移・内訳・構造など</span></div>
@@ -453,10 +458,10 @@
         <div class="pillar-chip"><strong>③ 共有要素があるならグラフ</strong><span>共通部品は 1 つに集約して結ぶ</span></div>
         <div class="pillar-chip"><strong>④ 全体 → 絞り込み → 詳細</strong><span>最初から全情報を詰め込まない</span></div>
       </div>
-      <div class="figure-frame"><img src="assets/iv-01-purpose-compass.svg" alt="見せたいものから選ぶ12の分類" /></div>
+      <div class="figure-frame"><div class="cat-map" id="catMap"><img src="assets/iv-01-purpose-compass.svg" alt="見せたいものから選ぶ 13 の分類：比べる・時間の推移・内訳・ばらつき・関係・階層・つながり・流れ・出来事・考えを整理・形と空間・組み合わせ・状態と監視" /></div><p class="cat-map-hint">分類のカードをクリックすると、そのカタログへ移動します</p></div>
       <div class="toc-grid">
         <a class="toc-item" href="#step1"><span class="toc-no">1</span>目的から選ぶ・読み取りやすさの差</a>
-        <a class="toc-item" href="#step2"><span class="toc-no">2</span>動くカタログ（12 分類・全 56 種）</a>
+        <a class="toc-item" href="#step2"><span class="toc-no">2</span>触れるカタログ（13 分類・全 71 種）</a>
         <a class="toc-item" href="#step3"><span class="toc-no">3</span>応用①：部品展開グラフ</a>
         <a class="toc-item" href="#step4"><span class="toc-no">4</span>応用②：連動ダッシュボード</a>
         <a class="toc-item" href="#step5"><span class="toc-no">5</span>よくある失敗パターンと改善例</a>
@@ -469,7 +474,7 @@
       <span class="lesson-kicker">STEP 1 — 表現手法を選ぶための土台</span>
       <h2>「何を伝えたいか」から選ぶ。表現方法による読み取りやすさの違い</h2>
       <div class="story-box">
-        <strong>グラフの名前から探し始めると迷いやすくなります。</strong>まずは「見る人に何を理解してほしいか」を決めると、適した表現形式は自然と絞り込めます。下の 12 分類（または左側の常設メニュー）をクリックすると、該当するカタログ分類が開きます。
+        <strong>グラフの名前から探し始めると迷いやすくなります。</strong>まずは「見る人に何を理解してほしいか」を決めると、適した表現形式は自然と絞り込めます。下の 13 分類（または左側の常設メニュー）をクリックすると、該当するカタログ分類が開きます。
       </div>
       <div class="exp-card">
         <div class="step-bar">
@@ -483,7 +488,7 @@
             <span style="color:var(--ink-muted);font-weight:700;">（A = 40、C = 25 で固定）</span>
           </div>
           <div class="demo" id="percDemo"></div>
-          <div class="figure-frame" style="margin-bottom:0;"><img src="assets/iv-03-choose-flow.svg" alt="数は1つならタイル、時間なら折れ線、内訳なら横棒、構造なら共有の有無で木かグラフ" /></div>
+          <div class="figure-frame" style="margin-bottom:0;"><img src="assets/iv-03-choose-flow.svg" alt="迷ったら順に問う：数は 1 つなら数字タイル、いまの状態ならステータス表示、時間なら折れ線、内訳なら多い順の横棒、構造なら共有の有無で木かグラフ、どれでもなければ棒" /></div>
         </div>
         <div class="takeaway">
           <span class="takeaway-head">💡 STEP 1 の要点</span>
@@ -495,7 +500,7 @@
     <!-- STEP 2 -->
     <section class="lesson" id="step2">
       <span class="lesson-kicker">STEP 2 — 実物で比較できる表現カタログ</span>
-      <h2>12 分類・全 56 種類の可視化カタログ（実物デモ付き）</h2>
+      <h2>13 分類・全 71 種類の可視化カタログ（実物デモ付き）</h2>
       <div class="story-box">
         <strong>各分類を開くと、実物のインタラクティブ図表が動き出します。</strong>カーソルを合わせて値を確認したり、ボタンやスライダーを操作したりしながら使い勝手を比べてみてください。<br>
         <strong>🤖 AI に作成を依頼するときのコツ：</strong>各カードの見出し・英語名・右下のコピーボタンには、可視化分野で広く通じる<strong>標準的な一般名称</strong>を記載しています。AI へ依頼するときは<strong>「このデータをカレンダーヒートマップで作成して」「対策前後の比較をダンベルチャートで可視化して」</strong>のように名称をそのまま伝えるだけで、狙い通りの図表をスムーズに作ってもらえます。
@@ -516,7 +521,7 @@
       <div class="story-box">
         <strong>初期表示は「ロボットアーム」1 つだけ。</strong>丸いノードをクリックすると、アセンブリ（組み立て単位）から個別部品へと展開されます。モーターやボルトなどの<strong>共通部品は 1 つのノードに集約され</strong>、使用しているすべてのアセンブリから線が伸びます。部品をクリックすると<strong>使われ先（逆展開）</strong>がハイライトされ、1 台あたりの総使用数も自動計算されます（ノードはドラッグで自由に配置できます）。
       </div>
-      <div class="figure-frame"><img src="assets/iv-04-tree-vs-graph.svg" alt="同じ部品構成を、木で描くと共通部品が何度も出る。グラフで描くと共通部品は1つで線が集まる" /></div>
+      <div class="figure-frame"><img src="assets/iv-04-tree-vs-graph.svg" alt="同じ部品構成を、木で描くと共通部品が何度も出て箱は 12 個。グラフで描くと共通部品は 1 つで線が集まり箱は 9 個" /></div>
       <div class="exp-card">
         <div class="stage">
           <div class="bom-ctrl">
@@ -609,7 +614,7 @@
         </div></div>
         <div class="takeaway">
           <span class="takeaway-head">🎉 おつかれさまでした！</span>
-          分類ごとの詳しい解説は <a href="../md-viewer.html?doc=info-visualize%2FREADME.md">info-visualize/README.md</a>、参考出典は <a href="../md-viewer.html?doc=info-visualize%2Fsources.md">sources.md</a> にまとめています（読みやすいビューアで開きます）。実行記録の集計方法は <a href="../knowledge-share/interactive-guide.html">9. ナレッジシェア</a>、知識の構造化は <a href="../knowledge-input/interactive-guide.html">14. ナレッジインプット</a> もあわせてご覧ください。
+          分類ごとの詳しい解説は <a href="../md-viewer.html?doc=info-visualize%2FREADME.md">info-visualize/README.md</a>、参考出典は <a href="../md-viewer.html?doc=info-visualize%2Fsources.md">sources.md</a> にまとめています（読みやすいビューアで開きます）。いつもは灰色・異常だけ色にする監視画面の作り方と、ロボットの地図・点群・経路を層で重ねる考え方は <a href="../md-viewer.html?doc=info-visualize%2F05_status-and-environment.md">05 章：状態と環境</a> で解説しています。実行記録の集計方法は <a href="../knowledge-share/interactive-guide.html">9. ナレッジシェア</a>、知識の構造化は <a href="../knowledge-input/interactive-guide.html">14. ナレッジインプット</a> もあわせてご覧ください。
         </div>
       </div>
     </section>
@@ -836,6 +841,7 @@
       event: '<path d="M4 26 H66" stroke="var(--accent)" stroke-width="2.4"/><path d="M24 26 C30 26 30 10 38 10 H48 C54 10 54 26 58 26" fill="none" stroke="var(--accent-border)" stroke-width="2.4"/><g fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><circle cx="10" cy="26" r="3.5"/><circle cx="22" cy="26" r="3.5"/><circle cx="38" cy="10" r="3.5"/><circle cx="48" cy="10" r="3.5"/><circle cx="60" cy="26" r="3.5"/></g>',
       idea: '<g stroke="var(--accent)" stroke-width="2"><path d="M35 20 L12 8 M35 20 L58 8 M35 20 L12 32 M35 20 L58 32"/></g><ellipse cx="35" cy="20" rx="10" ry="7" fill="var(--accent)"/><g fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><circle cx="58" cy="8" r="4"/><circle cx="12" cy="32" r="4"/><circle cx="58" cy="32" r="4"/></g>',
       space: '<g fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"><path d="M8 20 L18 14 L28 20 L28 32 L18 38 L8 32 Z"/><path d="M42 6 L52 0 L62 6 L62 18 L52 24 L42 18 Z"/></g><path d="M30 22 L40 16" stroke="var(--accent)" stroke-dasharray="3 3"/>',
+      status: '<g stroke-width="1.6"><rect x="4" y="8" width="18" height="24" rx="4" fill="var(--surface-soft)" stroke="var(--border-strong)"/><rect x="26" y="8" width="18" height="24" rx="4" fill="var(--surface-soft)" stroke="var(--border-strong)"/><rect x="48" y="8" width="18" height="24" rx="4" fill="var(--caut-bg)" stroke="var(--bad)"/></g><circle cx="13" cy="20" r="3" fill="var(--mute)"/><circle cx="35" cy="20" r="3" fill="var(--mute)"/><path d="M51 26 L57 14 L63 26 Z" fill="var(--bad)"/>',
       combo: '<g fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"><rect x="6" y="4" width="16" height="10" rx="2"/><rect x="27" y="4" width="16" height="10" rx="2"/><rect x="48" y="4" width="16" height="10" rx="2"/><rect x="6" y="18" width="58" height="16" rx="2"/></g><polyline points="10,30 22,24 34,28 46,22 60,24" fill="none" stroke="var(--accent)" stroke-width="1.8"/>'
     };
     const CATS = [
@@ -849,8 +855,9 @@
       { id: "H", name: "流れ・業務手順", short: "流れ・手順", sub: "どの順序で進む？ どこで分岐する？", q: "どの順で進む？", g: G.flow },
       { id: "I", name: "出来事・履歴・工程", short: "出来事・履歴", sub: "いつ何が起きた？ どう分岐・合流した？", q: "いつ何が？", g: G.event },
       { id: "J", name: "考えや原因を整理する", short: "考えを整理", sub: "要素をどう分類する？ 優先順位は？", q: "どう整理する？", g: G.idea },
-      { id: "K", name: "形・位置・空間", short: "形・空間", sub: "物理的にどこにある？ どう組み合わさる？", q: "どこにある？", g: G.space },
-      { id: "L", name: "組み合わせ（応用パターン）", short: "組み合わせ", sub: "1 画面で全体を見渡し、詳細へ掘り下げる", q: "全体と詳細", g: G.combo }
+      { id: "K", name: "形・位置・空間", short: "形・空間", sub: "どこにある？ どう組み合わさる？ ロボットのまわりは？", q: "どこにある？", g: G.space },
+      { id: "L", name: "組み合わせ（応用パターン）", short: "組み合わせ", sub: "1 画面で全体を見渡し、詳細へ掘り下げる", q: "全体と詳細", g: G.combo },
+      { id: "M", name: "状態・監視（いま正常か）", short: "状態・監視", sub: "いま正常？ どこで何が起きている？ いつ止まった？", q: "いま正常？", g: G.status }
     ];
     const ENTRIES = [];
     /* add(分類, 一般名称, 英語標準名称, ひとこと説明, 向いている場面, 気をつけたい点, Markdown, 描く関数, 検索語) */
@@ -1502,6 +1509,7 @@
         draggable(s, n, g);
         return g;
       });
+      for (let k = 0; k < 400; k++) forceStep(nodes, links, opt);   // 最初から落ち着いた配置で見せる（開いたときに揺れない）
       loop(host, () => {
         forceStep(nodes, links, opt);
         links.forEach((l, j) => { lines[j].setAttribute("x1", l.a.x); lines[j].setAttribute("y1", l.a.y); lines[j].setAttribute("x2", l.b.x); lines[j].setAttribute("y2", l.b.y); });
@@ -1609,7 +1617,6 @@
       el("text", { x: 20, y: 172 }, s, "▶ を押すと、1 回目は検査で差し戻され、2 回目で通る");
       const route = [[35, 40], [121, 40], [220, 40], [170, 70], [121, 40], [220, 40], [286, 40], [286, 76], [286, 120]];
       btn(ctrl, "▶ 流す", () => tokenRun(s, route, "var(--accent)", 3600));
-      if (!reduceMotion) setTimeout(() => tokenRun(s, route, "var(--accent)", 3600), 400);
     }, "フローチャート 手順 分岐 判断 流れ図");
 
     add("H", "スイムレーン図", "Swimlane Diagram", "担当者やシステムごとに帯（レーン）を分け、「誰がどのタイミングで何を受け渡すか」を明示します。", "人・AI・外部ツール（CAD 等）が連携する業務で、役割分担と引き継ぎポイントを整理するのに最適です。", "レーン数が 6 本以上になると一覧性が落ちるため、主な登場主体 3〜5 個程度に集約しましょう。", "flowchart の subgraph／Swimlanes（beta）", (host, ctrl) => {
@@ -1977,7 +1984,7 @@
       for (let i = 0; i < 6; i++) { E.push([i, (i + 1) % 6], [6 + i, 6 + ((i + 1) % 6)], [i, 6 + i]); }
       const hole = [];
       for (let k = 0; k < 18; k++) { const a = (k / 18) * Math.PI * 2; hole.push([36 + Math.cos(a) * 7, 6, 20 + Math.sin(a) * 7]); }
-      let yaw = 0.7, pitch = 0.45, auto = true;
+      let yaw = 0.7, pitch = 0.45, auto = false;
       const s = mk(host, 320, 200);
       const g = el("g", {}, s);
       function proj([x, y, z]) {
@@ -1996,7 +2003,7 @@
       s.addEventListener("pointermove", (e) => { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * 0.01; pitch = Math.max(-1.2, Math.min(1.2, drag[3] + (e.clientY - drag[1]) * 0.01)); draw(); });
       s.addEventListener("pointerup", () => { drag = null; });
       s.style.cursor = "grab"; s.style.touchAction = "none";
-      btn(ctrl, "自動で回す", (b) => { auto = !auto; b.classList.toggle("on", auto); }, true);
+      btn(ctrl, "自動で回す", (b) => { auto = !auto; b.classList.toggle("on", auto); }, false);
       loop(host, (dt) => { if (auto && !drag && !reduceMotion) { yaw += dt * 0.0006; draw(); } });
       draw();
       legend(host, [["var(--c1)", "L 字ブラケット", true], ["var(--c2)", "穴", true]]);
@@ -2065,6 +2072,404 @@
       draw();
       legend(host, cats.map(([n], i) => [C[i], n]));
     }, "連動 ブラッシング リンキング 絞り込み クロスフィルタ");
+    /* =====================================================================
+       追加した見せ方：ずれ・増減・不確かさ・たくさんの属性（A〜E）、
+       ロボットの環境（K）、状態・監視（M）
+       どれも自動では動かさず、ボタン・スライダー・マウスで変わる
+    ===================================================================== */
+    add("A", "発散棒グラフ（目標との差）", "Diverging Bar Chart", "基準（目標・平均）を真ん中の線にして、上回った分を右、下回った分を左へ伸ばします。", "「目標との差」「平均との差」「前月からの増減」を項目ごとに比べたい場面に向きます。", "プラスとマイナスは反対の 2 色に分け、真ん中の基準線を必ず描きます。基準が何かを見出しに書きましょう。", "—", (host, ctrl) => {
+      const data = [["A 社", 12], ["B 社", 5], ["C 社", -3], ["D 社", -9], ["E 社", 2]];
+      let sorted = false;
+      function draw() {
+        const s = mk(host, 320, 180);
+        const d = sorted ? [...data].sort((a, b) => b[1] - a[1]) : data;
+        const x = lin(-12, 12, 76, 296), x0 = x(0);
+        el("line", { x1: x0, x2: x0, y1: 18, y2: 166, stroke: "var(--axis)" }, s);
+        el("text", { x: x0, y: 12, "text-anchor": "middle", class: "t-strong" }, s, "目標");
+        d.forEach(([k, v], i) => {
+          const y = 24 + i * 28, w = Math.abs(x(v) - x0), col = v >= 0 ? "var(--c1)" : "var(--c2)";
+          const r = el("rect", { x: v >= 0 ? x0 : x0 - w, y, width: Math.max(1, w), height: 18, rx: 3, fill: col }, s);
+          el("text", { x: 60, y: y + 13, "text-anchor": "end" }, s, k);
+          el("text", { x: v >= 0 ? x0 + w + 4 : x0 - w - 4, y: y + 13, "text-anchor": v >= 0 ? "start" : "end", class: "t-strong" }, s, (v > 0 ? "+" : "") + v);
+          tipOn(r, () => TT((v > 0 ? "+" : "") + v + " 件", k + "（目標との差）", col));
+        });
+      }
+      draw();
+      btn(ctrl, "差の大きい順に並べる", (b) => { sorted = !sorted; b.classList.toggle("on", sorted); draw(); });
+      legend(host, [["var(--c1)", "目標を上回った"], ["var(--c2)", "目標を下回った"]]);
+    }, "発散棒 差 目標 偏差 プラス マイナス 増減 Deviation");
+
+    add("B", "幅つき折れ線（予測・信頼区間）", "Line Chart with Confidence Band", "これまでの値は実線で、この先の予測は点線と、ありうる範囲の帯で示します。", "来月の件数の見込みや、AI の評価の確信度など、値に「幅」があることを正直に伝えたい場面に向きます。", "幅のない予測線だけだと、決まった未来に見えてしまいます。「いま」の位置と、帯の意味（例：8 割の確率で入る範囲）を書きましょう。", "—", (host, ctrl) => {
+      const hist = [18, 20, 19, 23, 22, 25, 24, 27, 26, 29], fut = [30, 31, 33, 34, 35];
+      const xn = hist.length - 1, wid = (k) => (k + 1) * 2.4;
+      let band = true;
+      function draw() {
+        const s = mk(host, 320, 180);
+        const x = lin(0, 14, 34, 306), y = lin(0, 50, 156, 16);
+        gridY(s, 34, 306, y, [0, 25, 50]);
+        if (band) {
+          const up = fut.map((v, k) => [x(xn + 1 + k), y(v + wid(k))]), dn = fut.map((v, k) => [x(xn + 1 + k), y(v - wid(k))]).reverse();
+          el("polygon", { points: [[x(xn), y(hist[xn])], ...up, ...dn].map((p) => p.join(",")).join(" "), fill: "var(--s1)" }, s);
+        }
+        el("polyline", { points: hist.map((v, i) => x(i) + "," + y(v)).join(" "), fill: "none", stroke: "var(--c1)", "stroke-width": 2 }, s);
+        el("polyline", { points: [[xn, hist[xn]], ...fut.map((v, k) => [xn + 1 + k, v])].map(([i, v]) => x(i) + "," + y(v)).join(" "), fill: "none", stroke: "var(--c1)", "stroke-width": 2, "stroke-dasharray": "5 4" }, s);
+        el("line", { x1: x(xn), x2: x(xn), y1: 16, y2: 156, stroke: "var(--axis)", "stroke-dasharray": "3 3" }, s);
+        el("text", { x: x(xn) - 4, y: 26, "text-anchor": "end" }, s, "いま");
+        [...hist, ...fut].forEach((v, i) => {
+          const hit = el("rect", { x: x(i) - 9, y: 16, width: 18, height: 140, fill: "transparent" }, s);
+          const k = i - xn - 1;
+          tipOn(hit, () => (i <= xn ? TT(v + " 件", (i + 1) + " 週目（実績）", "var(--c1)") : TT(v + " 件", (i + 1) + " 週目の予測（" + Math.round(v - wid(k)) + "〜" + Math.round(v + wid(k)) + " 件）", "var(--c1)")));
+        });
+        el("text", { x: 34, y: 172 }, s, "1 週目"); el("text", { x: 306, y: 172, "text-anchor": "end" }, s, "15 週目");
+      }
+      draw();
+      btn(ctrl, "予測の幅を出す", (b) => { band = !band; b.classList.toggle("on", band); draw(); }, true);
+      legend(host, [["var(--c1)", "実績（実線）・予測（点線）", true], ["var(--s1)", "予測の幅"]]);
+    }, "予測 信頼区間 不確かさ 幅 帯 フォーキャスト Forecast");
+
+    add("C", "ウォーターフォール（増減の内訳）", "Waterfall Chart", "始まりの値から、増えた分・減った分を順に積み上げ、終わりの値に至るまでの内訳を見せます。", "「先月 120 件 → 今月 140 件」の変化の理由（新規・取り消し・改善など）を説明する場面に向きます。", "増えた分と減った分は 2 色に分け、始まりと終わりの棒は灰色にします。段は 6〜8 個までにしましょう。", "—", (host) => {
+      const steps = [["先月", 120, "t", "先月の件数"], ["新規", 30, "+", "新しい依頼"], ["取消", -22, "-", "取りやめ"], ["改善", -8, "-", "改善で減った分"], ["移管", 20, "+", "他部署から移った分"], ["今月", 140, "t", "今月の件数"]];
+      const s = mk(host, 320, 190), y = lin(0, 160, 160, 16);
+      gridY(s, 30, 310, y, [0, 80, 160]);
+      let lvl = 0; const bw = 32, gap = 14;
+      steps.forEach(([k, v, t, long], i) => {
+        const x = 38 + i * (bw + gap);
+        let top, h, col;
+        if (t === "t") { top = y(v); h = y(0) - y(v); col = "var(--mute)"; lvl = v; }
+        else { const a = lvl, b = lvl + v; top = y(Math.max(a, b)); h = Math.abs(y(a) - y(b)); col = v > 0 ? "var(--c1)" : "var(--c2)"; lvl = b; }
+        const r = el("rect", { x, y: top, width: bw, height: h, rx: 2, fill: col }, s);
+        if (i < steps.length - 1) el("line", { x1: x + bw, x2: x + bw + gap, y1: y(lvl), y2: y(lvl), stroke: "var(--axis)", "stroke-dasharray": "2 2" }, s);
+        el("text", { x: x + bw / 2, y: top - 4, "text-anchor": "middle", class: "t-strong" }, s, t === "t" ? String(v) : (v > 0 ? "+" : "") + v);
+        el("text", { x: x + bw / 2, y: 176, "text-anchor": "middle" }, s, k);
+        tipOn(r, () => TT(t === "t" ? v + " 件" : (v > 0 ? "+" : "") + v + " 件", long, col));
+      });
+      legend(host, [["var(--c1)", "増えた分"], ["var(--c2)", "減った分"], ["var(--mute)", "始まり・終わり"]]);
+    }, "ウォーターフォール 増減 ブリッジ 内訳 差分 Waterfall");
+
+    add("D", "誤差棒（平均とばらつき）", "Error Bars / Mean ± SD", "平均を点で、ばらつき（標準偏差や信頼区間）を上下の線で示し、差が確かにあるかを見せます。", "スキルの版ごとの成功率や、くり返した測定の比較など、同じことを何回も測ったデータに向きます。", "線が何を表すか（標準偏差か、95% 信頼区間か）を必ず書きます。線が大きく重なるなら、差ははっきりしません。", "—", (host, ctrl) => {
+      const GR = [["v10", 72, 8], ["v11", 78, 10], ["v12", 86, 5]];
+      let showBar = true;
+      function draw() {
+        const s = mk(host, 320, 180), y = lin(50, 100, 156, 18);
+        gridY(s, 40, 300, y, [50, 75, 100], (t) => t + "%");
+        GR.forEach(([k, m, sd], i) => {
+          const x = 92 + i * 88;
+          if (showBar) {
+            el("line", { x1: x, x2: x, y1: y(m + sd), y2: y(m - sd), stroke: "var(--ink-muted)", "stroke-width": 1.5 }, s);
+            [m + sd, m - sd].forEach((v) => el("line", { x1: x - 7, x2: x + 7, y1: y(v), y2: y(v), stroke: "var(--ink-muted)", "stroke-width": 1.5 }, s));
+          }
+          const c = el("circle", { cx: x, cy: y(m), r: 6, fill: "var(--c1)", stroke: "var(--chart-bg)", "stroke-width": 2 }, s);
+          el("text", { x, y: 172, "text-anchor": "middle", class: "t-strong" }, s, "スキル " + k);
+          tipOn(c, () => TT(m + "%", "スキル " + k + "（±" + sd + "%、10 回）", "var(--c1)"));
+        });
+        el("text", { x: 300, y: 12, "text-anchor": "end" }, s, showBar ? "線＝平均 ± 標準偏差（10 回ずつ）" : "平均だけでは、差が確かか分からない");
+      }
+      draw();
+      btn(ctrl, "ばらつきの線を出す", (b) => { showBar = !showBar; b.classList.toggle("on", showBar); draw(); }, true);
+    }, "誤差棒 エラーバー 信頼区間 標準偏差 ばらつき 平均");
+
+    add("E", "平行座標（たくさんの属性）", "Parallel Coordinates", "属性ごとに縦の軸を並べ、1 つのもの（部品など）を 1 本の折れ線で結んで、たくさんの属性をまとめて見比べます。", "部品の長さ・重さ・値段・在庫のように、4〜8 個の属性を持つものを比べ、似たものや外れを探す場面に向きます。", "線が多いと絡まります。範囲での絞り込みか、1 本だけ色を付ける強調と組み合わせましょう。軸の並び順でも見え方が変わります。", "—", (host, ctrl) => {
+      const AX = [["長さ", "mm", 0, 200], ["重さ", "g", 0, 500], ["値段", "円", 0, 3000], ["在庫", "個", 0, 100]];
+      const P = [["ボルト M6", 30, 12, 40, 90], ["モーター", 80, 420, 2800, 12], ["ブラケット", 120, 180, 900, 35], ["リンク", 160, 260, 1200, 20], ["台座", 140, 480, 1800, 8], ["指", 60, 40, 600, 60], ["ナット", 10, 6, 20, 95], ["軸", 190, 300, 1500, 30]];
+      let heavyOnly = false;
+      function draw() {
+        const s = mk(host, 320, 190), ax = AX.map((_, i) => 40 + i * 80);
+        ax.forEach((x, i) => { el("line", { x1: x, x2: x, y1: 22, y2: 160, stroke: "var(--axis)" }, s); el("text", { x, y: 176, "text-anchor": "middle", class: "t-strong" }, s, AX[i][0]); el("text", { x, y: 14, "text-anchor": "middle" }, s, AX[i][3] + " " + AX[i][1]); });
+        const lines = [];
+        P.forEach((p, k) => {
+          const on = !heavyOnly || p[2] >= 250;
+          const pts = AX.map((a, i) => ax[i] + "," + lin(a[2], a[3], 160, 22)(p[i + 1])).join(" ");
+          lines.push(el("polyline", { points: pts, fill: "none", stroke: on ? "var(--c1)" : "var(--mute)", "stroke-width": 1.6, opacity: on ? 1 : 0.35 }, s));
+        });
+        P.forEach((p, k) => {
+          const pts = lines[k].getAttribute("points");
+          const hit = el("polyline", { points: pts, fill: "none", stroke: "transparent", "stroke-width": 10 }, s);
+          tipOn(hit, () => "<b>" + p[0] + "</b><br>長さ " + p[1] + " mm・重さ " + p[2] + " g<br>値段 " + p[3] + " 円・在庫 " + p[4] + " 個",
+            () => { lines[k].setAttribute("stroke", "var(--c2)"); lines[k].setAttribute("stroke-width", 2.8); },
+            () => { const on = !heavyOnly || p[2] >= 250; lines[k].setAttribute("stroke", on ? "var(--c1)" : "var(--mute)"); lines[k].setAttribute("stroke-width", 1.6); });
+        });
+      }
+      draw();
+      btn(ctrl, "重さ 250 g 以上だけ", (b) => { heavyOnly = !heavyOnly; b.classList.toggle("on", heavyOnly); draw(); });
+    }, "平行座標 多次元 属性 パラレル 部品 比較");
+
+    /* ----- ロボットの環境（K） ----- */
+    const MAP_C = 20, MAP_R = 11, MAP_X = 20, MAP_Y = 10, CELL = 14;
+    const ROBOT_MAP = (() => {
+      const m = [];
+      for (let j = 0; j < MAP_R; j++) {
+        const row = [];
+        for (let i = 0; i < MAP_C; i++) {
+          let v = 0.05;
+          if (i >= 16 && j >= 5) v = 0.5;
+          if (i === 0 || j === 0 || i === MAP_C - 1 || j === MAP_R - 1) v = 0.95;
+          if (i === 9 && j > 2 && j < 9) v = 0.9;
+          if (j === 4 && i > 11 && i < 16) v = 0.9;
+          if (i >= 3 && i <= 5 && j >= 7 && j <= 8) v = 0.85;
+          row.push(v);
+        }
+        m.push(row);
+      }
+      return m;
+    })();
+    const cellX = (i) => MAP_X + i * CELL + CELL / 2, cellY = (j) => MAP_Y + j * CELL + CELL / 2;
+    function mapBase(s) {
+      ROBOT_MAP.forEach((row, j) => row.forEach((v, i) => {
+        const unk = v > 0.4 && v < 0.6;
+        el("rect", { x: MAP_X + i * CELL, y: MAP_Y + j * CELL, width: CELL, height: CELL, fill: unk ? "var(--mute)" : v > 0.6 ? "var(--ink-sub)" : "var(--surface-soft)", opacity: unk ? 0.55 : v > 0.6 ? 0.85 : 1, stroke: "var(--grid)", "stroke-width": 0.5 }, s);
+      }));
+    }
+    function robotMark(s, x, y, h) {
+      el("circle", { cx: x, cy: y, r: 8, fill: "var(--c1)", stroke: "var(--chart-bg)", "stroke-width": 2 }, s);
+      el("path", { d: "M" + (x + Math.cos(h) * 6) + " " + (y + Math.sin(h) * 6) + " L" + (x + Math.cos(h + 2.4) * 5) + " " + (y + Math.sin(h + 2.4) * 5) + " L" + (x + Math.cos(h - 2.4) * 5) + " " + (y + Math.sin(h - 2.4) * 5) + " Z", fill: "#ffffff" }, s);
+    }
+    const ROBOT_AT = [cellX(4), cellY(4), -0.3];
+
+    add("K", "占有格子地図（ロボットの地図）", "Occupancy Grid Map", "床をマス目に分け、マスごとに「ふさがっている確率」を色で示します。ロボットが自分の位置を知り、通れる道を探すための地図です。", "移動ロボットの地図づくり（SLAM）や、通れる所・ぶつかる所の確認、掃除ロボットの地図の表示に使われます。", "通れる（明るい）・壁（暗い）・まだ分からない（灰）の 3 つを区別します。分からない所を通れる色で塗ると、通れると誤解されます。", "—", (host, ctrl) => {
+      let showUnknown = true;
+      function draw() {
+        const s = mk(host, 320, 176);
+        ROBOT_MAP.forEach((row, j) => row.forEach((v, i) => {
+          const unk = v > 0.4 && v < 0.6;
+          const fill = unk && showUnknown ? "var(--mute)" : v > 0.6 ? "var(--ink-sub)" : "var(--surface-soft)";
+          const c = el("rect", { x: MAP_X + i * CELL, y: MAP_Y + j * CELL, width: CELL, height: CELL, fill, opacity: unk && showUnknown ? 0.55 : v > 0.6 ? 0.85 : 1, stroke: "var(--grid)", "stroke-width": 0.5 }, s);
+          tipOn(c, () => TT(unk ? "まだ分からない" : v > 0.6 ? "壁・物" : "通れる", "ふさがっている確率 " + Math.round(v * 100) + "%"));
+        }));
+        robotMark(s, ROBOT_AT[0], ROBOT_AT[1], ROBOT_AT[2]);
+      }
+      draw();
+      btn(ctrl, "分からない所を灰色で示す", (b) => { showUnknown = !showUnknown; b.classList.toggle("on", showUnknown); draw(); }, true);
+      legend(host, [["var(--surface-soft)", "通れる"], ["var(--ink-sub)", "壁・物"], ["var(--mute)", "まだ分からない"]]);
+    }, "占有格子 地図 SLAM ロボット マップ グリッド OccupancyGrid 環境");
+
+    add("K", "経路と軌跡（予定と実際）", "Planned Path and Trajectory", "地図の上に、これから進む予定の経路（点線）と、実際に通った跡（実線）を重ねて描きます。", "ロボットや搬送車が予定どおり動いたか、どこで回り道・立ち往生したかを振り返る場面に向きます。", "予定と実際は、色だけでなく線の種類（点線・実線）でも分けます。時刻のスライダーで、その時どこにいたかが分かるようにしましょう。", "—", (host, ctrl) => {
+      const plan = [[4, 4], [4, 2], [11, 2], [11, 7], [14, 8]];
+      const act = [[4, 4], [4.2, 2.2], [7, 1.8], [8.2, 2.5], [8.4, 1.7], [11.2, 2.1], [11.3, 5], [10.6, 6], [11.4, 7.1], [13.8, 8.1]];
+      const seg = [], cum = [0];
+      for (let i = 1; i < act.length; i++) { const d = Math.hypot(act[i][0] - act[i - 1][0], act[i][1] - act[i - 1][1]); seg.push(d); cum.push(cum[i - 1] + d); }
+      const total = cum[cum.length - 1];
+      let t = 1;
+      function at(f) {
+        const L = f * total; let i = 1; while (i < cum.length - 1 && cum[i] < L) i++;
+        const u = seg[i - 1] ? (L - cum[i - 1]) / seg[i - 1] : 0;
+        return [act[i - 1][0] + (act[i][0] - act[i - 1][0]) * u, act[i - 1][1] + (act[i][1] - act[i - 1][1]) * u, i];
+      }
+      function draw() {
+        const s = mk(host, 320, 188);
+        mapBase(s);
+        el("polyline", { points: plan.map(([i, j]) => cellX(i) + "," + cellY(j)).join(" "), fill: "none", stroke: "var(--accent)", "stroke-width": 2, "stroke-dasharray": "6 4" }, s);
+        const p = at(t), done = act.slice(0, p[2]).concat([[p[0], p[1]]]);
+        el("polyline", { points: done.map(([i, j]) => cellX(i) + "," + cellY(j)).join(" "), fill: "none", stroke: "var(--c1)", "stroke-width": 2.2, "stroke-linejoin": "round" }, s);
+        const g = plan[plan.length - 1];
+        el("path", { d: "M" + cellX(g[0]) + " " + (cellY(g[1]) + 6) + " v-16 l10 4 l-10 4", fill: "var(--accent)", stroke: "var(--accent)", "stroke-width": 1.2 }, s);
+        robotMark(s, cellX(p[0]), cellY(p[1]), -0.3);
+        const hit = el("rect", { x: MAP_X + 8 * CELL, y: MAP_Y + 1 * CELL, width: CELL, height: CELL * 2, fill: "transparent" }, s);
+        tipOn(hit, () => "<b>回り道</b><br>荷物をよけて、予定より上を通った");
+        el("text", { x: 300, y: 182, "text-anchor": "end" }, s, "時刻 " + Math.round(t * 100) + "%（出発 0% → 到着 100%）");
+      }
+      draw();
+      slider(ctrl, "時刻", 0, 100, 1, 100, (v) => { t = v / 100; draw(); });
+      legend(host, [["var(--accent)", "予定の経路（点線）", true], ["var(--c1)", "通った跡（実線）", true]]);
+    }, "経路 軌跡 パス トラジェクトリ ロボット 移動 予定 実際");
+
+    add("K", "点群（センサーが見た点）", "Point Cloud (Top View)", "レーザー距離センサー（LiDAR）などが測った点を、上から見た図に打ちます。点が並んだ所に壁や物があります。", "ロボットのまわりに何があるか、センサーが正しく見えているかを確かめる場面に向きます。", "1 回分の点はまばらで形が分かりにくいことがあります。何回分かを重ねるか、地図と重ねて見せましょう。点は小さく、色は 1 色にします。", "—", (host, ctrl) => {
+      let scans = 1, withMap = false;
+      function draw() {
+        const s = mk(host, 320, 188);
+        if (withMap) mapBase(s);
+        const [rx, ry, h] = ROBOT_AT, r = rng(5);
+        for (let k = 0; k < scans; k++) {
+          for (let a = h - 2.2; a <= h + 2.2; a += 0.06) {
+            let d = 0, hx = rx, hy = ry, hitWall = false;
+            while (d < 300) {
+              d += 2; hx = rx + Math.cos(a) * d; hy = ry + Math.sin(a) * d;
+              const i = Math.floor((hx - MAP_X) / CELL), j = Math.floor((hy - MAP_Y) / CELL);
+              if (i < 0 || j < 0 || i >= MAP_C || j >= MAP_R) break;
+              if (ROBOT_MAP[j][i] > 0.6) { hitWall = true; break; }
+            }
+            if (hitWall) el("circle", { cx: hx + normal(r, 0, 1.1), cy: hy + normal(r, 0, 1.1), r: 1.4, fill: "var(--c2)" }, s);
+          }
+        }
+        robotMark(s, rx, ry, h);
+        el("text", { x: 300, y: 182, "text-anchor": "end" }, s, scans === 1 ? "1 回分（まばら）" : "10 回分を重ねた（壁の形が見える）");
+      }
+      draw();
+      toggles(ctrl, ["1 回分", "10 回分を重ねる"], (i) => { scans = i ? 10 : 1; draw(); });
+      btn(ctrl, "地図と重ねる", (b) => { withMap = !withMap; b.classList.toggle("on", withMap); draw(); });
+    }, "点群 LiDAR レーザー スキャン センサー ポイントクラウド ロボット");
+
+    add("K", "センサーの範囲（扇形）", "Sensor Field of View", "ロボットに付いたセンサーが見える範囲を、向きと距離の扇形で示します。見えていない所（死角）が分かります。", "センサーの取り付け位置の検討や、ぶつかった原因の調査（物が死角にあったか）に向きます。", "センサーごとに扇形を分け、重なりが見えるよう薄い色で塗ります。死角にある物には印を付けましょう。", "—", (host, ctrl) => {
+      const SEN = [["前のレーザー", -0.3, 2.0, 96, "var(--c1)"], ["カメラ", -0.3, 0.6, 150, "var(--c3)"], ["後ろの超音波", Math.PI - 0.3, 1.2, 92, "var(--c4)"]];
+      const on = [true, true, false];
+      const OB = [[240, 60, "箱"], [92, 146, "人"], [96, 64, "台車"]];
+      const cx = 160, cy = 98;
+      function draw() {
+        const s = mk(host, 320, 190);
+        SEN.forEach(([n, dir, w, R, col], k) => {
+          if (!on[k]) return;
+          const a0 = dir - w / 2, a1 = dir + w / 2, large = w > Math.PI ? 1 : 0;
+          el("path", { d: "M" + cx + " " + cy + " L" + (cx + R * Math.cos(a0)) + " " + (cy + R * Math.sin(a0)) + " A" + R + " " + R + " 0 " + large + " 1 " + (cx + R * Math.cos(a1)) + " " + (cy + R * Math.sin(a1)) + " Z", fill: col, "fill-opacity": 0.14, stroke: col, "stroke-width": 1.2 }, s);
+        });
+        OB.forEach(([x, y, n]) => {
+          const d = Math.hypot(x - cx, y - cy), a = Math.atan2(y - cy, x - cx);
+          const seen = SEN.some(([, dir, w, R], k) => { if (!on[k]) return false; let da = Math.abs(((a - dir) + Math.PI * 3) % (Math.PI * 2) - Math.PI); return d <= R && da <= w / 2; });
+          const g = el("g", {}, s);
+          el("rect", { x: x - 10, y: y - 10, width: 20, height: 20, rx: 4, fill: seen ? "var(--chart-bg)" : "var(--caut-bg)", stroke: seen ? "var(--ink-muted)" : "var(--bad)", "stroke-width": seen ? 1.2 : 2 }, g);
+          el("text", { x, y: y + 4, "text-anchor": "middle", class: "t-strong" }, g, n);
+          if (!seen) el("text", { x, y: y + 24, "text-anchor": "middle", style: "fill:var(--bad);font-weight:700" }, g, "死角");
+          tipOn(g, () => TT(seen ? "見えている" : "見えていない", n + "（ロボットから " + Math.round(d / 14 * 0.5 * 10) / 10 + " m）", seen ? "var(--c1)" : "var(--bad)"));
+        });
+        robotMark(s, cx, cy, -0.3);
+      }
+      draw();
+      SEN.forEach(([n], k) => btn(ctrl, n, (b) => { on[k] = !on[k]; b.classList.toggle("on", on[k]); draw(); }, on[k]));
+      legend(host, SEN.map(([n, , , , col]) => [col, n]));
+    }, "センサー 視野 範囲 扇形 死角 FOV ロボット");
+
+    /* ----- 状態・監視（M） ----- */
+    add("M", "ステータス表示（状態の一覧）", "Status Board", "機械やサービスの「いまの状態」を、タイルの色・形・文字の 3 つで示します。いつもは灰色、注意と異常のときだけ色を付けます。", "工場の設備、ロボット、サーバーなど、たくさんの対象の中から「いま手を打つべきもの」をすぐ見つけたい場面に向きます。", "全部に色を付けると、異常が埋もれます。正常は灰色、注意は黄、異常は赤にし、色だけでなく形（▲・！）と文字（停止中など）も添えましょう。", "—", (host, ctrl) => {
+      const T0 = [["ロボット 1", "稼働 92%"], ["ロボット 2", "稼働 88%"], ["ロボット 3", "稼働 90%"], ["搬送機", "稼働 75%"], ["検査機", "稼働 81%"], ["通信", "正常"]];
+      const SC = [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 2, 0, 1, 0]];
+      let state = SC[0];
+      function draw() {
+        const s = mk(host, 320, 186);
+        T0.forEach(([n, v], i) => {
+          const x = 8 + (i % 3) * 104, y = 8 + Math.floor(i / 3) * 88, st = state[i];
+          const r = el("rect", { x, y, width: 98, height: 80, rx: 8, fill: st === 2 ? "var(--caut-bg)" : "var(--chart-bg)", stroke: st === 2 ? "var(--bad)" : st === 1 ? "var(--c4)" : "var(--border-strong)", "stroke-width": st ? 2 : 1 }, s);
+          el("text", { x: x + 9, y: y + 18, class: st ? "t-strong" : "" }, s, n);
+          if (st === 2) {
+            el("path", { d: "M" + (x + 9) + " " + (y + 50) + " l9 -16 l9 16 z", fill: "var(--bad)" }, s);
+            el("text", { x: x + 32, y: y + 48, class: "t-strong", style: "font-size:13px;fill:var(--bad)" }, s, "停止中");
+            el("text", { x: x + 9, y: y + 70 }, s, "非常停止 14:05〜");
+          } else if (st === 1) {
+            el("circle", { cx: x + 17, cy: y + 43, r: 8, fill: "var(--c4)" }, s);
+            el("text", { x: x + 17, y: y + 47, "text-anchor": "middle", style: "font-size:11px;fill:#ffffff;font-weight:700" }, s, "!");
+            el("text", { x: x + 31, y: y + 48, class: "t-strong", style: "font-size:13px" }, s, "温度 68℃");
+            el("text", { x: x + 9, y: y + 70 }, s, "上限 70℃ に近い");
+          } else {
+            el("text", { x: x + 9, y: y + 48, class: "t-strong", style: "font-size:13px" }, s, v);
+          }
+          tipOn(r, () => "<b>" + n + "</b><br>" + (st === 2 ? "異常：非常停止" : st === 1 ? "注意：温度が上限に近い" : "正常"));
+        });
+      }
+      draw();
+      toggles(ctrl, ["すべて正常", "注意が 1 つ", "異常も起きた"], (i) => { state = SC[i]; draw(); });
+    }, "ステータス 状態 監視 信号 稼働 異常 アラート HMI ロボット 設備");
+
+    add("M", "ブレットチャート（目標と範囲つき）", "Bullet Chart", "いまの値の細い棒を、良い・注意・悪いの範囲（濃さの違う灰色の帯）と、上限や目標の線の上に重ねて、余裕を 1 行で見せます。", "温度・速度・バッテリー・処理時間など、上限や目標がある値を、たくさん並べて見張る場面に向きます。", "帯は同じ色の濃淡にして、値の棒だけを目立たせます。範囲を超えたら棒の色を変え、文字でも知らせましょう。", "—", (host, ctrl) => {
+      let temp = 62;
+      const ROWS = () => [["モーター温度", "℃", 0, 80, [[0, 50, 0.08], [50, 70, 0.18], [70, 80, 0.32]], 70, temp, (v) => v >= 70],
+        ["移動速度", "m/s", 0, 2, [[0, 1.2, 0.08], [1.2, 1.6, 0.18], [1.6, 2, 0.32]], 1.5, 0.9, (v) => v >= 1.6],
+        ["バッテリー", "%", 0, 100, [[0, 20, 0.32], [20, 40, 0.18], [40, 100, 0.08]], 30, 54, (v) => v <= 20]];
+      function draw() {
+        const s = mk(host, 320, 176);
+        ROWS().forEach(([n, u, lo, hi, bands, target, v, bad], i) => {
+          const y = 22 + i * 52, x = lin(lo, hi, 100, 306);
+          el("text", { x: 92, y: y + 12, "text-anchor": "end", class: "t-strong" }, s, n);
+          el("text", { x: 92, y: y + 26, "text-anchor": "end" }, s, v + " " + u);
+          bands.forEach(([a, b, o]) => el("rect", { x: x(a), y, width: x(b) - x(a), height: 22, fill: "var(--ink-muted)", opacity: o }, s));
+          const isBad = bad(v);
+          const r = el("rect", { x: x(lo), y: y + 7, width: Math.max(1, x(v) - x(lo)), height: 8, fill: isBad ? "var(--bad)" : "var(--ink)" }, s);
+          el("line", { x1: x(target), x2: x(target), y1: y - 3, y2: y + 25, stroke: "var(--ink)", "stroke-width": 2 }, s);
+          if (isBad) el("text", { x: 306, y: y - 4, "text-anchor": "end", style: "fill:var(--bad);font-weight:700" }, s, "▲ 範囲の外");
+          tipOn(r, () => TT(v + " " + u, n + "（線＝" + (n === "バッテリー" ? "下限" : "上限・目標") + " " + target + "）", isBad ? "var(--bad)" : "var(--ink)"));
+        });
+      }
+      draw();
+      slider(ctrl, "モーター温度", 30, 78, 1, temp, (v) => { temp = v; draw(); });
+    }, "ブレット 目標 範囲 上限 監視 KPI Bullet 余裕");
+
+    add("M", "状態のタイムライン", "State Timeline", "対象ごとに横の帯を引き、稼働・待機・停止・異常などの状態を、時間の上に並べます。", "設備やロボットが「いつ・どれくらい」止まっていたか、同じ時刻に何台止まったかを振り返る場面に向きます。", "状態は 4〜5 種類までにし、色に加えて帯の中に文字も入れます。いまの時刻の線は 1 本だけ引きましょう。", "—", (host) => {
+      const s = mk(host, 320, 168), x = lin(8, 17, 74, 292);
+      const ST = { run: ["稼働", "var(--s2)"], idle: ["待機", "var(--grid)"], stop: ["停止", "var(--c4)"], err: ["異常", "var(--bad)"] };
+      const fmtT = (h) => Math.floor(h) + ":" + String(Math.round((h % 1) * 60)).padStart(2, "0");
+      const R = [["ロボット 1", [[8, 12, "run"], [12, 13, "idle"], [13, 14.33, "run"]]], ["ロボット 2", [[8, 10.5, "run"], [10.5, 11.17, "stop"], [11.17, 12, "run"], [12, 13, "idle"], [13, 14.33, "run"]]], ["ロボット 3", [[8, 9.67, "run"], [9.67, 10.33, "err"], [10.33, 12, "run"], [12, 13, "idle"], [13, 13.83, "run"], [13.83, 14.33, "err"]]]];
+      [8, 11, 14, 17].forEach((t) => { el("text", { x: x(t), y: 14, "text-anchor": "middle" }, s, t + ":00"); el("line", { x1: x(t), x2: x(t), y1: 18, y2: 128, stroke: "var(--grid)" }, s); });
+      R.forEach(([n, segs], i) => {
+        const y = 24 + i * 34;
+        el("text", { x: 66, y: y + 17, "text-anchor": "end", class: "t-strong" }, s, n);
+        segs.forEach(([a, b, k]) => {
+          const r = el("rect", { x: x(a), y, width: Math.max(1, x(b) - x(a) - 1), height: 26, rx: 3, fill: ST[k][1] }, s);
+          if (x(b) - x(a) > 26) el("text", { x: (x(a) + x(b)) / 2, y: y + 17, "text-anchor": "middle", class: k === "err" ? "t-inv" : "" }, s, ST[k][0]);
+          tipOn(r, () => TT(ST[k][0] + " " + Math.round((b - a) * 60) + " 分", n + "・" + fmtT(a) + "〜" + fmtT(b), ST[k][1]));
+        });
+      });
+      el("line", { x1: x(14.33), x2: x(14.33), y1: 18, y2: 130, stroke: "var(--accent)", "stroke-width": 1.6 }, s);
+      el("text", { x: x(14.33), y: 146, "text-anchor": "middle", class: "t-strong" }, s, "いま 14:20");
+      legend(host, Object.values(ST).map(([n, c]) => [c, n]));
+    }, "状態 タイムライン 稼働 停止 異常 ガント 設備 ロボット");
+
+    add("M", "管理図（上限・下限つき）", "Control Chart", "測った値を時間の順に点で並べ、平均の線と、上と下の管理限界（いつものばらつきの範囲）を引きます。限界の外の点が「いつもと違う」合図です。", "寸法・処理時間・不良率など、くり返し作る・動かすものが「いつもの状態」から外れていないかを見張る場面に向きます。", "管理限界は、目標や規格とは別物です（いつものばらつきから計算します）。外れた点だけ色と形を変えましょう。", "—", (host, ctrl) => {
+      let seed = 7;
+      function draw() {
+        const r = rng(seed), v = [];
+        for (let i = 0; i < 30; i++) v.push(normal(r, 20, 1.1) + (i === 21 ? 4.6 : 0) + (i > 25 ? 0.9 * (i - 25) : 0));
+        const mean = 20, ucl = 23.6, lcl = 16.4;
+        const s = mk(host, 320, 180), x = lin(0, 29, 40, 262), y = lin(14, 26, 156, 18);
+        gridY(s, 40, 266, y, [14, 20, 26], (t) => t + " 秒");
+        [[ucl, "管理上限"], [mean, "平均"], [lcl, "管理下限"]].forEach(([t, n], k) => {
+          el("line", { x1: 40, x2: 266, y1: y(t), y2: y(t), stroke: k === 1 ? "var(--ink-muted)" : "var(--bad)", "stroke-dasharray": k === 1 ? "" : "5 4", "stroke-width": 1 }, s);
+          el("text", { x: 270, y: y(t) + 3 }, s, n);
+        });
+        el("polyline", { points: v.map((t, i) => x(i) + "," + y(t)).join(" "), fill: "none", stroke: "var(--mute)", "stroke-width": 1.2 }, s);
+        let out = 0;
+        v.forEach((t, i) => {
+          const o = t > ucl || t < lcl; if (o) out++;
+          const c = o ? el("path", { d: "M" + x(i) + " " + (y(t) - 7) + " l6 11 l-12 0 z", fill: "var(--bad)" }, s) : el("circle", { cx: x(i), cy: y(t), r: 3, fill: "var(--c1)" }, s);
+          tipOn(c, () => TT(t.toFixed(1) + " 秒", (i + 1) + " 回目" + (o ? "（管理限界の外）" : ""), o ? "var(--bad)" : "var(--c1)"));
+        });
+        el("text", { x: 40, y: 174, class: "t-strong" }, s, "限界の外 " + out + " 点");
+      }
+      draw();
+      btn(ctrl, "別の 30 回を測る", () => { seed++; draw(); });
+    }, "管理図 シューハート 管理限界 SPC 品質 監視 異常検知");
+
+    add("M", "状態のマス目（対象 × 時間）", "Status Grid / Uptime Heatmap", "行に対象、列に時間（時・日）をとり、マスの色で状態を示します。たくさんの対象の状態の履歴を 1 画面で見渡せます。", "サービスの稼働状況のページ、設備の 1 日、ロボット 10 台の 1 週間など、対象も時間も多い場面に向きます。", "色は状態の数（3〜4）だけにして、凡例を必ず付けます。マスにマウスを乗せると中身が分かるようにしましょう。", "—", (host) => {
+      const rows = ["ロボット 1", "ロボット 2", "ロボット 3", "ロボット 4", "搬送機", "検査機"], hours = 12;
+      const ST = [["稼働", "var(--s2)"], ["停止", "var(--c4)"], ["異常", "var(--bad)"], ["待機", "var(--grid)"]];
+      const r = rng(12), s = mk(host, 320, 176);
+      rows.forEach((n, i) => {
+        el("text", { x: 72, y: 26 + i * 24, "text-anchor": "end" }, s, n);
+        for (let h = 0; h < hours; h++) {
+          const q = r(); let st = h === 4 ? 3 : 0;
+          if (h !== 4) { if (q > 0.94) st = 2; else if (q > 0.86) st = 1; }
+          if (i === 2 && (h === 7 || h === 8)) st = 2;
+          const c = el("rect", { x: 80 + h * 19, y: 14 + i * 24, width: 17, height: 20, rx: 3, fill: ST[st][1] }, s);
+          tipOn(c, () => TT(ST[st][0], n + "・" + (8 + h) + ":00〜" + (9 + h) + ":00", ST[st][1]));
+        }
+      });
+      for (let h = 0; h < hours; h += 3) el("text", { x: 80 + h * 19, y: 166 }, s, (8 + h) + "時");
+      legend(host, ST.map(([n, c]) => [c, n]));
+    }, "状態 マス目 ヒートマップ 稼働状況 ステータスページ アップタイム 設備");
+
+    add("M", "ゲージ（メーター）", "Gauge / Dial Chart", "車の速度計のような半円の目盛りと針で、1 つの値が範囲のどこにあるかを示します。", "現場の大きな画面で、1〜2 個の値だけを遠くからでも分かるように見せる場面で使われます。", "場所を取るわりに細かい差が読めません。たくさん並べるなら、同じ情報を 1 行で示せるブレットチャートを選びましょう（ボタンで比べられます）。", "—", (host, ctrl) => {
+      let v = 62, mode = 0;
+      function draw() {
+        const s = mk(host, 320, 170);
+        if (mode === 0) {
+          const cx = 160, cy = 128, R = 88, ang = (t) => Math.PI * (1 + t / 80);
+          [[0, 50, "var(--grid)"], [50, 70, "var(--mute)"], [70, 80, "var(--bad)"]].forEach(([a, b, c]) => el("path", { d: arcPath(cx, cy, R - 14, R, ang(a), ang(b)), fill: c }, s));
+          const a = ang(v);
+          el("line", { x1: cx, y1: cy, x2: cx + (R - 22) * Math.cos(a), y2: cy + (R - 22) * Math.sin(a), stroke: "var(--ink)", "stroke-width": 2.5 }, s);
+          el("circle", { cx, cy, r: 5, fill: "var(--ink)" }, s);
+          el("text", { x: cx, y: cy + 26, "text-anchor": "middle", class: "t-strong", style: "font-size:15px" }, s, "モーター温度 " + v + " ℃");
+          [0, 40, 80].forEach((t) => el("text", { x: cx + (R + 12) * Math.cos(ang(t)), y: cy + (R + 12) * Math.sin(ang(t)) + 4, "text-anchor": "middle" }, s, String(t)));
+        } else {
+          const x = lin(0, 80, 40, 296), y0 = 70;
+          [[0, 50, 0.08], [50, 70, 0.18], [70, 80, 0.32]].forEach(([a, b, o]) => el("rect", { x: x(a), y: y0, width: x(b) - x(a), height: 24, fill: "var(--ink-muted)", opacity: o }, s));
+          el("rect", { x: x(0), y: y0 + 8, width: x(v) - x(0), height: 8, fill: v >= 70 ? "var(--bad)" : "var(--ink)" }, s);
+          el("line", { x1: x(70), x2: x(70), y1: y0 - 4, y2: y0 + 28, stroke: "var(--ink)", "stroke-width": 2 }, s);
+          el("text", { x: 40, y: y0 - 12, class: "t-strong", style: "font-size:13px" }, s, "モーター温度 " + v + " ℃");
+          el("text", { x: x(70), y: y0 + 44, "text-anchor": "middle" }, s, "上限 70");
+          [0, 40].forEach((t) => el("text", { x: x(t), y: y0 + 44, "text-anchor": "middle" }, s, String(t)));
+          el("text", { x: 40, y: 150 }, s, "同じ情報が 1 行に収まり、縦にいくつも並べられる");
+        }
+      }
+      draw();
+      toggles(ctrl, ["ゲージ", "同じ値をブレットで"], (i) => { mode = i; draw(); });
+      slider(ctrl, "温度", 30, 78, 1, v, (val) => { v = val; draw(); });
+    }, "ゲージ メーター 速度計 ダイヤル 針 計器");
+
     /* =====================================================================
        カタログを組み立てる（統一フォーマット・常設ナビ連動）
     ===================================================================== */
@@ -2221,6 +2626,21 @@
       b.innerHTML = '<svg viewBox="0 0 70 40" aria-hidden="true">' + c.g + "</svg>" + c.short + '<span class="pq">' + c.q + "</span>";
       b.addEventListener("click", () => jumpToCat(c.id));
       pg.appendChild(b);
+    });
+
+    /* 冒頭の 13 分類の図（iv-01）：カードの位置に透明なボタンを重ねる。
+       座標は SVG の viewBox（960 × 560）の値。1・2 段目は 5 枚、3 段目は 3 枚を中央に並べている */
+    const catMap = document.getElementById("catMap");
+    if (catMap) CATS.forEach((c, i) => {
+      const row = Math.floor(i / 5), col = i % 5;
+      const x = (row < 2 ? 26 : 210) + col * 184, y = [80, 238, 396][row];
+      const b = document.createElement("button");
+      b.type = "button";
+      Object.assign(b.style, { left: (x / 960) * 100 + "%", top: (y / 560) * 100 + "%", width: (172 / 960) * 100 + "%", height: (146 / 560) * 100 + "%" });
+      b.setAttribute("aria-label", c.id + ". " + c.short + " のカタログへ移動");
+      b.title = c.id + ". " + c.name;
+      b.addEventListener("click", () => jumpToCat(c.id));
+      catMap.appendChild(b);
     });
 
     /* 読み取りやすさの体験（同じ 3 つの数を 5 つの見た目で） */

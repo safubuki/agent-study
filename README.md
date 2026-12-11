@@ -35,7 +35,7 @@ AI コーディングエージェント（Claude Code や GitHub Copilot）を�
 | **⑫ Git Worktree をスッキリ理解・復旧する** | [work-tree/](work-tree/README.md) ／ [動的版（一言まとめ・5 大トラブル図解・4 ステップ動作フロー・AI プロンプト）](work-tree/interactive-guide.html) | 人に一言で説明できる仕組み・AI 時代の現在地・以前ごちゃごちゃになった 5 原因の現場図解・AI への自然言語プロンプトと裏コマンド解説 |
 | **⑬ 同じミスを二度と起こさない仕組みを回す** | [feedback-loop/](feedback-loop/README.md) ／ [動的版（同じミスのシミュレーター・はしご診断・レビュー指摘ループのコマ送り）](feedback-loop/interactive-guide.html) | 実行の失敗・レビューの指摘・不具合・利用者の声を、再発防止のはしごで AI と確かめる場所に戻し、GitHub Actions で意識せずに回す方法 |
 | **⑭ ルール・顧客別ルール・ノウハウを AI アプリに入れる** | [knowledge-input/](knowledge-input/README.md) ／ [動的版（仕分けクイズ・1 束の組み立てと検査・入れ方のコマ送り）](knowledge-input/interactive-guide.html) | 4 種類に仕分け、カードにそろえ、アプリが選んで注入し、必ず守るものはコードで検査する仕組みと、DB・クラウドへの育て方 |
-| **⑮ 情報の見せ方を選ぶ** | [info-visualize/](info-visualize/README.md) ／ [動的カタログ（12 分類・56 種・部品展開グラフ・連動ダッシュボード）](info-visualize/interactive-guide.html) | 何を見せたいかで選ぶ分類、読み取りやすさの順、木とグラフの使い分け、CAD の部品構成から発想した部品展開グラフ |
+| **⑮ 情報の見せ方を選ぶ** | [info-visualize/](info-visualize/README.md) ／ [動的カタログ（13 分類・71 種・部品展開グラフ・連動ダッシュボード）](info-visualize/interactive-guide.html) | 何を見せたいかで選ぶ分類、読み取りやすさの順、木とグラフの使い分け、CAD の部品構成から発想した部品展開グラフ、監視画面とロボットの環境の見せ方 |
 | **⑯ 20 枚 × 20 秒の短い発表をする** | [pecha-kucha/](pecha-kucha/README.md) ／ [動的版（自動送り体験・台本チェッカー・割り振りボード・遅れたときのコマ送り）](pecha-kucha/interactive-guide.html) | ペチャクチャのルールと生まれ、一言からの 20 枚の組み立て、1 枚 80〜100 字の台本と絵が主役のスライド、練習と遅れたときの立て直し |
 | **⑰ 1 枚の写真の灯りをあとから変える** | [relighting/](relighting/README.md) ／ [動的版（灯りのオン・オフと色・引き算・AI のクセの掃除・光の玉・雨と霧）](relighting/interactive-guide.html) | 「その灯りだけ消した写真」との引き算で光を取り出し、明るさや色を変えて足し戻すリライティングのしくみ、リニアと HDR の使い分け、深度と法線での光の玉 |
 
@@ -65,7 +65,7 @@ AI コーディングエージェント（Claude Code や GitHub Copilot）を�
 | **[work-tree/](work-tree/README.md)** | **Git Worktree 徹底解説**<br/>（一言まとめ・5 大トラブル現場図解・AI 自然言語プロンプト・救急復旧） | [00 仕組みと現在地](work-tree/00_what-is-worktree-and-status.md) ／ [01 5 大トラブル図解](work-tree/01_why-it-gets-messy-five-traps.md) | — | [02 AI プロンプト＆復旧](work-tree/02_safe-lifecycle-and-recovery.md) | [5 大トラブル図解＆動作フロー](work-tree/interactive-guide.html) | [README](work-tree/README.md) |
 | **[feedback-loop/](feedback-loop/README.md)** | **フィードバックループ**<br/>（5 つの部品・再発防止のはしご・4 つのループ・GitHub での自動化・クラウド） | [00 全体像](feedback-loop/00_what-is-a-feedback-loop.md) ／ [01 再発防止のはしご](feedback-loop/01_recurrence-prevention.md) ／ [02 4 つのループ](feedback-loop/02_four-loops.md) ／ [04 クラウドへ](feedback-loop/04_grow-to-cloud.md) | — | [03 手元と GitHub の雛形](feedback-loop/03_github-automation.md) | [シミュレーター・コマ送り・雛形コピー](feedback-loop/interactive-guide.html) | [README](feedback-loop/README.md) |
 | **[knowledge-input/](knowledge-input/README.md)** | **ナレッジインプット**<br/>（4 種類の情報・渡し方・カードと注入・検査・入れ方の流れ・DB へ） | [00 全体像](knowledge-input/00_four-kinds-of-knowledge.md) ／ [01 4 つの渡し方](knowledge-input/01_four-ways-to-deliver.md) ／ [04 DB・クラウドへ](knowledge-input/04_grow-to-db.md) | — | [02 構造とコード](knowledge-input/02_structure-the-knowledge.md) ／ [03 入れ方の流れ](knowledge-input/03_input-workflow.md) | [仕分け・1 束の組み立て・雛形コピー](knowledge-input/interactive-guide.html) | [README](knowledge-input/README.md) |
-| **[info-visualize/](info-visualize/README.md)** | **情報の可視化カタログ**<br/>（12 分類・読み取りやすさ・木とグラフ・部品展開グラフ・ダッシュボード） | [00 選び方](info-visualize/00_how-to-choose.md) ／ [01 数](info-visualize/01_numbers.md) ／ [02 構造](info-visualize/02_structures.md) ／ [03 出来事と考え](info-visualize/03_events-and-ideas.md) | — | [04 応用](info-visualize/04_applied.md) | [56 種の動くカタログ](info-visualize/interactive-guide.html) | [README](info-visualize/README.md) |
+| **[info-visualize/](info-visualize/README.md)** | **情報の可視化カタログ**<br/>（13 分類・読み取りやすさ・木とグラフ・部品展開グラフ・ダッシュボード・状態と環境） | [00 選び方](info-visualize/00_how-to-choose.md) ／ [01 数](info-visualize/01_numbers.md) ／ [02 構造](info-visualize/02_structures.md) ／ [03 出来事と考え](info-visualize/03_events-and-ideas.md) | — | [04 応用](info-visualize/04_applied.md) ／ [05 状態と環境](info-visualize/05_status-and-environment.md) | [71 種の触れるカタログ](info-visualize/interactive-guide.html) | [README](info-visualize/README.md) |
 | **[pecha-kucha/](pecha-kucha/README.md)** | **ペチャクチャ（PechaKucha 20×20）**<br/>（ルールと生まれ・20 枚の組み立て・台本とスライド・練習と本番） | [00 ペチャクチャとは](pecha-kucha/00_what-is-pechakucha.md) ／ [01 20 枚の組み立て](pecha-kucha/01_build-20-slides.md) ／ [02 台本とスライド](pecha-kucha/02_script-and-visuals.md) ／ [03 練習と本番](pecha-kucha/03_rehearse-and-present.md) | — | [04 構成例とよくある失敗](pecha-kucha/04_example-and-pitfalls.md) | [自動送り体験・台本チェッカー](pecha-kucha/interactive-guide.html) | [README](pecha-kucha/README.md) |
 | **[relighting/](relighting/README.md)** | **リライティング（写真の照明を後から変える）**<br/>（光の取り出し・暗くする／明るくする計算・光の玉と雨・霧・カメラ） | [00 リライティングとは](relighting/00_what-is-relighting.md) ／ [01 光の取り出し方](relighting/01_extract-light-layers.md) ／ [02 暗くする・明るくする](relighting/02_dim-and-brighten.md) ／ [03 光の玉・雨・霧・カメラ](relighting/03_light-orb-rain-camera.md) | — | [04 自分で試すには](relighting/04_try-it-yourself.md) | [灯りのオン・オフと光の玉](relighting/interactive-guide.html) | [README](relighting/README.md) |
 
@@ -155,10 +155,10 @@ agent-study/
 │   ├─ assets/                        … SVG ベクター図解（10 枚）
 │   └─ interactive-guide.html         … 仕分けクイズ・1 束の組み立てと検査・優先順・コマ送り・雛形 14 種
 │
-├─ info-visualize/           ← ⑮ 情報の可視化カタログ（12 分類・56 種を触って選ぶ＋動的版）
-│   ├─ 00〜04 *.md / sources.md       … 選び方・数・構造・出来事と考え・応用（部品展開グラフ・ダッシュボード）
-│   ├─ assets/                        … SVG ベクター図解（10 枚）
-│   └─ interactive-guide.html         … 56 種の動くカタログ・部品展開グラフ・連動ダッシュボード・失敗と代わり・Mermaid
+├─ info-visualize/           ← ⑮ 情報の可視化カタログ（13 分類・71 種を触って選ぶ＋動的版）
+│   ├─ 00〜05 *.md / sources.md       … 選び方・数・構造・出来事と考え・応用（部品展開グラフ・ダッシュボード）・状態と環境
+│   ├─ assets/                        … SVG ベクター図解（14 枚・すべて静止画）
+│   └─ interactive-guide.html         … 71 種の触れるカタログ・部品展開グラフ・連動ダッシュボード・失敗と代わり・Mermaid
 │
 ├─ pecha-kucha/              ← ⑯ ペチャクチャ（20 枚 × 20 秒の発表の作り方＋動的版）
 │   ├─ 00〜04 *.md / sources.md       … ルールと生まれ・20 枚の組み立て・台本とスライド・練習と本番・構成例とよくある失敗
